@@ -1,0 +1,1002 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Conjuntos · Lógica y conjuntos · Lógica y conjuntos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="El lenguaje en que se escribe toda la matemática: proposiciones y cuantificadores, métodos de demostración, conjuntos, relaciones, funciones, órdenes, cardinalidad e infinito, y los axiomas de Zermelo-Fraenkel con el axioma de elección.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="conjuntos-y-operaciones">
+<header class="topbar"><a class="brand" href="index.html">Lógica y <b>conjuntos</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 04 DE 12</span><h1>Conjuntos y sus operaciones</h1><p class="lede">Una lista de invitados, los clientes con deuda, los números pares: todo es un conjunto, y casi toda la matemática se escribe con ellos. Este capítulo presenta los conjuntos, la inclusión y la igualdad, las operaciones de unión, intersección, diferencia y complemento con sus leyes, el conjunto de las partes y las uniones de infinitos conjuntos.</p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>La noción intuitiva de conjunto: por extensión y por comprensión</h2><div class="prose"><p>Para una fiesta hay dos maneras de decir quién entra. La primera es una lista en la puerta: Ana, Bruno, Carla y Diego. La segunda es una regla: «entran los compañeros del curso que cumplen años en diciembre». La lista nombra a cada invitado; la regla da una condición y deja que cada persona se fije si la cumple. Las dos describen un <b>conjunto</b> de personas, y si están bien hechas describen el mismo.</p></div><div class="analogia"><b>Imagínalo así</b><p>Un conjunto es como una bolsa con etiquetas: lo único que importa es qué hay adentro. No importa el orden en que se metieron las cosas, ni si alguien anotó dos veces el mismo nombre: la bolsa de los invitados no cambia porque la lista diga «Ana» dos veces.</p></div><div class="enunciado enunciado-definicion" id="c04-def-conjunto"><p class="enunciado-t"><b>Definición 4.1</b> <span class="nombre">(conjunto, noción intuitiva)</span></p><p>Un <b>conjunto</b> (<i>set</i>) es una colección de objetos bien determinados, llamados sus <b>elementos</b> (<i>elements</i>). Si <span class="math">x</span> es un elemento de <span class="math">A</span> escribimos <span class="math">x \in A</span> («<span class="math">x</span> pertenece a <span class="math">A</span>»), y si no lo es, <span class="math">x \notin A</span>. Un conjunto queda determinado por sus elementos, sin orden ni repeticiones.</p></div><div class="prose"><p><b>Ejemplo.</b> Los divisores positivos de 12 forman un conjunto: para cada número se puede decidir si divide a 12. <b>Contraejemplo.</b> «Los números grandes» no es un conjunto: nadie puede decir si 1.000 pertenece o no. La palabra «bien determinados» exige que la pertenencia tenga respuesta.</p><p>Georg Cantor, que creó la teoría de conjuntos en el último cuarto del siglo XIX, escribió en 1895 una definición parecida: un conjunto es la reunión en un todo de objetos bien diferenciados de nuestra intuición o de nuestro pensamiento. Esa idea sin restricciones lleva a contradicciones, como la paradoja de Russell, y por eso más adelante se reemplaza por axiomas (<a href="11-paradojas-y-zfc.html">capítulo 11</a>). Para todo lo que hacemos hasta entonces, la noción intuitiva basta.</p><p>Un conjunto se describe de dos maneras. <b>Por extensión</b> (<i>roster notation</i>) se escriben todos sus elementos entre llaves: <span class="math">D = \{1, 2, 3, 4, 6, 12\}</span>. <b>Por comprensión</b> (<i>set-builder notation</i>) se da una condición que los elementos de un conjunto conocido deben cumplir:</p><div class="math-display">D = \{\, x \in \mathbb{N} : x \ge 1 \text{ y } x \mid 12 \,\},</div><p>que se lee «el conjunto de los <span class="math">x</span> de <span class="math">\mathbb{N}</span> tales que <span class="math">x \ge 1</span> y <span class="math">x</span> divide a 12». Los conjuntos de números del curso son <span class="math">\mathbb{N} = \{0, 1, 2, \dots\}</span> (en este curso, con el 0), <span class="math">\mathbb{Z}</span>, <span class="math">\mathbb{Q}</span> y <span class="math">\mathbb{R}</span>. El conjunto sin elementos es el <b>conjunto vacío</b> (<i>empty set</i>), <span class="math">\varnothing</span>; un conjunto con un solo elemento, como <span class="math">\{7\}</span>, se llama <b>unitario</b> (<i>singleton</i>).</p></div><figure class="fig fig-esquema" id="04-diagrama-1"><div class="lienzo"><svg viewBox="0 0 780 310" style="min-width:640px" role="img" aria-label="Dos formas de describir el mismo conjunto: a la izquierda, una bolsa con la lista 1, 2, 3, 4, 6, 12; a la derecha, los números del 1 al 30 pasan por el filtro x divide a 12 y se iluminan los mismos seis; abajo, tres listas que son el mismo conjunto porque el orden y las repeticiones no cuentan">
+<defs><marker id="c4d1-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<text x="20.0" y="24.0" class="t t-xs t-b k-red" text-anchor="start">POR EXTENSIÓN</text>
+<path d="M40 60 Q40 44 70 44 L190 44 Q220 44 220 60 L232 190 Q232 214 200 214 L60 214 Q28 214 28 190 Z" class="c-red"/>
+<path d="M70 44 Q130 22 190 44" class="ln" style="stroke-width:2"/>
+<text x="130.0" y="110.0" class="t t-b t-mono" text-anchor="middle">{1, 2, 3,</text>
+<text x="130.0" y="136.0" class="t t-b t-mono" text-anchor="middle">4, 6, 12}</text>
+<text x="130.0" y="180.0" class="t t-s t-m" text-anchor="middle">se nombra cada elemento</text>
+<text x="300.0" y="24.0" class="t t-xs t-b k-tra" text-anchor="start">POR COMPRENSIÓN</text>
+<rect x="300" y="40" width="26" height="26" rx="4" class="c-tra"/>
+<text x="313.0" y="57.0" class="t t-s t-b" text-anchor="middle">1</text>
+<rect x="330" y="40" width="26" height="26" rx="4" class="c-tra"/>
+<text x="343.0" y="57.0" class="t t-s t-b" text-anchor="middle">2</text>
+<rect x="360" y="40" width="26" height="26" rx="4" class="c-tra"/>
+<text x="373.0" y="57.0" class="t t-s t-b" text-anchor="middle">3</text>
+<rect x="390" y="40" width="26" height="26" rx="4" class="c-tra"/>
+<text x="403.0" y="57.0" class="t t-s t-b" text-anchor="middle">4</text>
+<rect x="420" y="40" width="26" height="26" rx="4" class="caja"/>
+<text x="433.0" y="57.0" class="t t-s t-m" text-anchor="middle">5</text>
+<rect x="450" y="40" width="26" height="26" rx="4" class="c-tra"/>
+<text x="463.0" y="57.0" class="t t-s t-b" text-anchor="middle">6</text>
+<rect x="300" y="70" width="26" height="26" rx="4" class="caja"/>
+<text x="313.0" y="87.0" class="t t-s t-m" text-anchor="middle">7</text>
+<rect x="330" y="70" width="26" height="26" rx="4" class="caja"/>
+<text x="343.0" y="87.0" class="t t-s t-m" text-anchor="middle">8</text>
+<rect x="360" y="70" width="26" height="26" rx="4" class="caja"/>
+<text x="373.0" y="87.0" class="t t-s t-m" text-anchor="middle">9</text>
+<rect x="390" y="70" width="26" height="26" rx="4" class="caja"/>
+<text x="403.0" y="87.0" class="t t-s t-m" text-anchor="middle">10</text>
+<rect x="420" y="70" width="26" height="26" rx="4" class="caja"/>
+<text x="433.0" y="87.0" class="t t-s t-m" text-anchor="middle">11</text>
+<rect x="450" y="70" width="26" height="26" rx="4" class="c-tra"/>
+<text x="463.0" y="87.0" class="t t-s t-b" text-anchor="middle">12</text>
+<rect x="300" y="100" width="26" height="26" rx="4" class="caja"/>
+<text x="313.0" y="117.0" class="t t-s t-m" text-anchor="middle">13</text>
+<rect x="330" y="100" width="26" height="26" rx="4" class="caja"/>
+<text x="343.0" y="117.0" class="t t-s t-m" text-anchor="middle">14</text>
+<rect x="360" y="100" width="26" height="26" rx="4" class="caja"/>
+<text x="373.0" y="117.0" class="t t-s t-m" text-anchor="middle">15</text>
+<rect x="390" y="100" width="26" height="26" rx="4" class="caja"/>
+<text x="403.0" y="117.0" class="t t-s t-m" text-anchor="middle">16</text>
+<rect x="420" y="100" width="26" height="26" rx="4" class="caja"/>
+<text x="433.0" y="117.0" class="t t-s t-m" text-anchor="middle">17</text>
+<rect x="450" y="100" width="26" height="26" rx="4" class="caja"/>
+<text x="463.0" y="117.0" class="t t-s t-m" text-anchor="middle">18</text>
+<rect x="300" y="130" width="26" height="26" rx="4" class="caja"/>
+<text x="313.0" y="147.0" class="t t-s t-m" text-anchor="middle">19</text>
+<rect x="330" y="130" width="26" height="26" rx="4" class="caja"/>
+<text x="343.0" y="147.0" class="t t-s t-m" text-anchor="middle">20</text>
+<rect x="360" y="130" width="26" height="26" rx="4" class="caja"/>
+<text x="373.0" y="147.0" class="t t-s t-m" text-anchor="middle">21</text>
+<rect x="390" y="130" width="26" height="26" rx="4" class="caja"/>
+<text x="403.0" y="147.0" class="t t-s t-m" text-anchor="middle">22</text>
+<rect x="420" y="130" width="26" height="26" rx="4" class="caja"/>
+<text x="433.0" y="147.0" class="t t-s t-m" text-anchor="middle">23</text>
+<rect x="450" y="130" width="26" height="26" rx="4" class="caja"/>
+<text x="463.0" y="147.0" class="t t-s t-m" text-anchor="middle">24</text>
+<rect x="300" y="160" width="26" height="26" rx="4" class="caja"/>
+<text x="313.0" y="177.0" class="t t-s t-m" text-anchor="middle">25</text>
+<rect x="330" y="160" width="26" height="26" rx="4" class="caja"/>
+<text x="343.0" y="177.0" class="t t-s t-m" text-anchor="middle">26</text>
+<rect x="360" y="160" width="26" height="26" rx="4" class="caja"/>
+<text x="373.0" y="177.0" class="t t-s t-m" text-anchor="middle">27</text>
+<rect x="390" y="160" width="26" height="26" rx="4" class="caja"/>
+<text x="403.0" y="177.0" class="t t-s t-m" text-anchor="middle">28</text>
+<rect x="420" y="160" width="26" height="26" rx="4" class="caja"/>
+<text x="433.0" y="177.0" class="t t-s t-m" text-anchor="middle">29</text>
+<rect x="450" y="160" width="26" height="26" rx="4" class="caja"/>
+<text x="463.0" y="177.0" class="t t-s t-m" text-anchor="middle">30</text>
+<path d="M482 105L530 105" class="ln" marker-end="url(#c4d1-m)"/>
+<rect x="534" y="76" width="224" height="58" rx="10" class="c-tra"/>
+<text x="646.0" y="98.0" class="t t-s t-b" text-anchor="middle">filtro: «x divide a 12»</text>
+<text x="646.0" y="120.0" class="t t-s t-mono" text-anchor="middle">{x ∈ {1,…,30} : x | 12}</text>
+<text x="646.0" y="168.0" class="t t-s t-m" text-anchor="middle">salen los mismos seis números</text>
+<path d="M14 230L766 230" class="ln ln-d"/>
+<text x="20.0" y="256.0" class="t t-xs t-b k-enl" text-anchor="start">LA MISMA BOLSA</text>
+<rect x="170" y="242" width="140" height="32" rx="8" class="c-enl"/>
+<text x="240.0" y="263.0" class="t t-mono" text-anchor="middle">{1, 2, 3}</text>
+<text x="325.0" y="263.0" class="t t-b" text-anchor="middle">=</text>
+<rect x="340" y="242" width="140" height="32" rx="8" class="c-enl"/>
+<text x="410.0" y="263.0" class="t t-mono" text-anchor="middle">{3, 1, 2}</text>
+<text x="495.0" y="263.0" class="t t-b" text-anchor="middle">=</text>
+<rect x="510" y="242" width="140" height="32" rx="8" class="c-enl"/>
+<text x="580.0" y="263.0" class="t t-mono" text-anchor="middle">{1, 1, 2, 3}</text>
+<text x="390.0" y="298.0" class="t t-s t-m" text-anchor="middle">el orden y las repeticiones no cambian el conjunto</text>
+</svg></div><figcaption><b>Dos formas de describir el mismo conjunto.</b> A la izquierda, por extensión: la lista <span class="math">\{1, 2, 3, 4, 6, 12\}</span> escrita dentro de una bolsa. A la derecha, por comprensión: el universo de números del 1 al 30 entra en un filtro con la condición «<span class="math">x \mid 12</span>», y salen los mismos seis números, iluminados en la cuadrícula. Abajo, tres listas que describen la misma bolsa: <span class="math">\{1, 2, 3\}</span>, <span class="math">\{3, 1, 2\}</span> y <span class="math">\{1, 1, 2, 3\}</span>; el orden y las repeticiones no cuentan.</figcaption></figure><div class="prose"><p>La extensión solo sirve para conjuntos finitos y pequeños, o para infinitos con un patrón claro, como <span class="math">\{2, 4, 6, \dots\}</span>, donde los puntos suspensivos son una promesa que conviene escribir por comprensión: <span class="math">\{\, 2k : k \in \mathbb{N},\ k \ge 1 \,\}</span>. Esta última forma, «los <span class="math">2k</span> con <span class="math">k</span> en…», describe el conjunto por las expresiones que lo generan. Python la copió casi letra por letra: <code>{2 * k for k in range(1, 50)}</code> es una <b>comprensión de conjuntos</b> (<i>set comprehension</i>), y <code>{x for x in range(1, 31) if 12 % x == 0}</code> es el <span class="math">D</span> de arriba.</p></div><div class="lab" id="04-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Extensión y comprensión: escribe una condición y mira la lista de elementos que la cumplen; escribe una lista y el laboratorio propone condiciones que la describen</h3></div><p class="hint">En el modo «condición», escribe una condición sobre <span class="math">x</span> (por ejemplo <code>x % 3 == 0 y x &lt; 20</code>, <code>primo(x)</code> o <code>cuadrado(x) o x &gt; 45</code>) y mira qué números del 1 al 50 se encienden. En el modo «lista», escribe números separados por comas y el laboratorio busca condiciones sencillas que den exactamente esa lista dentro del universo.</p><style>
+[id="04-lab-3"] .c4l3-campo{display:grid;gap:4px;font:600 .82rem var(--f-display);color:var(--muted)}
+[id="04-lab-3"] .c4l3-campo input{font:500 1rem var(--f-mono);padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);width:100%;box-sizing:border-box}
+[id="04-lab-3"] .c4l3-prop button{font:500 .85rem var(--f-mono)}
+</style>
+<div class="opciones">
+  <label>Modo
+    <select id="c4l3-m">
+      <option value="cond" selected>Condición → lista (comprensión a extensión)</option>
+      <option value="lista">Lista → condiciones (extensión a comprensión)</option>
+    </select></label>
+  <label>Ejemplos de condición
+    <select id="c4l3-ej">
+      <option value="">elige uno…</option>
+      <option>x % 3 == 0 y x &lt; 20</option>
+      <option>primo(x)</option>
+      <option>cuadrado(x) o x &gt; 45</option>
+      <option>12 % x == 0</option>
+      <option>x % 4 == 1</option>
+      <option>no par(x) y no primo(x)</option>
+      <option>x * x &lt; 0</option>
+    </select></label>
+</div>
+<label class="c4l3-campo"><span id="c4l3-rot">Condición sobre x (universo: los enteros del 1 al 50)</span><input id="c4l3-in" value="x % 3 == 0 y x &lt; 20" spellcheck="false" autocomplete="off"></label>
+<p class="hint">Se puede usar: x, números, + − * / %, == != &lt; &lt;= &gt; &gt;=, y, o, no, paréntesis, y las funciones primo(x), par(x), impar(x), cuadrado(x), cubo(x).</p>
+<canvas id="c4l3-c" role="img" aria-label="Los números del 1 al 50 en una cuadrícula; se encienden los que cumplen la condición o los de la lista"></canvas>
+<div class="btns c4l3-prop" id="c4l3-prop"></div>
+<div class="readout" id="c4l3-out" aria-live="polite"></div></div></section>
+<section><h2>Pertenencia, inclusión e igualdad: demostrar A = B con dos inclusiones</h2><div class="prose"><p>Los clientes con deuda de una empresa son parte de sus clientes: todo cliente con deuda es cliente. Esa relación entre dos conjuntos, «todo elemento del primero está en el segundo», es la inclusión.</p></div><div class="enunciado enunciado-definicion" id="c04-def-inclusion"><p class="enunciado-t"><b>Definición 4.2</b> <span class="nombre">(inclusión)</span></p><p><span class="math">A</span> está <b>incluido</b> en <span class="math">B</span>, o es un <b>subconjunto</b> (<i>subset</i>) de <span class="math">B</span>, si todo elemento de <span class="math">A</span> es elemento de <span class="math">B</span>:</p><div class="math-display">A \subseteq B \quad\text{significa}\quad \forall x\,(x \in A \to x \in B).</div><p>Si además <span class="math">A \ne B</span>, <span class="math">A</span> es un <b>subconjunto propio</b> (<i>proper subset</i>) de <span class="math">B</span> y escribimos <span class="math">A \subsetneq B</span>.</p></div><div class="prose"><p><b>Ejemplo.</b> <span class="math">\{2, 4\} \subseteq \{1, 2, 3, 4\}</span>, y también <span class="math">\{2, 4\} \subsetneq \{1, 2, 3, 4\}</span>. <b>Contraejemplo.</b> <span class="math">\{2, 5\} \not\subseteq \{1, 2, 3, 4\}</span>: basta un elemento, el 5, que está en el primero y no en el segundo. Negar una inclusión es dar un contraejemplo, como negar cualquier «para todo».</p><p>Hay que distinguir <span class="math">\in</span> de <span class="math">\subseteq</span>. El símbolo <span class="math">\in</span> relaciona un elemento con un conjunto; <span class="math">\subseteq</span> relaciona dos conjuntos. Como los elementos de un conjunto pueden ser a su vez conjuntos, las dos cosas pueden pasar a la vez o por separado.</p></div><figure class="fig fig-esquema" id="04-diagrama-2"><div class="lienzo"><svg viewBox="0 0 780 230" style="min-width:660px" role="img" aria-label="El conjunto A con tres elementos: el número 1, la caja con el 1 y la caja con el 2 y el 3; a la derecha, seis afirmaciones: 1 pertenece a A, verdadera; la caja 1 pertenece a A, verdadera; la caja 1 está incluida en A, verdadera; 2 pertenece a A, falsa; la caja 2, 3 pertenece a A, verdadera; la caja 2, 3 está incluida en A, falsa">
+<text x="20.0" y="24.0" class="t t-b t-mono" text-anchor="start">A = {1, {1}, {2, 3}}</text>
+<rect x="20" y="40" width="330" height="170" rx="16" class="c-red" style="fill-opacity:.4"/>
+<text x="40.0" y="62.0" class="t t-b k-red" text-anchor="start">A</text>
+<circle cx="80" cy="130" r="22" class="caja"/>
+<text x="80.0" y="135.0" class="t t-b" text-anchor="middle">1</text>
+<rect x="130" y="96" width="80" height="70" rx="12" class="c-tra"/>
+<circle cx="170" cy="131" r="17" class="caja"/>
+<text x="170.0" y="136.0" class="t t-b" text-anchor="middle">1</text>
+<rect x="230" y="96" width="104" height="70" rx="12" class="c-enl"/>
+<circle cx="260" cy="131" r="15" class="caja"/>
+<text x="260.0" y="136.0" class="t t-b" text-anchor="middle">2</text>
+<circle cx="304" cy="131" r="15" class="caja"/>
+<text x="304.0" y="136.0" class="t t-b" text-anchor="middle">3</text>
+<text x="185.0" y="196.0" class="t t-s" text-anchor="middle">tres elementos: 1, la caja {1} y la caja {2, 3}</text>
+<text x="380.0" y="50.0" class="t t-b t-mono" text-anchor="start">1 ∈ A</text>
+<text x="490.0" y="50.0" class="t t-s t-b k-enl" text-anchor="start">verdadera</text>
+<text x="570.0" y="50.0" class="t t-s t-m" text-anchor="start">es uno de los tres</text>
+<text x="380.0" y="80.0" class="t t-b t-mono" text-anchor="start">{1} ∈ A</text>
+<text x="490.0" y="80.0" class="t t-s t-b k-enl" text-anchor="start">verdadera</text>
+<text x="570.0" y="80.0" class="t t-s t-m" text-anchor="start">la caja {1} es un elemento</text>
+<text x="380.0" y="110.0" class="t t-b t-mono" text-anchor="start">{1} ⊆ A</text>
+<text x="490.0" y="110.0" class="t t-s t-b k-enl" text-anchor="start">verdadera</text>
+<text x="570.0" y="110.0" class="t t-s t-m" text-anchor="start">su único elemento, 1, está en A</text>
+<text x="380.0" y="140.0" class="t t-b t-mono" text-anchor="start">2 ∈ A</text>
+<text x="490.0" y="140.0" class="t t-s t-b k-warm" text-anchor="start">falsa</text>
+<text x="570.0" y="140.0" class="t t-s t-m" text-anchor="start">el 2 está dentro de otra caja</text>
+<text x="380.0" y="170.0" class="t t-b t-mono" text-anchor="start">{2, 3} ∈ A</text>
+<text x="490.0" y="170.0" class="t t-s t-b k-enl" text-anchor="start">verdadera</text>
+<text x="570.0" y="170.0" class="t t-s t-m" text-anchor="start">la caja {2, 3} es un elemento</text>
+<text x="380.0" y="200.0" class="t t-b t-mono" text-anchor="start">{2, 3} ⊆ A</text>
+<text x="490.0" y="200.0" class="t t-s t-b k-warm" text-anchor="start">falsa</text>
+<text x="570.0" y="200.0" class="t t-s t-m" text-anchor="start">ni 2 ni 3 son elementos de A</text>
+</svg></div><figcaption><b>Pertenecer no es estar incluido.</b> El conjunto <span class="math">A = \{1, \{1\}, \{2, 3\}\}</span> dibujado como una caja con tres elementos: el número 1, la caja <span class="math">\{1\}</span> y la caja <span class="math">\{2, 3\}</span>. A la derecha, seis afirmaciones con su veredicto: <span class="math">1 \in A</span> (verdadera), <span class="math">\{1\} \in A</span> (verdadera), <span class="math">\{1\} \subseteq A</span> (verdadera, porque <span class="math">1 \in A</span>), <span class="math">2 \in A</span> (falsa: el 2 está dentro de una caja interior), <span class="math">\{2, 3\} \in A</span> (verdadera) y <span class="math">\{2, 3\} \subseteq A</span> (falsa).</figcaption></figure><div class="prose"><p>¿Cuándo son iguales dos conjuntos? Como un conjunto queda determinado por sus elementos, la respuesta es la siguiente; en el <a href="11-paradojas-y-zfc.html">capítulo 11</a> se convierte en el primer axioma de la teoría, el <b>axioma de extensionalidad</b> (<i>axiom of extensionality</i>).</p></div><div class="enunciado enunciado-definicion" id="c04-def-igualdad"><p class="enunciado-t"><b>Definición 4.3</b> <span class="nombre">(igualdad de conjuntos)</span></p><p><span class="math">A = B</span> si y solo si <span class="math">A</span> y <span class="math">B</span> tienen los mismos elementos: <span class="math">\forall x\,(x \in A \leftrightarrow x \in B)</span>.</p></div><div class="prose"><p><b>Ejemplo.</b> <span class="math">\{x \in \mathbb{Z} : x^2 = 4\} = \{-2, 2\}</span>. <b>Contraejemplo.</b> <span class="math">\{1, 2\} \ne \{1, \{2\}\}</span>: el 2 está en el primero y no en el segundo, cuyo segundo elemento es el conjunto <span class="math">\{2\}</span>.</p><p>La bicondicional <span class="math">p \leftrightarrow q</span> equivale a <span class="math">(p \to q) \wedge (q \to p)</span>, como vimos en el <a href="01-proposiciones-y-conectivos.html">capítulo 1</a>. Aplicada a la definición, da el método más usado para demostrar que dos conjuntos son iguales.</p></div><div class="enunciado enunciado-proposicion" id="c04-doble-inclusion"><p class="enunciado-t"><b>Proposición 4.4</b> <span class="nombre">(doble inclusión)</span></p><p><span class="math">A = B</span> si y solo si <span class="math">A \subseteq B</span> y <span class="math">B \subseteq A</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c04-doble-inclusion">Proposición 4.4</a></summary><p><span class="math">A = B</span> significa <span class="math">\forall x\,(x \in A \leftrightarrow x \in B)</span>, que equivale a <span class="math">\forall x\,\big((x \in A \to x \in B) \wedge (x \in B \to x \in A)\big)</span>. Un «para todo» de una conjunción equivale a la conjunción de los dos «para todo»: <span class="math">\forall x\,(x \in A \to x \in B)</span> y <span class="math">\forall x\,(x \in B \to x \in A)</span>, que son <span class="math">A \subseteq B</span> y <span class="math">B \subseteq A</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="04-diagrama-3"><div class="lienzo"><svg viewBox="0 0 780 236" style="min-width:640px" role="img" aria-label="Esquema de la doble inclusión: una flecha de A a B, sea x en A luego x en B, y otra de B a A, sea x en B luego x en A; las dos juntas dan A igual a B; abajo, la equivalencia lógica que lo justifica">
+<defs><marker id="c4d3-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<rect x="20" y="60" width="140" height="90" rx="14" class="c-red"/>
+<text x="90.0" y="112.0" class="t t-b" text-anchor="middle">A</text>
+<rect x="440" y="60" width="140" height="90" rx="14" class="c-tra"/>
+<text x="510.0" y="112.0" class="t t-b" text-anchor="middle">B</text>
+<path d="M170 70 Q300 20 430 70" class="ln" style="stroke-width:1.8" marker-end="url(#c4d3-m)"/>
+<text x="300.0" y="30.0" class="t t-b k-red" text-anchor="middle">A ⊆ B</text>
+<text x="300.0" y="64.0" class="t t-s" text-anchor="middle">sea x ∈ A … luego x ∈ B</text>
+<path d="M430 140 Q300 190 170 140" class="ln" style="stroke-width:1.8" marker-end="url(#c4d3-m)"/>
+<text x="300.0" y="184.0" class="t t-b k-tra" text-anchor="middle">B ⊆ A</text>
+<text x="300.0" y="150.0" class="t t-s" text-anchor="middle">sea x ∈ B … luego x ∈ A</text>
+<rect x="620" y="76" width="140" height="58" rx="12" class="c-enl"/>
+<text x="690.0" y="111.0" class="t t-b" text-anchor="middle">A = B</text>
+<path d="M584 105L616 105" class="ln" marker-end="url(#c4d3-m)"/>
+<text x="390.0" y="222.0" class="t t-s t-m" text-anchor="middle">x ∈ A ↔ x ∈ B   es lo mismo que   (x ∈ A → x ∈ B) ∧ (x ∈ B → x ∈ A)</text>
+</svg></div><figcaption><b>El esquema de la doble inclusión.</b> Dos conjuntos <span class="math">A</span> y <span class="math">B</span> como dos cajas. La flecha de arriba es la primera inclusión: un punto <span class="math">x</span> cualquiera de <span class="math">A</span>, con la cadena «sea <span class="math">x \in A</span> … luego <span class="math">x \in B</span>». La flecha de abajo es la segunda: «sea <span class="math">x \in B</span> … luego <span class="math">x \in A</span>». A la derecha, el resultado: <span class="math">A = B</span>. Debajo, en gris, la traducción lógica: <span class="math">x \in A \leftrightarrow x \in B</span> es lo mismo que <span class="math">(x \in A \to x \in B) \wedge (x \in B \to x \in A)</span>.</figcaption></figure><div class="prose"><p>En la práctica, una demostración de <span class="math">A = B</span> tiene dos párrafos: «Sea <span class="math">x \in A</span>… luego <span class="math">x \in B</span>» y «Sea <span class="math">x \in B</span>… luego <span class="math">x \in A</span>». El <span class="math">x</span> es un <b>elemento genérico</b> (<i>arbitrary element</i>): no se sabe nada de él salvo la hipótesis, y por eso lo que se demuestra vale para todos.</p></div><div class="enunciado enunciado-proposicion" id="c04-vacio"><p class="enunciado-t"><b>Proposición 4.5</b> <span class="nombre">(el vacío está en todos)</span></p><p>Para todo conjunto <span class="math">A</span>, <span class="math">\varnothing \subseteq A</span>. Además, hay un solo conjunto vacío.</p></div><div class="prose"><p>La idea: la inclusión pide que cada elemento de <span class="math">\varnothing</span> esté en <span class="math">A</span>, y como no hay ninguno, no hay nada que pueda fallar.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c04-vacio">Proposición 4.5</a></summary><p>Hay que ver <span class="math">\forall x\,(x \in \varnothing \to x \in A)</span>. Para cualquier <span class="math">x</span>, la hipótesis <span class="math">x \in \varnothing</span> es falsa, así que la implicación es verdadera (una implicación con hipótesis falsa es verdadera). Si <span class="math">E</span> y <span class="math">E'</span> son dos conjuntos sin elementos, por lo anterior <span class="math">E \subseteq E'</span> y <span class="math">E' \subseteq E</span>; por la <a class="ref" href="#c04-doble-inclusion">Proposición 4.4</a>, <span class="math">E = E'</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La inclusión también es <b>transitiva</b>: si <span class="math">A \subseteq B</span> y <span class="math">B \subseteq C</span>, entonces <span class="math">A \subseteq C</span> (si <span class="math">x \in A</span>, entonces <span class="math">x \in B</span>, y entonces <span class="math">x \in C</span>). En cambio, la pertenencia no lo es: <span class="math">1 \in \{1\}</span> y <span class="math">\{1\} \in \{\{1\}\}</span>, pero <span class="math">1 \notin \{\{1\}\}</span>.</p></div><div class="lab" id="04-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Igualdad por doble inclusión: sigue un elemento genérico x a través de las dos inclusiones de una ley y mira la justificación de cada paso</h3></div><p class="hint">Elige una ley y una de sus dos inclusiones, y avanza paso a paso. El diagrama de Venn sombrea, en cada paso, el conjunto en el que sabemos que está <span class="math">x</span>; la lectura escribe la frase de la demostración y su justificación. Cuando el paso se parte en dos casos, el sombreado se parte también.</p><style>
+[id="04-lab-4"] canvas{max-width:500px;margin:0 auto;cursor:pointer}
+[id="04-lab-4"] .c4l4-pasos{margin:0;padding-left:1.4em;display:grid;gap:4px;font-size:.93rem}
+[id="04-lab-4"] .c4l4-pasos li{color:var(--muted)}
+[id="04-lab-4"] .c4l4-pasos li.hecho{color:var(--ink)}
+[id="04-lab-4"] .c4l4-pasos li.actual{color:var(--ink);font-weight:600;background:var(--accent-soft);border-radius:4px;padding:2px 6px}
+</style>
+<div class="opciones">
+  <label>Ley
+    <select id="c4l4-l">
+      <option value="dm">De Morgan: (A ∪ B)ᶜ = Aᶜ ∩ Bᶜ</option>
+      <option value="dist" selected>Distributiva: A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)</option>
+      <option value="dif">A ∖ (B ∩ C) = (A ∖ B) ∪ (A ∖ C)</option>
+      <option value="abs">Absorción: A ∪ (A ∩ B) = A</option>
+    </select></label>
+  <label>Inclusión
+    <select id="c4l4-d">
+      <option value="0" selected>⊆ : de izquierda a derecha</option>
+      <option value="1">⊇ : de derecha a izquierda</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Paso <output id="c4l4-k-o"></output>
+    <input id="c4l4-k" type="range" min="1" max="6" step="1" value="1"></label>
+</div>
+<div class="btns"><button type="button" id="c4l4-ant">◀ Anterior</button><button type="button" class="primary" id="c4l4-sig">Siguiente ▶</button></div>
+<canvas id="c4l4-c" role="img" aria-label="Diagrama de Venn: en azul la región donde sabemos que está x en este paso, con rayas la meta; un punto marca el elemento x que elegiste"></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>donde sabemos que está x</span><span><i style="background:var(--warm)"></i>la meta (rayas)</span><span><i style="background:var(--ink)"></i>tu x (toca una región para moverlo)</span></div>
+<ol class="c4l4-pasos" id="c4l4-pasos"></ol>
+<div class="readout texto" id="c4l4-out" aria-live="polite"></div></div></section>
+<section><h2>Diagramas de Venn</h2><div class="prose"><p>Para pensar en conjuntos ayuda dibujarlos. Un <b>diagrama de Venn</b> (<i>Venn diagram</i>) representa cada conjunto como una región cerrada, casi siempre un círculo, dentro de un rectángulo que es el <b>universo</b> (<i>universe</i>) <span class="math">U</span>: el conjunto de todos los objetos de los que se está hablando. Leonhard Euler ya usaba círculos en el siglo XVIII para explicar silogismos; John Venn propuso en 1880 la versión sistemática, en la que los círculos se dibujan cortándose de todas las maneras posibles.</p></div><figure class="fig fig-esquema" id="04-diagrama-4"><div class="lienzo"><svg viewBox="0 0 780 360" style="min-width:640px" role="img" aria-label="Diagrama de Venn de tres conjuntos A, B y C dentro del universo U, con sus ocho regiones rotuladas por un código de tres cifras: 100 solo A, 010 solo B, 001 solo C, 110 A y B, 101 A y C, 011 B y C, 111 los tres y 000 ninguno">
+<rect x="150" y="10" width="480" height="340" rx="10" class="caja"/>
+<text x="166.0" y="32.0" class="t t-b t-m" text-anchor="start">U</text>
+<circle cx="330" cy="140" r="100" class="c-red" style="fill-opacity:.3"/>
+<circle cx="450" cy="140" r="100" class="c-tra" style="fill-opacity:.3"/>
+<circle cx="390" cy="240" r="100" class="c-enl" style="fill-opacity:.3"/>
+<text x="250.0" y="62.0" class="t t-b k-red" text-anchor="middle">A</text>
+<text x="530.0" y="62.0" class="t t-b k-tra" text-anchor="middle">B</text>
+<text x="500.0" y="330.0" class="t t-b k-enl" text-anchor="middle">C</text>
+<text x="280.0" y="120.0" class="t t-b t-mono" text-anchor="middle">100</text>
+<text x="280.0" y="135.0" class="t t-xs t-m" text-anchor="middle">solo A</text>
+<text x="500.0" y="120.0" class="t t-b t-mono" text-anchor="middle">010</text>
+<text x="500.0" y="135.0" class="t t-xs t-m" text-anchor="middle">solo B</text>
+<text x="390.0" y="300.0" class="t t-b t-mono" text-anchor="middle">001</text>
+<text x="390.0" y="315.0" class="t t-xs t-m" text-anchor="middle">solo C</text>
+<text x="390.0" y="96.0" class="t t-b t-mono" text-anchor="middle">110</text>
+<text x="390.0" y="111.0" class="t t-xs t-m" text-anchor="middle">A y B</text>
+<text x="318.0" y="215.0" class="t t-b t-mono" text-anchor="middle">101</text>
+<text x="318.0" y="230.0" class="t t-xs t-m" text-anchor="middle">A y C</text>
+<text x="462.0" y="215.0" class="t t-b t-mono" text-anchor="middle">011</text>
+<text x="462.0" y="230.0" class="t t-xs t-m" text-anchor="middle">B y C</text>
+<text x="390.0" y="175.0" class="t t-b t-mono" text-anchor="middle">111</text>
+<text x="390.0" y="190.0" class="t t-xs t-m" text-anchor="middle">los tres</text>
+<text x="585.0" y="300.0" class="t t-b t-mono" text-anchor="middle">000</text>
+<text x="585.0" y="315.0" class="t t-xs t-m" text-anchor="middle">ninguno</text>
+<text x="660.0" y="60.0" class="t t-s t-b" text-anchor="start">código: está en</text>
+<text x="660.0" y="78.0" class="t t-s" text-anchor="start">A, B, C (1 sí, 0 no)</text>
+<text x="660.0" y="110.0" class="t t-s t-b" text-anchor="start">2³ = 8 regiones</text>
+</svg></div><figcaption><b>Las ocho regiones de tres conjuntos.</b> Tres círculos <span class="math">A</span> (azul), <span class="math">B</span> (morado) y <span class="math">C</span> (verde) dentro del universo <span class="math">U</span>. Cada una de las ocho regiones lleva un código de tres cifras que dice si sus puntos están en <span class="math">A</span>, en <span class="math">B</span> y en <span class="math">C</span> (1 sí, 0 no): 100 es «solo <span class="math">A</span>», 110 es «en <span class="math">A</span> y en <span class="math">B</span>, no en <span class="math">C</span>», 111 es el centro y 000 es lo que queda fuera de los tres círculos. Toda expresión con <span class="math">A</span>, <span class="math">B</span> y <span class="math">C</span> es una unión de algunas de estas ocho regiones.</figcaption></figure><div class="prose"><p>La clave de un diagrama de Venn de <span class="math">n</span> conjuntos es que tiene las <span class="math">2^n</span> regiones posibles, una por cada combinación de «está» o «no está». Con dos círculos hay 4 regiones y con tres, 8. Con cuatro hacen falta 16, y cuatro círculos no alcanzan: dos círculos se cortan a lo sumo en 2 puntos, y con eso cuatro círculos parten el plano en a lo sumo 14 regiones. Para cuatro o más conjuntos se usan elipses u otras curvas.</p><p>Un diagrama de Venn <b>no demuestra</b>: muestra una situación con conjuntos de una forma particular y ayuda a sospechar una ley. La demostración se hace con elementos, por doble inclusión, o con la tabla de pertenencia que veremos en la sección de las leyes.</p></div><div class="lab" id="04-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Diagramas de Venn vivos: escribe una expresión con tres conjuntos y mira la región que se colorea</h3></div><p class="hint">Escribe una expresión con <span class="math">A</span>, <span class="math">B</span> y <span class="math">C</span> y los operadores ∪, ∩, ∖ y el complemento (también sirven <code>u</code>, <code>n</code>, <code>-</code> y una comilla <code>'</code> después de un conjunto o un paréntesis). El diagrama pinta la región y la lectura dice qué códigos de las ocho regiones la forman. Escribe una segunda expresión para compararlas: si pintan lo mismo en las ocho regiones, son iguales para cualesquiera <span class="math">A</span>, <span class="math">B</span> y <span class="math">C</span>.</p><style>
+[id="04-lab-1"] canvas{max-width:520px;margin:0 auto}
+[id="04-lab-1"] .c4l1-campo{display:grid;gap:4px;font:600 .82rem var(--f-display);color:var(--muted)}
+[id="04-lab-1"] .c4l1-campo input{font:500 1rem var(--f-mono);padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);width:100%;box-sizing:border-box}
+[id="04-lab-1"] .c4l1-campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+[id="04-lab-1"] .c4l1-teclas button{min-width:2.4em;font:600 .95rem var(--f-mono)}
+</style>
+<div class="opciones">
+  <label>Ejemplos
+    <select id="c4l1-ej">
+      <option value="">elige uno…</option>
+      <option value="(A ∪ B)ᶜ|Aᶜ ∩ Bᶜ">De Morgan: (A ∪ B)ᶜ y Aᶜ ∩ Bᶜ</option>
+      <option value="A ∩ (B ∪ C)|(A ∩ B) ∪ (A ∩ C)">Distributiva</option>
+      <option value="A ∖ (B ∩ C)|(A ∖ B) ∪ (A ∖ C)">Diferencia de una intersección</option>
+      <option value="A ∪ (B ∩ C)|(A ∪ B) ∩ C">¿Asociativa mezclada? (falsa)</option>
+      <option value="(A ∖ B) ∖ C|A ∖ (B ∖ C)">¿La diferencia es asociativa? (falsa)</option>
+      <option value="A △ B|(A ∪ B) ∖ (A ∩ B)">Diferencia simétrica</option>
+    </select></label>
+</div>
+<div class="c4l1-campos">
+  <label class="c4l1-campo">Expresión 1 (se pinta)<input id="c4l1-e1" value="A ∩ (B ∪ C)" spellcheck="false" autocomplete="off"></label>
+  <label class="c4l1-campo">Expresión 2 (para comparar; puede quedar vacía)<input id="c4l1-e2" value="(A ∩ B) ∪ (A ∩ C)" spellcheck="false" autocomplete="off"></label>
+</div>
+<div class="btns c4l1-teclas" aria-label="Insertar símbolos en la expresión 1">
+  <button type="button" data-t="A">A</button><button type="button" data-t="B">B</button><button type="button" data-t="C">C</button><button type="button" data-t=" ∪ ">∪</button><button type="button" data-t=" ∩ ">∩</button><button type="button" data-t=" ∖ ">∖</button><button type="button" data-t="ᶜ">ᶜ</button><button type="button" data-t=" △ ">△</button><button type="button" data-t="(">(</button><button type="button" data-t=")">)</button><button type="button" data-t="⌫">⌫</button>
+</div>
+<canvas id="c4l1-c" role="img" aria-label="Diagrama de Venn de tres conjuntos A, B y C con la región de la expresión 1 coloreada; si hay una segunda expresión, las regiones donde difieren se marcan con rayas"></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>región de la expresión 1</span><span><i style="background:var(--warm)"></i>regiones donde las dos expresiones difieren</span></div>
+<div class="readout" id="c4l1-out" aria-live="polite"></div></div></section>
+<section><h2>Unión, intersección, diferencia y complemento</h2><div class="prose"><p>Una tienda en línea tiene dos campañas: los clientes que compraron en noviembre (<span class="math">N</span>) y los que abrieron el boletín (<span class="math">B</span>). El equipo de mercadeo pregunta cosas como «¿quiénes están en alguna de las dos listas?», «¿quiénes en las dos?», «¿quiénes compraron pero no abrieron el boletín?». Cada pregunta es una operación entre conjuntos.</p></div><div class="enunciado enunciado-definicion" id="c04-def-operaciones"><p class="enunciado-t"><b>Definición 4.6</b> <span class="nombre">(unión, intersección y diferencia)</span></p><p>Sean <span class="math">A</span> y <span class="math">B</span> conjuntos. La <b>unión</b> (<i>union</i>) es <span class="math">A \cup B = \{x : x \in A \vee x \in B\}</span>; la <b>intersección</b> (<i>intersection</i>) es <span class="math">A \cap B = \{x : x \in A \wedge x \in B\}</span>, y si <span class="math">A \cap B = \varnothing</span> decimos que <span class="math">A</span> y <span class="math">B</span> son <b>disjuntos</b> (<i>disjoint</i>); la <b>diferencia</b> (<i>difference</i>) es <span class="math">A \setminus B = \{x : x \in A \wedge x \notin B\}</span>.</p></div><div class="prose"><p><b>Ejemplo.</b> Con <span class="math">A = \{1, 2, 3, 4\}</span> y <span class="math">B = \{3, 4, 5\}</span>: <span class="math">A \cup B = \{1, 2, 3, 4, 5\}</span>, <span class="math">A \cap B = \{3, 4\}</span>, <span class="math">A \setminus B = \{1, 2\}</span> y <span class="math">B \setminus A = \{5\}</span>. <b>Contraejemplo.</b> La diferencia no es conmutativa: <span class="math">A \setminus B \ne B \setminus A</span>. Y la unión no «suma» elementos repetidos: <span class="math">|A \cup B| = 5</span>, no <span class="math">4 + 3 = 7</span>.</p></div><div class="enunciado enunciado-definicion" id="c04-def-complemento"><p class="enunciado-t"><b>Definición 4.7</b> <span class="nombre">(complemento)</span></p><p>Fijado un universo <span class="math">U</span> con <span class="math">A \subseteq U</span>, el <b>complemento</b> (<i>complement</i>) de <span class="math">A</span> es <span class="math">A^c = U \setminus A = \{x \in U : x \notin A\}</span>.</p></div><div class="prose"><p><b>Ejemplo.</b> En <span class="math">U = \{1, \dots, 10\}</span>, el complemento de los pares es <span class="math">\{1, 3, 5, 7, 9\}</span>. <b>Contraejemplo.</b> Sin universo, «el complemento de los pares» no está determinado: ¿incluye a los impares, a <span class="math">\tfrac12</span>, a los triángulos? El complemento siempre es relativo a un <span class="math">U</span>, y cambiar de <span class="math">U</span> lo cambia.</p><p>Una operación más es útil: la <b>diferencia simétrica</b> (<i>symmetric difference</i>) <span class="math">A \,\triangle\, B = (A \setminus B) \cup (B \setminus A)</span>, los que están en exactamente uno de los dos. Es el «o exclusivo» de los conjuntos.</p></div><figure class="fig fig-comparacion" id="04-diagrama-5"><div class="lienzo"><svg viewBox="0 0 780 190" style="min-width:640px" role="img" aria-label="Cinco paneles con dos círculos A y B y una región sombreada: la unión, los dos círculos; la intersección, la lente del medio; la diferencia A menos B, la luna izquierda; el complemento de A, todo menos el círculo A; la diferencia simétrica, las dos lunas sin la lente; debajo de cada uno, su conectivo">
+<defs><clipPath id="c4d5-a0"><circle cx="64" cy="92" r="36"/></clipPath><clipPath id="c4d5-a1"><circle cx="218" cy="92" r="36"/></clipPath><clipPath id="c4d5-a2"><circle cx="372" cy="92" r="36"/></clipPath><clipPath id="c4d5-a3"><circle cx="526" cy="92" r="36"/></clipPath><clipPath id="c4d5-a4"><circle cx="680" cy="92" r="36"/></clipPath></defs>
+<rect x="8" y="30" width="146" height="124" rx="8" class="caja"/>
+<path d="M28 92a36 36 0 1 0 72 0a36 36 0 1 0 -72 0zM64 92a36 36 0 1 0 72 0a36 36 0 1 0 -72 0z" style="stroke:none;fill:var(--c-red);fill-opacity:.4"/>
+<circle cx="64" cy="92" r="36" class="ln" style="stroke-width:1.6"/>
+<circle cx="100" cy="92" r="36" class="ln" style="stroke-width:1.6"/>
+<text x="38.0" y="58.0" class="t t-s t-b" text-anchor="middle">A</text>
+<text x="126.0" y="58.0" class="t t-s t-b" text-anchor="middle">B</text>
+<text x="81.0" y="20.0" class="t t-b" text-anchor="middle">A ∪ B</text>
+<text x="81.0" y="176.0" class="t t-s k-red" text-anchor="middle">∨: o</text>
+<rect x="162" y="30" width="146" height="124" rx="8" class="caja"/>
+<circle cx="254" cy="92" r="36" style="stroke:none;fill:var(--c-red);fill-opacity:.4" clip-path="url(#c4d5-a1)"/>
+<circle cx="218" cy="92" r="36" class="ln" style="stroke-width:1.6"/>
+<circle cx="254" cy="92" r="36" class="ln" style="stroke-width:1.6"/>
+<text x="192.0" y="58.0" class="t t-s t-b" text-anchor="middle">A</text>
+<text x="280.0" y="58.0" class="t t-s t-b" text-anchor="middle">B</text>
+<text x="235.0" y="20.0" class="t t-b" text-anchor="middle">A ∩ B</text>
+<text x="235.0" y="176.0" class="t t-s k-red" text-anchor="middle">∧: y</text>
+<rect x="316" y="30" width="146" height="124" rx="8" class="caja"/>
+<path d="M336 92a36 36 0 1 0 72 0a36 36 0 1 0 -72 0zM372 92a36 36 0 1 0 72 0a36 36 0 1 0 -72 0z" style="stroke:none;fill:var(--c-red);fill-rule:evenodd;fill-opacity:.4" clip-path="url(#c4d5-a2)"/>
+<circle cx="372" cy="92" r="36" class="ln" style="stroke-width:1.6"/>
+<circle cx="408" cy="92" r="36" class="ln" style="stroke-width:1.6"/>
+<text x="346.0" y="58.0" class="t t-s t-b" text-anchor="middle">A</text>
+<text x="434.0" y="58.0" class="t t-s t-b" text-anchor="middle">B</text>
+<text x="389.0" y="20.0" class="t t-b" text-anchor="middle">A ∖ B</text>
+<text x="389.0" y="176.0" class="t t-s k-red" text-anchor="middle">y no</text>
+<rect x="470" y="30" width="146" height="124" rx="8" class="caja"/>
+<path d="M474 34h138v116h-138zM490 92a36 36 0 1 0 72 0a36 36 0 1 0 -72 0z" style="stroke:none;fill:var(--c-red);fill-rule:evenodd;fill-opacity:.4"/>
+<circle cx="526" cy="92" r="36" class="ln" style="stroke-width:1.6"/>
+<circle cx="562" cy="92" r="36" class="ln" style="stroke-width:1.6"/>
+<text x="500.0" y="58.0" class="t t-s t-b" text-anchor="middle">A</text>
+<text x="588.0" y="58.0" class="t t-s t-b" text-anchor="middle">B</text>
+<text x="543.0" y="20.0" class="t t-b" text-anchor="middle">Aᶜ</text>
+<text x="543.0" y="176.0" class="t t-s k-red" text-anchor="middle">¬: no</text>
+<rect x="624" y="30" width="146" height="124" rx="8" class="caja"/>
+<path d="M644 92a36 36 0 1 0 72 0a36 36 0 1 0 -72 0zM680 92a36 36 0 1 0 72 0a36 36 0 1 0 -72 0z" style="stroke:none;fill:var(--c-red);fill-rule:evenodd;fill-opacity:.4"/>
+<circle cx="680" cy="92" r="36" class="ln" style="stroke-width:1.6"/>
+<circle cx="716" cy="92" r="36" class="ln" style="stroke-width:1.6"/>
+<text x="654.0" y="58.0" class="t t-s t-b" text-anchor="middle">A</text>
+<text x="742.0" y="58.0" class="t t-s t-b" text-anchor="middle">B</text>
+<text x="697.0" y="20.0" class="t t-b" text-anchor="middle">A △ B</text>
+<text x="697.0" y="176.0" class="t t-s k-red" text-anchor="middle">o exclusivo</text>
+</svg></div><figcaption><b>Las cinco operaciones, en diagramas.</b> Cinco paneles con los mismos dos círculos <span class="math">A</span> y <span class="math">B</span>, y en cada uno una región sombreada: <span class="math">A \cup B</span> (los dos círculos completos), <span class="math">A \cap B</span> (la lente del medio), <span class="math">A \setminus B</span> (la luna de la izquierda), <span class="math">A^c</span> (todo el rectángulo menos el círculo <span class="math">A</span>) y <span class="math">A \,\triangle\, B</span> (las dos lunas, sin la lente). Debajo de cada panel, el conectivo lógico que la define: ∨, ∧, «y no», ¬, «o exclusivo».</figcaption></figure><div class="prose"><p>Fíjate en que cada operación es un conectivo del <a href="01-proposiciones-y-conectivos.html">capítulo 1</a> aplicado a la pertenencia: <span class="math">x \in A \cup B</span> es la proposición <span class="math">x \in A \vee x \in B</span>. Esa traducción es la herramienta principal del capítulo: cualquier pregunta sobre operaciones de conjuntos se convierte en una pregunta sobre conectivos, que ya sabemos resolver con tablas de verdad.</p></div><figure class="fig fig-comparacion" id="04-diagrama-6"><div class="lienzo"><svg viewBox="0 0 780 272" style="min-width:640px" role="img" aria-label="Tabla que traduce lógica, conjuntos, Python y SQL: o es unión, barra vertical y UNION; y es intersección, ampersand e INTERSECT; y no es diferencia, menos y EXCEPT; o exclusivo es diferencia simétrica y circunflejo; si entonces es inclusión y menor o igual">
+<text x="80.0" y="26.0" class="t t-xs t-b k-tra" text-anchor="middle">LÓGICA</text>
+<text x="220.0" y="26.0" class="t t-xs t-b k-tra" text-anchor="middle">CONJUNTOS</text>
+<text x="370.0" y="26.0" class="t t-xs t-b k-tra" text-anchor="middle">PYTHON</text>
+<text x="540.0" y="26.0" class="t t-xs t-b k-tra" text-anchor="middle">SQL</text>
+<text x="690.0" y="26.0" class="t t-xs t-b k-tra" text-anchor="middle">SE LEE</text>
+<rect x="14" y="39" width="752" height="32" rx="6" class="c-red" style="fill-opacity:.25;stroke:none"/>
+<text x="80.0" y="60.0" class="t t-b" text-anchor="middle">p ∨ q</text>
+<text x="220.0" y="60.0" class="t t-b" text-anchor="middle">A ∪ B</text>
+<text x="370.0" y="60.0" class="t t-b t-mono" text-anchor="middle">A | B</text>
+<text x="540.0" y="60.0" class="t t-b t-mono" text-anchor="middle">UNION</text>
+<text x="690.0" y="60.0" class="t t-b" text-anchor="middle">o</text>
+<text x="80.0" y="94.0" class="t t-b" text-anchor="middle">p ∧ q</text>
+<text x="220.0" y="94.0" class="t t-b" text-anchor="middle">A ∩ B</text>
+<text x="370.0" y="94.0" class="t t-b t-mono" text-anchor="middle">A &amp; B</text>
+<text x="540.0" y="94.0" class="t t-b t-mono" text-anchor="middle">INTERSECT</text>
+<text x="690.0" y="94.0" class="t t-b" text-anchor="middle">y</text>
+<rect x="14" y="107" width="752" height="32" rx="6" class="c-red" style="fill-opacity:.25;stroke:none"/>
+<text x="80.0" y="128.0" class="t t-b" text-anchor="middle">p ∧ ¬q</text>
+<text x="220.0" y="128.0" class="t t-b" text-anchor="middle">A ∖ B</text>
+<text x="370.0" y="128.0" class="t t-b t-mono" text-anchor="middle">A - B</text>
+<text x="540.0" y="128.0" class="t t-b t-mono" text-anchor="middle">EXCEPT</text>
+<text x="690.0" y="128.0" class="t t-b" text-anchor="middle">y no</text>
+<text x="80.0" y="162.0" class="t t-b" text-anchor="middle">p ⊕ q</text>
+<text x="220.0" y="162.0" class="t t-b" text-anchor="middle">A △ B</text>
+<text x="370.0" y="162.0" class="t t-b t-mono" text-anchor="middle">A ^ B</text>
+<text x="540.0" y="162.0" class="t t-b t-mono" text-anchor="middle">—</text>
+<text x="690.0" y="162.0" class="t t-b" text-anchor="middle">o exclusivo</text>
+<rect x="14" y="175" width="752" height="32" rx="6" class="c-red" style="fill-opacity:.25;stroke:none"/>
+<text x="80.0" y="196.0" class="t t-b" text-anchor="middle">p → q</text>
+<text x="220.0" y="196.0" class="t t-b" text-anchor="middle">A ⊆ B</text>
+<text x="370.0" y="196.0" class="t t-b t-mono" text-anchor="middle">A &lt;= B</text>
+<text x="540.0" y="196.0" class="t t-b t-mono" text-anchor="middle">—</text>
+<text x="690.0" y="196.0" class="t t-b" text-anchor="middle">si…, entonces</text>
+<text x="390.0" y="236.0" class="t t-b k-red" text-anchor="middle">x ∈ A ∪ B   es lo mismo que   x ∈ A ∨ x ∈ B</text>
+<text x="390.0" y="258.0" class="t t-s t-m" text-anchor="middle">(en la última fila, la implicación vale para cada x: A ⊆ B es ∀x (x ∈ A → x ∈ B))</text>
+</svg></div><figcaption><b>El diccionario entre lógica, conjuntos y bases de datos.</b> Una tabla de cinco filas. Columnas: conectivo lógico, operación de conjuntos, operador de Python y operación de SQL. Filas: <span class="math">\vee</span> / <span class="math">\cup</span> / <code>A | B</code> / <code>UNION</code>; <span class="math">\wedge</span> / <span class="math">\cap</span> / <code>A &amp; B</code> / <code>INTERSECT</code>; «y no» / <span class="math">\setminus</span> / <code>A - B</code> / <code>EXCEPT</code>; «o exclusivo» / <span class="math">\triangle</span> / <code>A ^ B</code> / sin operador propio; <span class="math">\to</span> / <span class="math">\subseteq</span> / <code>A &lt;= B</code> / sin operador propio. Abajo, la frase que las une: <span class="math">x \in A \cup B</span> es lo mismo que <span class="math">x \in A \vee x \in B</span>.</figcaption></figure><div class="prose"><p>Las bases de datos relacionales implementan estas operaciones: en SQL, <code>UNION</code>, <code>INTERSECT</code> y <code>EXCEPT</code> combinan los resultados de dos consultas como conjuntos de filas, y quitan las repetidas (salvo que se pida <code>UNION ALL</code>).</p></div></section>
+<section><h2>Las leyes del álgebra de conjuntos y De Morgan</h2><div class="prose"><p>Las operaciones de conjuntos cumplen leyes parecidas a las de la suma y el producto de números, y algunas que no tienen parecido.</p></div><div class="enunciado enunciado-teorema" id="c04-leyes"><p class="enunciado-t"><b>Teorema 4.8</b> <span class="nombre">(leyes del álgebra de conjuntos)</span></p><p>Para conjuntos <span class="math">A, B, C</span> contenidos en un universo <span class="math">U</span>:</p><div class="tbl"><table><thead><tr><th>Ley</th><th>Unión</th><th>Intersección</th></tr></thead><tbody><tr><td>Conmutativa</td><td><span class="math">A \cup B = B \cup A</span></td><td><span class="math">A \cap B = B \cap A</span></td></tr><tr><td>Asociativa</td><td><span class="math">(A \cup B) \cup C = A \cup (B \cup C)</span></td><td><span class="math">(A \cap B) \cap C = A \cap (B \cap C)</span></td></tr><tr><td>Distributiva</td><td><span class="math">A \cup (B \cap C) = (A \cup B) \cap (A \cup C)</span></td><td><span class="math">A \cap (B \cup C) = (A \cap B) \cup (A \cap C)</span></td></tr><tr><td>Identidad</td><td><span class="math">A \cup \varnothing = A</span></td><td><span class="math">A \cap U = A</span></td></tr><tr><td>Complemento</td><td><span class="math">A \cup A^c = U</span></td><td><span class="math">A \cap A^c = \varnothing</span></td></tr><tr><td>Idempotencia</td><td><span class="math">A \cup A = A</span></td><td><span class="math">A \cap A = A</span></td></tr><tr><td>Absorción</td><td><span class="math">A \cup (A \cap B) = A</span></td><td><span class="math">A \cap (A \cup B) = A</span></td></tr><tr><td>De Morgan</td><td><span class="math">(A \cup B)^c = A^c \cap B^c</span></td><td><span class="math">(A \cap B)^c = A^c \cup B^c</span></td></tr></tbody></table></div><p>Además, <span class="math">(A^c)^c = A</span> y <span class="math">A \setminus B = A \cap B^c</span>.</p></div><div class="prose"><p>La idea de la demostración: cada ley de conjuntos es una equivalencia lógica disfrazada. Se demuestra cada una por doble inclusión, o de una vez traduciendo la pertenencia a conectivos. Hacemos dos con detalle.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c04-leyes">Teorema 4.8</a></summary><p><i>Distributiva de la intersección.</i> (<span class="math">\subseteq</span>) Sea <span class="math">x \in A \cap (B \cup C)</span>. Entonces <span class="math">x \in A</span> y <span class="math">x \in B \cup C</span>, es decir, <span class="math">x \in B</span> o <span class="math">x \in C</span>. Si <span class="math">x \in B</span>, entonces <span class="math">x \in A \cap B</span>; si <span class="math">x \in C</span>, entonces <span class="math">x \in A \cap C</span>. En los dos casos, <span class="math">x \in (A \cap B) \cup (A \cap C)</span>. (<span class="math">\supseteq</span>) Sea <span class="math">x \in (A \cap B) \cup (A \cap C)</span>. Si <span class="math">x \in A \cap B</span>, entonces <span class="math">x \in A</span> y <span class="math">x \in B \subseteq B \cup C</span>; si <span class="math">x \in A \cap C</span>, entonces <span class="math">x \in A</span> y <span class="math">x \in C \subseteq B \cup C</span>. En los dos casos, <span class="math">x \in A \cap (B \cup C)</span>.</p><p><i>De Morgan para la unión.</i> Para todo <span class="math">x \in U</span>:</p><div class="math-display">x \in (A \cup B)^c \;\Leftrightarrow\; \neg(x \in A \vee x \in B) \;\Leftrightarrow\; (x \notin A) \wedge (x \notin B) \;\Leftrightarrow\; x \in A^c \cap B^c,</div><p>donde el paso del medio es la ley de De Morgan de la lógica. Como las dos pertenencias son equivalentes para todo <span class="math">x</span>, los conjuntos son iguales.</p><p>Las demás leyes se demuestran igual: cada una corresponde a una equivalencia lógica entre <span class="math">x \in A</span>, <span class="math">x \in B</span> y <span class="math">x \in C</span> (conmutatividad y asociatividad de <span class="math">\vee</span> y <span class="math">\wedge</span>, <span class="math">p \vee \neg p</span>, <span class="math">p \wedge \neg p</span>, <span class="math">\neg\neg p \leftrightarrow p</span>, etcétera). <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La segunda técnica tiene una versión mecánica: la <b>tabla de pertenencia</b> (<i>membership table</i>). Como <span class="math">x \in A</span>, <span class="math">x \in B</span> y <span class="math">x \in C</span> solo pueden ser verdaderas o falsas, hay ocho combinaciones, las ocho regiones del diagrama de Venn. Si dos expresiones coinciden en las ocho filas, son iguales para cualesquiera conjuntos.</p></div><figure class="fig fig-comparacion" id="04-diagrama-7"><div class="lienzo"><svg viewBox="0 0 780 216" style="min-width:640px" role="img" aria-label="Tabla de pertenencia de la ley de De Morgan: cuatro filas según x esté o no en A y en B; las columnas del complemento de A unión B y de A complemento intersección B complemento coinciden: 0, 0, 0, 1; a la derecha, la única región que corresponde a la fila 00, fuera de los dos círculos">
+<rect x="252" y="18" width="76" height="168" rx="8" class="c-enl" style="fill-opacity:.35"/>
+<rect x="466" y="18" width="88" height="168" rx="8" class="c-enl" style="fill-opacity:.35"/>
+<text x="50.0" y="40.0" class="t t-s t-b" text-anchor="middle">x ∈ A</text>
+<text x="120.0" y="40.0" class="t t-s t-b" text-anchor="middle">x ∈ B</text>
+<text x="200.0" y="40.0" class="t t-s t-b" text-anchor="middle">A ∪ B</text>
+<text x="290.0" y="40.0" class="t t-s t-b" text-anchor="middle">(A ∪ B)ᶜ</text>
+<text x="370.0" y="40.0" class="t t-s t-b" text-anchor="middle">Aᶜ</text>
+<text x="430.0" y="40.0" class="t t-s t-b" text-anchor="middle">Bᶜ</text>
+<text x="510.0" y="40.0" class="t t-s t-b" text-anchor="middle">Aᶜ ∩ Bᶜ</text>
+<path d="M14 50L560 50" class="ln"/>
+<text x="50.0" y="76.0" class="t t-mono" text-anchor="middle">1</text>
+<text x="120.0" y="76.0" class="t t-mono" text-anchor="middle">1</text>
+<text x="200.0" y="76.0" class="t t-mono" text-anchor="middle">1</text>
+<text x="290.0" y="76.0" class="t t-mono t-b" text-anchor="middle">0</text>
+<text x="370.0" y="76.0" class="t t-mono" text-anchor="middle">0</text>
+<text x="430.0" y="76.0" class="t t-mono" text-anchor="middle">0</text>
+<text x="510.0" y="76.0" class="t t-mono t-b" text-anchor="middle">0</text>
+<text x="50.0" y="106.0" class="t t-mono" text-anchor="middle">1</text>
+<text x="120.0" y="106.0" class="t t-mono" text-anchor="middle">0</text>
+<text x="200.0" y="106.0" class="t t-mono" text-anchor="middle">1</text>
+<text x="290.0" y="106.0" class="t t-mono t-b" text-anchor="middle">0</text>
+<text x="370.0" y="106.0" class="t t-mono" text-anchor="middle">0</text>
+<text x="430.0" y="106.0" class="t t-mono" text-anchor="middle">1</text>
+<text x="510.0" y="106.0" class="t t-mono t-b" text-anchor="middle">0</text>
+<text x="50.0" y="136.0" class="t t-mono" text-anchor="middle">0</text>
+<text x="120.0" y="136.0" class="t t-mono" text-anchor="middle">1</text>
+<text x="200.0" y="136.0" class="t t-mono" text-anchor="middle">1</text>
+<text x="290.0" y="136.0" class="t t-mono t-b" text-anchor="middle">0</text>
+<text x="370.0" y="136.0" class="t t-mono" text-anchor="middle">1</text>
+<text x="430.0" y="136.0" class="t t-mono" text-anchor="middle">0</text>
+<text x="510.0" y="136.0" class="t t-mono t-b" text-anchor="middle">0</text>
+<text x="50.0" y="166.0" class="t t-mono" text-anchor="middle">0</text>
+<text x="120.0" y="166.0" class="t t-mono" text-anchor="middle">0</text>
+<text x="200.0" y="166.0" class="t t-mono" text-anchor="middle">0</text>
+<text x="290.0" y="166.0" class="t t-mono t-b" text-anchor="middle">1</text>
+<text x="370.0" y="166.0" class="t t-mono" text-anchor="middle">1</text>
+<text x="430.0" y="166.0" class="t t-mono" text-anchor="middle">1</text>
+<text x="510.0" y="166.0" class="t t-mono t-b" text-anchor="middle">1</text>
+<text x="400.0" y="206.0" class="t t-s k-enl" text-anchor="middle">las columnas resaltadas coinciden en las cuatro filas</text>
+<rect x="590" y="30" width="176" height="130" rx="8" class="caja"/>
+<rect x="594" y="34" width="168" height="122" class="c-enl" style="stroke:none"/>
+<path d="M617 95a38 38 0 1 0 76 0a38 38 0 1 0 -76 0zM662 95a38 38 0 1 0 76 0a38 38 0 1 0 -76 0z" class="caja" style="stroke:none"/>
+<circle cx="655" cy="95" r="38" class="ln" style="stroke-width:1.5"/>
+<circle cx="700" cy="95" r="38" class="ln" style="stroke-width:1.5"/>
+<text x="634.0" y="66.0" class="t t-s t-b" text-anchor="middle">A</text>
+<text x="722.0" y="66.0" class="t t-s t-b" text-anchor="middle">B</text>
+<text x="678.0" y="180.0" class="t t-s" text-anchor="middle">fila 00: fuera de los dos</text>
+</svg></div><figcaption><b>La tabla de pertenencia de De Morgan.</b> Cuatro filas, una por cada combinación de «<span class="math">x \in A</span>» y «<span class="math">x \in B</span>» (1 sí, 0 no). Columnas: <span class="math">A \cup B</span>, <span class="math">(A \cup B)^c</span>, <span class="math">A^c</span>, <span class="math">B^c</span> y <span class="math">A^c \cap B^c</span>. Las columnas de <span class="math">(A \cup B)^c</span> y <span class="math">A^c \cap B^c</span>, resaltadas, coinciden en las cuatro filas: 0, 0, 0, 1. A la derecha, la fila 00 en un diagrama: el único lugar fuera de los dos círculos.</figcaption></figure><div class="prose"><p>Las leyes llevan el nombre de Augustus De Morgan, el lógico británico que las enunció en el siglo XIX, contemporáneo de George Boole. Que la lógica y los conjuntos cumplan exactamente las mismas leyes no es casualidad: los dos son ejemplos de una misma estructura, el <b>álgebra de Boole</b>, que se estudia en el <a href="08-ordenes.html">capítulo 8</a>.</p></div><div class="enunciado enunciado-observacion" id="c04-obs-dualidad"><p class="enunciado-t"><b>Observación 4.9</b> <span class="nombre">(dualidad)</span></p><p>En la tabla de leyes, cada ley de la columna «Intersección» se obtiene de la de la columna «Unión» cambiando <span class="math">\cup</span> por <span class="math">\cap</span> y <span class="math">\varnothing</span> por <span class="math">U</span>, y viceversa. Ese <b>principio de dualidad</b> (<i>duality principle</i>) ahorra la mitad de las demostraciones.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>De Morgan al azar y las partes de un conjunto con Python</h3></div><p>Vas a comprobar las leyes de De Morgan con los <code>set</code> de Python sobre muchos conjuntos al azar y a calcular el conjunto de las partes con <code>itertools.combinations</code>. Entra a la carpeta <code>logica</code> del capítulo 1 y activa su entorno; este programa no necesita bibliotecas. Si no la tienes, créala como en el <a href="01-proposiciones-y-conectivos.html">capítulo 1</a>.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\logica</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/logica</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>conjuntos.py</code> dentro de <code>logica</code>:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Las leyes de De Morgan con conjuntos al azar y el conjunto de las partes.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python conjuntos.py</span>
+<span class="ln">"""</span>
+<span class="ln">import random</span>
+<span class="ln">from itertools import combinations</span>
+<span class="ln"></span>
+<span class="ln">random.seed(2026)</span>
+<span class="ln">U = set(range(1, 21))</span>
+<span class="ln"></span>
+<span class="ln"># 1. De Morgan sobre 10.000 pares de conjuntos al azar dentro de U</span>
+<span class="ln">fallas = 0</span>
+<span class="ln">for _ in range(10_000):</span>
+<span class="ln">    A = {x for x in U if random.random() &lt; 0.5}</span>
+<span class="ln">    B = {x for x in U if random.random() &lt; 0.5}</span>
+<span class="ln">    if U - (A | B) != (U - A) &amp; (U - B) or U - (A &amp; B) != (U - A) | (U - B):</span>
+<span class="ln">        fallas += 1</span>
+<span class="ln">print("Pares probados: 10000, fallas de De Morgan:", fallas)</span>
+<span class="ln">print("Un ejemplo: A =", sorted(A), " B =", sorted(B))</span>
+<span class="ln">print("  complemento de A | B =", sorted(U - (A | B)))</span>
+<span class="ln">print("  (U - A) &amp; (U - B)    =", sorted((U - A) &amp; (U - B)))</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln"># 2. El conjunto de las partes, por tamaños</span>
+<span class="ln">def partes(conjunto):</span>
+<span class="ln">    elementos = sorted(conjunto)</span>
+<span class="ln">    return [set(c) for k in range(len(elementos) + 1) for c in combinations(elementos, k)]</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">print("P({a, b, c}) =", [sorted(s) for s in partes({"a", "b", "c"})])</span>
+<span class="ln">for n in range(7):</span>
+<span class="ln">    print(f"n = {n}: |P(A)| = {len(partes(range(n))):&gt;3}   2^n = {2**n:&gt;3}")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 32 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python conjuntos.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 conjuntos.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">Pares probados: 10000, fallas de De Morgan: 0</span>
+<span class="ln">Un ejemplo: A = [2, 4, 10, 11, 12, 15, 16, 17, 20]  B = [2, 5, 7, 10, 13, 14, 16, 17, 18, 20]</span>
+<span class="ln">  complemento de A | B = [1, 3, 6, 8, 9, 19]</span>
+<span class="ln">  (U - A) &amp; (U - B)    = [1, 3, 6, 8, 9, 19]</span>
+<span class="ln">P({a, b, c}) = [[], ['a'], ['b'], ['c'], ['a', 'b'], ['a', 'c'], ['b', 'c'], ['a', 'b', 'c']]</span>
+<span class="ln">n = 0: |P(A)| =   1   2^n =   1</span>
+<span class="ln">n = 1: |P(A)| =   2   2^n =   2</span>
+<span class="ln">n = 2: |P(A)| =   4   2^n =   4</span>
+<span class="ln">n = 3: |P(A)| =   8   2^n =   8</span>
+<span class="ln">n = 4: |P(A)| =  16   2^n =  16</span>
+<span class="ln">n = 5: |P(A)| =  32   2^n =  32</span>
+<span class="ln">n = 6: |P(A)| =  64   2^n =  64</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> las 10.000 pruebas dan 0 fallas, y el ejemplo muestra las dos listas iguales. Eso no demuestra De Morgan (lo demostró la tabla de pertenencia), pero una sola falla la habría refutado. El conjunto de las partes de <span class="math">\{a, b, c\}</span> sale ordenado por tamaño: el vacío, tres unitarios, tres pares y el conjunto completo, 8 en total. En la tabla final, <span class="math">|\mathcal{P}(A)|</span> es exactamente <span class="math">2^n</span> para <span class="math">n = 0, \dots, 6</span>, incluido <span class="math">n = 0</span>, donde el único subconjunto del vacío es el vacío.</p></div></section>
+<section><h2>El conjunto de las partes</h2><div class="prose"><p>Un sistema de archivos guarda, para cada archivo y cada tipo de usuario, tres permisos: leer (<code>r</code>), escribir (<code>w</code>) y ejecutar (<code>x</code>). ¿Cuántas combinaciones de permisos hay? Cada combinación es un subconjunto de <span class="math">\{r, w, x\}</span>: ninguno, solo leer, leer y escribir, todos… Son 8, y por eso cada combinación cabe en un dígito octal, del 0 al 7.</p></div><div class="enunciado enunciado-definicion" id="c04-def-partes"><p class="enunciado-t"><b>Definición 4.10</b> <span class="nombre">(conjunto de las partes)</span></p><p>El <b>conjunto de las partes</b> (<i>power set</i>) de <span class="math">A</span> es el conjunto de todos sus subconjuntos:</p><div class="math-display">\mathcal{P}(A) = \{\, S : S \subseteq A \,\}.</div></div><div class="prose"><p><b>Ejemplo.</b> <span class="math">\mathcal{P}(\{a, b\}) = \{\varnothing, \{a\}, \{b\}, \{a, b\}\}</span>, con 4 elementos. <b>Contraejemplo.</b> <span class="math">\{a, b\}</span> no es un subconjunto de <span class="math">\mathcal{P}(\{a, b\})</span>: <span class="math">a</span> no es un elemento de <span class="math">\mathcal{P}(\{a, b\})</span>; lo que sí es elemento es <span class="math">\{a\}</span>. Y <span class="math">\mathcal{P}(\varnothing) = \{\varnothing\}</span> no es vacío: tiene un elemento.</p><p>Para contar subconjuntos, escribimos <span class="math">|A|</span> para el número de elementos de un conjunto finito <span class="math">A</span>, su <b>cardinal</b> (<i>cardinality</i>).</p></div><div class="enunciado enunciado-teorema" id="c04-cardinal-partes"><p class="enunciado-t"><b>Teorema 4.11</b> <span class="nombre">(un conjunto de n elementos tiene 2ⁿ subconjuntos)</span></p><p>Si <span class="math">A</span> es finito con <span class="math">|A| = n</span>, entonces <span class="math">|\mathcal{P}(A)| = 2^n</span>.</p></div><div class="prose"><p>La idea: cada elemento nuevo desdobla cada subconjunto en dos, el que no lo tiene y el que sí. Formalmente es una inducción sobre <span class="math">n</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c04-cardinal-partes">Teorema 4.11</a></summary><p>Por inducción sobre <span class="math">n</span> (su fundamento está en <a href="https://aaramirez.github.io/mate-numeros/temario.html" target="_blank" rel="noopener">Sistemas numéricos</a>). Si <span class="math">n = 0</span>, <span class="math">A = \varnothing</span> y <span class="math">\mathcal{P}(A) = \{\varnothing\}</span> tiene <span class="math">1 = 2^0</span> elemento. Supongamos que todo conjunto de <span class="math">n</span> elementos tiene <span class="math">2^n</span> subconjuntos, y sea <span class="math">|A| = n + 1</span>. Elegimos <span class="math">a \in A</span> y llamamos <span class="math">A' = A \setminus \{a\}</span>, con <span class="math">n</span> elementos. Los subconjuntos de <span class="math">A</span> se parten en dos grupos disjuntos: los que no contienen a <span class="math">a</span>, que son exactamente los subconjuntos de <span class="math">A'</span> (<span class="math">2^n</span>, por hipótesis), y los que contienen a <span class="math">a</span>. La regla <span class="math">S \mapsto S \cup \{a\}</span> empareja los del primer grupo con los del segundo sin repetir ni dejar ninguno (su inversa es <span class="math">T \mapsto T \setminus \{a\}</span>), así que también son <span class="math">2^n</span>. En total, <span class="math">2^n + 2^n = 2^{n+1}</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="04-diagrama-8"><div class="lienzo"><svg viewBox="0 0 780 330" style="min-width:640px" role="img" aria-label="Los ocho subconjuntos de a, b, c en cuatro niveles por tamaño, del vacío abajo al conjunto completo arriba, unidos cuando el de arriba tiene un elemento más; cada uno lleva su código de tres bits; los niveles tienen 1, 3, 3 y 1 subconjuntos, 8 en total">
+<path d="M390.0 282L200.0 230" class="ln"/>
+<path d="M390.0 282L390.0 230" class="ln"/>
+<path d="M390.0 282L580.0 230" class="ln"/>
+<path d="M200.0 194L200.0 142" class="ln"/>
+<path d="M200.0 194L390.0 142" class="ln"/>
+<path d="M390.0 194L200.0 142" class="ln"/>
+<path d="M390.0 194L580.0 142" class="ln"/>
+<path d="M580.0 194L390.0 142" class="ln"/>
+<path d="M580.0 194L580.0 142" class="ln"/>
+<path d="M200.0 106L390.0 54" class="ln"/>
+<path d="M390.0 106L390.0 54" class="ln"/>
+<path d="M580.0 106L390.0 54" class="ln"/>
+<rect x="334.0" y="282" width="112" height="36" rx="10" class="c-fis"/>
+<text x="390.0" y="299.0" class="t t-b" text-anchor="middle">∅</text>
+<text x="390.0" y="313.0" class="t t-xs t-mono t-m" text-anchor="middle">000</text>
+<rect x="144.0" y="194" width="112" height="36" rx="10" class="c-red"/>
+<text x="200.0" y="211.0" class="t t-b" text-anchor="middle">{a}</text>
+<text x="200.0" y="225.0" class="t t-xs t-mono t-m" text-anchor="middle">100</text>
+<rect x="334.0" y="194" width="112" height="36" rx="10" class="c-red"/>
+<text x="390.0" y="211.0" class="t t-b" text-anchor="middle">{b}</text>
+<text x="390.0" y="225.0" class="t t-xs t-mono t-m" text-anchor="middle">010</text>
+<rect x="524.0" y="194" width="112" height="36" rx="10" class="c-red"/>
+<text x="580.0" y="211.0" class="t t-b" text-anchor="middle">{c}</text>
+<text x="580.0" y="225.0" class="t t-xs t-mono t-m" text-anchor="middle">001</text>
+<rect x="144.0" y="106" width="112" height="36" rx="10" class="c-tra"/>
+<text x="200.0" y="123.0" class="t t-b" text-anchor="middle">{a, b}</text>
+<text x="200.0" y="137.0" class="t t-xs t-mono t-m" text-anchor="middle">110</text>
+<rect x="334.0" y="106" width="112" height="36" rx="10" class="c-tra"/>
+<text x="390.0" y="123.0" class="t t-b" text-anchor="middle">{a, c}</text>
+<text x="390.0" y="137.0" class="t t-xs t-mono t-m" text-anchor="middle">101</text>
+<rect x="524.0" y="106" width="112" height="36" rx="10" class="c-tra"/>
+<text x="580.0" y="123.0" class="t t-b" text-anchor="middle">{b, c}</text>
+<text x="580.0" y="137.0" class="t t-xs t-mono t-m" text-anchor="middle">011</text>
+<rect x="334.0" y="18" width="112" height="36" rx="10" class="c-enl"/>
+<text x="390.0" y="35.0" class="t t-b" text-anchor="middle">{a, b, c}</text>
+<text x="390.0" y="49.0" class="t t-xs t-mono t-m" text-anchor="middle">111</text>
+<text x="30.0" y="304.0" class="t t-s t-m" text-anchor="start">tamaño 0: 1</text>
+<text x="30.0" y="216.0" class="t t-s t-m" text-anchor="start">tamaño 1: 3</text>
+<text x="30.0" y="128.0" class="t t-s t-m" text-anchor="start">tamaño 2: 3</text>
+<text x="30.0" y="40.0" class="t t-s t-m" text-anchor="start">tamaño 3: 1</text>
+<text x="750.0" y="304.0" class="t t-s t-b" text-anchor="end">total: 1 + 3 + 3 + 1 = 8 = 2³</text>
+</svg></div><figcaption><b>Las partes de <span class="math">\{a, b, c\}</span> como un cubo.</b> Los ocho subconjuntos dibujados en cuatro niveles según su tamaño: <span class="math">\varnothing</span> abajo; <span class="math">\{a\}</span>, <span class="math">\{b\}</span>, <span class="math">\{c\}</span>; <span class="math">\{a,b\}</span>, <span class="math">\{a,c\}</span>, <span class="math">\{b,c\}</span>; y <span class="math">\{a,b,c\}</span> arriba. Una línea une dos subconjuntos cuando el de arriba tiene un elemento más. Junto a cada uno, su código de tres bits (<span class="math">a</span>, <span class="math">b</span>, <span class="math">c</span>): <span class="math">\varnothing</span> es 000 y <span class="math">\{a, c\}</span> es 101. Los niveles tienen 1, 3, 3 y 1 subconjuntos. Es el diagrama de Hasse de la inclusión, que se estudia en el capítulo 8.</figcaption></figure><div class="prose"><p>El código de bits del diagrama da otra demostración: cada subconjunto de <span class="math">A = \{a_1, \dots, a_n\}</span> corresponde a una cadena de <span class="math">n</span> ceros y unos (el bit <span class="math">i</span> dice si <span class="math">a_i</span> está), y hay <span class="math">2^n</span> cadenas. Esa correspondencia es la que usan los programas: un <b>conjunto de bits</b> (<i>bitset</i>) guarda un subconjunto de <span class="math">\{0, \dots, 63\}</span> en un solo entero de 64 bits, y la unión, la intersección y el complemento son las operaciones <code>|</code>, <code>&amp;</code> y <code>~</code> del procesador, que hacen 64 pertenencias a la vez.</p></div><div class="lab" id="04-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El árbol de las partes: agrega elementos uno a uno y mira cómo cada subconjunto se desdobla en dos, con y sin el elemento nuevo</h3></div><p class="hint">Agrega o quita elementos (hasta cinco). Cada nivel del árbol decide un elemento: la rama de arriba no lo toma y la de abajo sí. Las hojas son los subconjuntos, con su código de bits. Toca una hoja para ver su camino; la lectura cuenta las hojas y las compara con <span class="math">2^n</span>.</p><style>
+[id="04-lab-5"] canvas{cursor:pointer}
+</style>
+<div class="btns"><button type="button" class="primary" id="c4l5-mas">Agregar elemento</button><button type="button" id="c4l5-menos">Quitar el último</button></div>
+<canvas id="c4l5-c" role="img" aria-label="Árbol binario: cada nivel decide si un elemento entra o no; las hojas de la derecha son los subconjuntos con su código de bits"></canvas>
+<div class="legend"><span><i style="background:var(--muted)"></i>rama «sin» el elemento (arriba)</span><span><i style="background:var(--accent)"></i>rama «con» el elemento (abajo)</span><span><i style="background:var(--warm)"></i>camino de la hoja elegida</span></div>
+<div class="readout" id="c4l5-out" aria-live="polite"></div></div><div class="prose"><p>El conjunto de las partes crece muy rápido: un conjunto de 10 elementos tiene 1.024 subconjuntos y uno de 64, más de <span class="math">1{,}8 \times 10^{19}</span>. Para conjuntos infinitos la pregunta «¿cuántos subconjuntos?» lleva a uno de los resultados más sorprendentes del curso, el teorema de Cantor del <a href="09-cardinalidad.html">capítulo 9</a>: <span class="math">\mathcal{P}(A)</span> siempre es más grande que <span class="math">A</span>, también cuando <span class="math">A</span> es infinito.</p></div></section>
+<section><h2>Familias indexadas: uniones e intersecciones infinitas</h2><div class="prose"><p>Un plan de datos móviles agrega un bono cada mes: el primer mes cubre el intervalo de horas <span class="math">[1, 2]</span>, el segundo <span class="math">[1/2, 2]</span>, el tercero <span class="math">[1/3, 2]</span>… ¿Qué horario queda cubierto por algún bono? Para responder hace falta unir infinitos conjuntos.</p></div><div class="enunciado enunciado-definicion" id="c04-def-familia"><p class="enunciado-t"><b>Definición 4.12</b> <span class="nombre">(familia indexada, unión e intersección)</span></p><p>Sea <span class="math">I</span> un conjunto no vacío de índices y, para cada <span class="math">i \in I</span>, un conjunto <span class="math">A_i</span>. La <b>familia indexada</b> (<i>indexed family</i>) es <span class="math">(A_i)_{i \in I}</span>, y su unión y su intersección son</p><div class="math-display">\bigcup_{i \in I} A_i = \{x : \exists i \in I,\ x \in A_i\}, \qquad \bigcap_{i \in I} A_i = \{x : \forall i \in I,\ x \in A_i\}.</div></div><div class="prose"><p><b>Ejemplo.</b> Con <span class="math">I = \{1, 2, 3\}</span>, <span class="math">\bigcup_{i \in I} A_i = A_1 \cup A_2 \cup A_3</span>: la definición generaliza la unión de dos. <b>Contraejemplo.</b> <span class="math">\bigcup_{n \ge 1} A_n</span> no es «el último» <span class="math">A_n</span> ni el límite de una cuenta: no hay último índice. La unión se define por el cuantificador existencial, sin pasar por ninguna suma.</p><p>La unión usa <span class="math">\exists</span> y la intersección usa <span class="math">\forall</span>, como <span class="math">\vee</span> y <span class="math">\wedge</span> son sus versiones de dos elementos. Por eso las reglas para negar cuantificadores del <a href="02-cuantificadores.html">capítulo 2</a> dan De Morgan para familias.</p></div><div class="enunciado enunciado-proposicion" id="c04-de-morgan-familias"><p class="enunciado-t"><b>Proposición 4.13</b> <span class="nombre">(De Morgan para familias)</span></p><p>Si todos los <span class="math">A_i</span> están contenidos en <span class="math">U</span>,</p><div class="math-display">\Big(\bigcup_{i \in I} A_i\Big)^c = \bigcap_{i \in I} A_i^c \qquad\text{y}\qquad \Big(\bigcap_{i \in I} A_i\Big)^c = \bigcup_{i \in I} A_i^c.</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c04-de-morgan-familias">Proposición 4.13</a></summary><p>Para <span class="math">x \in U</span>: <span class="math">x \notin \bigcup A_i</span> significa <span class="math">\neg\,\exists i\ (x \in A_i)</span>, que equivale a <span class="math">\forall i\ (x \notin A_i)</span>, es decir, <span class="math">x \in \bigcap A_i^c</span>. La segunda igualdad es igual, con <span class="math">\neg\,\forall i \Leftrightarrow \exists i\,\neg</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Los ejemplos con intervalos de la recta muestran lo que pasa en el infinito. Usaremos la <b>propiedad arquimediana</b> (<i>Archimedean property</i>) de los reales: para todo <span class="math">x &gt; 0</span> existe un natural <span class="math">n \ge 1</span> con <span class="math">1/n &lt; x</span>. Su demostración es de <a href="https://aaramirez.github.io/mate-numeros/temario.html" target="_blank" rel="noopener">Sistemas numéricos</a>.</p></div><div class="enunciado enunciado-ejemplo" id="c04-ej-union-intervalos"><p class="enunciado-t"><b>Ejemplo 4.14</b> <span class="nombre">(una unión de cerrados que no es cerrada)</span></p><p><span class="math">\displaystyle\bigcup_{n \ge 1} \left[\tfrac1n, 2\right] = (0, 2]</span>. (<span class="math">\subseteq</span>) Si <span class="math">x \in [1/n, 2]</span> para algún <span class="math">n</span>, entonces <span class="math">0 &lt; 1/n \le x \le 2</span>. (<span class="math">\supseteq</span>) Si <span class="math">0 &lt; x \le 2</span>, por la propiedad arquimediana hay <span class="math">n</span> con <span class="math">1/n &lt; x</span>, y <span class="math">x \in [1/n, 2]</span>. El 0 no está: ningún <span class="math">[1/n, 2]</span> lo contiene. Cada conjunto de la familia incluye su extremo izquierdo, pero la unión no tiene extremo izquierdo.</p></div><div class="enunciado enunciado-ejemplo" id="c04-ej-intersecciones"><p class="enunciado-t"><b>Ejemplo 4.15</b> <span class="nombre">(dos intersecciones que se achican)</span></p><p><span class="math">\displaystyle\bigcap_{n \ge 1} \left(-\tfrac1n, \tfrac1n\right) = \{0\}</span> y <span class="math">\displaystyle\bigcap_{n \ge 1} \left(0, \tfrac1n\right) = \varnothing</span>. En la primera, el 0 está en todos; si <span class="math">x \ne 0</span>, hay <span class="math">n</span> con <span class="math">1/n &lt; |x|</span> y <span class="math">x</span> queda fuera de ese intervalo. En la segunda, cualquier <span class="math">x &gt; 0</span> queda fuera de <span class="math">(0, 1/n)</span> cuando <span class="math">1/n &lt; x</span>, y los <span class="math">x \le 0</span> no están en ninguno. Una intersección de conjuntos no vacíos, encajados uno dentro del otro, puede ser vacía.</p></div><figure class="fig fig-esquema" id="04-diagrama-9"><div class="lienzo"><svg viewBox="0 0 780 324" style="min-width:640px" role="img" aria-label="Tres familias de intervalos, con n de 1 a 6: los intervalos de 1 sobre n a 2 crecen y su unión es el intervalo de 0 a 2 sin el 0; los intervalos de menos 1 sobre n a 1 sobre n se achican y su intersección es el 0; los intervalos de 0 a 1 sobre n tienen intersección vacía">
+<text x="132.0" y="22.0" class="t t-xs t-b k-tra" text-anchor="middle">UNIÓN DE LOS [1/n, 2]</text>
+<text x="22.0" y="56.0" class="t t-xs t-m" text-anchor="middle">1</text>
+<path d="M139.0 52L224.8 52" class="ln s-red" style="stroke-width:5"/>
+<circle cx="139.0" cy="52" r="4" class="c-red" style="stroke-width:1.5"/>
+<circle cx="224.8" cy="52" r="4" class="c-red" style="stroke-width:1.5"/>
+<text x="22.0" y="78.0" class="t t-xs t-m" text-anchor="middle">2</text>
+<path d="M96.1 74L224.8 74" class="ln s-red" style="stroke-width:5"/>
+<circle cx="96.1" cy="74" r="4" class="c-red" style="stroke-width:1.5"/>
+<circle cx="224.8" cy="74" r="4" class="c-red" style="stroke-width:1.5"/>
+<text x="22.0" y="100.0" class="t t-xs t-m" text-anchor="middle">3</text>
+<path d="M81.8 96L224.8 96" class="ln s-red" style="stroke-width:5"/>
+<circle cx="81.8" cy="96" r="4" class="c-red" style="stroke-width:1.5"/>
+<circle cx="224.8" cy="96" r="4" class="c-red" style="stroke-width:1.5"/>
+<text x="22.0" y="122.0" class="t t-xs t-m" text-anchor="middle">4</text>
+<path d="M74.6 118L224.8 118" class="ln s-red" style="stroke-width:5"/>
+<circle cx="74.6" cy="118" r="4" class="c-red" style="stroke-width:1.5"/>
+<circle cx="224.8" cy="118" r="4" class="c-red" style="stroke-width:1.5"/>
+<text x="22.0" y="144.0" class="t t-xs t-m" text-anchor="middle">5</text>
+<path d="M70.3 140L224.8 140" class="ln s-red" style="stroke-width:5"/>
+<circle cx="70.3" cy="140" r="4" class="c-red" style="stroke-width:1.5"/>
+<circle cx="224.8" cy="140" r="4" class="c-red" style="stroke-width:1.5"/>
+<text x="22.0" y="166.0" class="t t-xs t-m" text-anchor="middle">6</text>
+<path d="M67.5 162L224.8 162" class="ln s-red" style="stroke-width:5"/>
+<circle cx="67.5" cy="162" r="4" class="c-red" style="stroke-width:1.5"/>
+<circle cx="224.8" cy="162" r="4" class="c-red" style="stroke-width:1.5"/>
+<text x="22.0" y="196.0" class="t t-m" text-anchor="middle">⋮</text>
+<path d="M28 212L250 212" class="ln"/>
+<path d="M36.0 236L242.0 236" class="ln"/>
+<path d="M53.2 236L224.8 236" class="ln s-enl" style="stroke-width:5"/>
+<circle cx="53.2" cy="236" r="5" class="caja" style="stroke-width:1.8"/>
+<circle cx="224.8" cy="236" r="5" class="c-enl"/>
+<text x="53.2" y="262.0" class="t t-xs t-m" text-anchor="middle">0</text>
+<text x="139.0" y="262.0" class="t t-xs t-m" text-anchor="middle">1</text>
+<text x="224.8" y="262.0" class="t t-xs t-m" text-anchor="middle">2</text>
+<text x="132.0" y="286.0" class="t t-b k-enl" text-anchor="middle">resultado: (0, 2]</text>
+<text x="390.0" y="22.0" class="t t-xs t-b k-tra" text-anchor="middle">INTERSECCIÓN DE LOS (−1/n, 1/n)</text>
+<text x="280.0" y="56.0" class="t t-xs t-m" text-anchor="middle">1</text>
+<path d="M303.4 52L490.6 52" class="ln s-red" style="stroke-width:5"/>
+<circle cx="303.4" cy="52" r="4" class="caja" style="stroke-width:1.5"/>
+<circle cx="490.6" cy="52" r="4" class="caja" style="stroke-width:1.5"/>
+<text x="280.0" y="78.0" class="t t-xs t-m" text-anchor="middle">2</text>
+<path d="M350.2 74L443.8 74" class="ln s-red" style="stroke-width:5"/>
+<circle cx="350.2" cy="74" r="4" class="caja" style="stroke-width:1.5"/>
+<circle cx="443.8" cy="74" r="4" class="caja" style="stroke-width:1.5"/>
+<text x="280.0" y="100.0" class="t t-xs t-m" text-anchor="middle">3</text>
+<path d="M365.8 96L428.2 96" class="ln s-red" style="stroke-width:5"/>
+<circle cx="365.8" cy="96" r="4" class="caja" style="stroke-width:1.5"/>
+<circle cx="428.2" cy="96" r="4" class="caja" style="stroke-width:1.5"/>
+<text x="280.0" y="122.0" class="t t-xs t-m" text-anchor="middle">4</text>
+<path d="M373.6 118L420.4 118" class="ln s-red" style="stroke-width:5"/>
+<circle cx="373.6" cy="118" r="4" class="caja" style="stroke-width:1.5"/>
+<circle cx="420.4" cy="118" r="4" class="caja" style="stroke-width:1.5"/>
+<text x="280.0" y="144.0" class="t t-xs t-m" text-anchor="middle">5</text>
+<path d="M378.3 140L415.7 140" class="ln s-red" style="stroke-width:5"/>
+<circle cx="378.3" cy="140" r="4" class="caja" style="stroke-width:1.5"/>
+<circle cx="415.7" cy="140" r="4" class="caja" style="stroke-width:1.5"/>
+<text x="280.0" y="166.0" class="t t-xs t-m" text-anchor="middle">6</text>
+<path d="M381.4 162L412.6 162" class="ln s-red" style="stroke-width:5"/>
+<circle cx="381.4" cy="162" r="4" class="caja" style="stroke-width:1.5"/>
+<circle cx="412.6" cy="162" r="4" class="caja" style="stroke-width:1.5"/>
+<text x="280.0" y="196.0" class="t t-m" text-anchor="middle">⋮</text>
+<path d="M286 212L508 212" class="ln"/>
+<path d="M294.0 236L500.0 236" class="ln"/>
+<circle cx="397.0" cy="236" r="5" class="c-enl"/>
+<text x="397.0" y="262.0" class="t t-xs t-m" text-anchor="middle">0</text>
+<text x="490.6" y="262.0" class="t t-xs t-m" text-anchor="middle">1</text>
+<text x="390.0" y="286.0" class="t t-b k-enl" text-anchor="middle">resultado: {0}</text>
+<text x="648.0" y="22.0" class="t t-xs t-b k-tra" text-anchor="middle">INTERSECCIÓN DE LOS (0, 1/n)</text>
+<text x="538.0" y="56.0" class="t t-xs t-m" text-anchor="middle">1</text>
+<path d="M576.7 52L741.5 52" class="ln s-red" style="stroke-width:5"/>
+<circle cx="576.7" cy="52" r="4" class="caja" style="stroke-width:1.5"/>
+<circle cx="741.5" cy="52" r="4" class="caja" style="stroke-width:1.5"/>
+<text x="538.0" y="78.0" class="t t-xs t-m" text-anchor="middle">2</text>
+<path d="M576.7 74L659.1 74" class="ln s-red" style="stroke-width:5"/>
+<circle cx="576.7" cy="74" r="4" class="caja" style="stroke-width:1.5"/>
+<circle cx="659.1" cy="74" r="4" class="caja" style="stroke-width:1.5"/>
+<text x="538.0" y="100.0" class="t t-xs t-m" text-anchor="middle">3</text>
+<path d="M576.7 96L631.7 96" class="ln s-red" style="stroke-width:5"/>
+<circle cx="576.7" cy="96" r="4" class="caja" style="stroke-width:1.5"/>
+<circle cx="631.7" cy="96" r="4" class="caja" style="stroke-width:1.5"/>
+<text x="538.0" y="122.0" class="t t-xs t-m" text-anchor="middle">4</text>
+<path d="M576.7 118L617.9 118" class="ln s-red" style="stroke-width:5"/>
+<circle cx="576.7" cy="118" r="4" class="caja" style="stroke-width:1.5"/>
+<circle cx="617.9" cy="118" r="4" class="caja" style="stroke-width:1.5"/>
+<text x="538.0" y="144.0" class="t t-xs t-m" text-anchor="middle">5</text>
+<path d="M576.7 140L609.7 140" class="ln s-red" style="stroke-width:5"/>
+<circle cx="576.7" cy="140" r="4" class="caja" style="stroke-width:1.5"/>
+<circle cx="609.7" cy="140" r="4" class="caja" style="stroke-width:1.5"/>
+<text x="538.0" y="166.0" class="t t-xs t-m" text-anchor="middle">6</text>
+<path d="M576.7 162L604.2 162" class="ln s-red" style="stroke-width:5"/>
+<circle cx="576.7" cy="162" r="4" class="caja" style="stroke-width:1.5"/>
+<circle cx="604.2" cy="162" r="4" class="caja" style="stroke-width:1.5"/>
+<text x="538.0" y="196.0" class="t t-m" text-anchor="middle">⋮</text>
+<path d="M544 212L766 212" class="ln"/>
+<text x="648.0" y="240.0" class="t t-s t-b k-enl" text-anchor="middle">∅: ningún punto está en todos</text>
+<text x="576.7" y="262.0" class="t t-xs t-m" text-anchor="middle">0</text>
+<text x="741.5" y="262.0" class="t t-xs t-m" text-anchor="middle">1</text>
+<text x="648.0" y="286.0" class="t t-b k-enl" text-anchor="middle">resultado: ∅</text>
+<text x="390.0" y="312.0" class="t t-s t-m" text-anchor="middle">punto relleno: el extremo pertenece; hueco: no pertenece</text>
+</svg></div><figcaption><b>Familias de intervalos y lo que queda en el infinito.</b> Tres columnas de barras horizontales, una por <span class="math">n = 1, \dots, 6</span>, sobre la misma recta. Izquierda: <span class="math">[1/n, 2]</span>, que crecen hacia el 0; abajo, su unión <span class="math">(0, 2]</span>, con el 0 en círculo hueco. Centro: <span class="math">(-1/n, 1/n)</span>, que se achican; abajo, su intersección <span class="math">\{0\}</span>, un solo punto. Derecha: <span class="math">(0, 1/n)</span>; abajo, la intersección vacía. Los puntos de los extremos son rellenos si el extremo pertenece y huecos si no.</figcaption></figure><div class="lab" id="04-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Uniones infinitas: mueve n en los intervalos [1/n, 2] y mira a qué se acerca la unión</h3></div><p class="hint">Elige la familia y mueve <span class="math">n</span>. Las barras son <span class="math">A_1, \dots, A_n</span>; abajo está la unión (o la intersección) de los primeros <span class="math">n</span> y, en otro color, la de toda la familia. Toca la recta para elegir un punto <span class="math">x</span>: la lectura dice desde qué <span class="math">n</span> entra, o por qué no entra nunca.</p><style>
+[id="04-lab-2"] canvas{cursor:crosshair}
+</style>
+<div class="opciones">
+  <label>Familia
+    <select id="c4l2-f">
+      <option value="u1" selected>Unión de los [1/n, 2]</option>
+      <option value="u2">Unión de los [0, 1 − 1/n]</option>
+      <option value="i1">Intersección de los (−1/n, 1/n)</option>
+      <option value="i2">Intersección de los (0, 1/n)</option>
+      <option value="i3">Intersección de los [0, 1 + 1/n)</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">n: conjuntos que se toman <output id="c4l2-n-o"></output>
+    <input id="c4l2-n" type="range" min="1" max="60" step="1" value="4"></label>
+  <label class="ctl">Punto x (o toca la recta) <output id="c4l2-x-o"></output>
+    <input id="c4l2-x" type="range" min="0" max="1000" step="1" value="200"></label>
+</div>
+<canvas id="c4l2-c" role="img" aria-label="Barras horizontales con los intervalos A_1 a A_n; debajo, la unión o la intersección de los primeros n y la de toda la familia, con el punto x marcado"></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>A<sub>k</sub>, k ≤ n</span><span><i style="background:var(--c-tra)"></i>operación de los primeros n</span><span><i style="background:var(--good)"></i>operación de toda la familia</span><span><i style="background:var(--warm)"></i>el punto x</span></div>
+<div class="readout texto" id="c4l2-out" aria-live="polite"></div></div><div class="prose"><p>Las uniones e intersecciones infinitas son el lenguaje de la probabilidad y del análisis: un suceso como «la moneda sale cara alguna vez» es una unión infinita, y «sale cara siempre» es una intersección. Cómo se comportan los límites de sucesiones de conjuntos, y qué medida tienen, es el tema de <a href="https://aaramirez.github.io/medida/" target="_blank" rel="noopener">Teoría de la medida</a>.</p></div><div class="ml"><b>En la práctica</b><p><b>Conjuntos en los sistemas de datos.</b> Casi toda consulta a una base de datos es una operación de conjuntos: un <code>WHERE</code> es una comprensión (los registros del universo que cumplen una condición), y <code>UNION</code>, <code>INTERSECT</code> y <code>EXCEPT</code> combinan resultados. Las bases en memoria como Redis tienen un tipo «conjunto» con comandos <code>SUNION</code>, <code>SINTER</code> y <code>SDIFF</code>. Los sistemas de permisos guardan cada combinación de permisos como un subconjunto codificado en bits, y un buscador resuelve «palabra1 Y palabra2 NO palabra3» intersectando y restando listas de documentos. Las leyes de este capítulo son las que permiten reescribir una consulta en otra equivalente y más rápida, que es lo que hace el optimizador de consultas de una base de datos.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c04-ejr-1"><p class="enunciado-t"><b>Ejercicio 4.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Sea <span class="math">A = \{\varnothing, 1, \{1\}, \{1, 2\}\}</span>. Di si son verdaderas o falsas: (a) <span class="math">\varnothing \in A</span>; (b) <span class="math">\varnothing \subseteq A</span>; (c) <span class="math">\{1\} \in A</span>; (d) <span class="math">\{1\} \subseteq A</span>; (e) <span class="math">\{2\} \subseteq A</span>; (f) <span class="math">\{\{1, 2\}\} \subseteq A</span>; (g) <span class="math">|A| = 4</span>.</p></div><details class="pista"><summary>Pista</summary><p>Para <span class="math">S \subseteq A</span>, revisa cada elemento de <span class="math">S</span> y pregunta si está en la lista de elementos de <span class="math">A</span>.</p></details><details class="solucion"><summary>Solución</summary><p>(a) V: <span class="math">\varnothing</span> es uno de los cuatro elementos. (b) V: el vacío está incluido en todo conjunto. (c) V. (d) V: su único elemento, 1, está en <span class="math">A</span>. (e) F: <span class="math">2 \notin A</span> (el 2 solo aparece dentro de <span class="math">\{1, 2\}</span>). (f) V: su único elemento, <span class="math">\{1, 2\}</span>, está en <span class="math">A</span>. (g) V: <span class="math">\varnothing</span>, 1, <span class="math">\{1\}</span> y <span class="math">\{1, 2\}</span>.</p></details><div class="ejercicio" id="c04-ejr-2"><p class="enunciado-t"><b>Ejercicio 4.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Con <span class="math">U = \{1, \dots, 12\}</span>, <span class="math">A</span> los pares, <span class="math">B</span> los múltiplos de 3 y <span class="math">C = \{1, 2, 3, 4, 5\}</span>, calcula <span class="math">A \cap B</span>, <span class="math">A \cup C</span>, <span class="math">B \setminus A</span>, <span class="math">(A \cup B)^c</span>, <span class="math">A \,\triangle\, C</span> y <span class="math">A \cap (B \cup C)</span>.</p></div><details class="pista"><summary>Pista</summary><p>Escribe primero <span class="math">A = \{2, 4, 6, 8, 10, 12\}</span> y <span class="math">B = \{3, 6, 9, 12\}</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">A \cap B = \{6, 12\}</span>; <span class="math">A \cup C = \{1, 2, 3, 4, 5, 6, 8, 10, 12\}</span>; <span class="math">B \setminus A = \{3, 9\}</span>; <span class="math">(A \cup B)^c = \{1, 5, 7, 11\}</span>; <span class="math">A \,\triangle\, C = \{1, 3, 5, 6, 8, 10, 12\}</span>; <span class="math">A \cap (B \cup C) = \{2, 4, 6, 12\}</span>.</p></details><div class="ejercicio" id="c04-ejr-3"><p class="enunciado-t"><b>Ejercicio 4.3</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Escribe por extensión <span class="math">\mathcal{P}(\{1, 2, 3\})</span> y <span class="math">\mathcal{P}(\mathcal{P}(\varnothing))</span>. ¿Cuántos elementos tiene <span class="math">\mathcal{P}(\mathcal{P}(\mathcal{P}(\varnothing)))</span>?</p></div><details class="pista"><summary>Pista</summary><p><span class="math">\mathcal{P}(\varnothing) = \{\varnothing\}</span> tiene un elemento.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\mathcal{P}(\{1,2,3\}) = \{\varnothing, \{1\}, \{2\}, \{3\}, \{1,2\}, \{1,3\}, \{2,3\}, \{1,2,3\}\}</span>. <span class="math">\mathcal{P}(\mathcal{P}(\varnothing)) = \mathcal{P}(\{\varnothing\}) = \{\varnothing, \{\varnothing\}\}</span>, con 2 elementos, así que <span class="math">\mathcal{P}(\mathcal{P}(\mathcal{P}(\varnothing)))</span> tiene <span class="math">2^2 = 4</span>: <span class="math">\varnothing</span>, <span class="math">\{\varnothing\}</span>, <span class="math">\{\{\varnothing\}\}</span> y <span class="math">\{\varnothing, \{\varnothing\}\}</span>.</p></details><div class="ejercicio" id="c04-ejr-4"><p class="enunciado-t"><b>Ejercicio 4.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra por doble inclusión que <span class="math">A \setminus (B \cup C) = (A \setminus B) \cap (A \setminus C)</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">x \notin B \cup C</span> equivale a <span class="math">x \notin B</span> y <span class="math">x \notin C</span>.</p></details><details class="solucion"><summary>Solución</summary><p>(<span class="math">\subseteq</span>) Sea <span class="math">x \in A \setminus (B \cup C)</span>: <span class="math">x \in A</span> y <span class="math">x \notin B \cup C</span>, así que <span class="math">x \notin B</span> y <span class="math">x \notin C</span>. Luego <span class="math">x \in A \setminus B</span> y <span class="math">x \in A \setminus C</span>. (<span class="math">\supseteq</span>) Sea <span class="math">x \in (A \setminus B) \cap (A \setminus C)</span>: <span class="math">x \in A</span>, <span class="math">x \notin B</span> y <span class="math">x \notin C</span>. Si fuera <span class="math">x \in B \cup C</span>, estaría en <span class="math">B</span> o en <span class="math">C</span>, lo que no pasa; luego <span class="math">x \notin B \cup C</span> y <span class="math">x \in A \setminus (B \cup C)</span>. <span class="math">\blacksquare</span></p></details><div class="ejercicio" id="c04-ejr-5"><p class="enunciado-t"><b>Ejercicio 4.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que <span class="math">A \subseteq B</span> si y solo si <span class="math">A \cap B = A</span>, y que <span class="math">A \subseteq B</span> si y solo si <span class="math">A \cup B = B</span>.</p></div><details class="pista"><summary>Pista</summary><p>Para «si», usa que <span class="math">A \cap B \subseteq B</span> siempre. Para «solo si», demuestra las dos inclusiones de la igualdad.</p></details><details class="solucion"><summary>Solución</summary><p>Si <span class="math">A \subseteq B</span>: siempre <span class="math">A \cap B \subseteq A</span>, y si <span class="math">x \in A</span> entonces <span class="math">x \in B</span>, así que <span class="math">x \in A \cap B</span>; luego <span class="math">A \cap B = A</span>. Recíprocamente, si <span class="math">A \cap B = A</span>, todo <span class="math">x \in A</span> está en <span class="math">A \cap B \subseteq B</span>. Para la unión: si <span class="math">A \subseteq B</span>, todo <span class="math">x \in A \cup B</span> está en <span class="math">A</span> o en <span class="math">B</span>, y en los dos casos en <span class="math">B</span>; con <span class="math">B \subseteq A \cup B</span> queda <span class="math">A \cup B = B</span>. Si <span class="math">A \cup B = B</span>, entonces <span class="math">A \subseteq A \cup B = B</span>. <span class="math">\blacksquare</span></p></details><div class="ejercicio" id="c04-ejr-6"><p class="enunciado-t"><b>Ejercicio 4.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>¿Es cierto que <span class="math">\mathcal{P}(A \cup B) = \mathcal{P}(A) \cup \mathcal{P}(B)</span>? ¿Y <span class="math">\mathcal{P}(A \cap B) = \mathcal{P}(A) \cap \mathcal{P}(B)</span>? Demuestra o da un contraejemplo.</p></div><details class="pista"><summary>Pista</summary><p>Para la unión, piensa en un subconjunto de <span class="math">A \cup B</span> que tome un elemento de cada lado.</p></details><details class="solucion"><summary>Solución</summary><p>La primera es falsa en general: con <span class="math">A = \{1\}</span> y <span class="math">B = \{2\}</span>, <span class="math">\{1, 2\} \in \mathcal{P}(A \cup B)</span>, pero no está en <span class="math">\mathcal{P}(A)</span> ni en <span class="math">\mathcal{P}(B)</span>. (Siempre vale <span class="math">\mathcal{P}(A) \cup \mathcal{P}(B) \subseteq \mathcal{P}(A \cup B)</span>.) La segunda es verdadera: <span class="math">S \in \mathcal{P}(A \cap B)</span> si y solo si <span class="math">S \subseteq A \cap B</span>, si y solo si <span class="math">S \subseteq A</span> y <span class="math">S \subseteq B</span>, si y solo si <span class="math">S \in \mathcal{P}(A) \cap \mathcal{P}(B)</span>. El paso del medio: si <span class="math">S \subseteq A \cap B</span>, todo <span class="math">x \in S</span> está en <span class="math">A</span> y en <span class="math">B</span>; y si <span class="math">S \subseteq A</span> y <span class="math">S \subseteq B</span>, todo <span class="math">x \in S</span> está en los dos. <span class="math">\blacksquare</span></p></details><div class="ejercicio" id="c04-ejr-7"><p class="enunciado-t"><b>Ejercicio 4.7</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Calcula <span class="math">\displaystyle\bigcup_{n \ge 1} \left[0, 1 - \tfrac1n\right]</span> y <span class="math">\displaystyle\bigcap_{n \ge 1} \left[0, 1 + \tfrac1n\right)</span>, y justifica cada respuesta con doble inclusión.</p></div><details class="pista"><summary>Pista</summary><p>En la unión, ¿está el 1? En la intersección, ¿está el 1?</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\bigcup_{n \ge 1} [0, 1 - 1/n] = [0, 1)</span>. (<span class="math">\subseteq</span>) Si <span class="math">0 \le x \le 1 - 1/n</span>, entonces <span class="math">0 \le x &lt; 1</span>. (<span class="math">\supseteq</span>) Si <span class="math">0 \le x &lt; 1</span>, por la propiedad arquimediana hay <span class="math">n</span> con <span class="math">1/n &lt; 1 - x</span>, es decir, <span class="math">x &lt; 1 - 1/n</span>. El 1 no está porque <span class="math">1 - 1/n &lt; 1</span> para todo <span class="math">n</span>. <span class="math">\bigcap_{n \ge 1} [0, 1 + 1/n) = [0, 1]</span>. (<span class="math">\supseteq</span>) Si <span class="math">0 \le x \le 1</span>, entonces <span class="math">x &lt; 1 + 1/n</span> para todo <span class="math">n</span>. (<span class="math">\subseteq</span>) Si <span class="math">x</span> está en todos, <span class="math">x \ge 0</span>; si fuera <span class="math">x &gt; 1</span>, habría <span class="math">n</span> con <span class="math">1/n &lt; x - 1</span> y <span class="math">x \notin [0, 1 + 1/n)</span>. Luego <span class="math">x \le 1</span>. Una intersección de intervalos semiabiertos puede ser cerrada. <span class="math">\blacksquare</span></p></details><div class="ejercicio" id="c04-ejr-8"><p class="enunciado-t"><b>Ejercicio 4.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que la diferencia simétrica es asociativa: <span class="math">(A \,\triangle\, B) \,\triangle\, C = A \,\triangle\, (B \,\triangle\, C)</span>. ¿Qué elementos tiene <span class="math">A_1 \,\triangle\, A_2 \,\triangle\, \cdots \,\triangle\, A_n</span>?</p></div><details class="pista"><summary>Pista</summary><p><span class="math">x \in A \,\triangle\, B</span> si y solo si <span class="math">x</span> está en exactamente uno de los dos, es decir, en un número impar de ellos. Usa una tabla de pertenencia o cuenta pertenencias.</p></details><details class="solucion"><summary>Solución</summary><p>Escribimos <span class="math">[P]</span> para el número que vale 1 si <span class="math">P</span> es verdadera y 0 si es falsa. Para cada <span class="math">x</span>, <span class="math">x \in A \,\triangle\, B</span> si y solo si el número de conjuntos entre <span class="math">A</span> y <span class="math">B</span> que contienen a <span class="math">x</span> es impar (1). Entonces <span class="math">x \in (A \,\triangle\, B) \,\triangle\, C</span> si y solo si <span class="math">[x \in A \triangle B] + [x \in C]</span> es impar, si y solo si <span class="math">[x \in A] + [x \in B] + [x \in C]</span> es impar (porque <span class="math">[x \in A \triangle B]</span> tiene la misma paridad que <span class="math">[x \in A] + [x \in B]</span>). La misma cuenta da lo mismo para <span class="math">A \,\triangle\, (B \,\triangle\, C)</span>, así que tienen los mismos elementos. Por inducción, <span class="math">A_1 \,\triangle\, \cdots \,\triangle\, A_n</span> es el conjunto de los <span class="math">x</span> que están en un número impar de los <span class="math">A_i</span>. Es la operación XOR bit a bit de los conjuntos de bits. <span class="math">\blacksquare</span></p></details><div class="ejercicio" id="c04-ejr-9"><p class="enunciado-t"><b>Ejercicio 4.9</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Sea <span class="math">(A_n)_{n \ge 1}</span> una familia de conjuntos. Define <span class="math">B_1 = A_1</span> y <span class="math">B_n = A_n \setminus (A_1 \cup \cdots \cup A_{n-1})</span> para <span class="math">n \ge 2</span>. Demuestra que los <span class="math">B_n</span> son disjuntos dos a dos y que <span class="math">\bigcup_{n \ge 1} B_n = \bigcup_{n \ge 1} A_n</span>.</p></div><details class="pista"><summary>Pista</summary><p>Para la unión, dado <span class="math">x</span> en algún <span class="math">A_n</span>, toma el <b>menor</b> <span class="math">n</span> con <span class="math">x \in A_n</span> (buen orden).</p></details><details class="solucion"><summary>Solución</summary><p><i>Disjuntos:</i> si <span class="math">m &lt; n</span>, <span class="math">B_m \subseteq A_m</span> y <span class="math">B_n</span> excluye a <span class="math">A_m</span>, así que <span class="math">B_m \cap B_n = \varnothing</span>. <i>Unión:</i> (<span class="math">\subseteq</span>) <span class="math">B_n \subseteq A_n</span> para todo <span class="math">n</span>. (<span class="math">\supseteq</span>) Si <span class="math">x \in \bigcup A_n</span>, el conjunto <span class="math">\{n \ge 1 : x \in A_n\}</span> no es vacío y tiene un mínimo <span class="math">m</span>. Entonces <span class="math">x \in A_m</span> y <span class="math">x \notin A_1, \dots, A_{m-1}</span>, es decir, <span class="math">x \in B_m</span>. <span class="math">\blacksquare</span> Esta «disjuntificación» se usa en probabilidad para pasar de uniones cualesquiera a uniones de sucesos incompatibles.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisar mi doble inclusión</h3></div><div class="code-copia"><pre><code>Te paso mi demostración de que $A \cap (B \setminus C) = (A \cap B) \setminus C$. Dime si en cada inclusión empecé con un elemento genérico, si justifiqué cada paso con una definición y si alguna de las dos inclusiones está incompleta. No la reescribas.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Ejercicios de Venn con contraejemplo</h3></div><div class="code-copia"><pre><code>Dame cinco igualdades entre expresiones con tres conjuntos $A$, $B$ y $C$, algunas verdaderas y otras falsas. Para cada una, espera mi respuesta; si digo que es falsa, pídeme un contraejemplo con conjuntos de números pequeños, y si digo que es verdadera, pídeme la tabla de pertenencia.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Un conjunto queda determinado por sus elementos, y se describe por extensión (la lista) o por comprensión (la condición). Las operaciones son los conectivos aplicados a la pertenencia: la unión es «o», la intersección es «y», el complemento es «no», y por eso los conjuntos cumplen las mismas leyes que la lógica, De Morgan incluida. El conjunto de las partes de un conjunto de <span class="math">n</span> elementos tiene <span class="math">2^n</span> elementos, y las uniones e intersecciones de familias infinitas usan <span class="math">\exists</span> y <span class="math">\forall</span>. Dos conjuntos son iguales cuando cada uno está contenido en el otro.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Cuál es la diferencia entre <span class="math">x \in A</span> y <span class="math">\{x\} \subseteq A</span>?</summary><p>Dicen lo mismo, pero la primera relaciona un elemento con un conjunto y la segunda dos conjuntos; en cambio, <span class="math">\{x\} \in A</span> es otra afirmación.</p></details><details><summary>¿Cómo se demuestra que <span class="math">A = B</span>?</summary><p>Por doble inclusión: se toma un elemento genérico de <span class="math">A</span> y se ve que está en <span class="math">B</span>, y al revés.</p></details><details><summary>¿Por qué <span class="math">\varnothing \subseteq A</span> para todo <span class="math">A</span>?</summary><p>Porque la implicación <span class="math">x \in \varnothing \to x \in A</span> tiene la hipótesis siempre falsa, así que es verdadera para todo <span class="math">x</span>.</p></details><details><summary>¿Qué dice De Morgan para conjuntos?</summary><p><span class="math">(A \cup B)^c = A^c \cap B^c</span> y <span class="math">(A \cap B)^c = A^c \cup B^c</span>.</p></details><details><summary>¿Cuántos elementos tiene <span class="math">\mathcal{P}(\varnothing)</span>?</summary><p>Uno: el conjunto vacío.</p></details><details><summary>¿Cuánto vale <span class="math">\bigcup_{n \ge 1} [1/n, 2]</span> y por qué no contiene al 0?</summary><p><span class="math">(0, 2]</span>; el 0 no está en ningún <span class="math">[1/n, 2]</span>, porque <span class="math">1/n &gt; 0</span>.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Cómo se dibuja un diagrama de Venn de cuatro o de cinco conjuntos, y qué son las curvas de Edwards?<small>Pista: busca «Venn diagram four sets ellipses Edwards».</small></li><li>¿Por qué SQL tiene <code>UNION</code> y <code>UNION ALL</code>, y qué es un multiconjunto (<i>multiset</i>)?<small>Pista: busca «SQL UNION ALL bag semantics».</small></li><li>¿Qué es la <code>umask</code> de Unix y cómo decide, con operaciones de bits, los permisos con que nace un archivo nuevo?<small>Pista: busca «umask permisos por defecto».</small></li><li>¿Qué es un filtro de Bloom y por qué responde «quizás está» o «seguro que no está» en un conjunto?<small>Pista: busca «Bloom filter falsos positivos».</small></li><li>¿Cómo implementa Python sus <code>set</code> por dentro y por qué la pertenencia <code>x in s</code> es tan rápida?<small>Pista: busca «Python set hash table implementation».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://richardhammack.github.io/BookOfProof/" target="_blank" rel="noopener">Book of Proof, capítulo 1: Sets <small>el libro gratuito de Richard Hammack, con conjuntos, partes y familias indexadas, en inglés</small></a><a class="vid" href="https://plato.stanford.edu/entries/set-theory/" target="_blank" rel="noopener">Set Theory <small>la entrada de la Stanford Encyclopedia of Philosophy, desde Cantor hasta los axiomas, en inglés</small></a><a class="vid" href="https://mathshistory.st-andrews.ac.uk/Biographies/Venn/" target="_blank" rel="noopener">John Venn en MacTutor <small>la biografía de Venn y el origen de sus diagramas, en inglés</small></a><a class="vid" href="https://docs.python.org/es/3/tutorial/datastructures.html#sets" target="_blank" rel="noopener">Conjuntos en la documentación de Python <small>el tipo <code>set</code>, sus operaciones y las comprensiones de conjuntos</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const N=50,U=[...Array(N).keys()].map(i=>i+1);
+  const esPrimo=n=>{if(n<2||n!==Math.floor(n))return false;for(let d=2;d*d<=n;d++)if(n%d===0)return false;return true;};
+  const esPot=(n,k)=>{const r=Math.round(Math.pow(n,1/k));return Math.pow(r,k)===n;};
+  const FUN={primo:esPrimo,par:n=>n%2===0,impar:n=>Math.abs(n%2)===1,cuadrado:n=>n>=0&&esPot(n,2),cubo:n=>esPot(Math.abs(n),3)};
+  // Analizador pequeño y seguro: no usa eval
+  function compilar(s){
+    const t=[];const re=/\s*(\d+|[a-záéíóú]+|==|!=|<=|>=|&&|\|\||[-+*\/%()<>=!])/giy;let m;re.lastIndex=0;
+    while(re.lastIndex<s.length){const ant=re.lastIndex;m=re.exec(s);if(!m){if(/^\s*$/.test(s.slice(ant)))break;throw new Error('No entiendo «'+s.slice(ant).trim().slice(0,12)+'».');}t.push(m[1].toLowerCase());}
+    let i=0;const ver=()=>t[i],tomar=()=>t[i++];
+    const O=()=>{let f=Y();while(['o','or','||'].includes(ver())){tomar();const a=f,b=Y();f=x=>a(x)||b(x);}return f;};
+    const Y=()=>{let f=NO();while(['y','and','&&'].includes(ver())){tomar();const a=f,b=NO();f=x=>a(x)&&b(x);}return f;};
+    const NO=()=>{if(['no','not','!'].includes(ver())){tomar();const a=NO();return x=>!a(x);}return CMP();};
+    const CMP=()=>{const a=SUMA();const o=ver();const ops={'==':(p,q)=>p===q,'=':(p,q)=>p===q,'!=':(p,q)=>p!==q,'<':(p,q)=>p<q,'<=':(p,q)=>p<=q,'>':(p,q)=>p>q,'>=':(p,q)=>p>=q};
+      if(ops[o]){tomar();const b=SUMA();return x=>ops[o](a(x),b(x));}return a;};
+    const SUMA=()=>{let f=PROD();while(['+','-'].includes(ver())){const o=tomar(),a=f,b=PROD();f=o==='+'?x=>a(x)+b(x):x=>a(x)-b(x);}return f;};
+    const PROD=()=>{let f=UN();while(['*','/','%'].includes(ver())){const o=tomar(),a=f,b=UN();f=o==='*'?x=>a(x)*b(x):o==='/'?x=>a(x)/b(x):x=>{const q=b(x);return q===0?NaN:((a(x)%q)+Math.abs(q))%Math.abs(q);};}return f;};
+    const UN=()=>{const k=tomar();
+      if(k===undefined)throw new Error('La condición termina antes de tiempo.');
+      if(k==='-'){const a=UN();return x=>-a(x);}
+      if(/^\d+$/.test(k)){const v=+k;return ()=>v;}
+      if(k==='x')return x=>x;
+      if(k==='('){const a=O();if(tomar()!==')')throw new Error('Falta cerrar un paréntesis.');return a;}
+      if(FUN[k]){if(tomar()!=='(')throw new Error('Después de '+k+' va un paréntesis.');const a=O();if(tomar()!==')')throw new Error('Falta cerrar el paréntesis de '+k+'.');return x=>FUN[k](a(x));}
+      throw new Error('No conozco «'+k+'».');};
+    const f=O();if(i<t.length)throw new Error('Sobra «'+t.slice(i).join(' ')+'».');
+    if(typeof f(7)!=='boolean')throw new Error('Eso es un número, no una condición: compáralo con algo (==, <, …).');
+    return x=>f(x)===true;
+  }
+  // Condiciones candidatas para el modo lista
+  function candidatas(){
+    const c=[];
+    c.push(['par(x)',FUN.par],['impar(x)',FUN.impar],['primo(x)',esPrimo],['cuadrado(x)',FUN.cuadrado],['cubo(x)',FUN.cubo],['no primo(x)',x=>!esPrimo(x)]);
+    for(let b=2;b<=7;b++)c.push(['potencia de '+b+': x es '+b+'^k',x=>{let v=1;while(v<x)v*=b;return v===x;}]);
+    for(let k=2;k<=12;k++)for(let r=0;r<k;r++){
+      c.push(['x % '+k+' == '+r,x=>x%k===r]);
+      for(let M=1;M<=N;M++)c.push(['x % '+k+' == '+r+' y x <= '+M,x=>x%k===r&&x<=M]);
+      for(let m=1;m<=N;m++)c.push(['x % '+k+' == '+r+' y x >= '+m,x=>x%k===r&&x>=m]);}
+    for(let a=1;a<=N;a++)for(let b=a;b<=N;b++)c.push(['x >= '+a+' y x <= '+b,x=>x>=a&&x<=b]);
+    for(let M=2;M<=200;M++)c.push([M+' % x == 0',x=>M%x===0]);
+    c.push(['primo(x) y x < 20',x=>esPrimo(x)&&x<20],['primo(x) o x == 1',x=>esPrimo(x)||x===1],['cuadrado(x) y par(x)',x=>FUN.cuadrado(x)&&x%2===0],['cuadrado(x) y impar(x)',x=>FUN.cuadrado(x)&&x%2===1]);
+    for(let p=2;p<=7;p++)c.push(['primo(x) y x % '+p+' == 1',x=>esPrimo(x)&&x%p===1]);
+    c.push(['primo(x + 2) y primo(x)',x=>esPrimo(x)&&esPrimo(x+2)]);
+    return c;
+  }
+  const CAND=candidatas();
+  let marcados=new Set(),err='';
+  const dibujar=canvasWidget($('#c4l3-c'),w=>{const col=w<520?7:10;return Math.ceil(N/col)*(w/col)/w*.82;},(ctx,w,h)=>{
+    const col=w<520?7:10,cw=w/col,ch=h/Math.ceil(N/col);ctx.clearRect(0,0,w,h);ctx.textAlign='center';ctx.textBaseline='middle';
+    U.forEach((n,i)=>{const x=(i%col)*cw,y=Math.floor(i/col)*ch,on=marcados.has(n);
+      ctx.fillStyle=on?tok('--accent'):tok('--paper');ctx.fillRect(x+2,y+2,cw-4,ch-4);
+      ctx.fillStyle=on?tok('--card'):tok('--muted');ctx.font=(on?'700 ':'500 ')+Math.min(15,ch*.4)+'px '+tok('--f-mono');ctx.fillText(String(n),x+cw/2,y+ch/2);});
+  });
+  function leer(){
+    const modo=$('#c4l3-m').value,s=$('#c4l3-in').value;
+    $('#c4l3-rot').textContent=modo==='cond'?'Condición sobre x (universo: los enteros del 1 al 50)':'Lista de números del 1 al 50, separados por comas';
+    $('#c4l3-ej').disabled=modo!=='cond';
+    let r='';$('#c4l3-prop').innerHTML='';
+    if(modo==='cond'){
+      try{const f=compilar(s);marcados=new Set(U.filter(x=>f(x)));
+        const L=[...marcados];
+        r+='<span>{ x ∈ {1, …, 50} : '+s.replace(/</g,'&lt;')+' }</span><span class="big">= '+(L.length?'{'+L.join(', ')+'}':'∅')+'</span><span>'+L.length+' elemento'+(L.length===1?'':'s')+(L.length?'':': ningún número cumple la condición, y el conjunto es vacío')+'.</span>';
+      }catch(e){marcados=new Set();r+='<span class="warn">'+e.message+'</span>';}
+    }else{
+      const nums=s.split(/[,;\s]+/).filter(Boolean).map(Number);
+      const malos=nums.filter(v=>!Number.isInteger(v)||v<1||v>N);
+      marcados=new Set(nums.filter(v=>Number.isInteger(v)&&v>=1&&v<=N));
+      if(malos.length)r+='<span class="warn">Fuera del universo o no enteros: '+malos.join(', ')+'.</span>';
+      const S=[...marcados].sort((a,b)=>a-b);
+      r+='<span>Por extensión: '+(S.length?'{'+S.join(', ')+'}':'∅')+(nums.length!==S.length+malos.length?' (las repeticiones no cuentan)':'')+'.</span>';
+      const ok=CAND.filter(([t,f])=>U.every(x=>f(x)===marcados.has(x))).sort((a,b)=>a[0].length-b[0].length).slice(0,4);
+      if(ok.length){r+='<span class="ok">Condiciones que dan exactamente esa lista en el universo:</span>';
+        $('#c4l3-prop').innerHTML=ok.map(([t])=>'<button type="button" data-c="'+t.replace(/"/g,'&quot;')+'">'+t.replace(/</g,'&lt;')+'</button>').join('');
+        $('#c4l3-prop').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.c.includes(':'))return;$('#c4l3-m').value='cond';$('#c4l3-in').value=b.dataset.c;leer();}));
+        r+='<span>Toca una para probarla en el modo «condición».</span>';}
+      else r+='<span>No hay una condición sencilla de la lista que la describa. Por comprensión siempre se puede escribir «x == '+(S[0]||1)+' o x == …», pero eso es la extensión disfrazada.</span>';
+    }
+    $('#c4l3-out').innerHTML=r;dibujar();
+  }
+  $('#c4l3-in').addEventListener('input',leer);
+  $('#c4l3-m').addEventListener('change',()=>{$('#c4l3-in').value=$('#c4l3-m').value==='cond'?'x % 3 == 0 y x < 20':'1, 4, 9, 16, 25, 36, 49';leer();});
+  $('#c4l3-ej').addEventListener('change',e=>{if(e.target.value){$('#c4l3-in').value=e.target.value;leer();}});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const BASE={A:0,B:0,C:0};for(let i=0;i<8;i++){if(i&1)BASE.A|=1<<i;if(i&2)BASE.B|=1<<i;if(i&4)BASE.C|=1<<i;}
+  // Evaluador de expresiones de conjuntos (∪ ∩ ∖ ᶜ y paréntesis) sobre las 8 regiones
+  function ev(s){let i=0;const t=s.replace(/\s/g,'');
+    const prim=()=>{let v;const c=t[i++];if(c==='('){v=un();i++;}else v=BASE[c];while(t[i]==='ᶜ'){i++;v=255&~v;}return v;};
+    const inter=()=>{let v=prim();while(t[i]==='∩'){i++;v&=prim();}return v;};
+    const un=()=>{let v=inter();while(t[i]==='∪'||t[i]==='∖'){const o=t[i++],w=inter();v=o==='∪'?v|w:v&~w;}return v;};
+    return un();}
+  // Pasos: [frase, justificación, dónde está x, caso]
+  const L={
+    dm:{k:2,lados:['(A ∪ B)ᶜ','Aᶜ ∩ Bᶜ'],pasos:[
+      [['Sea x ∈ (A ∪ B)ᶜ.','elemento genérico del lado izquierdo','(A∪B)ᶜ'],['Entonces x ∉ A ∪ B.','definición de complemento','(A∪B)ᶜ'],['No es cierto que x ∈ A o x ∈ B.','definición de unión','(A∪B)ᶜ'],['Luego x ∉ A y x ∉ B.','De Morgan de la lógica: ¬(p ∨ q) ↔ ¬p ∧ ¬q','(A∪B)ᶜ'],['Así, x ∈ Aᶜ y x ∈ Bᶜ: x ∈ Aᶜ ∩ Bᶜ.','definiciones de complemento e intersección','Aᶜ∩Bᶜ']],
+      [['Sea x ∈ Aᶜ ∩ Bᶜ.','elemento genérico del lado derecho','Aᶜ∩Bᶜ'],['Entonces x ∉ A y x ∉ B.','definiciones de intersección y complemento','Aᶜ∩Bᶜ'],['Si x estuviera en A ∪ B, estaría en A o en B.','definición de unión','Aᶜ∩Bᶜ'],['Eso no pasa: x ∉ A ∪ B, es decir, x ∈ (A ∪ B)ᶜ.','definición de complemento','(A∪B)ᶜ']]]},
+    dist:{k:3,lados:['A ∩ (B ∪ C)','(A ∩ B) ∪ (A ∩ C)'],pasos:[
+      [['Sea x ∈ A ∩ (B ∪ C).','elemento genérico del lado izquierdo','A∩(B∪C)'],['Entonces x ∈ A y x ∈ B ∪ C.','definición de intersección','A∩(B∪C)'],['Es decir, x ∈ A y (x ∈ B o x ∈ C).','definición de unión','A∩(B∪C)'],['Caso 1: x ∈ B. Entonces x ∈ A ∩ B.','definición de intersección, con x ∈ A','A∩B',1],['Caso 2: x ∈ C. Entonces x ∈ A ∩ C.','definición de intersección, con x ∈ A','A∩C',2],['En los dos casos, x ∈ (A ∩ B) ∪ (A ∩ C).','definición de unión','(A∩B)∪(A∩C)']],
+      [['Sea x ∈ (A ∩ B) ∪ (A ∩ C).','elemento genérico del lado derecho','(A∩B)∪(A∩C)'],['Entonces x ∈ A ∩ B o x ∈ A ∩ C.','definición de unión','(A∩B)∪(A∩C)'],['Caso 1: x ∈ A ∩ B. Entonces x ∈ A y x ∈ B ⊆ B ∪ C.','definición de intersección; B ⊆ B ∪ C','A∩B',1],['Caso 2: x ∈ A ∩ C. Entonces x ∈ A y x ∈ C ⊆ B ∪ C.','definición de intersección; C ⊆ B ∪ C','A∩C',2],['En los dos casos, x ∈ A y x ∈ B ∪ C: x ∈ A ∩ (B ∪ C).','definición de intersección','A∩(B∪C)']]]},
+    dif:{k:3,lados:['A ∖ (B ∩ C)','(A ∖ B) ∪ (A ∖ C)'],pasos:[
+      [['Sea x ∈ A ∖ (B ∩ C).','elemento genérico del lado izquierdo','A∖(B∩C)'],['Entonces x ∈ A y x ∉ B ∩ C.','definición de diferencia','A∖(B∩C)'],['Como no es cierto que x ∈ B y x ∈ C: x ∉ B o x ∉ C.','De Morgan de la lógica','A∖(B∩C)'],['Caso 1: x ∉ B. Entonces x ∈ A ∖ B.','definición de diferencia','A∖B',1],['Caso 2: x ∉ C. Entonces x ∈ A ∖ C.','definición de diferencia','A∖C',2],['En los dos casos, x ∈ (A ∖ B) ∪ (A ∖ C).','definición de unión','(A∖B)∪(A∖C)']],
+      [['Sea x ∈ (A ∖ B) ∪ (A ∖ C).','elemento genérico del lado derecho','(A∖B)∪(A∖C)'],['Caso 1: x ∈ A ∖ B. Entonces x ∈ A y x ∉ B, así que x ∉ B ∩ C.','definiciones de diferencia e intersección','A∖B',1],['Caso 2: x ∈ A ∖ C. Entonces x ∈ A y x ∉ C, así que x ∉ B ∩ C.','definiciones de diferencia e intersección','A∖C',2],['En los dos casos, x ∈ A y x ∉ B ∩ C: x ∈ A ∖ (B ∩ C).','definición de diferencia','A∖(B∩C)']]]},
+    abs:{k:2,lados:['A ∪ (A ∩ B)','A'],pasos:[
+      [['Sea x ∈ A ∪ (A ∩ B).','elemento genérico del lado izquierdo','A∪(A∩B)'],['Entonces x ∈ A o x ∈ A ∩ B.','definición de unión','A∪(A∩B)'],['Caso 1: x ∈ A. Ya está.','—','A',1],['Caso 2: x ∈ A ∩ B. Entonces x ∈ A.','definición de intersección','A∩B',2],['En los dos casos, x ∈ A.','los casos cubren todo','A']],
+      [['Sea x ∈ A.','elemento genérico del lado derecho','A'],['Entonces x ∈ A o x ∈ A ∩ B, es decir, x ∈ A ∪ (A ∩ B).','una disyunción es verdadera si lo es una parte','A∪(A∩B)']]]}
+  };
+  let xr=-1,geo=null;
+  const ley=()=>L[$('#c4l4-l').value],dir=()=>+$('#c4l4-d').value,pasos=()=>ley().pasos[dir()];
+  const k=()=>Math.min(+$('#c4l4-k').value,pasos().length);
+  const centros=(w,h,n)=>{const r=Math.min(w*.24,h*.3);return n===2?[[w/2-r*.6,h/2,r*1.1],[w/2+r*.6,h/2,r*1.1]]:[[w/2-r*.62,h/2-r*.36,r],[w/2+r*.62,h/2-r*.36,r],[w/2,h/2+r*.66,r]];};
+  function region(x,y){let m=0;geo.c.forEach(([cx,cy,r],j)=>{if(Math.hypot(x-cx,y-cy)<=r)m|=1<<j;});return m;}
+  function puntoRegion(m){ // el punto de la región más cercano a su centroide (así cae siempre dentro)
+    const pts=[];for(let x=16;x<geo.w-16;x+=5)for(let y=16;y<geo.h-16;y+=5)if(region(x,y)===m)pts.push([x,y]);
+    if(!pts.length)return null;const cx=pts.reduce((s,p)=>s+p[0],0)/pts.length,cy=pts.reduce((s,p)=>s+p[1],0)/pts.length;
+    let b=pts[0],d=1e9;pts.forEach(p=>{const e=Math.hypot(p[0]-cx,p[1]-cy);if(e<d){d=e;b=p;}});return b;}
+  const dibujar=canvasWidget($('#c4l4-c'),.72,(ctx,w,h)=>{
+    const l=ley(),n=l.k,C=centros(w,h,n);geo={c:C,w,h};ctx.clearRect(0,0,w,h);
+    const p=pasos()[k()-1],mx=ev(p[2]),meta=ev(l.lados[1-dir()].replace(/\s/g,''));
+    ctx.strokeStyle=tok('--ink');ctx.lineWidth=1.4;ctx.strokeRect(5,5,w-10,h-10);
+    const acc=tok('--accent'),war=tok('--warm'),s=3;
+    for(let x=6;x<w-6;x+=s)for(let y=6;y<h-6;y+=s){const rg=region(x,y);
+      if(meta>>rg&1&&(Math.floor((x+y)/s)%4===0)){ctx.fillStyle=war;ctx.fillRect(x,y,s,s);}
+      if(mx>>rg&1){ctx.fillStyle=acc;ctx.globalAlpha=.32;ctx.fillRect(x,y,s,s);ctx.globalAlpha=1;}}
+    const COL=['--c-red','--c-tra','--c-enl'],NOM='ABC';
+    C.forEach(([cx,cy,r],j)=>{ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.lineWidth=2.5;ctx.strokeStyle=tok(COL[j]);ctx.stroke();
+      ctx.fillStyle=tok(COL[j]);ctx.font='700 16px '+tok('--f-display');ctx.textAlign='center';ctx.textBaseline='middle';
+      const dx=n===2?(j?1:-1):(j===0?-1:j===1?1:.9),dy=n===2?-1:(j===2?1:-1);ctx.fillText(NOM[j],cx+dx*r*.8,cy+dy*r*.8);});
+    if(xr>=0){const pt=puntoRegion(xr);if(pt){ctx.beginPath();ctx.arc(pt[0],pt[1],7,0,7);ctx.fillStyle=tok('--ink');ctx.fill();ctx.fillStyle=tok('--card');ctx.font='700 11px '+tok('--f-mono');ctx.textAlign='center';ctx.fillText('x',pt[0],pt[1]+1);}}
+  });
+  function leer(){
+    const l=ley(),P=pasos(),kk=k();
+    $('#c4l4-k').max=P.length;if(+$('#c4l4-k').value>P.length)$('#c4l4-k').value=P.length;
+    $('#c4l4-k-o').textContent=kk+' de '+P.length;
+    const ini=ev(P[0][2]);if(xr>=0&&!(ini>>xr&1))xr=-1;
+    if(xr<0){for(let i=0;i<8;i++)if(ini>>i&1&&(l.k===3||i<4)){xr=i;break;}}
+    $('#c4l4-pasos').innerHTML=P.map((p,i)=>'<li class="'+(i<kk-1?'hecho':i===kk-1?'actual':'')+'">'+p[0]+'</li>').join('');
+    const p=P[kk-1],dentro=ev(p[2])>>xr&1;
+    let r='<span><b>'+(dir()?'⊇':'⊆')+'</b> Queremos ver que todo elemento de '+l.lados[dir()]+' está en '+l.lados[1-dir()]+'.</span>';
+    r+='<span><b>Paso '+kk+':</b> '+p[0]+' <i>('+p[1]+')</i></span>';
+    if(p[3])r+=dentro?'<span class="ok">Tu x cae en el caso '+p[3]+'.</span>':'<span>Tu x no cae en el caso '+p[3]+'; lo cubre el otro caso.</span>';
+    if(kk===P.length)r+='<span class="ok">La región azul quedó dentro de la meta rayada: la inclusión está demostrada.</span>';
+    const cod=[...'ABC'].slice(0,l.k).map((c,j)=>(xr>>j&1)?c:'no '+c).join(', ');
+    r+='<span>Tu x de ejemplo está en: '+cod+'. Toca otra región del lado de partida para moverlo.</span>';
+    $('#c4l4-out').innerHTML=r;dibujar();
+  }
+  $('#c4l4-c').addEventListener('click',ev2=>{if(!geo)return;const rc=ev2.currentTarget.getBoundingClientRect();const m=region(ev2.clientX-rc.left,ev2.clientY-rc.top);if(ev(pasos()[0][2])>>m&1){xr=m;leer();}});
+  $('#c4l4-k').addEventListener('input',leer);
+  $('#c4l4-ant').addEventListener('click',()=>{$('#c4l4-k').value=Math.max(1,k()-1);leer();});
+  $('#c4l4-sig').addEventListener('click',()=>{$('#c4l4-k').value=Math.min(pasos().length,k()+1);leer();});
+  ['#c4l4-l','#c4l4-d'].forEach(s=>$(s).addEventListener('change',()=>{$('#c4l4-k').value=1;xr=-1;leer();}));
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  // Cada región es un número de 0 a 7: bit 1 = está en A, bit 2 = en B, bit 4 = en C. Un conjunto es una máscara de 8 bits.
+  const BASE={A:0,B:0,C:0};for(let i=0;i<8;i++){if(i&1)BASE.A|=1<<i;if(i&2)BASE.B|=1<<i;if(i&4)BASE.C|=1<<i;}
+  const TODO=255;
+  function tokens(s){
+    s=s.replace(/\^c/g,'ᶜ');const t=[];
+    for(const ch of s){
+      if(/\s/.test(ch))continue;
+      if('ABC'.includes(ch))t.push({k:'set',v:ch});
+      else if('∪u+|U'.includes(ch))t.push({k:'op',v:'∪'});
+      else if('∩n&*'.includes(ch))t.push({k:'op',v:'∩'});
+      else if('∖\\-'.includes(ch))t.push({k:'op',v:'∖'});
+      else if('△Δ'.includes(ch))t.push({k:'op',v:'△'});
+      else if("ᶜ'’".includes(ch))t.push({k:'post'});
+      else if('¬~'.includes(ch))t.push({k:'pre'});
+      else if(ch==='('||ch===')')t.push({k:ch});
+      else throw new Error('No entiendo el símbolo «'+ch+'».');
+    }
+    return t;
+  }
+  function parse(s){
+    const t=tokens(s);let i=0;
+    if(!t.length)throw new Error('La expresión está vacía.');
+    const ver=()=>t[i],tomar=()=>t[i++];
+    function prim(){
+      const x=tomar();if(!x)throw new Error('Falta un conjunto al final.');
+      let v;
+      if(x.k==='set')v=BASE[x.v];
+      else if(x.k==='pre')v=TODO&~prim();
+      else if(x.k==='('){v=union();const c=tomar();if(!c||c.k!==')')throw new Error('Falta cerrar un paréntesis.');}
+      else throw new Error('Hay un operador donde va un conjunto.');
+      while(ver()&&ver().k==='post'){tomar();v=TODO&~v;}
+      return v;
+    }
+    function inter(){let v=prim();while(ver()&&ver().k==='op'&&ver().v==='∩'){tomar();v&=prim();}return v;}
+    function union(){let v=inter();while(ver()&&ver().k==='op'&&ver().v!=='∩'){const o=tomar().v,w=inter();v=o==='∪'?(v|w):o==='∖'?(v&~w):(v^w);}return v;}
+    const v=union();if(i<t.length)throw new Error('Sobra algo después de «'+s.slice(0,30)+'»: revisa los paréntesis.');
+    return v;
+  }
+  const codigo=i=>((i&1)?'1':'0')+((i&2)?'1':'0')+((i&4)?'1':'0');
+  let m1=0,m2=null,geo=null;
+  const centros=(w,h)=>{const r=Math.min(w*.24,h*.27);return [[w/2-r*.62,h/2-r*.36,r],[w/2+r*.62,h/2-r*.36,r],[w/2,h/2+r*.66,r]];};
+  function region(x,y){let m=0;geo.c.forEach(([cx,cy,r],k)=>{if(Math.hypot(x-cx,y-cy)<=r)m|=1<<k;});return m;}
+  const dibujar=canvasWidget($('#c4l1-c'),.8,(ctx,w,h)=>{
+    const C=centros(w,h);geo={c:C,w,h};ctx.clearRect(0,0,w,h);
+    ctx.strokeStyle=tok('--ink');ctx.lineWidth=1.5;ctx.strokeRect(6,6,w-12,h-12);
+    const dif=m2===null?0:(m1^m2),acc=tok('--accent'),war=tok('--warm');
+    const paso=3;
+    for(let x=7;x<w-7;x+=paso)for(let y=7;y<h-7;y+=paso){const rg=region(x,y);
+      if(dif>>rg&1){if(((x+y)/paso)%4<2){ctx.fillStyle=war;ctx.globalAlpha=.55;ctx.fillRect(x,y,paso,paso);}}
+      if(m1>>rg&1){ctx.fillStyle=acc;ctx.globalAlpha=.35;ctx.fillRect(x,y,paso,paso);}
+      ctx.globalAlpha=1;}
+    const COL=['--c-red','--c-tra','--c-enl'],NOM=['A','B','C'];
+    C.forEach(([cx,cy,r],k)=>{ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.lineWidth=2.5;ctx.strokeStyle=tok(COL[k]);ctx.stroke();});
+    ctx.font='700 16px '+tok('--f-display');ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillStyle=tok(COL[0]);ctx.fillText('A',C[0][0]-C[0][2]*.78,C[0][1]-C[0][2]*.78);
+    ctx.fillStyle=tok(COL[1]);ctx.fillText('B',C[1][0]+C[1][2]*.78,C[1][1]-C[1][2]*.78);
+    ctx.fillStyle=tok(COL[2]);ctx.fillText('C',C[2][0]+C[2][2]*.85,C[2][1]+C[2][2]*.8);
+    ctx.fillStyle=tok('--muted');ctx.font='600 12px '+tok('--f-display');ctx.textAlign='left';ctx.fillText('U',14,20);
+    // códigos de las regiones
+    const r=C[0][2],X=w/2,Y=h/2,pts={1:[X-1.1*r,Y-.45*r],2:[X+1.1*r,Y-.45*r],4:[X,Y+1.2*r],3:[X,Y-.62*r],5:[X-.55*r,Y+.25*r],6:[X+.55*r,Y+.25*r],7:[X,Y],0:[w-40,h-24]};
+    ctx.font='600 11px '+tok('--f-mono');ctx.textAlign='center';
+    Object.entries(pts).forEach(([k,[x,y]])=>{ctx.fillStyle=(m1>>k&1)?tok('--ink'):tok('--muted');ctx.fillText(codigo(+k),x,y);});
+  });
+  function leer(){
+    let r='',err=false;
+    try{m1=parse($('#c4l1-e1').value);}catch(e){r+='<span class="warn">Expresión 1: '+e.message+'</span>';err=true;m1=0;}
+    const s2=$('#c4l1-e2').value.trim();m2=null;
+    if(s2){try{m2=parse(s2);}catch(e){r+='<span class="warn">Expresión 2: '+e.message+'</span>';m2=null;}}
+    const lista=m=>{const z=[];for(let i=0;i<8;i++)if(m>>i&1)z.push(codigo(i));return z.length?z.join(', '):'ninguna (∅)';};
+    if(!err){r+='<span>Expresión 1 = regiones '+lista(m1)+' ('+[...Array(8).keys()].filter(i=>m1>>i&1).length+' de 8).</span>';}
+    if(m2!==null&&!err){r+='<span>Expresión 2 = regiones '+lista(m2)+'.</span>';
+      r+=m1===m2?'<span class="ok">Coinciden en las ocho regiones: son iguales para cualesquiera A, B y C.</span>':'<span class="warn">Difieren en las regiones '+lista(m1^m2)+': para tener un contraejemplo, pon un elemento en una de ellas.</span>';}
+    r+='<span>Código de una región: 1 o 0 según esté en A, en B y en C (en ese orden).</span>';
+    $('#c4l1-out').innerHTML=r;dibujar();
+  }
+  ['#c4l1-e1','#c4l1-e2'].forEach(s=>$(s).addEventListener('input',leer));
+  $('#c4l1-ej').addEventListener('change',e=>{if(!e.target.value)return;const [a,b]=e.target.value.split('|');$('#c4l1-e1').value=a;$('#c4l1-e2').value=b;leer();});
+  document.querySelectorAll('[id="04-lab-1"] .c4l1-teclas button').forEach(b=>b.addEventListener('click',()=>{const c=$('#c4l1-e1');c.value=b.dataset.t==='⌫'?c.value.replace(/\s*\S\s*$/,''):c.value+b.dataset.t;leer();}));
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const EL=['a','b','c','d','e'];
+  let n=3,hoja=5,geo=null;
+  const nombre=m=>{const s=EL.slice(0,n).filter((_,i)=>m>>(n-1-i)&1);return s.length?'{'+s.join(', ')+'}':'∅';};
+  const bits=m=>m.toString(2).padStart(n,'0');
+  const FILA=20;
+  const dibujar=canvasWidget($('#c4l5-c'),w=>(Math.max(1,Math.pow(2,n))*FILA+46)/w,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const H=Math.pow(2,n),top=30,etq=w<520?182:200,ancho=w-etq-18,dx=n?ancho/n:0;
+    const yHoja=j=>top+FILA*(j+.5);
+    // posición del nodo (nivel l, índice j): y = promedio de sus hojas
+    const pos=(l,j)=>{const span=Math.pow(2,n-l);return [14+dx*l,(yHoja(j*span)+yHoja(j*span+span-1))/2];};
+    geo={top,H,etq};
+    ctx.font='600 12px '+tok('--f-display');ctx.textAlign='center';ctx.textBaseline='middle';
+    for(let l=0;l<n;l++){ctx.fillStyle=tok('--muted');ctx.fillText('¿'+EL[l]+'?',14+dx*(l+.5),12);}
+    for(let l=0;l<n;l++)for(let j=0;j<Math.pow(2,l);j++){
+      const [x0,y0]=pos(l,j);
+      [0,1].forEach(b=>{const [x1,y1]=pos(l+1,2*j+b);const enCamino=(hoja>>(n-l-1))===2*j+b&&(hoja>>(n-l))===j;
+        ctx.strokeStyle=enCamino?tok('--warm'):(b?tok('--accent'):tok('--muted'));ctx.lineWidth=enCamino?3:(b?1.8:1.2);
+        ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.stroke();});
+      ctx.beginPath();ctx.arc(x0,y0,3.5,0,7);ctx.fillStyle=tok('--ink');ctx.fill();
+    }
+    ctx.textAlign='left';
+    for(let j=0;j<H;j++){const [x,y]=pos(n,j),on=j===hoja;
+      ctx.beginPath();ctx.arc(x,y,4,0,7);ctx.fillStyle=on?tok('--warm'):tok('--good');ctx.fill();
+      ctx.font=(on?'700 ':'500 ')+'12px '+tok('--f-mono');ctx.fillStyle=on?tok('--warm'):tok('--ink');
+      ctx.fillText(nombre(j),x+9,y);
+      ctx.fillStyle=tok('--muted');ctx.font='11px '+tok('--f-mono');ctx.textAlign='right';ctx.fillText(n?bits(j):'',w-4,y);ctx.textAlign='left';}
+  });
+  function leer(){
+    const H=Math.pow(2,n);if(hoja>=H)hoja=H-1;
+    const tam=[];for(let k=0;k<=n;k++)tam.push(0);for(let m=0;m<H;m++){let c=0;for(let i=0;i<n;i++)c+=m>>i&1;tam[c]++;}
+    const A=n?'{'+EL.slice(0,n).join(', ')+'}':'∅';
+    let r='<span>A = '+A+', |A| = '+n+'</span><span class="big">Hojas: '+H+' = 2<sup>'+n+'</sup> = |𝒫(A)|</span>';
+    r+='<span>Por tamaño: '+tam.map((t,k)=>t+' de tamaño '+k).join(' · ')+'</span>';
+    if(n){const dec=[];for(let i=0;i<n;i++)dec.push((hoja>>(n-1-i)&1)?'con '+EL[i]:'sin '+EL[i]);
+      r+='<span>Hoja elegida: '+nombre(hoja)+', código '+bits(hoja)+': '+dec.join(', ')+'.</span>';}
+    r+='<span>'+(n<5?'Al agregar '+EL[n]+', cada una de las '+H+' hojas se desdobla en dos: habrá '+2*H+'.':'Con cinco elementos ya hay 32 hojas.')+'</span>';
+    $('#c4l5-out').innerHTML=r;
+    $('#c4l5-mas').disabled=n>=5;$('#c4l5-menos').disabled=n<=0;
+    dibujar();
+  }
+  $('#c4l5-mas').addEventListener('click',()=>{if(n<5){n++;hoja=hoja*2+1;leer();}});
+  $('#c4l5-menos').addEventListener('click',()=>{if(n>0){n--;hoja=hoja>>1;leer();}});
+  $('#c4l5-c').addEventListener('click',ev=>{if(!geo)return;const rc=ev.currentTarget.getBoundingClientRect(),j=Math.floor((ev.clientY-rc.top-geo.top)/FILA);if(j>=0&&j<geo.H){hoja=j;leer();}});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,short}=window.Lab;
+  // intervalo: [a, b, abierto a la izquierda, abierto a la derecha]
+  const F={
+    u1:{op:'∪',x0:-.4,x1:2.3,A:k=>[1/k,2,false,false],parcial:n=>[1/n,2,false,false],lim:[0,2,true,false],limTxt:'(0, 2]',
+      entra:x=>x>0&&x<=2?Math.max(1,Math.ceil(1/x-1e-12)):null,
+      nota:'El 0 no entra nunca: 1/n > 0 para todo n. Cada A<sub>n</sub> es cerrado y la unión no lo es.'},
+    u2:{op:'∪',x0:-.3,x1:1.4,A:k=>[0,1-1/k,false,false],parcial:n=>[0,1-1/n,false,false],lim:[0,1,false,true],limTxt:'[0, 1)',
+      entra:x=>x>=0&&x<1?Math.max(1,Math.ceil(1/(1-x)-1e-12)):null,
+      nota:'El 1 no entra nunca: 1 − 1/n < 1 para todo n.'},
+    i1:{op:'∩',x0:-1.2,x1:1.2,A:k=>[-1/k,1/k,true,true],parcial:n=>[-1/n,1/n,true,true],lim:[0,0,false,false],limTxt:'{0}',
+      sale:x=>x===0?null:Math.ceil(1/Math.abs(x)-1e-9),
+      nota:'Solo el 0 está en todos: cualquier x ≠ 0 sale cuando 1/n ≤ |x|.'},
+    i2:{op:'∩',x0:-.3,x1:1.2,A:k=>[0,1/k,true,true],parcial:n=>[0,1/n,true,true],lim:null,limTxt:'∅',
+      sale:x=>x<=0?1:Math.ceil(1/x-1e-9),
+      nota:'Ningún punto está en todos: intervalos no vacíos, encajados, con intersección vacía.'},
+    i3:{op:'∩',x0:-.3,x1:2.2,A:k=>[0,1+1/k,false,true],parcial:n=>[0,1+1/n,false,true],lim:[0,1,false,false],limTxt:'[0, 1]',
+      sale:x=>x<0?1:(x<=1?null:Math.ceil(1/(x-1)-1e-9)),
+      nota:'El 1 está en todos, porque 1 < 1 + 1/n. La intersección de semiabiertos resulta cerrada.'}
+  };
+  const f=()=>F[$('#c4l2-f').value];
+  const xval=()=>{const e=f(),t=+$('#c4l2-x').value/1000;const v=e.x0+t*(e.x1-e.x0);const r=Math.round(v*100)/100;return Math.abs(v-r)<.004?r:v;};
+  const dentro=([a,b,oa,ob],x)=>(oa?x>a:x>=a)&&(ob?x<b:x<=b);
+  let geo=null;
+  function barra(ctx,X,y,I,color,h){
+    const [a,b,oa,ob]=I,xa=X(a),xb=X(b);
+    ctx.fillStyle=color;ctx.globalAlpha=.8;ctx.fillRect(xa,y-h/2,Math.max(1.5,xb-xa),h);ctx.globalAlpha=1;
+    [[xa,oa],[xb,ob]].forEach(([px,ab])=>{ctx.beginPath();ctx.arc(px,y,h/2+1.5,0,7);ctx.fillStyle=ab?tok('--card'):color;ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=color;ctx.stroke();});
+  }
+  const VIS=10;
+  const filas=()=>Math.min(+$('#c4l2-n').value,VIS);
+  const dibujar=canvasWidget($('#c4l2-c'),w=>(filas()*18+120)/w,(ctx,w,h)=>{
+    const e=f(),n=+$('#c4l2-n').value,x=xval(),L=80,R=14,X=v=>L+(v-e.x0)/(e.x1-e.x0)*(w-L-R);geo={X,L,R,e};
+    ctx.clearRect(0,0,w,h);ctx.font='11px '+tok('--f-mono');ctx.textBaseline='middle';
+    const ks=n<=VIS?[...Array(n).keys()].map(i=>i+1):[1,2,3,4,5,6,7,8,null,n];
+    ks.forEach((k,i)=>{const y=12+i*18;ctx.textAlign='right';ctx.fillStyle=tok('--muted');
+      if(k===null){ctx.fillText('⋮',L-10,y);return;}
+      ctx.fillText('A'+k,L-8,y);ctx.strokeStyle=tok('--grid');ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(w-R,y);ctx.stroke();
+      barra(ctx,X,y,e.A(k),tok('--accent'),7);});
+    const yb=12+filas()*18+6;ctx.strokeStyle=tok('--line');ctx.beginPath();ctx.moveTo(L,yb);ctx.lineTo(w-R,yb);ctx.stroke();
+    const yp=yb+18,yl=yb+42;
+    ctx.textAlign='right';ctx.fillStyle=tok('--c-tra');ctx.fillText(e.op+' hasta n',L-4,yp);ctx.fillStyle=tok('--good');ctx.fillText(e.op+' todos',L-4,yl);
+    barra(ctx,X,yp,e.parcial(n),tok('--c-tra'),9);
+    if(e.lim){if(e.lim[0]===e.lim[1]){ctx.beginPath();ctx.arc(X(0),yl,6,0,7);ctx.fillStyle=tok('--good');ctx.fill();}else barra(ctx,X,yl,e.lim,tok('--good'),9);}
+    else{ctx.textAlign='left';ctx.fillStyle=tok('--muted');ctx.fillText('∅ (vacía)',L+6,yl);}
+    ctx.textAlign='center';ctx.fillStyle=tok('--muted');const ye=yl+26,paso=(e.x1-e.x0)>2?.5:.25;
+    for(let v=Math.ceil(e.x0/paso)*paso;v<=e.x1+1e-9;v+=paso){ctx.fillText(short(v).replace('.',','),X(v),ye);ctx.fillRect(X(v)-.5,ye-12,1,5);}
+    ctx.strokeStyle=tok('--warm');ctx.setLineDash([3,3]);ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(X(x),4);ctx.lineTo(X(x),yl+10);ctx.stroke();ctx.setLineDash([]);
+  });
+  function leer(){
+    const e=f(),n=+$('#c4l2-n').value,x=xval();
+    $('#c4l2-n-o').textContent=n;$('#c4l2-x-o').textContent=short(x).replace('.',',');
+    const P=e.parcial(n),fmtI=([a,b,oa,ob])=>(oa?'(':'[')+short(a).replace('.',',')+', '+short(b).replace('.',',')+(ob?')':']');
+    let r='<span>'+(e.op==='∪'?'A₁ ∪ … ∪ A':'A₁ ∩ … ∩ A')+'<sub>'+n+'</sub> = '+(e.op==='∪'?fmtI(P):fmtI(P))+'   ·   la de toda la familia: <b>'+e.limTxt+'</b></span>';
+    const xs=short(x).replace('.',',');
+    if(e.op==='∪'){const k=e.entra(x);
+      r+=k===null?'<span class="warn">x = '+xs+' no está en ningún A<sub>n</sub>: no está en la unión.</span>':'<span class="ok">x = '+xs+' entra en A<sub>'+k+'</sub> y ya no sale de la unión'+(k>n?' (todavía no, con n = '+n+')':'')+'.</span>';}
+    else{const k=e.sale(x);
+      r+=k===null?'<span class="ok">x = '+xs+' está en todos los A<sub>n</sub>: está en la intersección.</span>':'<span class="warn">x = '+xs+' no está en A<sub>'+k+'</sub>: queda fuera de la intersección'+(k>n?' (todavía no, con n = '+n+')':'')+'.</span>';}
+    r+='<span>'+e.nota+'</span>';
+    $('#c4l2-out').innerHTML=r;dibujar();
+  }
+  $('#c4l2-c').addEventListener('click',ev=>{if(!geo)return;const rc=ev.currentTarget.getBoundingClientRect(),px=ev.clientX-rc.left,e=geo.e;
+    const v=e.x0+(px-geo.L)/(rc.width-geo.L-geo.R)*(e.x1-e.x0);$('#c4l2-x').value=Math.round(Math.max(0,Math.min(1,(v-e.x0)/(e.x1-e.x0)))*1000);leer();});
+  ['#c4l2-n','#c4l2-x'].forEach(s=>$(s).addEventListener('input',leer));
+  $('#c4l2-f').addEventListener('change',leer);
+  leer();
+})();
+</script>
+</body>
+</html>

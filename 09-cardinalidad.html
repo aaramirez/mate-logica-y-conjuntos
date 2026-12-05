@@ -1,0 +1,1357 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cardinalidad · Lógica y conjuntos · Lógica y conjuntos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="El lenguaje en que se escribe toda la matemática: proposiciones y cuantificadores, métodos de demostración, conjuntos, relaciones, funciones, órdenes, cardinalidad e infinito, y los axiomas de Zermelo-Fraenkel con el axioma de elección.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="cardinalidad">
+<header class="topbar"><a class="brand" href="index.html">Lógica y <b>conjuntos</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 09 DE 12</span><h1>Cardinalidad: contar con biyecciones</h1><p class="lede">Un pastor que no sabe contar puede saber si volvieron todas sus ovejas: le basta una piedra por oveja. Esa idea, emparejar sin contar, es la que permite comparar conjuntos infinitos. Con ella el hotel de Hilbert siempre tiene lugar, los enteros y los racionales caben en una lista, y los números reales no caben en ninguna.</p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>Contar es emparejar: conjuntos equipotentes</h2><div class="prose"><p>Imagina un pastor que no sabe contar más allá de cinco y tiene muchas más ovejas. Cada mañana, al soltarlas, mete una piedra en una bolsa por cada oveja que sale. Por la tarde saca una piedra por cada oveja que entra. Si la bolsa queda vacía justo con la última oveja, volvieron todas; si sobra una piedra, falta una oveja. El pastor nunca supo cuántas ovejas tiene, pero sabe que tiene <b>tantas como piedras</b>.</p></div><div class="analogia"><b>Imagínalo así</b><p>En un auditorio no hace falta contar a la gente ni las sillas para saber si alcanzan: se pide que cada persona se siente. Si todos se sientan y no queda ninguna silla libre, hay tantas personas como sillas. Si alguien queda de pie, hay más personas; si sobra una silla, hay más sillas. Comparar sin contar es emparejar.</p></div><div class="prose"><p>Contar, de hecho, es un caso particular de emparejar: cuando dices «uno, dos, tres» mientras señalas tres manzanas, emparejas las manzanas con el conjunto <span class="math">\{1, 2, 3\}</span>. La ventaja de emparejar es que no necesita números, y por eso funciona también cuando los números se acaban: con conjuntos infinitos. Recuerda del <a href="07-funciones-como-conjuntos.html">capítulo 7</a> que una <b>biyección</b> (<i>bijection</i>) es una función inyectiva y sobreyectiva: un emparejamiento donde a cada elemento de un lado le toca exactamente uno del otro.</p></div><div class="enunciado enunciado-definicion" id="c09-equipotencia"><p class="enunciado-t"><b>Definición 9.1</b> <span class="nombre">(conjuntos equipotentes)</span></p><p>Dos conjuntos <span class="math">A</span> y <span class="math">B</span> son <b>equipotentes</b> (<i>equinumerous</i>), o tienen el mismo <b>cardinal</b> (<i>cardinality</i>), si existe una biyección <span class="math">f\colon A \to B</span>. Lo escribimos <span class="math">|A| = |B|</span>.</p></div><div class="prose"><p>Por ahora <span class="math">|A| = |B|</span> es una sola frase: «existe una biyección». Qué objeto es <span class="math">|A|</span> por sí solo se discute en el <a href="10-cardinales.html">capítulo 10</a>. Un ejemplo: las vocales <span class="math">\{a, e, i, o, u\}</span> y los dedos de una mano son equipotentes, con la biyección que pone una vocal en cada dedo. Un contraejemplo: <span class="math">\{1, 2, 3\}</span> y <span class="math">\{x, y\}</span> no lo son. Cualquier función de <span class="math">\{1,2,3\}</span> en <span class="math">\{x,y\}</span> manda dos números a la misma letra, porque solo hay dos letras: no hay función inyectiva y, por eso, no hay biyección. Es el <b>principio del palomar</b> (<i>pigeonhole principle</i>), que en <a href="https://aaramirez.github.io/matematicas-discretas/03-palomar-e-inclusion-exclusion.html" target="_blank" rel="noopener">Matemáticas discretas</a> se usa para contar.</p></div><figure class="fig fig-esquema" id="09-diagrama-1"><div class="lienzo"><svg viewBox="0 0 780 310" style="min-width:640px" role="img" aria-label="Tres paneles: un pastor empareja cinco ovejas con cinco piedras sin contar; contar tres manzanas es emparejarlas con 1, 2 y 3; tres puntos no se pueden emparejar con dos letras porque dos puntos caen en la misma letra">
+<rect x="10" y="10" width="270" height="290" rx="12" class="caja"/>
+<text x="24" y="34" class="t t-xs t-b k-enl">EL PASTOR NO CUENTA</text>
+<circle cx="70" cy="70" r="15" class="c-enl"/>
+<rect x="196" y="58" width="34" height="24" rx="10" class="c-fis"/>
+<path d="M87 70 L194 70" class="ln" style="stroke-width:1.6"/>
+<circle cx="70" cy="114" r="15" class="c-enl"/>
+<rect x="196" y="102" width="34" height="24" rx="10" class="c-fis"/>
+<path d="M87 114 L194 114" class="ln" style="stroke-width:1.6"/>
+<circle cx="70" cy="158" r="15" class="c-enl"/>
+<rect x="196" y="146" width="34" height="24" rx="10" class="c-fis"/>
+<path d="M87 158 L194 158" class="ln" style="stroke-width:1.6"/>
+<circle cx="70" cy="202" r="15" class="c-enl"/>
+<rect x="196" y="190" width="34" height="24" rx="10" class="c-fis"/>
+<path d="M87 202 L194 202" class="ln" style="stroke-width:1.6"/>
+<circle cx="70" cy="246" r="15" class="c-enl"/>
+<rect x="196" y="234" width="34" height="24" rx="10" class="c-fis"/>
+<path d="M87 246 L194 246" class="ln" style="stroke-width:1.6"/>
+<text x="70" y="282" class="t t-s t-m" text-anchor="middle">ovejas</text>
+<text x="213" y="282" class="t t-s t-m" text-anchor="middle">piedras</text>
+<text x="145" y="52" class="t t-s k-enl" text-anchor="middle">una piedra por oveja</text>
+<rect x="290" y="10" width="200" height="290" rx="12" class="caja"/>
+<text x="304" y="34" class="t t-xs t-b k-red">CONTAR ES EMPAREJAR</text>
+<circle cx="340" cy="90" r="16" class="c-apl"/>
+<rect x="420" y="74" width="32" height="32" rx="6" class="c-red"/>
+<text x="436" y="95" class="t t-b k-red" text-anchor="middle">1</text>
+<path d="M358 90 L418 90" class="ln" style="stroke-width:1.6"/>
+<circle cx="340" cy="150" r="16" class="c-apl"/>
+<rect x="420" y="134" width="32" height="32" rx="6" class="c-red"/>
+<text x="436" y="155" class="t t-b k-red" text-anchor="middle">2</text>
+<path d="M358 150 L418 150" class="ln" style="stroke-width:1.6"/>
+<circle cx="340" cy="210" r="16" class="c-apl"/>
+<rect x="420" y="194" width="32" height="32" rx="6" class="c-red"/>
+<text x="436" y="215" class="t t-b k-red" text-anchor="middle">3</text>
+<path d="M358 210 L418 210" class="ln" style="stroke-width:1.6"/>
+<text x="390" y="270" class="t t-s" text-anchor="middle">manzanas ↔ {1, 2, 3}</text>
+<text x="390" y="288" class="t t-s t-m" text-anchor="middle">«tiene 3 elementos»</text>
+<rect x="500" y="10" width="270" height="290" rx="12" class="caja"/>
+<text x="514" y="34" class="t t-xs t-b k-warm">SIN BIYECCIÓN</text>
+<circle cx="560" cy="80" r="16" class="c-tra"/>
+<text x="560" y="85" class="t t-b k-tra" text-anchor="middle">1</text>
+<circle cx="560" cy="150" r="16" class="c-tra"/>
+<text x="560" y="155" class="t t-b k-tra" text-anchor="middle">2</text>
+<circle cx="560" cy="220" r="16" class="c-tra"/>
+<text x="560" y="225" class="t t-b k-tra" text-anchor="middle">3</text>
+<circle cx="700" cy="110" r="16" class="c-red"/>
+<text x="700" y="115" class="t t-b k-red" text-anchor="middle">x</text>
+<circle cx="700" cy="200" r="16" class="c-red"/>
+<text x="700" y="205" class="t t-b k-red" text-anchor="middle">y</text>
+<path d="M577 84 L683 108" class="ln" style="stroke-width:1.6"/>
+<path d="M577 150 L683 196" class="ln" style="stroke-width:1.6"/>
+<path d="M577 216 L683 116" class="ln" style="stroke:var(--warm);stroke-width:2"/>
+<text x="635" y="262" class="t t-s k-warm" text-anchor="middle">1 y 3 caen en la x:</text>
+<text x="635" y="280" class="t t-s k-warm" text-anchor="middle">dos letras no alcanzan</text>
+</svg></div><figcaption><b>Contar es emparejar.</b> A la izquierda, las ovejas y las piedras del pastor, unidas por líneas: cada oveja tiene su piedra y no sobra ninguna, así que <span class="math">|\text{ovejas}| = |\text{piedras}|</span> sin haber contado. En el centro, contar tres manzanas es emparejarlas con <span class="math">\{1,2,3\}</span>. A la derecha, el contraejemplo: tres puntos y dos letras; por más que se cambien las líneas, dos puntos caen en la misma letra.</figcaption></figure><div class="lab" id="09-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Contar es emparejar: une los elementos de dos conjuntos y mira cuándo hay biyección</h3></div><p class="hint">Elige cuántos elementos tienen <span class="math">A</span> y <span class="math">B</span> con los deslizadores. Toca un punto de <span class="math">A</span> y después uno de <span class="math">B</span> para unirlos (o usa las listas y el botón «Unir o quitar»). La lectura dice si lo que dibujaste es una función, si es inyectiva y si es sobreyectiva. Intenta lograr una biyección con tamaños distintos: siempre sobra alguien de un lado.</p><div class="ctls">
+  <label class="ctl">Elementos de A <output id="c9e-a-o"></output>
+    <input id="c9e-a" type="range" min="1" max="8" step="1" value="5"></label>
+  <label class="ctl">Elementos de B <output id="c9e-b-o"></output>
+    <input id="c9e-b" type="range" min="1" max="8" step="1" value="5"></label>
+</div>
+<div class="opciones">
+  <label>Elemento de A <select id="c9e-sa"></select></label>
+  <label>Elemento de B <select id="c9e-sb"></select></label>
+  <label>&nbsp;<button type="button" id="c9e-unir">Unir o quitar</button></label>
+</div>
+<div class="btns"><button type="button" id="c9e-orden">Emparejar en orden</button><button type="button" id="c9e-azar">Líneas al azar</button><button type="button" id="c9e-borrar">Borrar líneas</button></div>
+<canvas id="c9e-c" role="img" aria-label="Dos columnas de puntos, A a la izquierda y B a la derecha, unidas por las líneas que dibujaste"></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>emparejado una vez</span><span><i style="background:var(--warm)"></i>con dos o más líneas</span><span><i style="background:var(--line)"></i>sin pareja</span></div>
+<div class="readout texto" id="c9e-out" aria-live="polite"></div></div><div class="prose"><p>Equipotencia se porta como una igualdad.</p></div><div class="enunciado enunciado-proposicion" id="c09-equivalencia"><p class="enunciado-t"><b>Proposición 9.2</b> <span class="nombre">(la equipotencia es reflexiva, simétrica y transitiva)</span></p><p>Para conjuntos cualesquiera <span class="math">A</span>, <span class="math">B</span> y <span class="math">C</span>: (1) <span class="math">|A| = |A|</span>; (2) si <span class="math">|A| = |B|</span>, entonces <span class="math">|B| = |A|</span>; (3) si <span class="math">|A| = |B|</span> y <span class="math">|B| = |C|</span>, entonces <span class="math">|A| = |C|</span>.</p></div><div class="prose"><p>La idea de la demostración: cada propiedad sale de un hecho sobre biyecciones del capítulo 7.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c09-equivalencia">Proposición 9.2</a></summary><p>(1) La identidad <span class="math">\mathrm{id}_A</span> es una biyección de <span class="math">A</span> en <span class="math">A</span>. (2) Si <span class="math">f\colon A \to B</span> es biyectiva, su inversa <span class="math">f^{-1}\colon B \to A</span> existe y también es biyectiva. (3) Si <span class="math">f\colon A \to B</span> y <span class="math">g\colon B \to C</span> son biyectivas, la composición <span class="math">g \circ f\colon A \to C</span> es biyectiva, porque la composición de inyectivas es inyectiva y la de sobreyectivas es sobreyectiva. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>No decimos «relación de equivalencia» porque no hay un conjunto de todos los conjuntos sobre el cual definirla: es una de las sorpresas del <a href="11-paradojas-y-zfc.html">capítulo 11</a>. Pero dentro de cualquier familia de conjuntos fija, sí lo es, y sus clases son los «tamaños».</p></div></section>
+<section><h2>Finito e infinito: el hotel de Hilbert</h2><div class="prose"><p>Para hablar de tamaño hacen falta conjuntos de referencia. Usamos <span class="math">\mathbb{N} = \{0, 1, 2, \dots\}</span>, con el 0 incluido, y para cada <span class="math">n \in \mathbb{N}</span> el conjunto <span class="math">[n] = \{1, 2, \dots, n\}</span>, con <span class="math">[0] = \varnothing</span>.</p></div><div class="enunciado enunciado-definicion" id="c09-finito"><p class="enunciado-t"><b>Definición 9.3</b> <span class="nombre">(conjunto finito)</span></p><p>Un conjunto <span class="math">A</span> es <b>finito</b> (<i>finite</i>) si existe <span class="math">n \in \mathbb{N}</span> con <span class="math">|A| = |[n]|</span>. En ese caso decimos que <span class="math">A</span> tiene <span class="math">n</span> elementos. Un conjunto que no es finito es <b>infinito</b> (<i>infinite</i>).</p></div><div class="prose"><p>Ejemplo: <span class="math">\{a, e, i, o, u\}</span> es finito con <span class="math">n = 5</span>. Contraejemplo: <span class="math">\mathbb{N}</span> no es finito, como veremos. Antes hay que asegurar que «tiene <span class="math">n</span> elementos» no depende de cómo se cuente: que un conjunto no pueda tener 5 y 6 elementos a la vez.</p></div><div class="enunciado enunciado-lema" id="c09-palomar"><p class="enunciado-t"><b>Lema 9.4</b> <span class="nombre">(palomar)</span></p><p>Para todo <span class="math">n \in \mathbb{N}</span>, toda función inyectiva <span class="math">f\colon [n] \to [n]</span> es sobreyectiva.</p></div><div class="prose"><p>La idea de la demostración: inducción sobre <span class="math">n</span>. Si el último elemento va a sí mismo, el resto es el caso anterior; si no, un intercambio de dos valores lo arregla.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c09-palomar">Lema 9.4</a></summary><p>Para <span class="math">n = 0</span> no hay nada que probar. Supongamos el lema para <span class="math">n</span> y sea <span class="math">f\colon [n+1] \to [n+1]</span> inyectiva.</p><p><i>Caso 1</i>, <span class="math">f(n+1) = n+1</span>. Por inyectividad, ningún <span class="math">k \le n</span> va a <span class="math">n+1</span>, así que <span class="math">f</span> restringida a <span class="math">[n]</span> es una función inyectiva de <span class="math">[n]</span> en <span class="math">[n]</span>. Por la hipótesis inductiva es sobreyectiva sobre <span class="math">[n]</span>, y con <span class="math">f(n+1) = n+1</span>, <span class="math">f</span> es sobreyectiva sobre <span class="math">[n+1]</span>.</p><p><i>Caso 2</i>, <span class="math">f(n+1) = k \ne n+1</span>. Sea <span class="math">\tau\colon [n+1] \to [n+1]</span> la función que intercambia <span class="math">k</span> y <span class="math">n+1</span> y deja fijos los demás. Entonces <span class="math">\tau \circ f</span> es inyectiva y <span class="math">(\tau \circ f)(n+1) = n+1</span>; por el caso 1, es sobreyectiva. Como <span class="math">\tau \circ \tau = \mathrm{id}</span>, <span class="math">f = \tau \circ (\tau \circ f)</span> es composición de sobreyectivas, luego sobreyectiva. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-corolario" id="c09-unicidad"><p class="enunciado-t"><b>Corolario 9.5</b> <span class="nombre">(el número de elementos está bien definido)</span></p><p>Si <span class="math">|[m]| = |[n]|</span>, entonces <span class="math">m = n</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c09-unicidad">Corolario 9.5</a></summary><p>Supongamos <span class="math">m &lt; n</span> y sea <span class="math">g\colon [n] \to [m]</span> biyectiva. Como <span class="math">[m] \subseteq [n]</span>, <span class="math">g</span> también es una función inyectiva de <span class="math">[n]</span> en <span class="math">[n]</span>, y no es sobreyectiva: <span class="math">n \notin [m]</span> no es imagen de nadie. Esto contradice el <a class="ref" href="#c09-palomar">Lema 9.4</a>. El caso <span class="math">m &gt; n</span> es simétrico. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-teorema" id="c09-n-infinito"><p class="enunciado-t"><b>Teorema 9.6</b> <span class="nombre">(los naturales son infinitos)</span></p><p><span class="math">\mathbb{N}</span> es infinito.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c09-n-infinito">Teorema 9.6</a></summary><p>La función sucesor <span class="math">s(k) = k + 1</span> es inyectiva de <span class="math">\mathbb{N}</span> en <span class="math">\mathbb{N}</span> y no es sobreyectiva: nadie va a <span class="math">0</span>. Si existiera una biyección <span class="math">h\colon \mathbb{N} \to [n]</span>, la función <span class="math">h \circ s \circ h^{-1}\colon [n] \to [n]</span> sería inyectiva (composición de inyectivas) y no sobreyectiva: el elemento <span class="math">h(0)</span> no es imagen de nadie, porque <span class="math">h(s(k)) = h(0)</span> obligaría a <span class="math">s(k) = 0</span>. Eso contradice el <a class="ref" href="#c09-palomar">Lema 9.4</a>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La demostración tiene escondida una propiedad rara de <span class="math">\mathbb{N}</span>: el sucesor empareja <span class="math">\mathbb{N}</span> con una parte propia de sí mismo, <span class="math">\mathbb{N} \setminus \{0\}</span>. David Hilbert la contaba en sus conferencias de 1924 y 1925 con un hotel, y el físico George Gamow la hizo famosa en su libro <i>Uno, dos, tres… infinito</i> (1947).</p><p>El <b>hotel de Hilbert</b> tiene un cuarto por cada número <span class="math">1, 2, 3, \dots</span> y está lleno. Llega un huésped. El recepcionista no lo rechaza: pide a cada huésped que se mude del cuarto <span class="math">n</span> al cuarto <span class="math">n + 1</span>. Nadie se queda sin cuarto, nadie comparte, y el cuarto 1 queda libre. Si llegan cien, cada uno se mueve de <span class="math">n</span> a <span class="math">n + 100</span>. Si llega un autobús con infinitos pasajeros, numerados <span class="math">1, 2, 3, \dots</span>, cada huésped pasa de <span class="math">n</span> a <span class="math">2n</span>: quedan libres todos los cuartos impares, y el pasajero <span class="math">k</span> ocupa el cuarto <span class="math">2k - 1</span>.</p></div><figure class="fig fig-esquema" id="09-diagrama-2"><div class="lienzo"><svg viewBox="0 0 790 460" style="min-width:660px" role="img" aria-label="El hotel de Hilbert en tres filas: con la regla n a n más 1 queda libre el cuarto 1; con n a n más 3 quedan libres los cuartos 1, 2 y 3; con n a 2n quedan libres todos los cuartos impares. Cada flecha llega a un cuarto distinto">
+<defs><marker id="c9d2-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="c9d2-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="20" y="28" class="t t-xs t-b k-tra">LLEGA UN HUÉSPED: n ↦ n + 1</text>
+<rect x="75" y="42" width="40" height="26" rx="5" class="c-red"/>
+<text x="95.0" y="60" class="t t-s t-b k-red" text-anchor="middle">1</text>
+<rect x="75" y="122" width="40" height="26" rx="5" class="c-enl"/>
+<text x="95.0" y="140" class="t t-s t-b k-enl" text-anchor="middle">1</text>
+<path d="M95.0 70 L153.0 119" class="ln" style="stroke-width:1.3" marker-end="url(#c9d2-m)"/>
+<rect x="133" y="42" width="40" height="26" rx="5" class="c-red"/>
+<text x="153.0" y="60" class="t t-s t-b k-red" text-anchor="middle">2</text>
+<rect x="133" y="122" width="40" height="26" rx="5" class="c-red"/>
+<text x="153.0" y="140" class="t t-s t-b k-red" text-anchor="middle">2</text>
+<path d="M153.0 70 L211.0 119" class="ln" style="stroke-width:1.3" marker-end="url(#c9d2-m)"/>
+<rect x="191" y="42" width="40" height="26" rx="5" class="c-red"/>
+<text x="211.0" y="60" class="t t-s t-b k-red" text-anchor="middle">3</text>
+<rect x="191" y="122" width="40" height="26" rx="5" class="c-red"/>
+<text x="211.0" y="140" class="t t-s t-b k-red" text-anchor="middle">3</text>
+<path d="M211.0 70 L269.0 119" class="ln" style="stroke-width:1.3" marker-end="url(#c9d2-m)"/>
+<rect x="249" y="42" width="40" height="26" rx="5" class="c-red"/>
+<text x="269.0" y="60" class="t t-s t-b k-red" text-anchor="middle">4</text>
+<rect x="249" y="122" width="40" height="26" rx="5" class="c-red"/>
+<text x="269.0" y="140" class="t t-s t-b k-red" text-anchor="middle">4</text>
+<path d="M269.0 70 L327.0 119" class="ln" style="stroke-width:1.3" marker-end="url(#c9d2-m)"/>
+<rect x="307" y="42" width="40" height="26" rx="5" class="c-red"/>
+<text x="327.0" y="60" class="t t-s t-b k-red" text-anchor="middle">5</text>
+<rect x="307" y="122" width="40" height="26" rx="5" class="c-red"/>
+<text x="327.0" y="140" class="t t-s t-b k-red" text-anchor="middle">5</text>
+<path d="M327.0 70 L385.0 119" class="ln" style="stroke-width:1.3" marker-end="url(#c9d2-m)"/>
+<rect x="365" y="42" width="40" height="26" rx="5" class="c-red"/>
+<text x="385.0" y="60" class="t t-s t-b k-red" text-anchor="middle">6</text>
+<rect x="365" y="122" width="40" height="26" rx="5" class="c-red"/>
+<text x="385.0" y="140" class="t t-s t-b k-red" text-anchor="middle">6</text>
+<path d="M385.0 70 L443.0 119" class="ln" style="stroke-width:1.3" marker-end="url(#c9d2-m)"/>
+<rect x="423" y="42" width="40" height="26" rx="5" class="c-red"/>
+<text x="443.0" y="60" class="t t-s t-b k-red" text-anchor="middle">7</text>
+<rect x="423" y="122" width="40" height="26" rx="5" class="c-red"/>
+<text x="443.0" y="140" class="t t-s t-b k-red" text-anchor="middle">7</text>
+<path d="M443.0 70 L501.0 119" class="ln" style="stroke-width:1.3" marker-end="url(#c9d2-m)"/>
+<rect x="481" y="42" width="40" height="26" rx="5" class="c-red"/>
+<text x="501.0" y="60" class="t t-s t-b k-red" text-anchor="middle">8</text>
+<rect x="481" y="122" width="40" height="26" rx="5" class="c-red"/>
+<text x="501.0" y="140" class="t t-s t-b k-red" text-anchor="middle">8</text>
+<path d="M501.0 70 L559.0 119" class="ln" style="stroke-width:1.3" marker-end="url(#c9d2-m)"/>
+<rect x="539" y="42" width="40" height="26" rx="5" class="c-red"/>
+<text x="559.0" y="60" class="t t-s t-b k-red" text-anchor="middle">9</text>
+<rect x="539" y="122" width="40" height="26" rx="5" class="c-red"/>
+<text x="559.0" y="140" class="t t-s t-b k-red" text-anchor="middle">9</text>
+<path d="M559.0 70 L617.0 119" class="ln" style="stroke-width:1.3" marker-end="url(#c9d2-m)"/>
+<rect x="597" y="42" width="40" height="26" rx="5" class="c-red"/>
+<text x="617.0" y="60" class="t t-s t-b k-red" text-anchor="middle">10</text>
+<rect x="597" y="122" width="40" height="26" rx="5" class="c-red"/>
+<text x="617.0" y="140" class="t t-s t-b k-red" text-anchor="middle">10</text>
+<path d="M617.0 70 L675.0 119" class="ln" style="stroke-width:1.3" marker-end="url(#c9d2-m)"/>
+<rect x="655" y="42" width="40" height="26" rx="5" class="c-red"/>
+<text x="675.0" y="60" class="t t-s t-b k-red" text-anchor="middle">11</text>
+<rect x="655" y="122" width="40" height="26" rx="5" class="c-red"/>
+<text x="675.0" y="140" class="t t-s t-b k-red" text-anchor="middle">11</text>
+<path d="M675.0 70 L733.0 119" class="ln" style="stroke-width:1.3" marker-end="url(#c9d2-m)"/>
+<rect x="713" y="42" width="40" height="26" rx="5" class="c-red"/>
+<text x="733.0" y="60" class="t t-s t-b k-red" text-anchor="middle">12</text>
+<rect x="713" y="122" width="40" height="26" rx="5" class="c-red"/>
+<text x="733.0" y="140" class="t t-s t-b k-red" text-anchor="middle">12</text>
+<text x="773" y="60" class="t t-b">…</text>
+<text x="773" y="140" class="t t-b">…</text>
+<text x="2" y="60" class="t t-xs t-m">antes</text>
+<text x="2" y="140" class="t t-xs t-m">después</text>
+<text x="761" y="28" class="t t-s t-b k-enl" text-anchor="end">cuarto libre: 1</text>
+<text x="20" y="178" class="t t-xs t-b k-tra">LLEGAN TRES: n ↦ n + 3</text>
+<rect x="75" y="192" width="40" height="26" rx="5" class="c-red"/>
+<text x="95.0" y="210" class="t t-s t-b k-red" text-anchor="middle">1</text>
+<rect x="75" y="272" width="40" height="26" rx="5" class="c-enl"/>
+<text x="95.0" y="290" class="t t-s t-b k-enl" text-anchor="middle">1</text>
+<path d="M95.0 220 L269.0 269" class="ln" style="stroke-width:1.3" marker-end="url(#c9d2-m)"/>
+<rect x="133" y="192" width="40" height="26" rx="5" class="c-red"/>
+<text x="153.0" y="210" class="t t-s t-b k-red" text-anchor="middle">2</text>
+<rect x="133" y="272" width="40" height="26" rx="5" class="c-enl"/>
+<text x="153.0" y="290" class="t t-s t-b k-enl" text-anchor="middle">2</text>
+<path d="M153.0 220 L327.0 269" class="ln" style="stroke-width:1.3" marker-end="url(#c9d2-m)"/>
+<rect x="191" y="192" width="40" height="26" rx="5" class="c-red"/>
+<text x="211.0" y="210" class="t t-s t-b k-red" text-anchor="middle">3</text>
+<rect x="191" y="272" width="40" height="26" rx="5" class="c-enl"/>
+<text x="211.0" y="290" class="t t-s t-b k-enl" text-anchor="middle">3</text>
+<path d="M211.0 220 L385.0 269" class="ln" style="stroke-width:1.3" marker-end="url(#c9d2-m)"/>
+<rect x="249" y="192" width="40" height="26" rx="5" class="c-red"/>
+<text x="269.0" y="210" class="t t-s t-b k-red" text-anchor="middle">4</text>
+<rect x="249" y="272" width="40" height="26" rx="5" class="c-red"/>
+<text x="269.0" y="290" class="t t-s t-b k-red" text-anchor="middle">4</text>
+<path d="M269.0 220 L443.0 269" class="ln" style="stroke-width:1.3" marker-end="url(#c9d2-m)"/>
+<rect x="307" y="192" width="40" height="26" rx="5" class="c-red"/>
+<text x="327.0" y="210" class="t t-s t-b k-red" text-anchor="middle">5</text>
+<rect x="307" y="272" width="40" height="26" rx="5" class="c-red"/>
+<text x="327.0" y="290" class="t t-s t-b k-red" text-anchor="middle">5</text>
+<path d="M327.0 220 L501.0 269" class="ln" style="stroke-width:1.3" marker-end="url(#c9d2-m)"/>
+<rect x="365" y="192" width="40" height="26" rx="5" class="c-red"/>
+<text x="385.0" y="210" class="t t-s t-b k-red" text-anchor="middle">6</text>
+<rect x="365" y="272" width="40" height="26" rx="5" class="c-red"/>
+<text x="385.0" y="290" class="t t-s t-b k-red" text-anchor="middle">6</text>
+<path d="M385.0 220 L559.0 269" class="ln" style="stroke-width:1.3" marker-end="url(#c9d2-m)"/>
+<rect x="423" y="192" width="40" height="26" rx="5" class="c-red"/>
+<text x="443.0" y="210" class="t t-s t-b k-red" text-anchor="middle">7</text>
+<rect x="423" y="272" width="40" height="26" rx="5" class="c-red"/>
+<text x="443.0" y="290" class="t t-s t-b k-red" text-anchor="middle">7</text>
+<path d="M443.0 220 L617.0 269" class="ln" style="stroke-width:1.3" marker-end="url(#c9d2-m)"/>
+<rect x="481" y="192" width="40" height="26" rx="5" class="c-red"/>
+<text x="501.0" y="210" class="t t-s t-b k-red" text-anchor="middle">8</text>
+<rect x="481" y="272" width="40" height="26" rx="5" class="c-red"/>
+<text x="501.0" y="290" class="t t-s t-b k-red" text-anchor="middle">8</text>
+<path d="M501.0 220 L675.0 269" class="ln" style="stroke-width:1.3" marker-end="url(#c9d2-m)"/>
+<rect x="539" y="192" width="40" height="26" rx="5" class="c-red"/>
+<text x="559.0" y="210" class="t t-s t-b k-red" text-anchor="middle">9</text>
+<rect x="539" y="272" width="40" height="26" rx="5" class="c-red"/>
+<text x="559.0" y="290" class="t t-s t-b k-red" text-anchor="middle">9</text>
+<path d="M559.0 220 L733.0 269" class="ln" style="stroke-width:1.3" marker-end="url(#c9d2-m)"/>
+<rect x="597" y="192" width="40" height="26" rx="5" class="c-red"/>
+<text x="617.0" y="210" class="t t-s t-b k-red" text-anchor="middle">10</text>
+<rect x="597" y="272" width="40" height="26" rx="5" class="c-red"/>
+<text x="617.0" y="290" class="t t-s t-b k-red" text-anchor="middle">10</text>
+<rect x="655" y="192" width="40" height="26" rx="5" class="c-red"/>
+<text x="675.0" y="210" class="t t-s t-b k-red" text-anchor="middle">11</text>
+<rect x="655" y="272" width="40" height="26" rx="5" class="c-red"/>
+<text x="675.0" y="290" class="t t-s t-b k-red" text-anchor="middle">11</text>
+<rect x="713" y="192" width="40" height="26" rx="5" class="c-red"/>
+<text x="733.0" y="210" class="t t-s t-b k-red" text-anchor="middle">12</text>
+<rect x="713" y="272" width="40" height="26" rx="5" class="c-red"/>
+<text x="733.0" y="290" class="t t-s t-b k-red" text-anchor="middle">12</text>
+<text x="773" y="210" class="t t-b">…</text>
+<text x="773" y="290" class="t t-b">…</text>
+<text x="2" y="210" class="t t-xs t-m">antes</text>
+<text x="2" y="290" class="t t-xs t-m">después</text>
+<text x="761" y="178" class="t t-s t-b k-enl" text-anchor="end">cuartos libres: 1, 2, 3</text>
+<text x="20" y="328" class="t t-xs t-b k-tra">LLEGA UN AUTOBÚS INFINITO: n ↦ 2n</text>
+<rect x="75" y="342" width="40" height="26" rx="5" class="c-red"/>
+<text x="95.0" y="360" class="t t-s t-b k-red" text-anchor="middle">1</text>
+<rect x="75" y="422" width="40" height="26" rx="5" class="c-enl"/>
+<text x="95.0" y="440" class="t t-s t-b k-enl" text-anchor="middle">1</text>
+<path d="M95.0 370 L153.0 419" class="ln" style="stroke-width:1.3" marker-end="url(#c9d2-m)"/>
+<rect x="133" y="342" width="40" height="26" rx="5" class="c-red"/>
+<text x="153.0" y="360" class="t t-s t-b k-red" text-anchor="middle">2</text>
+<rect x="133" y="422" width="40" height="26" rx="5" class="c-red"/>
+<text x="153.0" y="440" class="t t-s t-b k-red" text-anchor="middle">2</text>
+<path d="M153.0 370 L269.0 419" class="ln" style="stroke-width:1.3" marker-end="url(#c9d2-m)"/>
+<rect x="191" y="342" width="40" height="26" rx="5" class="c-red"/>
+<text x="211.0" y="360" class="t t-s t-b k-red" text-anchor="middle">3</text>
+<rect x="191" y="422" width="40" height="26" rx="5" class="c-enl"/>
+<text x="211.0" y="440" class="t t-s t-b k-enl" text-anchor="middle">3</text>
+<path d="M211.0 370 L385.0 419" class="ln" style="stroke-width:1.3" marker-end="url(#c9d2-m)"/>
+<rect x="249" y="342" width="40" height="26" rx="5" class="c-red"/>
+<text x="269.0" y="360" class="t t-s t-b k-red" text-anchor="middle">4</text>
+<rect x="249" y="422" width="40" height="26" rx="5" class="c-red"/>
+<text x="269.0" y="440" class="t t-s t-b k-red" text-anchor="middle">4</text>
+<path d="M269.0 370 L501.0 419" class="ln" style="stroke-width:1.3" marker-end="url(#c9d2-m)"/>
+<rect x="307" y="342" width="40" height="26" rx="5" class="c-red"/>
+<text x="327.0" y="360" class="t t-s t-b k-red" text-anchor="middle">5</text>
+<rect x="307" y="422" width="40" height="26" rx="5" class="c-enl"/>
+<text x="327.0" y="440" class="t t-s t-b k-enl" text-anchor="middle">5</text>
+<path d="M327.0 370 L617.0 419" class="ln" style="stroke-width:1.3" marker-end="url(#c9d2-m)"/>
+<rect x="365" y="342" width="40" height="26" rx="5" class="c-red"/>
+<text x="385.0" y="360" class="t t-s t-b k-red" text-anchor="middle">6</text>
+<rect x="365" y="422" width="40" height="26" rx="5" class="c-red"/>
+<text x="385.0" y="440" class="t t-s t-b k-red" text-anchor="middle">6</text>
+<path d="M385.0 370 L733.0 419" class="ln" style="stroke-width:1.3" marker-end="url(#c9d2-m)"/>
+<rect x="423" y="342" width="40" height="26" rx="5" class="c-red"/>
+<text x="443.0" y="360" class="t t-s t-b k-red" text-anchor="middle">7</text>
+<rect x="423" y="422" width="40" height="26" rx="5" class="c-enl"/>
+<text x="443.0" y="440" class="t t-s t-b k-enl" text-anchor="middle">7</text>
+<rect x="481" y="342" width="40" height="26" rx="5" class="c-red"/>
+<text x="501.0" y="360" class="t t-s t-b k-red" text-anchor="middle">8</text>
+<rect x="481" y="422" width="40" height="26" rx="5" class="c-red"/>
+<text x="501.0" y="440" class="t t-s t-b k-red" text-anchor="middle">8</text>
+<rect x="539" y="342" width="40" height="26" rx="5" class="c-red"/>
+<text x="559.0" y="360" class="t t-s t-b k-red" text-anchor="middle">9</text>
+<rect x="539" y="422" width="40" height="26" rx="5" class="c-enl"/>
+<text x="559.0" y="440" class="t t-s t-b k-enl" text-anchor="middle">9</text>
+<rect x="597" y="342" width="40" height="26" rx="5" class="c-red"/>
+<text x="617.0" y="360" class="t t-s t-b k-red" text-anchor="middle">10</text>
+<rect x="597" y="422" width="40" height="26" rx="5" class="c-red"/>
+<text x="617.0" y="440" class="t t-s t-b k-red" text-anchor="middle">10</text>
+<rect x="655" y="342" width="40" height="26" rx="5" class="c-red"/>
+<text x="675.0" y="360" class="t t-s t-b k-red" text-anchor="middle">11</text>
+<rect x="655" y="422" width="40" height="26" rx="5" class="c-enl"/>
+<text x="675.0" y="440" class="t t-s t-b k-enl" text-anchor="middle">11</text>
+<rect x="713" y="342" width="40" height="26" rx="5" class="c-red"/>
+<text x="733.0" y="360" class="t t-s t-b k-red" text-anchor="middle">12</text>
+<rect x="713" y="422" width="40" height="26" rx="5" class="c-red"/>
+<text x="733.0" y="440" class="t t-s t-b k-red" text-anchor="middle">12</text>
+<text x="773" y="360" class="t t-b">…</text>
+<text x="773" y="440" class="t t-b">…</text>
+<text x="2" y="360" class="t t-xs t-m">antes</text>
+<text x="2" y="440" class="t t-xs t-m">después</text>
+<text x="761" y="328" class="t t-s t-b k-enl" text-anchor="end">libres: todos los impares</text>
+</svg></div><figcaption><b>Tres mudanzas en el hotel de Hilbert.</b> Cada fila muestra los primeros cuartos antes (arriba) y después (abajo), con una flecha por huésped. Primera fila, llega uno: <span class="math">n \mapsto n+1</span> libera el cuarto 1 (en verde). Segunda, llegan tres: <span class="math">n \mapsto n+3</span> libera los cuartos 1, 2 y 3. Tercera, llega un autobús infinito: <span class="math">n \mapsto 2n</span> libera todos los impares. En las tres, cada flecha llega a un cuarto distinto: la mudanza es inyectiva.</figcaption></figure><div class="lab" id="09-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El hotel de Hilbert: llegan uno, cien o infinitos huéspedes y tú reacomodas a los que ya estaban</h3></div><p class="hint">Elige qué llega al hotel y qué regla de mudanza das a los huéspedes. Arriba ves los cuartos antes de la mudanza; abajo, después, con los recién llegados en verde. La lectura revisa si dos huéspedes caen en el mismo cuarto y si quedan libres suficientes cuartos para los que llegan. Prueba las reglas que fallan: también enseñan.</p><style>
+[id="09-lab-1"] .c9h-nota{font-size:.9rem;color:var(--muted)}
+</style>
+<div class="opciones">
+  <label>Llega al hotel
+    <select id="c9h-ev">
+      <option value="uno" selected>un huésped</option>
+      <option value="k">k huéspedes</option>
+      <option value="bus">un autobús infinito</option>
+      <option value="buses">infinitos autobuses infinitos</option>
+    </select></label>
+  <label>Regla de mudanza
+    <select id="c9h-regla"></select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Huéspedes que llegan (k) <output id="c9h-k-o"></output>
+    <input id="c9h-k" type="range" min="1" max="100" step="1" value="3"></label>
+</div>
+<canvas id="c9h-c" role="img" aria-label="Dos filas de cuartos numerados: arriba, antes de la mudanza; abajo, después, con flechas de cada huésped a su nuevo cuarto y los recién llegados en verde"></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>huésped que ya estaba</span><span><i style="background:var(--good)"></i>recién llegado</span><span><i style="background:var(--warm)"></i>dos en el mismo cuarto</span><span><i style="background:var(--line)"></i>cuarto vacío</span></div>
+<div class="readout texto" id="c9h-out" aria-live="polite"></div></div><div class="prose"><p>El hotel es exactamente la forma en que Richard Dedekind definió lo infinito en 1888, en su libro <i>¿Qué son y para qué sirven los números?</i>: un conjunto es infinito si es equipotente a una parte propia de sí mismo. Con lo que ya tenemos podemos demostrar una mitad de esa equivalencia sin ayuda de nada más.</p></div><div class="enunciado enunciado-proposicion" id="c09-dedekind"><p class="enunciado-t"><b>Proposición 9.7</b> <span class="nombre">(el truco del hotel)</span></p><p>(1) Un conjunto finito no es equipotente a ningún subconjunto propio suyo. (2) Si <span class="math">A</span> contiene una copia de <span class="math">\mathbb{N}</span>, es decir, si existe una función inyectiva <span class="math">e\colon \mathbb{N} \to A</span>, entonces <span class="math">A</span> es equipotente a un subconjunto propio suyo.</p></div><div class="prose"><p>La idea de la demostración de (2): los elementos <span class="math">e(0), e(1), e(2), \dots</span> son los huéspedes del hotel; se mudan un cuarto, y el resto de <span class="math">A</span> se queda quieto.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c09-dedekind">Proposición 9.7</a></summary><p>(1) Si <span class="math">|A| = |[n]|</span> con la biyección <span class="math">h</span>, y <span class="math">g\colon A \to B</span> es biyectiva con <span class="math">B \subsetneq A</span>, entonces <span class="math">h \circ g \circ h^{-1}\colon [n] \to [n]</span> es inyectiva y su imagen es <span class="math">h(B) \ne [n]</span>: contradice el <a class="ref" href="#c09-palomar">Lema 9.4</a>.</p><p>(2) Define <span class="math">\varphi\colon A \to A</span> por <span class="math">\varphi(e(k)) = e(k+1)</span> para cada <span class="math">k \in \mathbb{N}</span> y <span class="math">\varphi(x) = x</span> si <span class="math">x</span> no es de la forma <span class="math">e(k)</span>. Está bien definida porque <span class="math">e</span> es inyectiva. Es inyectiva: dos elementos de la copia van a <span class="math">e(k+1) \ne e(j+1)</span> si <span class="math">k \ne j</span>; dos de fuera se quedan donde estaban; y uno de la copia nunca cae sobre uno de fuera. Su imagen es <span class="math">A \setminus \{e(0)\}</span>, un subconjunto propio. Así <span class="math">|A| = |A \setminus \{e(0)\}|</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-observacion" id="c09-obs-eleccion"><p class="enunciado-t"><b>Observación 9.8</b> <span class="nombre">(la otra mitad necesita elegir)</span></p><p>La recíproca completa, «todo conjunto infinito contiene una copia de <span class="math">\mathbb{N}</span>», parece obvia: se elige un elemento, luego otro distinto, luego otro… Pero son infinitas elecciones, y justificarlas pide una forma débil del <b>axioma de elección</b> (<i>axiom of choice</i>), el tema del <a href="12-axioma-de-eleccion.html">capítulo 12</a>. Sin ningún axioma de elección, es consistente que exista un conjunto infinito que no sea equipotente a ninguna parte propia.</p></div></section>
+<section><h2>Conjuntos numerables: los pares, los enteros y N × N</h2><div class="prose"><p>El infinito más pequeño es el de <span class="math">\mathbb{N}</span>, y tiene nombre propio.</p></div><div class="enunciado enunciado-definicion" id="c09-numerable"><p class="enunciado-t"><b>Definición 9.9</b> <span class="nombre">(conjunto numerable)</span></p><p>Un conjunto <span class="math">A</span> es <b>numerable</b> (<i>countably infinite</i>) si <span class="math">|A| = |\mathbb{N}|</span>. Ese cardinal se llama <b>álef cero</b> y se escribe <span class="math">\aleph_0</span>. Un conjunto es <b>a lo sumo numerable</b> (<i>countable</i>) si es finito o numerable.</p></div><div class="prose"><p>Que <span class="math">A</span> sea numerable quiere decir que sus elementos se pueden poner en una lista <span class="math">a_0, a_1, a_2, \dots</span> sin repetir a nadie y sin olvidar a nadie: la biyección es <span class="math">n \mapsto a_n</span>. Ejemplo: los pares <span class="math">2\mathbb{N} = \{0, 2, 4, \dots\}</span> son numerables con <span class="math">n \mapsto 2n</span>, aunque son «la mitad» de <span class="math">\mathbb{N}</span>. Galileo ya había notado la paradoja en sus <i>Dos nuevas ciencias</i> (1638) con los cuadrados perfectos, y concluyó que «mayor» e «igual» no se aplican al infinito; Cantor, que sí se aplican, con biyecciones. Contraejemplo: <span class="math">\{0, 2, 4\}</span> no es numerable, porque es finito.</p></div><figure class="fig fig-comparacion" id="09-diagrama-3"><div class="lienzo"><svg viewBox="0 0 790 310" style="min-width:660px" role="img" aria-label="La paradoja de Galileo: arriba los naturales del 1 al 8 unidos por flechas con sus cuadrados 1, 4, 9 hasta 64, una biyección; abajo, la recta del 1 al 100 donde solo 10 marcas son cuadrados">
+<defs><marker id="c9d3-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red">LOS NATURALES</text>
+<text x="20" y="146" class="t t-xs t-b k-tra">SUS CUADRADOS</text>
+<circle cx="60" cy="56" r="17" class="c-red"/>
+<text x="60" y="61" class="t t-b k-red" text-anchor="middle">1</text>
+<circle cx="60" cy="116" r="19" class="c-tra"/>
+<text x="60" y="121" class="t t-b k-tra" text-anchor="middle">1</text>
+<path d="M60 74 L60 95" class="ln" style="stroke:var(--c-tra);stroke-width:1.5" marker-end="url(#c9d3-m)"/>
+<circle cx="148" cy="56" r="17" class="c-red"/>
+<text x="148" y="61" class="t t-b k-red" text-anchor="middle">2</text>
+<circle cx="148" cy="116" r="19" class="c-tra"/>
+<text x="148" y="121" class="t t-b k-tra" text-anchor="middle">4</text>
+<path d="M148 74 L148 95" class="ln" style="stroke:var(--c-tra);stroke-width:1.5" marker-end="url(#c9d3-m)"/>
+<circle cx="236" cy="56" r="17" class="c-red"/>
+<text x="236" y="61" class="t t-b k-red" text-anchor="middle">3</text>
+<circle cx="236" cy="116" r="19" class="c-tra"/>
+<text x="236" y="121" class="t t-b k-tra" text-anchor="middle">9</text>
+<path d="M236 74 L236 95" class="ln" style="stroke:var(--c-tra);stroke-width:1.5" marker-end="url(#c9d3-m)"/>
+<circle cx="324" cy="56" r="17" class="c-red"/>
+<text x="324" y="61" class="t t-b k-red" text-anchor="middle">4</text>
+<circle cx="324" cy="116" r="19" class="c-tra"/>
+<text x="324" y="121" class="t t-b k-tra" text-anchor="middle">16</text>
+<path d="M324 74 L324 95" class="ln" style="stroke:var(--c-tra);stroke-width:1.5" marker-end="url(#c9d3-m)"/>
+<circle cx="412" cy="56" r="17" class="c-red"/>
+<text x="412" y="61" class="t t-b k-red" text-anchor="middle">5</text>
+<circle cx="412" cy="116" r="19" class="c-tra"/>
+<text x="412" y="121" class="t t-b k-tra" text-anchor="middle">25</text>
+<path d="M412 74 L412 95" class="ln" style="stroke:var(--c-tra);stroke-width:1.5" marker-end="url(#c9d3-m)"/>
+<circle cx="500" cy="56" r="17" class="c-red"/>
+<text x="500" y="61" class="t t-b k-red" text-anchor="middle">6</text>
+<circle cx="500" cy="116" r="19" class="c-tra"/>
+<text x="500" y="121" class="t t-b k-tra" text-anchor="middle">36</text>
+<path d="M500 74 L500 95" class="ln" style="stroke:var(--c-tra);stroke-width:1.5" marker-end="url(#c9d3-m)"/>
+<circle cx="588" cy="56" r="17" class="c-red"/>
+<text x="588" y="61" class="t t-b k-red" text-anchor="middle">7</text>
+<circle cx="588" cy="116" r="19" class="c-tra"/>
+<text x="588" y="121" class="t t-b k-tra" text-anchor="middle">49</text>
+<path d="M588 74 L588 95" class="ln" style="stroke:var(--c-tra);stroke-width:1.5" marker-end="url(#c9d3-m)"/>
+<circle cx="676" cy="56" r="17" class="c-red"/>
+<text x="676" y="61" class="t t-b k-red" text-anchor="middle">8</text>
+<circle cx="676" cy="116" r="19" class="c-tra"/>
+<text x="676" y="121" class="t t-b k-tra" text-anchor="middle">64</text>
+<path d="M676 74 L676 95" class="ln" style="stroke:var(--c-tra);stroke-width:1.5" marker-end="url(#c9d3-m)"/>
+<text x="750" y="90" class="t t-b">…</text>
+<text x="730" y="162" class="t t-s t-b k-tra" text-anchor="end">n ↦ n²: biyección</text>
+<rect x="15" y="180" width="760" height="120" rx="12" class="caja"/>
+<text x="30" y="204" class="t t-xs t-b k-warm">DENTRO DE LA RECTA, DE 1 A 100: SOLO 10 CUADRADOS</text>
+<path d="M40.0 250 L742.9 250" class="ln" style="stroke-width:1.4"/>
+<path d="M40.0 236 L40.0 264" class="ln s-tra" style="stroke-width:3"/>
+<text x="40.0" y="282" class="t t-xs k-tra" text-anchor="middle">1</text>
+<path d="M47.1 246 L47.1 254" class="ln" style="stroke-width:1"/>
+<path d="M54.2 246 L54.2 254" class="ln" style="stroke-width:1"/>
+<path d="M61.3 236 L61.3 264" class="ln s-tra" style="stroke-width:3"/>
+<text x="61.3" y="282" class="t t-xs k-tra" text-anchor="middle">4</text>
+<path d="M68.4 246 L68.4 254" class="ln" style="stroke-width:1"/>
+<path d="M75.5 246 L75.5 254" class="ln" style="stroke-width:1"/>
+<path d="M82.6 246 L82.6 254" class="ln" style="stroke-width:1"/>
+<path d="M89.7 246 L89.7 254" class="ln" style="stroke-width:1"/>
+<path d="M96.8 236 L96.8 264" class="ln s-tra" style="stroke-width:3"/>
+<text x="96.8" y="282" class="t t-xs k-tra" text-anchor="middle">9</text>
+<path d="M103.9 246 L103.9 254" class="ln" style="stroke-width:1"/>
+<path d="M111.0 246 L111.0 254" class="ln" style="stroke-width:1"/>
+<path d="M118.1 246 L118.1 254" class="ln" style="stroke-width:1"/>
+<path d="M125.2 246 L125.2 254" class="ln" style="stroke-width:1"/>
+<path d="M132.3 246 L132.3 254" class="ln" style="stroke-width:1"/>
+<path d="M139.4 246 L139.4 254" class="ln" style="stroke-width:1"/>
+<path d="M146.5 236 L146.5 264" class="ln s-tra" style="stroke-width:3"/>
+<text x="146.5" y="282" class="t t-xs k-tra" text-anchor="middle">16</text>
+<path d="M153.6 246 L153.6 254" class="ln" style="stroke-width:1"/>
+<path d="M160.7 246 L160.7 254" class="ln" style="stroke-width:1"/>
+<path d="M167.8 246 L167.8 254" class="ln" style="stroke-width:1"/>
+<path d="M174.9 246 L174.9 254" class="ln" style="stroke-width:1"/>
+<path d="M182.0 246 L182.0 254" class="ln" style="stroke-width:1"/>
+<path d="M189.1 246 L189.1 254" class="ln" style="stroke-width:1"/>
+<path d="M196.2 246 L196.2 254" class="ln" style="stroke-width:1"/>
+<path d="M203.3 246 L203.3 254" class="ln" style="stroke-width:1"/>
+<path d="M210.4 236 L210.4 264" class="ln s-tra" style="stroke-width:3"/>
+<text x="210.4" y="282" class="t t-xs k-tra" text-anchor="middle">25</text>
+<path d="M217.5 246 L217.5 254" class="ln" style="stroke-width:1"/>
+<path d="M224.6 246 L224.6 254" class="ln" style="stroke-width:1"/>
+<path d="M231.7 246 L231.7 254" class="ln" style="stroke-width:1"/>
+<path d="M238.8 246 L238.8 254" class="ln" style="stroke-width:1"/>
+<path d="M245.9 246 L245.9 254" class="ln" style="stroke-width:1"/>
+<path d="M253.0 246 L253.0 254" class="ln" style="stroke-width:1"/>
+<path d="M260.1 246 L260.1 254" class="ln" style="stroke-width:1"/>
+<path d="M267.2 246 L267.2 254" class="ln" style="stroke-width:1"/>
+<path d="M274.3 246 L274.3 254" class="ln" style="stroke-width:1"/>
+<path d="M281.4 246 L281.4 254" class="ln" style="stroke-width:1"/>
+<path d="M288.5 236 L288.5 264" class="ln s-tra" style="stroke-width:3"/>
+<text x="288.5" y="282" class="t t-xs k-tra" text-anchor="middle">36</text>
+<path d="M295.6 246 L295.6 254" class="ln" style="stroke-width:1"/>
+<path d="M302.7 246 L302.7 254" class="ln" style="stroke-width:1"/>
+<path d="M309.8 246 L309.8 254" class="ln" style="stroke-width:1"/>
+<path d="M316.9 246 L316.9 254" class="ln" style="stroke-width:1"/>
+<path d="M324.0 246 L324.0 254" class="ln" style="stroke-width:1"/>
+<path d="M331.1 246 L331.1 254" class="ln" style="stroke-width:1"/>
+<path d="M338.2 246 L338.2 254" class="ln" style="stroke-width:1"/>
+<path d="M345.3 246 L345.3 254" class="ln" style="stroke-width:1"/>
+<path d="M352.4 246 L352.4 254" class="ln" style="stroke-width:1"/>
+<path d="M359.5 246 L359.5 254" class="ln" style="stroke-width:1"/>
+<path d="M366.6 246 L366.6 254" class="ln" style="stroke-width:1"/>
+<path d="M373.7 246 L373.7 254" class="ln" style="stroke-width:1"/>
+<path d="M380.8 236 L380.8 264" class="ln s-tra" style="stroke-width:3"/>
+<text x="380.8" y="282" class="t t-xs k-tra" text-anchor="middle">49</text>
+<path d="M387.9 246 L387.9 254" class="ln" style="stroke-width:1"/>
+<path d="M395.0 246 L395.0 254" class="ln" style="stroke-width:1"/>
+<path d="M402.1 246 L402.1 254" class="ln" style="stroke-width:1"/>
+<path d="M409.2 246 L409.2 254" class="ln" style="stroke-width:1"/>
+<path d="M416.3 246 L416.3 254" class="ln" style="stroke-width:1"/>
+<path d="M423.4 246 L423.4 254" class="ln" style="stroke-width:1"/>
+<path d="M430.5 246 L430.5 254" class="ln" style="stroke-width:1"/>
+<path d="M437.6 246 L437.6 254" class="ln" style="stroke-width:1"/>
+<path d="M444.7 246 L444.7 254" class="ln" style="stroke-width:1"/>
+<path d="M451.8 246 L451.8 254" class="ln" style="stroke-width:1"/>
+<path d="M458.9 246 L458.9 254" class="ln" style="stroke-width:1"/>
+<path d="M466.0 246 L466.0 254" class="ln" style="stroke-width:1"/>
+<path d="M473.1 246 L473.1 254" class="ln" style="stroke-width:1"/>
+<path d="M480.2 246 L480.2 254" class="ln" style="stroke-width:1"/>
+<path d="M487.3 236 L487.3 264" class="ln s-tra" style="stroke-width:3"/>
+<text x="487.3" y="282" class="t t-xs k-tra" text-anchor="middle">64</text>
+<path d="M494.4 246 L494.4 254" class="ln" style="stroke-width:1"/>
+<path d="M501.5 246 L501.5 254" class="ln" style="stroke-width:1"/>
+<path d="M508.6 246 L508.6 254" class="ln" style="stroke-width:1"/>
+<path d="M515.7 246 L515.7 254" class="ln" style="stroke-width:1"/>
+<path d="M522.8 246 L522.8 254" class="ln" style="stroke-width:1"/>
+<path d="M529.9 246 L529.9 254" class="ln" style="stroke-width:1"/>
+<path d="M537.0 246 L537.0 254" class="ln" style="stroke-width:1"/>
+<path d="M544.1 246 L544.1 254" class="ln" style="stroke-width:1"/>
+<path d="M551.2 246 L551.2 254" class="ln" style="stroke-width:1"/>
+<path d="M558.3 246 L558.3 254" class="ln" style="stroke-width:1"/>
+<path d="M565.4 246 L565.4 254" class="ln" style="stroke-width:1"/>
+<path d="M572.5 246 L572.5 254" class="ln" style="stroke-width:1"/>
+<path d="M579.6 246 L579.6 254" class="ln" style="stroke-width:1"/>
+<path d="M586.7 246 L586.7 254" class="ln" style="stroke-width:1"/>
+<path d="M593.8 246 L593.8 254" class="ln" style="stroke-width:1"/>
+<path d="M600.9 246 L600.9 254" class="ln" style="stroke-width:1"/>
+<path d="M608.0 236 L608.0 264" class="ln s-tra" style="stroke-width:3"/>
+<text x="608.0" y="282" class="t t-xs k-tra" text-anchor="middle">81</text>
+<path d="M615.1 246 L615.1 254" class="ln" style="stroke-width:1"/>
+<path d="M622.2 246 L622.2 254" class="ln" style="stroke-width:1"/>
+<path d="M629.3 246 L629.3 254" class="ln" style="stroke-width:1"/>
+<path d="M636.4 246 L636.4 254" class="ln" style="stroke-width:1"/>
+<path d="M643.5 246 L643.5 254" class="ln" style="stroke-width:1"/>
+<path d="M650.6 246 L650.6 254" class="ln" style="stroke-width:1"/>
+<path d="M657.7 246 L657.7 254" class="ln" style="stroke-width:1"/>
+<path d="M664.8 246 L664.8 254" class="ln" style="stroke-width:1"/>
+<path d="M671.9 246 L671.9 254" class="ln" style="stroke-width:1"/>
+<path d="M679.0 246 L679.0 254" class="ln" style="stroke-width:1"/>
+<path d="M686.1 246 L686.1 254" class="ln" style="stroke-width:1"/>
+<path d="M693.2 246 L693.2 254" class="ln" style="stroke-width:1"/>
+<path d="M700.3 246 L700.3 254" class="ln" style="stroke-width:1"/>
+<path d="M707.4 246 L707.4 254" class="ln" style="stroke-width:1"/>
+<path d="M714.5 246 L714.5 254" class="ln" style="stroke-width:1"/>
+<path d="M721.6 246 L721.6 254" class="ln" style="stroke-width:1"/>
+<path d="M728.7 246 L728.7 254" class="ln" style="stroke-width:1"/>
+<path d="M735.8 246 L735.8 254" class="ln" style="stroke-width:1"/>
+<path d="M742.9 236 L742.9 264" class="ln s-tra" style="stroke-width:3"/>
+<text x="742.9" y="282" class="t t-xs k-tra" text-anchor="middle">100</text>
+<text x="395" y="228" class="t t-s t-m" text-anchor="middle">cada marca pequeña es un natural; las largas, los cuadrados</text>
+</svg></div><figcaption><b>La paradoja de Galileo.</b> Arriba, los naturales <span class="math">1, 2, 3, \dots</span>; abajo, los cuadrados <span class="math">1, 4, 9, \dots</span>, unidos por las flechas <span class="math">n \mapsto n^2</span>: cada natural tiene su cuadrado y cada cuadrado su raíz. En la franja del medio, los cuadrados marcados dentro de la recta de los naturales: entre 1 y 100 solo hay 10. Contados «dentro de un tramo», son pocos; emparejados, son tantos como los naturales.</figcaption></figure><div class="prose"><p>Los enteros también se pueden listar, aunque se extiendan en las dos direcciones: basta ir y volver, <span class="math">0, -1, 1, -2, 2, \dots</span></p></div><div class="enunciado enunciado-ejemplo" id="c09-ej-enteros"><p class="enunciado-t"><b>Ejemplo 9.10</b> <span class="nombre">(los enteros son numerables)</span></p><p>La función <span class="math">z\colon \mathbb{N} \to \mathbb{Z}</span> dada por <span class="math">z(n) = n/2</span> si <span class="math">n</span> es par y <span class="math">z(n) = -(n+1)/2</span> si <span class="math">n</span> es impar recorre <span class="math">0, -1, 1, -2, 2, -3, \dots</span> Es inyectiva, porque los pares van a enteros <span class="math">\ge 0</span> distintos y los impares a negativos distintos, y es sobreyectiva: un <span class="math">m \ge 0</span> viene de <span class="math">2m</span> y un <span class="math">m &lt; 0</span> viene de <span class="math">-2m - 1</span>. Así <span class="math">|\mathbb{Z}| = \aleph_0</span>.</p></div><figure class="fig fig-esquema" id="09-diagrama-4"><div class="lienzo"><svg viewBox="0 0 790 280" style="min-width:640px" role="img" aria-label="Los enteros de menos 5 a 5 sobre una recta; una línea en zigzag sale del 0 y salta a menos 1, 1, menos 2, 2 y así; debajo de cada entero, su número de lista: 0 recibe 0, menos 1 recibe 1, 1 recibe 2, menos 2 recibe 3">
+<defs><marker id="c9d4-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-apl">LA LISTA 0, −1, 1, −2, 2, … RECORRE TODOS LOS ENTEROS</text>
+<path d="M25.400000000000034 170 L764.5999999999999 170" class="ln" style="stroke-width:1.4"/>
+<circle cx="65" cy="170" r="15" class="c-red"/>
+<text x="65" y="175" class="t t-s t-b k-red" text-anchor="middle">−5</text>
+<rect x="51" y="196" width="28" height="22" rx="5" class="c-apl"/>
+<text x="65" y="212" class="t t-s t-b k-apl" text-anchor="middle">9</text>
+<circle cx="131" cy="170" r="15" class="c-red"/>
+<text x="131" y="175" class="t t-s t-b k-red" text-anchor="middle">−4</text>
+<rect x="117" y="196" width="28" height="22" rx="5" class="c-apl"/>
+<text x="131" y="212" class="t t-s t-b k-apl" text-anchor="middle">7</text>
+<circle cx="197" cy="170" r="15" class="c-red"/>
+<text x="197" y="175" class="t t-s t-b k-red" text-anchor="middle">−3</text>
+<rect x="183" y="196" width="28" height="22" rx="5" class="c-apl"/>
+<text x="197" y="212" class="t t-s t-b k-apl" text-anchor="middle">5</text>
+<circle cx="263" cy="170" r="15" class="c-red"/>
+<text x="263" y="175" class="t t-s t-b k-red" text-anchor="middle">−2</text>
+<rect x="249" y="196" width="28" height="22" rx="5" class="c-apl"/>
+<text x="263" y="212" class="t t-s t-b k-apl" text-anchor="middle">3</text>
+<circle cx="329" cy="170" r="15" class="c-red"/>
+<text x="329" y="175" class="t t-s t-b k-red" text-anchor="middle">−1</text>
+<rect x="315" y="196" width="28" height="22" rx="5" class="c-apl"/>
+<text x="329" y="212" class="t t-s t-b k-apl" text-anchor="middle">1</text>
+<circle cx="395" cy="170" r="15" class="c-red"/>
+<text x="395" y="175" class="t t-s t-b k-red" text-anchor="middle">0</text>
+<rect x="381" y="196" width="28" height="22" rx="5" class="c-apl"/>
+<text x="395" y="212" class="t t-s t-b k-apl" text-anchor="middle">0</text>
+<circle cx="461" cy="170" r="15" class="c-red"/>
+<text x="461" y="175" class="t t-s t-b k-red" text-anchor="middle">1</text>
+<rect x="447" y="196" width="28" height="22" rx="5" class="c-apl"/>
+<text x="461" y="212" class="t t-s t-b k-apl" text-anchor="middle">2</text>
+<circle cx="527" cy="170" r="15" class="c-red"/>
+<text x="527" y="175" class="t t-s t-b k-red" text-anchor="middle">2</text>
+<rect x="513" y="196" width="28" height="22" rx="5" class="c-apl"/>
+<text x="527" y="212" class="t t-s t-b k-apl" text-anchor="middle">4</text>
+<circle cx="593" cy="170" r="15" class="c-red"/>
+<text x="593" y="175" class="t t-s t-b k-red" text-anchor="middle">3</text>
+<rect x="579" y="196" width="28" height="22" rx="5" class="c-apl"/>
+<text x="593" y="212" class="t t-s t-b k-apl" text-anchor="middle">6</text>
+<circle cx="659" cy="170" r="15" class="c-red"/>
+<text x="659" y="175" class="t t-s t-b k-red" text-anchor="middle">4</text>
+<rect x="645" y="196" width="28" height="22" rx="5" class="c-apl"/>
+<text x="659" y="212" class="t t-s t-b k-apl" text-anchor="middle">8</text>
+<circle cx="725" cy="170" r="15" class="c-red"/>
+<text x="725" y="175" class="t t-s t-b k-red" text-anchor="middle">5</text>
+<rect x="711" y="196" width="28" height="22" rx="5" class="c-apl"/>
+<text x="725" y="212" class="t t-s t-b k-apl" text-anchor="middle">10</text>
+<path d="M395 152 Q 362.0 122 329 153" class="ln" style="stroke:var(--c-apl);stroke-width:1.4" marker-end="url(#c9d4-m)"/>
+<path d="M329 152 Q 395.0 113 461 153" class="ln" style="stroke:var(--c-apl);stroke-width:1.4" marker-end="url(#c9d4-m)"/>
+<path d="M461 152 Q 362.0 104 263 153" class="ln" style="stroke:var(--c-apl);stroke-width:1.4" marker-end="url(#c9d4-m)"/>
+<path d="M263 152 Q 395.0 95 527 153" class="ln" style="stroke:var(--c-apl);stroke-width:1.4" marker-end="url(#c9d4-m)"/>
+<path d="M527 152 Q 362.0 86 197 153" class="ln" style="stroke:var(--c-apl);stroke-width:1.4" marker-end="url(#c9d4-m)"/>
+<path d="M197 152 Q 395.0 77 593 153" class="ln" style="stroke:var(--c-apl);stroke-width:1.4" marker-end="url(#c9d4-m)"/>
+<path d="M593 152 Q 362.0 68 131 153" class="ln" style="stroke:var(--c-apl);stroke-width:1.4" marker-end="url(#c9d4-m)"/>
+<path d="M131 152 Q 395.0 59 659 153" class="ln" style="stroke:var(--c-apl);stroke-width:1.4" marker-end="url(#c9d4-m)"/>
+<path d="M659 152 Q 362.0 50 65 153" class="ln" style="stroke:var(--c-apl);stroke-width:1.4" marker-end="url(#c9d4-m)"/>
+<text x="32.0" y="245" class="t t-s t-m">número de lista de cada entero (en rosa):</text>
+<text x="32.0" y="265" class="t t-s t-mono">z ↦ 2z si z ≥ 0</text>
+<text x="223.4" y="265" class="t t-s t-mono">z ↦ −2z − 1 si z &lt; 0</text>
+<text x="764.5999999999999" y="265" class="t t-s t-m" text-anchor="end">… sigue con 5, −6, 6, …</text>
+</svg></div><figcaption><b>El zigzag de los enteros.</b> La recta de <span class="math">-5</span> a <span class="math">5</span> con una línea que sale del 0, salta al <span class="math">-1</span>, al <span class="math">1</span>, al <span class="math">-2</span>, al <span class="math">2</span>… El número en rosa debajo de cada entero es el lugar que ocupa en la lista: <span class="math">0 \mapsto 0</span>, <span class="math">-1 \mapsto 1</span>, <span class="math">1 \mapsto 2</span>, <span class="math">-2 \mapsto 3</span>. Ningún entero se queda sin número, aunque la lista no los recorre en orden.</figcaption></figure><div class="prose"><p>Un subconjunto de algo numerable no puede ser «más grande». Esto se demuestra con el buen orden de los naturales, que se estudia en <a href="https://aaramirez.github.io/mate-numeros/temario.html" target="_blank" rel="noopener">Sistemas numéricos</a>: todo subconjunto no vacío de <span class="math">\mathbb{N}</span> tiene un mínimo.</p></div><div class="enunciado enunciado-proposicion" id="c09-subconjunto"><p class="enunciado-t"><b>Proposición 9.11</b> <span class="nombre">(los subconjuntos de N)</span></p><p>Todo subconjunto de <span class="math">\mathbb{N}</span> es a lo sumo numerable.</p></div><div class="prose"><p>La idea de la demostración: un subconjunto infinito se lista de menor a mayor, tomando cada vez el mínimo de lo que falta.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c09-subconjunto">Proposición 9.11</a></summary><p>Sea <span class="math">S \subseteq \mathbb{N}</span> infinito. Define <span class="math">s_0 = \min S</span> y <span class="math">s_{k+1} = \min\big(S \setminus \{s_0, \dots, s_k\}\big)</span>; el conjunto de la derecha no es vacío porque <span class="math">S</span> es infinito. Por construcción <span class="math">s_0 &lt; s_1 &lt; s_2 &lt; \cdots</span>, así que <span class="math">k \mapsto s_k</span> es inyectiva, y por inducción <span class="math">s_k \ge k</span>. Para ver que es sobreyectiva, sea <span class="math">s \in S</span> y sea <span class="math">k</span> el menor índice con <span class="math">s_k \ge s</span> (existe, porque <span class="math">s_s \ge s</span>). Los anteriores cumplen <span class="math">s_0, \dots, s_{k-1} &lt; s</span>, así que <span class="math">s \in S \setminus \{s_0, \dots, s_{k-1}\}</span> y, como <span class="math">s_k</span> es el mínimo de ese conjunto, <span class="math">s_k \le s</span>. Luego <span class="math">s_k = s</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>En la práctica, casi nunca se construye la biyección: basta una inyección hacia <span class="math">\mathbb{N}</span> o una sobreyección desde <span class="math">\mathbb{N}</span>.</p></div><div class="enunciado enunciado-proposicion" id="c09-caracterizacion"><p class="enunciado-t"><b>Proposición 9.12</b> <span class="nombre">(tres formas de ser a lo sumo numerable)</span></p><p>Para un conjunto <span class="math">A \ne \varnothing</span> son equivalentes: (1) <span class="math">A</span> es a lo sumo numerable; (2) existe una función inyectiva <span class="math">g\colon A \to \mathbb{N}</span>; (3) existe una función sobreyectiva <span class="math">s\colon \mathbb{N} \to A</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c09-caracterizacion">Proposición 9.12</a></summary><p>(1) ⇒ (2): si <span class="math">A</span> es numerable, la biyección sirve; si <span class="math">|A| = |[n]|</span>, la biyección con <span class="math">[n] \subseteq \mathbb{N}</span> es inyectiva hacia <span class="math">\mathbb{N}</span>. (2) ⇒ (1): <span class="math">g</span> es una biyección entre <span class="math">A</span> y <span class="math">g(A) \subseteq \mathbb{N}</span>, que es a lo sumo numerable por la <a class="ref" href="#c09-subconjunto">Proposición 9.11</a>. (2) ⇒ (3): fija <span class="math">a_0 \in A</span> y define <span class="math">s(n) = a</span> si <span class="math">n = g(a)</span>, y <span class="math">s(n) = a_0</span> si <span class="math">n \notin g(A)</span>; es sobreyectiva porque <span class="math">s(g(a)) = a</span>. (3) ⇒ (2): define <span class="math">g(a) = \min\{n : s(n) = a\}</span>, que existe porque <span class="math">s</span> es sobreyectiva. Si <span class="math">g(a) = g(b)</span>, entonces <span class="math">a = s(g(a)) = s(g(b)) = b</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La sorpresa grande es el plano de los naturales, <span class="math">\mathbb{N} \times \mathbb{N}</span>: una cuadrícula infinita en dos direcciones. Recorrerla por filas no sirve, porque la primera fila no se acaba nunca. Recorrerla por <b>diagonales</b>, sí: cada diagonal <span class="math">i + j = d</span> tiene solo <span class="math">d + 1</span> casillas.</p></div><div class="enunciado enunciado-teorema" id="c09-nxn"><p class="enunciado-t"><b>Teorema 9.13</b> <span class="nombre">(emparejamiento de Cantor)</span></p><p>La función <span class="math">\pi\colon \mathbb{N} \times \mathbb{N} \to \mathbb{N}</span>, el <b>emparejamiento de Cantor</b> (<i>Cantor pairing function</i>),</p><div class="math-display" id="eq:c09-cantor">\pi(i, j) = \frac{(i+j)(i+j+1)}{2} + j,\tag{9.1}</div><p>es una biyección. En particular, <span class="math">|\mathbb{N} \times \mathbb{N}| = \aleph_0</span>.</p></div><div class="prose"><p>La idea de la demostración: la diagonal <span class="math">d</span> recibe un bloque de números consecutivos que empieza en el número triangular <span class="math">T_d = d(d+1)/2</span>, y los bloques se tocan sin hueco.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c09-nxn">Teorema 9.13</a></summary><p>Sea <span class="math">T_d = d(d+1)/2</span>, de modo que <span class="math">T_0 = 0</span> y <span class="math">T_{d+1} = T_d + d + 1</span>. Los pares con <span class="math">i + j = d</span> son <span class="math">(d, 0), (d-1, 1), \dots, (0, d)</span>, y <a class="ref" href="#eq:c09-cantor">(9.1)</a> los manda a <span class="math">T_d, T_d + 1, \dots, T_d + d = T_{d+1} - 1</span>, uno a uno según <span class="math">j</span>. Los bloques <span class="math">B_d = \{T_d, \dots, T_{d+1} - 1\}</span> son disjuntos y cubren <span class="math">\mathbb{N}</span>: dado <span class="math">m</span>, como <span class="math">T_d</span> crece sin cota y <span class="math">T_0 = 0 \le m</span>, hay una mayor <span class="math">d</span> con <span class="math">T_d \le m</span>, y entonces <span class="math">m \in B_d</span>. Así cada <span class="math">m</span> tiene exactamente un par que lo recibe: el de la diagonal <span class="math">d</span> con <span class="math">j = m - T_d</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="09-diagrama-5"><div class="lienzo"><svg viewBox="0 0 790 430" style="min-width:660px" role="img" aria-label="La cuadrícula de pares i, j de 0 a 5, con el número de Cantor en cada casilla; una línea recorre las diagonales 0, luego 1 y 2, luego 3, 4 y 5, y así; a la derecha, cada diagonal d tiene d más 1 casillas y empieza en el número triangular; abajo, recorrer por filas nunca sale de la primera fila">
+<defs><marker id="c9d5-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker><marker id="c9d5-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-tra">N × N: CADA CASILLA (i, j) RECIBE π(i, j)</text>
+<text x="110" y="372" class="t t-s t-m" text-anchor="middle">i = 0</text>
+<text x="172" y="372" class="t t-s t-m" text-anchor="middle">i = 1</text>
+<text x="234" y="372" class="t t-s t-m" text-anchor="middle">i = 2</text>
+<text x="296" y="372" class="t t-s t-m" text-anchor="middle">i = 3</text>
+<text x="358" y="372" class="t t-s t-m" text-anchor="middle">i = 4</text>
+<text x="420" y="372" class="t t-s t-m" text-anchor="middle">i = 5</text>
+<text x="52" y="334" class="t t-s t-m" text-anchor="middle">j = 0</text>
+<text x="52" y="284" class="t t-s t-m" text-anchor="middle">j = 1</text>
+<text x="52" y="234" class="t t-s t-m" text-anchor="middle">j = 2</text>
+<text x="52" y="184" class="t t-s t-m" text-anchor="middle">j = 3</text>
+<text x="52" y="134" class="t t-s t-m" text-anchor="middle">j = 4</text>
+<text x="52" y="84" class="t t-s t-m" text-anchor="middle">j = 5</text>
+<rect x="88" y="313" width="44" height="34" rx="6" class="c-tra"/>
+<text x="110" y="335" class="t t-b k-tra" text-anchor="middle">0</text>
+<rect x="88" y="263" width="44" height="34" rx="6" class="c-red"/>
+<text x="110" y="285" class="t t-b k-red" text-anchor="middle">2</text>
+<rect x="88" y="213" width="44" height="34" rx="6" class="c-tra"/>
+<text x="110" y="235" class="t t-b k-tra" text-anchor="middle">5</text>
+<rect x="88" y="163" width="44" height="34" rx="6" class="c-red"/>
+<text x="110" y="185" class="t t-b k-red" text-anchor="middle">9</text>
+<rect x="88" y="113" width="44" height="34" rx="6" class="c-tra"/>
+<text x="110" y="135" class="t t-b k-tra" text-anchor="middle">14</text>
+<rect x="88" y="63" width="44" height="34" rx="6" class="c-red"/>
+<text x="110" y="85" class="t t-b k-red" text-anchor="middle">20</text>
+<rect x="150" y="313" width="44" height="34" rx="6" class="c-red"/>
+<text x="172" y="335" class="t t-b k-red" text-anchor="middle">1</text>
+<rect x="150" y="263" width="44" height="34" rx="6" class="c-tra"/>
+<text x="172" y="285" class="t t-b k-tra" text-anchor="middle">4</text>
+<rect x="150" y="213" width="44" height="34" rx="6" class="c-red"/>
+<text x="172" y="235" class="t t-b k-red" text-anchor="middle">8</text>
+<rect x="150" y="163" width="44" height="34" rx="6" class="c-tra"/>
+<text x="172" y="185" class="t t-b k-tra" text-anchor="middle">13</text>
+<rect x="150" y="113" width="44" height="34" rx="6" class="c-red"/>
+<text x="172" y="135" class="t t-b k-red" text-anchor="middle">19</text>
+<rect x="150" y="63" width="44" height="34" rx="6" class="c-tra"/>
+<text x="172" y="85" class="t t-b k-tra" text-anchor="middle">26</text>
+<rect x="212" y="313" width="44" height="34" rx="6" class="c-tra"/>
+<text x="234" y="335" class="t t-b k-tra" text-anchor="middle">3</text>
+<rect x="212" y="263" width="44" height="34" rx="6" class="c-red"/>
+<text x="234" y="285" class="t t-b k-red" text-anchor="middle">7</text>
+<rect x="212" y="213" width="44" height="34" rx="6" class="c-tra"/>
+<text x="234" y="235" class="t t-b k-tra" text-anchor="middle">12</text>
+<rect x="212" y="163" width="44" height="34" rx="6" class="c-red"/>
+<text x="234" y="185" class="t t-b k-red" text-anchor="middle">18</text>
+<rect x="212" y="113" width="44" height="34" rx="6" class="c-tra"/>
+<text x="234" y="135" class="t t-b k-tra" text-anchor="middle">25</text>
+<rect x="212" y="63" width="44" height="34" rx="6" class="c-red"/>
+<text x="234" y="85" class="t t-b k-red" text-anchor="middle">33</text>
+<rect x="274" y="313" width="44" height="34" rx="6" class="c-red"/>
+<text x="296" y="335" class="t t-b k-red" text-anchor="middle">6</text>
+<rect x="274" y="263" width="44" height="34" rx="6" class="c-tra"/>
+<text x="296" y="285" class="t t-b k-tra" text-anchor="middle">11</text>
+<rect x="274" y="213" width="44" height="34" rx="6" class="c-red"/>
+<text x="296" y="235" class="t t-b k-red" text-anchor="middle">17</text>
+<rect x="274" y="163" width="44" height="34" rx="6" class="c-tra"/>
+<text x="296" y="185" class="t t-b k-tra" text-anchor="middle">24</text>
+<rect x="274" y="113" width="44" height="34" rx="6" class="c-red"/>
+<text x="296" y="135" class="t t-b k-red" text-anchor="middle">32</text>
+<rect x="274" y="63" width="44" height="34" rx="6" class="c-tra"/>
+<text x="296" y="85" class="t t-b k-tra" text-anchor="middle">41</text>
+<rect x="336" y="313" width="44" height="34" rx="6" class="c-tra"/>
+<text x="358" y="335" class="t t-b k-tra" text-anchor="middle">10</text>
+<rect x="336" y="263" width="44" height="34" rx="6" class="c-red"/>
+<text x="358" y="285" class="t t-b k-red" text-anchor="middle">16</text>
+<rect x="336" y="213" width="44" height="34" rx="6" class="c-tra"/>
+<text x="358" y="235" class="t t-b k-tra" text-anchor="middle">23</text>
+<rect x="336" y="163" width="44" height="34" rx="6" class="c-red"/>
+<text x="358" y="185" class="t t-b k-red" text-anchor="middle">31</text>
+<rect x="336" y="113" width="44" height="34" rx="6" class="c-tra"/>
+<text x="358" y="135" class="t t-b k-tra" text-anchor="middle">40</text>
+<rect x="336" y="63" width="44" height="34" rx="6" class="c-red"/>
+<text x="358" y="85" class="t t-b k-red" text-anchor="middle">50</text>
+<rect x="398" y="313" width="44" height="34" rx="6" class="c-red"/>
+<text x="420" y="335" class="t t-b k-red" text-anchor="middle">15</text>
+<rect x="398" y="263" width="44" height="34" rx="6" class="c-tra"/>
+<text x="420" y="285" class="t t-b k-tra" text-anchor="middle">22</text>
+<rect x="398" y="213" width="44" height="34" rx="6" class="c-red"/>
+<text x="420" y="235" class="t t-b k-red" text-anchor="middle">30</text>
+<rect x="398" y="163" width="44" height="34" rx="6" class="c-tra"/>
+<text x="420" y="185" class="t t-b k-tra" text-anchor="middle">39</text>
+<rect x="398" y="113" width="44" height="34" rx="6" class="c-red"/>
+<text x="420" y="135" class="t t-b k-red" text-anchor="middle">49</text>
+<rect x="398" y="63" width="44" height="34" rx="6" class="c-tra"/>
+<text x="420" y="85" class="t t-b k-tra" text-anchor="middle">60</text>
+<path d="M110 330 L172 330 L110 280 L234 330 L172 280 L110 230 L296 330 L234 280 L172 230 L110 180 L358 330 L296 280 L234 230 L172 180 L110 130" class="ln" style="stroke:var(--c-tra);stroke-width:2.2;opacity:.75" marker-end="url(#c9d5-m)"/>
+<path d="M110 395 L450 395" class="ln" style="stroke:var(--warm);stroke-width:2" marker-end="url(#c9d5-w)"/>
+<text x="110" y="415" class="t t-s k-warm">por filas: (0,0), (1,0), (2,0), … nunca sube a j = 1</text>
+<rect x="510" y="60" width="270" height="190" rx="12" class="caja"/>
+<text x="524" y="84" class="t t-xs t-b k-tra">DIAGONALES Y TRIANGULARES</text>
+<text x="524" y="112" class="t t-s">d = 0: 1 casilla, desde T = 0</text>
+<text x="524" y="138" class="t t-s">d = 1: 2 casillas, desde T = 1</text>
+<text x="524" y="164" class="t t-s">d = 2: 3 casillas, desde T = 3</text>
+<text x="524" y="190" class="t t-s">d = 3: 4 casillas, desde T = 6</text>
+<text x="524" y="216" class="t t-s">d = 4: 5 casillas, desde T = 10</text>
+<text x="524" y="242" class="t t-s t-b k-enl">T(d+1) = T(d) + d + 1: sin huecos</text>
+<text x="645" y="290" class="t t-s t-mono" text-anchor="middle">π(i, j) = (i+j)(i+j+1)/2 + j</text>
+</svg></div><figcaption><b>La cuadrícula <span class="math">\mathbb{N} \times \mathbb{N}</span> recorrida por diagonales.</b> Cada casilla <span class="math">(i, j)</span> lleva el número <span class="math">\pi(i, j)</span>. La línea morada entra por <span class="math">(0,0)</span> y sube por cada diagonal: <span class="math">0</span>; luego <span class="math">1, 2</span>; luego <span class="math">3, 4, 5</span>; luego <span class="math">6, 7, 8, 9</span>. En el recuadro, cuántas casillas tiene cada diagonal y en qué número triangular <span class="math">T_d</span> empieza. Recorrer por filas (la flecha roja de abajo) nunca saldría de la primera fila.</figcaption></figure><div class="enunciado enunciado-corolario" id="c09-producto"><p class="enunciado-t"><b>Corolario 9.14</b> <span class="nombre">(productos de numerables)</span></p><p>Si <span class="math">A</span> y <span class="math">B</span> son numerables, <span class="math">A \times B</span> es numerable.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c09-producto">Corolario 9.14</a></summary><p>Si <span class="math">\alpha\colon A \to \mathbb{N}</span> y <span class="math">\beta\colon B \to \mathbb{N}</span> son biyecciones, <span class="math">(a, b) \mapsto \pi(\alpha(a), \beta(b))</span> es una biyección de <span class="math">A \times B</span> en <span class="math">\mathbb{N}</span>, composición de dos biyecciones. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>El emparejamiento de Cantor en Python, de ida y de vuelta</h3></div><p>Vas a programar <span class="math">\pi</span> y su inversa, a probarlas en los primeros mil números y a usarlas para listar los racionales positivos; <b>SymPy</b> da los racionales exactos. Entra a la carpeta <code>logica</code> del capítulo 1 y activa su entorno. Si no la tienes, créala como en el <a href="01-proposiciones-y-conectivos.html">capítulo 1</a>.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\logica</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/logica</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>emparejar.py</code> dentro de <code>logica</code>. La inversa busca la diagonal <span class="math">d</span> con la raíz cuadrada entera: <span class="math">T_d \le n</span> equivale a <span class="math">d \le (\sqrt{8n+1} - 1)/2</span>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""La función de emparejamiento de Cantor entre N x N y N, y su inversa.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python emparejar.py</span>
+<span class="ln">"""</span>
+<span class="ln">from math import isqrt</span>
+<span class="ln">from sympy import Rational, igcd</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def par(i, j):</span>
+<span class="ln">    """Número que recibe el par (i, j): primero la diagonal d = i + j, luego j."""</span>
+<span class="ln">    d = i + j</span>
+<span class="ln">    return d * (d + 1) // 2 + j</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def despar(n):</span>
+<span class="ln">    """Inversa: el par (i, j) que recibe el número n."""</span>
+<span class="ln">    d = (isqrt(8 * n + 1) - 1) // 2      # la mayor d con d(d+1)/2 &lt;= n</span>
+<span class="ln">    j = n - d * (d + 1) // 2</span>
+<span class="ln">    return d - j, j</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln"># 1. Los primeros números, par por par</span>
+<span class="ln">print("Primeros 10:", [despar(n) for n in range(10)])</span>
+<span class="ln"></span>
+<span class="ln"># 2. Ida y vuelta en los primeros mil números y en una cuadrícula</span>
+<span class="ln">assert all(par(*despar(n)) == n for n in range(1000))</span>
+<span class="ln">assert all(despar(par(i, j)) == (i, j) for i in range(200) for j in range(200))</span>
+<span class="ln">print("Ida y vuelta: correcto en 0..999 y en la cuadrícula 200 x 200")</span>
+<span class="ln"></span>
+<span class="ln"># 3. Sin huecos ni repetidos: los pares con i + j &lt; 44 llenan exactamente 0..989</span>
+<span class="ln">usados = sorted(par(i, j) for i in range(44) for j in range(44 - i))</span>
+<span class="ln">print("Pares con i + j &lt; 44:", len(usados), "números, ¿son 0..989 sin huecos?", usados == list(range(990)))</span>
+<span class="ln"></span>
+<span class="ln"># 4. Un par lejano y su número</span>
+<span class="ln">print("par(1000, 2000) =", par(1000, 2000), "-&gt; despar =", despar(par(1000, 2000)))</span>
+<span class="ln"></span>
+<span class="ln"># 5. Contar los racionales positivos: recorrer p/q por diagonales y saltar los repetidos</span>
+<span class="ln">racionales, n = [], 0</span>
+<span class="ln">while len(racionales) &lt; 12:</span>
+<span class="ln">    i, j = despar(n)</span>
+<span class="ln">    p, q = i + 1, j + 1</span>
+<span class="ln">    if igcd(p, q) == 1:</span>
+<span class="ln">        racionales.append(Rational(p, q))</span>
+<span class="ln">    n += 1</span>
+<span class="ln">print("Primeros 12 racionales positivos:", ", ".join(str(r) for r in racionales))</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 45 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python emparejar.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 emparejar.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">Primeros 10: [(0, 0), (1, 0), (0, 1), (2, 0), (1, 1), (0, 2), (3, 0), (2, 1), (1, 2), (0, 3)]</span>
+<span class="ln">Ida y vuelta: correcto en 0..999 y en la cuadrícula 200 x 200</span>
+<span class="ln">Pares con i + j &lt; 44: 990 números, ¿son 0..989 sin huecos? True</span>
+<span class="ln">par(1000, 2000) = 4503500 -&gt; despar = (1000, 2000)</span>
+<span class="ln">Primeros 12 racionales positivos: 1, 2, 1/2, 3, 1/3, 4, 3/2, 2/3, 1/4, 5, 1/5, 6</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> los diez primeros pares recorren las diagonales <span class="math">d = 0, 1, 2, 3</span> completas, de <span class="math">(d, 0)</span> a <span class="math">(0, d)</span>, sin saltarse ninguno. Las 44 primeras diagonales tienen <span class="math">T_{44} = 990</span> casillas y ocupan exactamente los números de 0 a 989: ni huecos ni repetidos, como dice la demostración. En los racionales, <span class="math">2/2</span>, <span class="math">3/3</span> o <span class="math">2/4</span> no aparecen porque se saltan las fracciones no reducidas, y el orden de la lista no es el de la recta: <span class="math">3/2</span> sale antes que <span class="math">2/3</span>.</p></div><div class="lab" id="09-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Numerar lo que parece más grande: una serpiente recorre los enteros, la cuadrícula y las filas</h3></div><p class="hint">Elige qué conjunto numerar y mueve el deslizador (o pulsa «Avanzar») para que la serpiente dé un número a cada elemento. En los enteros va y vuelve; en <span class="math">\mathbb{N} \times \mathbb{N}</span> sube por diagonales; en «filas» cada fila es un conjunto numerable <span class="math">A_n</span> distinto y la serpiente da <span class="math">a_{00}, a_{10}, a_{01}, \dots</span>, como en la demostración que sigue; en los racionales, las fracciones no reducidas quedan grises y no reciben número. La lectura dice qué elemento tiene el número actual y qué número tendrá el elemento que elijas.</p><div class="opciones">
+  <label>Conjunto
+    <select id="c9s-modo">
+      <option value="z">Los enteros ℤ (zigzag)</option>
+      <option value="nn" selected>ℕ × ℕ por diagonales</option>
+      <option value="filas">Filas A₀, A₁, A₂, … (unión numerable)</option>
+      <option value="q">Racionales positivos p/q</option>
+    </select></label>
+  <label>¿Qué número recibe…? (escribe i,j o un entero)
+    <input id="c9s-q" type="text" value="3,2" inputmode="text" style="font:500 .95rem var(--f-mono);padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)"></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Pasos de la serpiente <output id="c9s-n-o"></output>
+    <input id="c9s-n" type="range" min="0" max="44" step="1" value="12"></label>
+</div>
+<div class="btns"><button type="button" class="primary" id="c9s-play">Avanzar solo</button><button type="button" id="c9s-mas">+1 paso</button></div>
+<canvas id="c9s-c" role="img" aria-label="La serpiente recorre el conjunto elegido y escribe en cada elemento el número que le toca"></canvas>
+<div class="readout" id="c9s-out" aria-live="polite"></div></div></section>
+<section><h2>Unión numerable de numerables</h2><div class="prose"><p>Si cada aula de una escuela tiene una lista de alumnos, la escuela entera tiene una lista: se pega una tras otra. Con infinitas listas infinitas no se puede pegar una tras otra, porque la primera no termina. Pero se puede tejer: el primero de la primera lista, luego el segundo de la primera y el primero de la segunda, y así por diagonales, como en la cuadrícula.</p></div><div class="enunciado enunciado-teorema" id="c09-union"><p class="enunciado-t"><b>Teorema 9.15</b> <span class="nombre">(unión numerable de numerables)</span></p><p>Si <span class="math">A_0, A_1, A_2, \dots</span> son conjuntos a lo sumo numerables, su unión <span class="math">\bigcup_{n \in \mathbb{N}} A_n</span> es a lo sumo numerable.</p></div><div class="prose"><p>La idea de la demostración: cada <span class="math">A_n</span> es la fila <span class="math">n</span> de una cuadrícula, y la cuadrícula se recorre con <span class="math">\pi</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c09-union">Teorema 9.15</a></summary><p>Podemos suponer que cada <span class="math">A_n</span> es no vacío (los vacíos no aportan nada; si todos lo son, la unión es vacía). Por la <a class="ref" href="#c09-caracterizacion">Proposición 9.12</a>, para cada <span class="math">n</span> existe una sobreyección <span class="math">s_n\colon \mathbb{N} \to A_n</span>; <b>elegimos una</b> para cada <span class="math">n</span>. Define <span class="math">S\colon \mathbb{N} \times \mathbb{N} \to \bigcup_n A_n</span> por <span class="math">S(n, k) = s_n(k)</span>. Es sobreyectiva: un <span class="math">x</span> de la unión está en algún <span class="math">A_n</span> y es <span class="math">s_n(k)</span> para algún <span class="math">k</span>. Entonces <span class="math">S \circ \pi^{-1}\colon \mathbb{N} \to \bigcup_n A_n</span> es sobreyectiva, y la <a class="ref" href="#c09-caracterizacion">Proposición 9.12</a> dice que la unión es a lo sumo numerable. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="09-diagrama-6"><div class="lienzo"><svg viewBox="0 0 790 380" style="min-width:660px" role="img" aria-label="Una tabla con cinco filas de colores, los conjuntos A0 a A4, cada uno con sus elementos a sub n k; una línea recorre la tabla por diagonales y abajo aparece la lista única a00, a10, a01, a20, a11, a02 y así">
+<defs><marker id="c9d6-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red">CADA FILA ES UN CONJUNTO NUMERABLE A₀, A₁, A₂, …</text>
+<text x="40" y="65" class="t t-b k-red" text-anchor="middle">A₀</text>
+<rect x="90" y="45" width="60" height="30" rx="6" class="c-red"/>
+<text x="120" y="65" class="t t-s t-b k-red" text-anchor="middle">a₀₀</text>
+<rect x="182" y="45" width="60" height="30" rx="6" class="c-red"/>
+<text x="212" y="65" class="t t-s t-b k-red" text-anchor="middle">a₀₁</text>
+<rect x="274" y="45" width="60" height="30" rx="6" class="c-red"/>
+<text x="304" y="65" class="t t-s t-b k-red" text-anchor="middle">a₀₂</text>
+<rect x="366" y="45" width="60" height="30" rx="6" class="c-red"/>
+<text x="396" y="65" class="t t-s t-b k-red" text-anchor="middle">a₀₃</text>
+<rect x="458" y="45" width="60" height="30" rx="6" class="c-red"/>
+<text x="488" y="65" class="t t-s t-b k-red" text-anchor="middle">a₀₄</text>
+<text x="550" y="65" class="t t-b">…</text>
+<text x="40" y="113" class="t t-b k-tra" text-anchor="middle">A₁</text>
+<rect x="90" y="93" width="60" height="30" rx="6" class="c-tra"/>
+<text x="120" y="113" class="t t-s t-b k-tra" text-anchor="middle">a₁₀</text>
+<rect x="182" y="93" width="60" height="30" rx="6" class="c-tra"/>
+<text x="212" y="113" class="t t-s t-b k-tra" text-anchor="middle">a₁₁</text>
+<rect x="274" y="93" width="60" height="30" rx="6" class="c-tra"/>
+<text x="304" y="113" class="t t-s t-b k-tra" text-anchor="middle">a₁₂</text>
+<rect x="366" y="93" width="60" height="30" rx="6" class="c-tra"/>
+<text x="396" y="113" class="t t-s t-b k-tra" text-anchor="middle">a₁₃</text>
+<rect x="458" y="93" width="60" height="30" rx="6" class="c-tra"/>
+<text x="488" y="113" class="t t-s t-b k-tra" text-anchor="middle">a₁₄</text>
+<text x="550" y="113" class="t t-b">…</text>
+<text x="40" y="161" class="t t-b k-apl" text-anchor="middle">A₂</text>
+<rect x="90" y="141" width="60" height="30" rx="6" class="c-apl"/>
+<text x="120" y="161" class="t t-s t-b k-apl" text-anchor="middle">a₂₀</text>
+<rect x="182" y="141" width="60" height="30" rx="6" class="c-apl"/>
+<text x="212" y="161" class="t t-s t-b k-apl" text-anchor="middle">a₂₁</text>
+<rect x="274" y="141" width="60" height="30" rx="6" class="c-apl"/>
+<text x="304" y="161" class="t t-s t-b k-apl" text-anchor="middle">a₂₂</text>
+<rect x="366" y="141" width="60" height="30" rx="6" class="c-apl"/>
+<text x="396" y="161" class="t t-s t-b k-apl" text-anchor="middle">a₂₃</text>
+<rect x="458" y="141" width="60" height="30" rx="6" class="c-apl"/>
+<text x="488" y="161" class="t t-s t-b k-apl" text-anchor="middle">a₂₄</text>
+<text x="550" y="161" class="t t-b">…</text>
+<text x="40" y="209" class="t t-b k-enl" text-anchor="middle">A₃</text>
+<rect x="90" y="189" width="60" height="30" rx="6" class="c-enl"/>
+<text x="120" y="209" class="t t-s t-b k-enl" text-anchor="middle">a₃₀</text>
+<rect x="182" y="189" width="60" height="30" rx="6" class="c-enl"/>
+<text x="212" y="209" class="t t-s t-b k-enl" text-anchor="middle">a₃₁</text>
+<rect x="274" y="189" width="60" height="30" rx="6" class="c-enl"/>
+<text x="304" y="209" class="t t-s t-b k-enl" text-anchor="middle">a₃₂</text>
+<rect x="366" y="189" width="60" height="30" rx="6" class="c-enl"/>
+<text x="396" y="209" class="t t-s t-b k-enl" text-anchor="middle">a₃₃</text>
+<rect x="458" y="189" width="60" height="30" rx="6" class="c-enl"/>
+<text x="488" y="209" class="t t-s t-b k-enl" text-anchor="middle">a₃₄</text>
+<text x="550" y="209" class="t t-b">…</text>
+<text x="40" y="257" class="t t-b k-fis" text-anchor="middle">A₄</text>
+<rect x="90" y="237" width="60" height="30" rx="6" class="c-fis"/>
+<text x="120" y="257" class="t t-s t-b k-fis" text-anchor="middle">a₄₀</text>
+<rect x="182" y="237" width="60" height="30" rx="6" class="c-fis"/>
+<text x="212" y="257" class="t t-s t-b k-fis" text-anchor="middle">a₄₁</text>
+<rect x="274" y="237" width="60" height="30" rx="6" class="c-fis"/>
+<text x="304" y="257" class="t t-s t-b k-fis" text-anchor="middle">a₄₂</text>
+<rect x="366" y="237" width="60" height="30" rx="6" class="c-fis"/>
+<text x="396" y="257" class="t t-s t-b k-fis" text-anchor="middle">a₄₃</text>
+<rect x="458" y="237" width="60" height="30" rx="6" class="c-fis"/>
+<text x="488" y="257" class="t t-s t-b k-fis" text-anchor="middle">a₄₄</text>
+<text x="550" y="257" class="t t-b">…</text>
+<path d="M120 60 L120 108 L212 60 L120 156 L212 108 L304 60 L120 204 L212 156 L304 108 L396 60" class="ln" style="stroke:var(--ink);stroke-width:1.8;opacity:.6" marker-end="url(#c9d6-m)"/>
+<rect x="15" y="300" width="760" height="70" rx="12" class="caja"/>
+<text x="30" y="322" class="t t-xs t-b k-tra">LA LISTA ÚNICA</text>
+<text x="30" y="352" class="t t-s t-b k-red">a₀₀</text>
+<text x="94" y="352" class="t t-s t-b k-tra">a₁₀</text>
+<text x="158" y="352" class="t t-s t-b k-red">a₀₁</text>
+<text x="222" y="352" class="t t-s t-b k-apl">a₂₀</text>
+<text x="286" y="352" class="t t-s t-b k-tra">a₁₁</text>
+<text x="350" y="352" class="t t-s t-b k-red">a₀₂</text>
+<text x="414" y="352" class="t t-s t-b k-enl">a₃₀</text>
+<text x="478" y="352" class="t t-s t-b k-apl">a₂₁</text>
+<text x="542" y="352" class="t t-s t-b k-tra">a₁₂</text>
+<text x="606" y="352" class="t t-s t-b k-red">a₀₃</text>
+<text x="670" y="352" class="t t-b">…</text>
+</svg></div><figcaption><b>Infinitas filas, una sola lista.</b> Cada fila es un conjunto <span class="math">A_n</span> con sus elementos <span class="math">a_{n0}, a_{n1}, a_{n2}, \dots</span>, en un color por fila. Las flechas de la serpiente recorren la tabla por diagonales y, abajo, la lista única que resulta: <span class="math">a_{00}, a_{10}, a_{01}, a_{20}, a_{11}, a_{02}, \dots</span> Si un elemento está en dos filas, recibe dos números: la lista lo repite, y por eso se habla de una sobreyección y no de una biyección.</figcaption></figure><div class="enunciado enunciado-observacion" id="c09-obs-union"><p class="enunciado-t"><b>Observación 9.16</b> <span class="nombre">(infinitas elecciones)</span></p><p>En la demostración «elegimos» una sobreyección <span class="math">s_n</span> para cada uno de infinitos <span class="math">n</span>, y cada <span class="math">A_n</span> tiene muchas. Hacer infinitas elecciones a la vez es justo lo que garantiza el axioma de elección, en su forma numerable. No es un detalle: Solomon Feferman y Azriel Lévy construyeron un modelo de la teoría de conjuntos sin elección donde <span class="math">\mathbb{R}</span> es una unión numerable de conjuntos numerables. Cuando las listas vienen dadas de antemano, como en los corolarios que siguen, no hace falta elegir.</p></div><div class="enunciado enunciado-corolario" id="c09-q"><p class="enunciado-t"><b>Corolario 9.17</b> <span class="nombre">(los racionales son numerables)</span></p><p><span class="math">|\mathbb{Q}| = \aleph_0</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c09-q">Corolario 9.17</a></summary><p>La función <span class="math">(p, q) \mapsto p/q</span> de <span class="math">\mathbb{Z} \times (\mathbb{N} \setminus \{0\})</span> en <span class="math">\mathbb{Q}</span> es sobreyectiva, y su dominio es numerable por el <a class="ref" href="#c09-producto">Corolario 9.14</a>, con una biyección explícita (no hubo que elegir nada). Por la <a class="ref" href="#c09-caracterizacion">Proposición 9.12</a>, <span class="math">\mathbb{Q}</span> es a lo sumo numerable, y es infinito porque contiene a <span class="math">\mathbb{N}</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Los racionales son <b>densos</b> (<i>dense</i>: entre dos hay infinitos), y aun así caben en una lista. La densidad no tiene nada que ver con el tamaño. La construcción rigurosa de <span class="math">\mathbb{Q}</span> como cociente está en <a href="https://aaramirez.github.io/mate-numeros/temario.html" target="_blank" rel="noopener">Sistemas numéricos</a>.</p></div><div class="enunciado enunciado-corolario" id="c09-cadenas"><p class="enunciado-t"><b>Corolario 9.18</b> <span class="nombre">(las cadenas finitas son numerables)</span></p><p>Si <span class="math">\Sigma</span> es un alfabeto finito no vacío, el conjunto <span class="math">\Sigma^*</span> de las cadenas finitas de símbolos de <span class="math">\Sigma</span> es numerable.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c09-cadenas">Corolario 9.18</a></summary><p><span class="math">\Sigma^* = \bigcup_{n \in \mathbb{N}} \Sigma^n</span>, donde <span class="math">\Sigma^n</span> son las cadenas de largo <span class="math">n</span>, un conjunto finito con <span class="math">|\Sigma|^n</span> elementos. La lista se arma sin elegir: primero la cadena vacía, luego las de largo 1 en orden alfabético, luego las de largo 2, y así. Cada cadena aparece una sola vez, y hay infinitas. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Este corolario tiene una consecuencia que se usa en computación todos los días: todo programa, en cualquier lenguaje, es una cadena finita de caracteres, así que <b>hay una cantidad numerable de programas</b>. Lo mismo vale para las fórmulas, las demostraciones y los textos de cualquier libro.</p></div></section>
+<section><h2>El argumento diagonal: los números entre 0 y 1 no son numerables</h2><div class="prose"><p>Hasta aquí, todo infinito que probamos resultó numerable. ¿Será que todos lo son? En 1874 Cantor demostró que no, y en un artículo de 1891 dio una segunda demostración, mucho más corta, que hoy se llama <b>argumento diagonal</b> (<i>diagonal argument</i>). La idea es un juego: tú me das una lista de números entre 0 y 1, y yo siempre te devuelvo uno que no está en ella.</p><p>Usamos el desarrollo decimal: todo <span class="math">x \in (0, 1)</span> se escribe <span class="math">x = 0{,}d_1 d_2 d_3 \dots</span>, con cifras <span class="math">d_k \in \{0, \dots, 9\}</span>. El desarrollo es único si se prohíben los que terminan en infinitos nueves, porque <span class="math">0{,}0999\dots = 0{,}1</span>; los detalles están en <a href="https://aaramirez.github.io/mate-numeros/temario.html" target="_blank" rel="noopener">Sistemas numéricos</a>.</p></div><div class="enunciado enunciado-teorema" id="c09-diagonal"><p class="enunciado-t"><b>Teorema 9.19</b> <span class="nombre">(argumento diagonal de Cantor)</span></p><p>El intervalo <span class="math">(0, 1)</span> no es numerable.</p></div><div class="prose"><p>La idea de la demostración: el número nuevo se fabrica cifra por cifra, de modo que su cifra <span class="math">n</span> sea distinta de la cifra <span class="math">n</span> del número <span class="math">n</span> de la lista.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c09-diagonal">Teorema 9.19</a></summary><p>Por la <a class="ref" href="#c09-caracterizacion">Proposición 9.12</a>, basta ver que ninguna lista <span class="math">s(1), s(2), s(3), \dots</span> de elementos de <span class="math">(0,1)</span> los contiene a todos (numerar desde 1 y no desde 0 no cambia nada: es el hotel de Hilbert). Escribe <span class="math">s(n) = 0{,}d_{n1} d_{n2} d_{n3} \dots</span> con su desarrollo sin colas de nueves. Define el número <span class="math">y = 0{,}e_1 e_2 e_3 \dots</span> con</p><div class="math-display">e_n = \begin{cases} 5 &amp; \text{si } d_{nn} \ne 5, \\ 4 &amp; \text{si } d_{nn} = 5. \end{cases}</div><p>Sus cifras son solo 4 y 5, así que <span class="math">0 &lt; y &lt; 1</span> y su desarrollo no termina en nueves: es el único desarrollo de <span class="math">y</span>. Para cada <span class="math">n</span>, <span class="math">e_n \ne d_{nn}</span>, así que los desarrollos de <span class="math">y</span> y de <span class="math">s(n)</span> difieren en la cifra <span class="math">n</span> y, por la unicidad, <span class="math">y \ne s(n)</span>. Luego <span class="math">y</span> no está en la imagen de <span class="math">s</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="09-diagrama-7"><div class="lienzo"><svg viewBox="0 0 790 380" style="min-width:660px" role="img" aria-label="Seis números de una lista escritos con sus primeras siete cifras; las cifras de la diagonal están encerradas: 1, 0, 8, 3, 0, 3. Abajo el número y igual a 0,5555555 con cada cifra distinta de la encerrada de su columna; a la derecha, la regla: 5 si la cifra no es 5, 4 si es 5">
+<defs><marker id="c9d7-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red">UNA LISTA CUALQUIERA DE NÚMEROS ENTRE 0 Y 1</text>
+<text x="150" y="48" class="t t-xs t-m" text-anchor="middle">cifra 1</text>
+<text x="202" y="48" class="t t-xs t-m" text-anchor="middle">cifra 2</text>
+<text x="254" y="48" class="t t-xs t-m" text-anchor="middle">cifra 3</text>
+<text x="306" y="48" class="t t-xs t-m" text-anchor="middle">cifra 4</text>
+<text x="358" y="48" class="t t-xs t-m" text-anchor="middle">cifra 5</text>
+<text x="410" y="48" class="t t-xs t-m" text-anchor="middle">cifra 6</text>
+<text x="462" y="48" class="t t-xs t-m" text-anchor="middle">cifra 7</text>
+<text x="30" y="69" class="t t-s t-mono">s(1) = 0,</text>
+<rect x="133" y="48" width="34" height="30" rx="6" class="c-apl"/>
+<text x="150" y="69" class="t t-b k-apl t-mono" text-anchor="middle">1</text>
+<text x="202" y="69" class="t t-mono" text-anchor="middle">4</text>
+<text x="254" y="69" class="t t-mono" text-anchor="middle">1</text>
+<text x="306" y="69" class="t t-mono" text-anchor="middle">5</text>
+<text x="358" y="69" class="t t-mono" text-anchor="middle">9</text>
+<text x="410" y="69" class="t t-mono" text-anchor="middle">2</text>
+<text x="462" y="69" class="t t-mono" text-anchor="middle">6</text>
+<text x="504" y="69" class="t">…</text>
+<text x="30" y="109" class="t t-s t-mono">s(2) = 0,</text>
+<text x="150" y="109" class="t t-mono" text-anchor="middle">5</text>
+<rect x="185" y="88" width="34" height="30" rx="6" class="c-apl"/>
+<text x="202" y="109" class="t t-b k-apl t-mono" text-anchor="middle">0</text>
+<text x="254" y="109" class="t t-mono" text-anchor="middle">0</text>
+<text x="306" y="109" class="t t-mono" text-anchor="middle">0</text>
+<text x="358" y="109" class="t t-mono" text-anchor="middle">0</text>
+<text x="410" y="109" class="t t-mono" text-anchor="middle">0</text>
+<text x="462" y="109" class="t t-mono" text-anchor="middle">0</text>
+<text x="504" y="109" class="t">…</text>
+<text x="30" y="149" class="t t-s t-mono">s(3) = 0,</text>
+<text x="150" y="149" class="t t-mono" text-anchor="middle">7</text>
+<text x="202" y="149" class="t t-mono" text-anchor="middle">1</text>
+<rect x="237" y="128" width="34" height="30" rx="6" class="c-apl"/>
+<text x="254" y="149" class="t t-b k-apl t-mono" text-anchor="middle">8</text>
+<text x="306" y="149" class="t t-mono" text-anchor="middle">2</text>
+<text x="358" y="149" class="t t-mono" text-anchor="middle">8</text>
+<text x="410" y="149" class="t t-mono" text-anchor="middle">1</text>
+<text x="462" y="149" class="t t-mono" text-anchor="middle">8</text>
+<text x="504" y="149" class="t">…</text>
+<text x="30" y="189" class="t t-s t-mono">s(4) = 0,</text>
+<text x="150" y="189" class="t t-mono" text-anchor="middle">3</text>
+<text x="202" y="189" class="t t-mono" text-anchor="middle">3</text>
+<text x="254" y="189" class="t t-mono" text-anchor="middle">3</text>
+<rect x="289" y="168" width="34" height="30" rx="6" class="c-apl"/>
+<text x="306" y="189" class="t t-b k-apl t-mono" text-anchor="middle">3</text>
+<text x="358" y="189" class="t t-mono" text-anchor="middle">3</text>
+<text x="410" y="189" class="t t-mono" text-anchor="middle">3</text>
+<text x="462" y="189" class="t t-mono" text-anchor="middle">3</text>
+<text x="504" y="189" class="t">…</text>
+<text x="30" y="229" class="t t-s t-mono">s(5) = 0,</text>
+<text x="150" y="229" class="t t-mono" text-anchor="middle">1</text>
+<text x="202" y="229" class="t t-mono" text-anchor="middle">2</text>
+<text x="254" y="229" class="t t-mono" text-anchor="middle">5</text>
+<text x="306" y="229" class="t t-mono" text-anchor="middle">0</text>
+<rect x="341" y="208" width="34" height="30" rx="6" class="c-apl"/>
+<text x="358" y="229" class="t t-b k-apl t-mono" text-anchor="middle">0</text>
+<text x="410" y="229" class="t t-mono" text-anchor="middle">0</text>
+<text x="462" y="229" class="t t-mono" text-anchor="middle">0</text>
+<text x="504" y="229" class="t">…</text>
+<text x="30" y="269" class="t t-s t-mono">s(6) = 0,</text>
+<text x="150" y="269" class="t t-mono" text-anchor="middle">4</text>
+<text x="202" y="269" class="t t-mono" text-anchor="middle">1</text>
+<text x="254" y="269" class="t t-mono" text-anchor="middle">4</text>
+<text x="306" y="269" class="t t-mono" text-anchor="middle">2</text>
+<text x="358" y="269" class="t t-mono" text-anchor="middle">1</text>
+<rect x="393" y="248" width="34" height="30" rx="6" class="c-apl"/>
+<text x="410" y="269" class="t t-b k-apl t-mono" text-anchor="middle">3</text>
+<text x="462" y="269" class="t t-mono" text-anchor="middle">5</text>
+<text x="504" y="269" class="t">…</text>
+<rect x="20" y="312" width="560" height="38" rx="8" class="c-enl"/>
+<text x="30" y="336" class="t t-b t-mono k-enl">y = 0,</text>
+<text x="150" y="336" class="t t-b t-mono k-enl" text-anchor="middle">5</text>
+<text x="202" y="336" class="t t-b t-mono k-enl" text-anchor="middle">5</text>
+<text x="254" y="336" class="t t-b t-mono k-enl" text-anchor="middle">5</text>
+<text x="306" y="336" class="t t-b t-mono k-enl" text-anchor="middle">5</text>
+<text x="358" y="336" class="t t-b t-mono k-enl" text-anchor="middle">5</text>
+<text x="410" y="336" class="t t-b t-mono k-enl" text-anchor="middle">5</text>
+<text x="462" y="336" class="t t-b t-mono k-enl" text-anchor="middle">5</text>
+<text x="504" y="336" class="t k-enl">…</text>
+<path d="M162 80 L162 308" class="ln" style="stroke:var(--warm);stroke-width:1;stroke-dasharray:3 3"/>
+<path d="M214 120 L214 308" class="ln" style="stroke:var(--warm);stroke-width:1;stroke-dasharray:3 3"/>
+<path d="M266 160 L266 308" class="ln" style="stroke:var(--warm);stroke-width:1;stroke-dasharray:3 3"/>
+<path d="M318 200 L318 308" class="ln" style="stroke:var(--warm);stroke-width:1;stroke-dasharray:3 3"/>
+<path d="M370 240 L370 308" class="ln" style="stroke:var(--warm);stroke-width:1;stroke-dasharray:3 3"/>
+<path d="M422 280 L422 308" class="ln" style="stroke:var(--warm);stroke-width:1;stroke-dasharray:3 3"/>
+<rect x="600" y="40" width="180" height="300" rx="12" class="caja"/>
+<text x="612" y="64" class="t t-xs t-b k-enl">LA REGLA</text>
+<text x="612" y="90" class="t t-s">cifra n de y:</text>
+<text x="612" y="114" class="t t-s">5 si la cifra</text>
+<text x="612" y="138" class="t t-s">encerrada no es 5;</text>
+<text x="612" y="162" class="t t-s">4 si es 5.</text>
+<text x="612" y="186" class="t t-s"></text>
+<text x="612" y="210" class="t t-s t-b">y difiere de s(n)</text>
+<text x="612" y="234" class="t t-s t-b">en la cifra n:</text>
+<text x="612" y="258" class="t t-s t-b">no está en la lista.</text>
+</svg></div><figcaption><b>La diagonal de Cantor.</b> Una tabla con seis números de una lista, uno por fila, y sus primeras cifras en columnas. Las cifras de la diagonal (<span class="math">d_{11}, d_{22}, d_{33}, \dots</span>) están encerradas. Abajo, el número <span class="math">y</span>: cada cifra se elige distinta de la cifra encerrada de su columna (5 si no es 5; si es 5, 4). Las flechas muestran que <span class="math">y</span> difiere de la fila 1 en la cifra 1, de la fila 2 en la cifra 2, y así con todas.</figcaption></figure><div class="lab" id="09-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La diagonal de Cantor: propón una lista de decimales y el laboratorio construye el que falta</h3></div><p class="hint">Toca una cifra de la tabla para cambiarla (sube de 0 a 9), o pide una lista al azar. La diagonal está resaltada y, abajo, aparece el número <span class="math">y</span> que no está en tu lista, con la cifra que lo separa de cada fila. Pulsa «Agregar <span class="math">y</span> a la lista» para meterlo como fila nueva: la diagonal cambia y aparece otro número que falta.</p><div class="btns"><button type="button" id="c9d-azar">Lista al azar</button><button type="button" id="c9d-mitades">Lista de mitades (0,5; 0,25; …)</button><button type="button" class="primary" id="c9d-add">Agregar y a la lista</button><button type="button" id="c9d-reset">Volver a 6 filas</button></div>
+<p class="hint">Toca una cifra para sumarle 1 (después de 9 vuelve a 0). Con el teclado: elige fila y cifra en las listas y pulsa «Cambiar cifra».</p>
+<div class="opciones">
+  <label>Fila <select id="c9d-f"></select></label>
+  <label>Cifra <select id="c9d-k"></select></label>
+  <label>&nbsp;<button type="button" id="c9d-inc">Cambiar cifra</button></label>
+</div>
+<canvas id="c9d-c" role="img" aria-label="Tabla de números de la lista con sus cifras; la diagonal resaltada y, abajo, el número y que no está en la lista"></canvas>
+<div class="legend"><span><i style="background:var(--c-apl)"></i>cifra de la diagonal</span><span><i style="background:var(--good)"></i>número y que falta</span></div>
+<div class="readout" id="c9d-out" aria-live="polite"></div></div><div class="prose"><p>La versión sin decimales es todavía más limpia. Una <b>sucesión binaria</b> (<i>binary sequence</i>) es una función <span class="math">\mathbb{N} \to \{0, 1\}</span>, una lista infinita de ceros y unos. El conjunto de todas ellas se escribe <span class="math">\{0,1\}^{\mathbb{N}}</span>.</p></div><div class="enunciado enunciado-proposicion" id="c09-binarias"><p class="enunciado-t"><b>Proposición 9.20</b> <span class="nombre">(las sucesiones binarias no son numerables)</span></p><p><span class="math">\{0,1\}^{\mathbb{N}}</span> no es numerable.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c09-binarias">Proposición 9.20</a></summary><p>Dada <span class="math">s\colon \mathbb{N} \to \{0,1\}^{\mathbb{N}}</span>, define <span class="math">t(n) = 1 - s(n)(n)</span>: la sucesión que cambia el bit <span class="math">n</span> de la sucesión número <span class="math">n</span>. Para cada <span class="math">n</span>, <span class="math">t(n) \ne s(n)(n)</span>, así que <span class="math">t \ne s(n)</span>, y <span class="math">s</span> no es sobreyectiva. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-corolario" id="c09-r"><p class="enunciado-t"><b>Corolario 9.21</b> <span class="nombre">(los reales no son numerables)</span></p><p><span class="math">\mathbb{R}</span> no es numerable, y tampoco lo es el conjunto de los irracionales.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c09-r">Corolario 9.21</a></summary><p>Si <span class="math">\mathbb{R}</span> fuera numerable, su subconjunto <span class="math">(0,1)</span> sería a lo sumo numerable (por la <a class="ref" href="#c09-caracterizacion">Proposición 9.12</a>: la inyección hacia <span class="math">\mathbb{N}</span> se restringe), y sería infinito: contradice el <a class="ref" href="#c09-diagonal">Teorema 9.19</a>. Si los irracionales fueran a lo sumo numerables, <span class="math">\mathbb{R} = \mathbb{Q} \cup (\mathbb{R} \setminus \mathbb{Q})</span> sería una unión de dos conjuntos a lo sumo numerables, y por el <a class="ref" href="#c09-union">Teorema 9.15</a> (con dos listas dadas, sin elegir nada) lo sería también. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Los racionales son una lista; los irracionales, no. En el sentido de la cardinalidad, casi todos los reales son irracionales, aunque los que escribimos a diario sean racionales. Con el mismo método, Cantor mostró que los números <b>algebraicos</b> (<i>algebraic</i>: raíces de polinomios con coeficientes enteros) son numerables, y por eso existen números <b>trascendentes</b> (<i>transcendental</i>) sin necesidad de exhibir uno. La recta y su topología se estudian a fondo en <a href="https://aaramirez.github.io/mate-analisis-real/temario.html" target="_blank" rel="noopener">Análisis real</a>.</p></div></section>
+<section><h2>Teorema de Cantor: ningún conjunto se puede emparejar con sus partes</h2><div class="prose"><p>El argumento diagonal no habla solo de números. Su núcleo es una frase: «construyo algo que difiere del elemento <span class="math">n</span> en el lugar <span class="math">n</span>». Aplicada a cualquier conjunto y a su conjunto de partes <span class="math">\mathcal{P}(A)</span>, del <a href="04-conjuntos-y-operaciones.html">capítulo 4</a>, da el resultado más general de todos.</p></div><div class="analogia"><b>Imagínalo así</b><p>En un club, cada socio hace una lista de socios a los que recomienda; alguno se incluye a sí mismo y otro no. El secretario arma la lista <span class="math">D</span> de los socios que <b>no</b> aparecen en su propia lista. ¿Puede ser <span class="math">D</span> la lista de algún socio <span class="math">d</span>? Si <span class="math">d</span> está en <span class="math">D</span>, no está en su propia lista, que es <span class="math">D</span>: contradicción. Si no está en <span class="math">D</span>, sí está en su propia lista, que es <span class="math">D</span>: otra contradicción. Ninguna lista de un socio es <span class="math">D</span>.</p></div><div class="enunciado enunciado-teorema" id="c09-cantor"><p class="enunciado-t"><b>Teorema 9.22</b> <span class="nombre">(teorema de Cantor)</span></p><p>Para todo conjunto <span class="math">A</span>, no existe ninguna función sobreyectiva <span class="math">f\colon A \to \mathcal{P}(A)</span>. En particular, <span class="math">|A| \ne |\mathcal{P}(A)|</span>.</p></div><div class="prose"><p>La idea de la demostración: el conjunto <span class="math">D</span> de los que no pertenecen a su propia imagen difiere de cada <span class="math">f(x)</span> justo en <span class="math">x</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c09-cantor">Teorema 9.22</a></summary><p>Sea <span class="math">f\colon A \to \mathcal{P}(A)</span> cualquiera y sea</p><div class="math-display">D = \{\, x \in A : x \notin f(x) \,\}.</div><p><span class="math">D</span> es un subconjunto de <span class="math">A</span>, así que <span class="math">D \in \mathcal{P}(A)</span>. Supongamos que <span class="math">D = f(d)</span> para algún <span class="math">d \in A</span>. Si <span class="math">d \in D</span>, por la definición de <span class="math">D</span>, <span class="math">d \notin f(d) = D</span>. Si <span class="math">d \notin D</span>, entonces <span class="math">d \notin f(d)</span>, y por la definición de <span class="math">D</span>, <span class="math">d \in D</span>. Las dos posibilidades llevan a contradicción, así que <span class="math">D</span> no es <span class="math">f(d)</span> para ningún <span class="math">d</span>, y <span class="math">f</span> no es sobreyectiva. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="09-diagrama-8"><div class="lienzo"><svg viewBox="0 0 790 420" style="min-width:660px" role="img" aria-label="Una tabla de 5 por 5 donde cada fila es f de x como casillas llenas para sus elementos; la diagonal está encerrada; la fila D está llena en 2 y 4, justo donde la diagonal está vacía; a la derecha, la demostración: si D fuera f de d, d pertenecería a D si y solo si no pertenece">
+<text x="20" y="26" class="t t-xs t-b k-red">f: A → P(A) COMO TABLA: CASILLA LLENA SI y ∈ f(x)</text>
+<text x="140" y="50" class="t t-s t-m" text-anchor="middle">y = 1</text>
+<text x="190" y="50" class="t t-s t-m" text-anchor="middle">y = 2</text>
+<text x="240" y="50" class="t t-s t-m" text-anchor="middle">y = 3</text>
+<text x="290" y="50" class="t t-s t-m" text-anchor="middle">y = 4</text>
+<text x="340" y="50" class="t t-s t-m" text-anchor="middle">y = 5</text>
+<text x="30" y="79" class="t t-b">f(1)</text>
+<rect x="124" y="58" width="32" height="32" rx="5" class="c-red"/>
+<rect x="119" y="53" width="42" height="42" rx="8" class="ln" style="stroke:var(--c-apl);stroke-width:2.5"/>
+<text x="140" y="79" class="t t-b k-red" text-anchor="middle">✓</text>
+<rect x="174" y="58" width="32" height="32" rx="5" class="c-red"/>
+<text x="190" y="79" class="t t-b k-red" text-anchor="middle">✓</text>
+<rect x="224" y="58" width="32" height="32" rx="5" class="caja"/>
+<rect x="274" y="58" width="32" height="32" rx="5" class="caja"/>
+<rect x="324" y="58" width="32" height="32" rx="5" class="caja"/>
+<text x="30" y="123" class="t t-b">f(2)</text>
+<rect x="124" y="102" width="32" height="32" rx="5" class="caja"/>
+<rect x="174" y="102" width="32" height="32" rx="5" class="caja"/>
+<rect x="169" y="97" width="42" height="42" rx="8" class="ln" style="stroke:var(--c-apl);stroke-width:2.5"/>
+<rect x="224" y="102" width="32" height="32" rx="5" class="c-red"/>
+<text x="240" y="123" class="t t-b k-red" text-anchor="middle">✓</text>
+<rect x="274" y="102" width="32" height="32" rx="5" class="caja"/>
+<rect x="324" y="102" width="32" height="32" rx="5" class="c-red"/>
+<text x="340" y="123" class="t t-b k-red" text-anchor="middle">✓</text>
+<text x="30" y="167" class="t t-b">f(3)</text>
+<rect x="124" y="146" width="32" height="32" rx="5" class="c-red"/>
+<text x="140" y="167" class="t t-b k-red" text-anchor="middle">✓</text>
+<rect x="174" y="146" width="32" height="32" rx="5" class="caja"/>
+<rect x="224" y="146" width="32" height="32" rx="5" class="c-red"/>
+<rect x="219" y="141" width="42" height="42" rx="8" class="ln" style="stroke:var(--c-apl);stroke-width:2.5"/>
+<text x="240" y="167" class="t t-b k-red" text-anchor="middle">✓</text>
+<rect x="274" y="146" width="32" height="32" rx="5" class="c-red"/>
+<text x="290" y="167" class="t t-b k-red" text-anchor="middle">✓</text>
+<rect x="324" y="146" width="32" height="32" rx="5" class="c-red"/>
+<text x="340" y="167" class="t t-b k-red" text-anchor="middle">✓</text>
+<text x="30" y="211" class="t t-b">f(4)</text>
+<rect x="124" y="190" width="32" height="32" rx="5" class="caja"/>
+<rect x="174" y="190" width="32" height="32" rx="5" class="caja"/>
+<rect x="224" y="190" width="32" height="32" rx="5" class="caja"/>
+<rect x="274" y="190" width="32" height="32" rx="5" class="caja"/>
+<rect x="269" y="185" width="42" height="42" rx="8" class="ln" style="stroke:var(--c-apl);stroke-width:2.5"/>
+<rect x="324" y="190" width="32" height="32" rx="5" class="caja"/>
+<text x="30" y="255" class="t t-b">f(5)</text>
+<rect x="124" y="234" width="32" height="32" rx="5" class="caja"/>
+<rect x="174" y="234" width="32" height="32" rx="5" class="c-red"/>
+<text x="190" y="255" class="t t-b k-red" text-anchor="middle">✓</text>
+<rect x="224" y="234" width="32" height="32" rx="5" class="caja"/>
+<rect x="274" y="234" width="32" height="32" rx="5" class="caja"/>
+<rect x="324" y="234" width="32" height="32" rx="5" class="c-red"/>
+<rect x="319" y="229" width="42" height="42" rx="8" class="ln" style="stroke:var(--c-apl);stroke-width:2.5"/>
+<text x="340" y="255" class="t t-b k-red" text-anchor="middle">✓</text>
+<text x="30" y="319" class="t t-b k-enl">D</text>
+<rect x="124" y="298" width="32" height="32" rx="5" class="caja"/>
+<rect x="174" y="298" width="32" height="32" rx="5" class="c-enl"/>
+<text x="190" y="319" class="t t-b k-enl" text-anchor="middle">✓</text>
+<rect x="224" y="298" width="32" height="32" rx="5" class="caja"/>
+<rect x="274" y="298" width="32" height="32" rx="5" class="c-enl"/>
+<text x="290" y="319" class="t t-b k-enl" text-anchor="middle">✓</text>
+<rect x="324" y="298" width="32" height="32" rx="5" class="caja"/>
+<text x="124" y="354" class="t t-s k-enl">D = {2, 4}: llena justo donde la diagonal está vacía</text>
+<rect x="420" y="50" width="355" height="300" rx="12" class="caja"/>
+<text x="434" y="74" class="t t-xs t-b k-apl">LA DEMOSTRACIÓN EN TRES LÍNEAS</text>
+<text x="434" y="104" class="t t-mono t-s">D = { x ∈ A : x ∉ f(x) }</text>
+<text x="434" y="128" class="t t-s"></text>
+<text x="434" y="152" class="t t-s">Si D = f(d) para algún d:</text>
+<text x="434" y="176" class="t t-mono t-s">d ∈ D  ⇔  d ∉ f(d)  ⇔  d ∉ D</text>
+<text x="434" y="200" class="t t-s"></text>
+<text x="434" y="224" class="t t-s t-b k-apl">imposible: ningún d sirve,</text>
+<text x="434" y="248" class="t t-s t-b k-apl">f no es sobreyectiva.</text>
+<text x="434" y="272" class="t t-s"></text>
+<text x="434" y="296" class="t t-s">D difiere de f(x) en la</text>
+<text x="434" y="320" class="t t-s">casilla (x, x) de la diagonal.</text>
+</svg></div><figcaption><b>El conjunto <span class="math">D</span> del teorema de Cantor, como tabla.</b> Las filas son los elementos <span class="math">x</span> de <span class="math">A = \{1, \dots, 5\}</span> y cada fila muestra <span class="math">f(x)</span> como una fila de casillas: llena si <span class="math">y \in f(x)</span>. La diagonal, <span class="math">x \in f(x)</span>, está encerrada. La fila de abajo es <span class="math">D</span>: tiene llena la casilla <span class="math">x</span> justo cuando la diagonal está vacía. A la derecha, el esquema de la demostración: si <span class="math">D = f(d)</span>, entonces <span class="math">d \in D \Leftrightarrow d \notin D</span>.</figcaption></figure><div class="lab" id="09-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El teorema de Cantor en pequeño: propón una función de {1,…,6} en sus subconjuntos y mira cómo D escapa</h3></div><p class="hint">Cada fila es un <span class="math">f(x)</span>: toca las casillas para decidir qué elementos tiene. La diagonal está marcada y la fila de abajo muestra <span class="math">D = \{x : x \notin f(x)\}</span>, que se recalcula en cada clic. La lectura explica, para cada <span class="math">x</span>, por qué <span class="math">f(x) \ne D</span>. Pulsa «Copiar <span class="math">D</span> en la fila 1» y mira cómo <span class="math">D</span> cambia y vuelve a escapar.</p><style>
+[id="09-lab-5"] .c9c-tabla{display:grid;grid-template-columns:auto repeat(6,minmax(30px,44px));gap:4px;align-items:center;justify-content:start;font-family:var(--f-mono);font-size:.9rem}
+[id="09-lab-5"] .c9c-tabla .c9c-h{color:var(--muted);text-align:center;font-size:.8rem}
+[id="09-lab-5"] .c9c-tabla .c9c-r{padding-right:8px;white-space:nowrap}
+[id="09-lab-5"] .c9c-tabla button{padding:0;height:34px;border-radius:6px;background:var(--card);border:1px solid var(--line);font:700 .9rem var(--f-mono);color:var(--ink)}
+[id="09-lab-5"] .c9c-tabla button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--card)}
+[id="09-lab-5"] .c9c-tabla button.c9c-diag{outline:3px solid var(--c-apl);outline-offset:1px}
+[id="09-lab-5"] .c9c-tabla .c9c-d{height:34px;border-radius:6px;border:1px dashed var(--good);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--card)}
+[id="09-lab-5"] .c9c-tabla .c9c-d.on{background:var(--good);border-style:solid}
+[id="09-lab-5"] .c9c-tabla .c9c-sep{grid-column:1/-1;border-top:2px solid var(--line);margin:4px 0}
+</style>
+<div class="btns"><button type="button" id="c9c-azar">Al azar</button><button type="button" id="c9c-vacia">Todas vacías</button><button type="button" id="c9c-id">f(x) = {x}</button><button type="button" class="primary" id="c9c-copiar">Copiar D en la fila 1</button></div>
+<div class="c9c-tabla" id="c9c-t" role="group" aria-label="Tabla de f: cada fila es f(x) y cada botón dice si y pertenece a f(x)"></div>
+<div class="legend"><span><i style="background:var(--accent)"></i>y ∈ f(x)</span><span><i style="background:var(--c-apl)"></i>casilla de la diagonal (x, x)</span><span><i style="background:var(--good)"></i>elemento de D</span></div>
+<div class="readout texto" id="c9c-out" aria-live="polite"></div></div><div class="prose"><p>La función <span class="math">x \mapsto \{x\}</span> es inyectiva de <span class="math">A</span> en <span class="math">\mathcal{P}(A)</span>, así que <span class="math">\mathcal{P}(A)</span> es al menos tan grande como <span class="math">A</span>; el teorema dice que no son del mismo tamaño. El <a href="10-cardinales.html">capítulo 10</a> convierte esto en una desigualdad estricta, <span class="math">|A| &lt; |\mathcal{P}(A)|</span>.</p></div><div class="enunciado enunciado-corolario" id="c09-sin-maximo"><p class="enunciado-t"><b>Corolario 9.23</b> <span class="nombre">(infinitos infinitos)</span></p><p>No hay un conjunto más grande que todos: <span class="math">\mathbb{N}</span>, <span class="math">\mathcal{P}(\mathbb{N})</span>, <span class="math">\mathcal{P}(\mathcal{P}(\mathbb{N}))</span>, … son infinitos y dos a dos no equipotentes.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c09-sin-maximo">Corolario 9.23</a></summary><p>Escribe <span class="math">P_0 = \mathbb{N}</span> y <span class="math">P_{k+1} = \mathcal{P}(P_k)</span>. Componiendo las inyecciones <span class="math">x \mapsto \{x\}</span> hay una inyección <span class="math">P_j \to P_k</span> para <span class="math">j \le k</span>. Todos son infinitos: <span class="math">P_0 = \mathbb{N}</span> se inyecta en cada <span class="math">P_k</span>, así que por la <a class="ref" href="#c09-dedekind">Proposición 9.7</a> (2) <span class="math">P_k</span> es equipotente a una parte propia y, por (1), no es finito. Supongamos que <span class="math">b\colon P_k \to P_j</span> es biyectiva para algún <span class="math">j &lt; k</span>. Como <span class="math">j + 1 \le k</span>, hay una inyección <span class="math">\iota\colon P_{j+1} \to P_k</span>, y <span class="math">u = b \circ \iota</span> es una inyección de <span class="math">P_{j+1} = \mathcal{P}(P_j)</span> en <span class="math">P_j</span>. Fija <span class="math">X_0 \in \mathcal{P}(P_j)</span> y define <span class="math">s\colon P_j \to \mathcal{P}(P_j)</span> por <span class="math">s(x) = u^{-1}(x)</span> si <span class="math">x</span> está en la imagen de <span class="math">u</span>, y <span class="math">s(x) = X_0</span> si no. Entonces <span class="math">s(u(X)) = X</span> para todo <span class="math">X</span>, así que <span class="math">s</span> es sobreyectiva, contra el <a class="ref" href="#c09-cantor">Teorema 9.22</a>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>El mismo conjunto <span class="math">D</span>, aplicado al «conjunto de todos los conjuntos», es la <b>paradoja de Russell</b>, que obliga a decir con axiomas qué es un conjunto: es el tema del <a href="11-paradojas-y-zfc.html">capítulo 11</a>. Y aplicado a los programas, es la demostración de que el <b>problema de la parada</b> (<i>halting problem</i>) no tiene solución, en <a href="https://aaramirez.github.io/teoria-de-la-computacion/temario.html" target="_blank" rel="noopener">Teoría de la computación</a>.</p></div><figure class="fig fig-mapa" id="09-diagrama-9"><div class="lienzo"><svg viewBox="0 0 790 365" style="min-width:660px" role="img" aria-label="Mapa de los infinitos: a la izquierda la caja de los numerables, de cardinal alef cero: los naturales, los pares, los enteros, N por N, los racionales, los algebraicos y las cadenas; a la derecha los no numerables: el intervalo y los reales, los irracionales, los trascendentes, las sucesiones binarias, las partes de N y las partes de las cadenas, que son los lenguajes y los problemas de decisión; entre ellas una flecha con la palabra diagonal; arriba una escalera N, partes de N, partes de partes de N, sin último escalón">
+<defs><marker id="c9d9-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="c9d9-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<rect x="15" y="90" width="330" height="260" rx="14" class="c-enl"/>
+<text x="30" y="116" class="t t-xs t-b k-enl">NUMERABLES: CARDINAL ℵ₀</text>
+<text x="40" y="148" class="t">ℕ = {0, 1, 2, …}</text>
+<text x="40" y="176" class="t">los pares 2ℕ</text>
+<text x="40" y="204" class="t">ℤ (zigzag)</text>
+<text x="40" y="232" class="t">ℕ × ℕ (diagonales)</text>
+<text x="40" y="260" class="t">ℚ (los racionales)</text>
+<text x="40" y="288" class="t">los algebraicos</text>
+<text x="40" y="316" class="t">Σ* (cadenas, programas)</text>
+<rect x="445" y="90" width="330" height="260" rx="14" class="c-apl"/>
+<text x="460" y="116" class="t t-xs t-b k-apl">NO NUMERABLES</text>
+<text x="470" y="148" class="t">(0, 1) y ℝ</text>
+<text x="470" y="176" class="t">los irracionales</text>
+<text x="470" y="204" class="t">los trascendentes</text>
+<text x="470" y="232" class="t">{0,1}^ℕ (sucesiones binarias)</text>
+<text x="470" y="260" class="t">P(ℕ)</text>
+<text x="470" y="288" class="t">P(Σ*) (lenguajes, problemas)</text>
+<path d="M350 220 L438 220" class="ln" style="stroke:var(--warm);stroke-width:2.5" marker-end="url(#c9d9-m)"/>
+<text x="394" y="208" class="t t-s t-b k-warm" text-anchor="middle">diagonal</text>
+<text x="394" y="244" class="t t-s k-warm" text-anchor="middle">no cabe</text>
+<text x="394" y="260" class="t t-s k-warm" text-anchor="middle">en una lista</text>
+<rect x="40" y="52" width="120" height="26" rx="6" class="c-tra"/>
+<text x="100" y="70" class="t t-s t-b k-tra" text-anchor="middle">ℕ</text>
+<path d="M162 64 L188 58" class="ln" style="stroke:var(--c-tra);stroke-width:1.5" marker-end="url(#c9d9-t)"/>
+<rect x="190" y="44" width="120" height="26" rx="6" class="c-tra"/>
+<text x="250" y="62" class="t t-s t-b k-tra" text-anchor="middle">P(ℕ)</text>
+<path d="M312 56 L338 50" class="ln" style="stroke:var(--c-tra);stroke-width:1.5" marker-end="url(#c9d9-t)"/>
+<rect x="340" y="36" width="120" height="26" rx="6" class="c-tra"/>
+<text x="400" y="54" class="t t-s t-b k-tra" text-anchor="middle">P(P(ℕ))</text>
+<path d="M462 48 L488 42" class="ln" style="stroke:var(--c-tra);stroke-width:1.5" marker-end="url(#c9d9-t)"/>
+<rect x="490" y="28" width="120" height="26" rx="6" class="c-tra"/>
+<text x="550" y="46" class="t t-s t-b k-tra" text-anchor="middle">P(P(P(ℕ)))</text>
+<path d="M612 40 L638 34" class="ln" style="stroke:var(--c-tra);stroke-width:1.5" marker-end="url(#c9d9-t)"/>
+
+<text x="700" y="38" class="t t-s t-b k-tra" text-anchor="middle">…</text>
+<text x="395" y="18" class="t t-xs t-b k-tra" text-anchor="middle">CANTOR: CADA ESCALÓN ES MÁS GRANDE; NO HAY ÚLTIMO</text>
+</svg></div><figcaption><b>Mapa de los infinitos de este capítulo.</b> A la izquierda, en una caja, los conjuntos numerables, todos de cardinal <span class="math">\aleph_0</span>: <span class="math">\mathbb{N}</span>, los pares, <span class="math">\mathbb{Z}</span>, <span class="math">\mathbb{N} \times \mathbb{N}</span>, <span class="math">\mathbb{Q}</span>, los algebraicos y las cadenas <span class="math">\Sigma^*</span> (los programas). A la derecha, los no numerables: <span class="math">(0,1)</span>, <span class="math">\mathbb{R}</span>, los irracionales, los trascendentes, <span class="math">\{0,1\}^{\mathbb{N}}</span>, <span class="math">\mathcal{P}(\mathbb{N})</span> y <span class="math">\mathcal{P}(\Sigma^*)</span> (los lenguajes, los problemas de decisión). Una flecha con la palabra «diagonal» separa las dos cajas; arriba, una escalera <span class="math">\mathbb{N}</span>, <span class="math">\mathcal{P}(\mathbb{N})</span>, <span class="math">\mathcal{P}(\mathcal{P}(\mathbb{N}))</span> sin último escalón.</figcaption></figure><div class="ml"><b>En la práctica</b><p><b>Contar programas y problemas.</b> Un problema de decisión sobre cadenas («¿este número es primo?», «¿este programa termina?») es un subconjunto de <span class="math">\Sigma^*</span>: el de las cadenas cuya respuesta es «sí». Hay <span class="math">|\mathcal{P}(\Sigma^*)|</span> problemas, una cantidad no numerable por el teorema de Cantor, y solo una cantidad numerable de programas. Por pura cardinalidad, casi todos los problemas no los resuelve ningún programa, y Alan Turing exhibió uno concreto en 1936. En la vida diaria, numerar es asignar identificadores: una columna autoincremental de una base de datos o un generador de Python como <code>itertools.count()</code> son biyecciones con un tramo de <span class="math">\mathbb{N}</span>. Y los números «reales» de una computadora son finitos: un <code>float</code> de 64 bits toma a lo sumo <span class="math">2^{64}</span> valores, así que ni siquiera todos los racionales caben. En los verificadores de demostraciones, el teorema de Cantor está formalizado: en Lean con Mathlib se llama <code>Function.cantor_surjective</code>, y la biyección entre <span class="math">\mathbb{N} \times \mathbb{N}</span> y <span class="math">\mathbb{N}</span> es <code>Nat.pairEquiv</code>.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c09-ejr-1"><p class="enunciado-t"><b>Ejercicio 9.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Da una biyección explícita entre <span class="math">\mathbb{N}</span> y el conjunto de los impares positivos <span class="math">\{1, 3, 5, \dots\}</span>, y otra entre <span class="math">\mathbb{N}</span> y <span class="math">\{10, 11, 12, \dots\}</span>. Demuestra que lo son.</p></div><details class="pista"><summary>Pista</summary><p>Los impares son los <span class="math">2n + 1</span>; el segundo conjunto es un hotel de Hilbert al revés.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">f(n) = 2n + 1</span>: es inyectiva (si <span class="math">2n+1 = 2m+1</span>, entonces <span class="math">n = m</span>) y sobreyectiva (un impar <span class="math">k</span> viene de <span class="math">(k-1)/2 \in \mathbb{N}</span>). <span class="math">g(n) = n + 10</span>: inyectiva por la misma cuenta, y todo <span class="math">k \ge 10</span> viene de <span class="math">k - 10 \in \mathbb{N}</span>.</p></details><div class="ejercicio" id="c09-ejr-2"><p class="enunciado-t"><b>Ejercicio 9.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Calcula <span class="math">\pi(3, 4)</span> con <a class="ref" href="#eq:c09-cantor">(9.1)</a> y encuentra el par <span class="math">(i, j)</span> con <span class="math">\pi(i, j) = 25</span>.</p></div><details class="pista"><summary>Pista</summary><p>Para el segundo, busca la mayor <span class="math">d</span> con <span class="math">T_d = d(d+1)/2 \le 25</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\pi(3,4) = 7 \cdot 8 / 2 + 4 = 32</span>. Para 25: <span class="math">T_6 = 21 \le 25 &lt; 28 = T_7</span>, así que <span class="math">d = 6</span>, <span class="math">j = 25 - 21 = 4</span>, <span class="math">i = d - j = 2</span>. El par es <span class="math">(2, 4)</span>; comprobación: <span class="math">6 \cdot 7/2 + 4 = 25</span>.</p></details><div class="ejercicio" id="c09-ejr-3"><p class="enunciado-t"><b>Ejercicio 9.3</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>En el hotel de Hilbert lleno llegan dos autobuses infinitos, A y B. Da una regla de mudanza para los huéspedes y un cuarto para cada pasajero, sin que nadie comparta.</p></div><details class="pista"><summary>Pista</summary><p>Reparte los cuartos en tres clases según su resto al dividir entre 3: una para los huéspedes y una para cada autobús.</p></details><details class="solucion"><summary>Solución</summary><p>El huésped del cuarto <span class="math">n</span> pasa al <span class="math">3n</span>. El pasajero <span class="math">k</span> del autobús A va al cuarto <span class="math">3k - 1</span> y el pasajero <span class="math">k</span> del autobús B, al <span class="math">3k - 2</span> (<span class="math">k = 1, 2, \dots</span>). Los tres grupos ocupan los múltiplos de 3, los que dejan resto 2 y los que dejan resto 1: cada cuarto recibe exactamente a uno.</p></details><div class="ejercicio" id="c09-ejr-4"><p class="enunciado-t"><b>Ejercicio 9.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que si <span class="math">A</span> es finito, <span class="math">B</span> es numerable y <span class="math">A \cap B = \varnothing</span>, entonces <span class="math">A \cup B</span> es numerable, sin usar el <a class="ref" href="#c09-union">Teorema 9.15</a>.</p></div><details class="pista"><summary>Pista</summary><p>Pon primero los elementos de <span class="math">A</span> y después recorre <span class="math">B</span>, como en el hotel de Hilbert.</p></details><details class="solucion"><summary>Solución</summary><p>Sea <span class="math">a\colon [m] \to A</span> biyectiva, con <span class="math">a_i = a(i)</span>, y sea <span class="math">b\colon \mathbb{N} \to B</span> biyectiva. Define <span class="math">h(k) = a_{k+1}</span> para <span class="math">k &lt; m</span> y <span class="math">h(k) = b(k - m)</span> para <span class="math">k \ge m</span>. Es inyectiva porque cada tramo lo es y los tramos van a conjuntos disjuntos, y es sobreyectiva porque cubre <span class="math">A</span> y <span class="math">B</span>. Es el hotel de Hilbert con <span class="math">m</span> huéspedes nuevos.</p></details><div class="ejercicio" id="c09-ejr-5"><p class="enunciado-t"><b>Ejercicio 9.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que el conjunto de los polinomios con coeficientes enteros es numerable y deduce que el de los números algebraicos (las raíces reales de esos polinomios no nulos) también lo es.</p></div><details class="pista"><summary>Pista</summary><p>Los polinomios de grado a lo sumo <span class="math">n</span> se identifican con <span class="math">\mathbb{Z}^{n+1}</span>. Un polinomio no nulo de grado <span class="math">n</span> tiene a lo sumo <span class="math">n</span> raíces, y se pueden listar en orden creciente.</p></details><details class="solucion"><summary>Solución</summary><p>Sea <span class="math">P_n</span> el conjunto de polinomios de grado <span class="math">\le n</span>; la función <span class="math">(a_0, \dots, a_n) \mapsto a_0 + a_1x + \dots + a_nx^n</span> es una biyección de <span class="math">\mathbb{Z}^{n+1}</span> en <span class="math">P_n</span>, y <span class="math">\mathbb{Z}^{n+1}</span> es numerable por inducción con el <a class="ref" href="#c09-producto">Corolario 9.14</a>. Los polinomios son <span class="math">\bigcup_n P_n</span>, unión numerable de numerables, e infinita: numerable. (Aquí las biyecciones son explícitas, sin elegir.) Para los algebraicos: lista los polinomios no nulos <span class="math">p_0, p_1, \dots</span>; las raíces reales de <span class="math">p_k</span> son a lo sumo <span class="math">\deg p_k</span>, y se ordenan de menor a mayor: <span class="math">r_{k,1} &lt; \dots &lt; r_{k,m_k}</span>. La función <span class="math">(k, i) \mapsto r_{k,i}</span> es una sobreyección desde un subconjunto de <span class="math">\mathbb{N} \times \mathbb{N}</span> sobre los algebraicos, que por eso son a lo sumo numerables, e infinitos (contienen a <span class="math">\mathbb{Z}</span>).</p></details><div class="ejercicio" id="c09-ejr-6"><p class="enunciado-t"><b>Ejercicio 9.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Explica qué falla si se aplica el argumento diagonal a una lista de todos los <b>racionales</b> de <span class="math">(0,1)</span>: ¿no fabrica un número que no está en la lista?</p></div><details class="pista"><summary>Pista</summary><p>El número <span class="math">y</span> existe y no está en la lista. Pregúntate a qué conjunto pertenece.</p></details><details class="solucion"><summary>Solución</summary><p>El argumento sí fabrica un <span class="math">y</span> que no está en la lista, pero <span class="math">y</span> no tiene por qué ser racional: sus cifras, 4 y 5, siguen a la diagonal y en general no se vuelven periódicas. Como la lista solo prometía contener a todos los racionales, no hay contradicción. El argumento demuestra que una lista no agota <span class="math">(0,1)</span>, no que no agote <span class="math">\mathbb{Q} \cap (0,1)</span>.</p></details><div class="ejercicio" id="c09-ejr-7"><p class="enunciado-t"><b>Ejercicio 9.7</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Sea <span class="math">A = \{1, 2, 3\}</span> y <span class="math">f\colon A \to \mathcal{P}(A)</span> dada por <span class="math">f(1) = \{1, 2\}</span>, <span class="math">f(2) = \varnothing</span>, <span class="math">f(3) = \{1, 3\}</span>. Calcula <span class="math">D = \{x : x \notin f(x)\}</span> y comprueba que no es ningún <span class="math">f(x)</span>.</p></div><details class="pista"><summary>Pista</summary><p>Revisa la diagonal: ¿<span class="math">1 \in f(1)</span>? ¿<span class="math">2 \in f(2)</span>? ¿<span class="math">3 \in f(3)</span>?</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">1 \in f(1)</span>, <span class="math">2 \notin f(2)</span> y <span class="math">3 \in f(3)</span>, así que <span class="math">D = \{2\}</span>. Difiere de <span class="math">f(1)</span> en el 1 (está en <span class="math">f(1)</span>, no en <span class="math">D</span>), de <span class="math">f(2)</span> en el 2 y de <span class="math">f(3)</span> en el 3.</p></details><div class="ejercicio" id="c09-ejr-8"><p class="enunciado-t"><b>Ejercicio 9.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que el conjunto de los subconjuntos <b>finitos</b> de <span class="math">\mathbb{N}</span> es numerable, mientras que el de los subconjuntos <b>infinitos</b> no lo es.</p></div><details class="pista"><summary>Pista</summary><p>A un subconjunto finito <span class="math">\{n_1, \dots, n_k\}</span> asígnale <span class="math">2^{n_1} + \dots + 2^{n_k}</span>. Para los infinitos, usa que <span class="math">\mathcal{P}(\mathbb{N})</span> es la unión de los dos.</p></details><details class="solucion"><summary>Solución</summary><p>La función <span class="math">F \mapsto \sum_{n \in F} 2^n</span> manda cada subconjunto finito a un natural, y es biyectiva por la unicidad de la escritura en base 2 (el número cuyos bits encendidos están en las posiciones de <span class="math">F</span>). Así los finitos son numerables. Si los infinitos también fueran a lo sumo numerables, <span class="math">\mathcal{P}(\mathbb{N})</span> sería la unión de dos conjuntos a lo sumo numerables, y lo sería; pero el <a class="ref" href="#c09-cantor">Teorema 9.22</a> dice que no es equipotente a <span class="math">\mathbb{N}</span>, y es infinito, así que no es numerable. Luego los subconjuntos infinitos no son numerables.</p></details><div class="ejercicio" id="c09-ejr-9"><p class="enunciado-t"><b>Ejercicio 9.9</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que no existe ninguna función sobreyectiva de <span class="math">\mathbb{N}</span> en el conjunto <span class="math">\mathbb{N}^{\mathbb{N}}</span> de todas las funciones de <span class="math">\mathbb{N}</span> en <span class="math">\mathbb{N}</span>, adaptando la diagonal.</p></div><details class="pista"><summary>Pista</summary><p>Dada una lista <span class="math">g_0, g_1, \dots</span>, construye una función que en <span class="math">n</span> valga algo distinto de <span class="math">g_n(n)</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Dada <span class="math">s\colon \mathbb{N} \to \mathbb{N}^{\mathbb{N}}</span>, define <span class="math">t(n) = s(n)(n) + 1</span>. Entonces <span class="math">t \in \mathbb{N}^{\mathbb{N}}</span> y, para cada <span class="math">n</span>, <span class="math">t(n) \ne s(n)(n)</span>, así que <span class="math">t \ne s(n)</span>. Ninguna <span class="math">s</span> es sobreyectiva. (Es el argumento de la <a class="ref" href="#c09-binarias">Proposición 9.20</a> con «sumar 1» en lugar de «cambiar el bit».)</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisar mi demostración</h3></div><div class="code-copia"><pre><code>Te paso mi demostración de que $\mathbb{Z} \times \mathbb{Z}$ es numerable. No la reescribas: dime si cada paso está justificado, si usé alguna biyección sin probar que lo es y si en algún momento hice infinitas elecciones sin darme cuenta.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Diagonales disfrazadas</h3></div><div class="code-copia"><pre><code>Muéstrame tres demostraciones famosas que usan un argumento diagonal, fuera de la de Cantor para los reales (por ejemplo, en computación o en lógica). Para cada una, señala qué hace el papel de la lista, qué hace el papel de la diagonal y qué objeto nuevo se construye. Pregúntame cuál quiero ver completa.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Contar es emparejar, y emparejar no necesita números: dos conjuntos tienen el mismo cardinal cuando existe una biyección entre ellos. El lema del palomar garantiza que un conjunto finito tiene un número de elementos bien definido, y el hotel de Hilbert muestra lo que distingue a los infinitos: caben en una parte propia de sí mismos. Los pares, los enteros, <span class="math">\mathbb{N} \times \mathbb{N}</span>, los racionales y los programas caben en una lista, y una unión numerable de listas es una lista. Los números entre 0 y 1 no: la diagonal de Cantor fabrica siempre uno que falta. El teorema de Cantor lleva la idea a cualquier conjunto: <span class="math">\mathcal{P}(A)</span> nunca se empareja con <span class="math">A</span>, y por eso hay infinitos tamaños de infinito. Dos conjuntos tienen el mismo tamaño cuando existe una biyección entre ellos, aunque uno esté dentro del otro.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué quiere decir <span class="math">|A| = |B|</span>?</summary><p>Que existe una biyección entre <span class="math">A</span> y <span class="math">B</span>; no hace falta contar los elementos.</p></details><details><summary>¿Cómo se acomoda un autobús infinito en el hotel de Hilbert lleno?</summary><p>Cada huésped pasa del cuarto <span class="math">n</span> al <span class="math">2n</span> y el pasajero <span class="math">k</span> ocupa el cuarto impar <span class="math">2k - 1</span>.</p></details><details><summary>¿Qué número recibe el par <span class="math">(2, 1)</span> en el emparejamiento de Cantor?</summary><p><span class="math">\pi(2,1) = 3 \cdot 4/2 + 1 = 7</span>.</p></details><details><summary>¿Por qué el número <span class="math">y</span> de la diagonal usa solo las cifras 4 y 5?</summary><p>Para que su desarrollo no tenga nueves: así es el único desarrollo de <span class="math">y</span>, y <span class="math">y</span> no puede coincidir con un número de la lista escrito de otra forma, como <span class="math">0{,}0999\dots = 0{,}1</span>.</p></details><details><summary>Si <span class="math">f\colon A \to \mathcal{P}(A)</span>, ¿qué conjunto queda fuera de su imagen?</summary><p><span class="math">D = \{x \in A : x \notin f(x)\}</span>, que difiere de cada <span class="math">f(x)</span> en el elemento <span class="math">x</span>.</p></details><details><summary>¿Dónde se usa una elección en la demostración de que una unión numerable de numerables es numerable?</summary><p>Al elegir una enumeración <span class="math">s_n</span> de cada <span class="math">A_n</span>: son infinitas elecciones a la vez, que justifica el axioma de elección numerable.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué demostró Cantor en su artículo de 1874, sin usar la diagonal, y por qué usó sucesiones de intervalos encajados?<small>Pista: busca «Cantor's first set theory article 1874».</small></li><li>¿Qué es un número de Gödel y cómo usa la factorización en primos para convertir fórmulas en naturales?<small>Pista: busca «numeración de Gödel».</small></li><li>¿Por qué la función de emparejamiento de Szudzik se prefiere a veces a la de Cantor en programación?<small>Pista: busca «Szudzik elegant pairing function».</small></li><li>¿Cómo demostró Liouville en 1844 que existen números trascendentes, antes que Cantor?<small>Pista: busca «números de Liouville».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://mathshistory.st-andrews.ac.uk/Biographies/Cantor/" target="_blank" rel="noopener">Georg Cantor en MacTutor <small>la biografía de Cantor, con su correspondencia con Dedekind, en inglés</small></a><a class="vid" href="https://plato.stanford.edu/entries/settheory-early/" target="_blank" rel="noopener">The Early Development of Set Theory <small>la historia de la teoría de conjuntos, de Bolzano a Zermelo, en la Stanford Encyclopedia of Philosophy, en inglés</small></a><a class="vid" href="https://richardhammack.github.io/BookOfProof/" target="_blank" rel="noopener">Book of Proof <small>el libro abierto de Richard Hammack, con un capítulo entero de cardinalidad y muchos ejercicios, en inglés</small></a><a class="vid" href="https://oeis.org/A000217" target="_blank" rel="noopener">Sucesión A000217 en la OEIS <small>los números triangulares, que marcan dónde empieza cada diagonal del emparejamiento, en inglés</small></a><a class="vid" href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Function/Basic.html" target="_blank" rel="noopener">Teorema de Cantor en Mathlib <small>el enunciado formal <code>Function.cantor_surjective</code> en Lean, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  let lineas=[],sel=null,geo=null;
+  const nA=()=>+$('#c9e-a').value,nB=()=>+$('#c9e-b').value;
+  const letras='abcdefgh';
+  function selects(){
+    $('#c9e-sa').innerHTML=Array.from({length:nA()},(_,i)=>'<option value="'+i+'">'+(i+1)+'</option>').join('');
+    $('#c9e-sb').innerHTML=Array.from({length:nB()},(_,i)=>'<option value="'+i+'">'+letras[i]+'</option>').join('');
+  }
+  function toggle(a,b){const k=lineas.findIndex(l=>l[0]===a&&l[1]===b);if(k>=0)lineas.splice(k,1);else lineas.push([a,b]);}
+  const grado=(lado,i)=>lineas.filter(l=>l[lado]===i).length;
+  const dibujar=canvasWidget($('#c9e-c'),w=>Math.min(.9,330/w),(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const xa=w*.22,xb=w*.78,Y=(i,n)=>30+(h-50)*(n===1?.5:i/(n-1));
+    geo={xa,xb,Y};
+    ctx.font='600 12px '+tok('--f-display');ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText('A',xa,12);ctx.fillText('B',xb,12);
+    lineas.forEach(([a,b])=>{const mala=grado(0,a)>1||grado(1,b)>1;ctx.strokeStyle=mala?tok('--warm'):tok('--accent');ctx.lineWidth=2.2;ctx.beginPath();ctx.moveTo(xa+12,Y(a,nA()));ctx.lineTo(xb-12,Y(b,nB()));ctx.stroke();});
+    const punto=(x,y,g,t,activo)=>{ctx.beginPath();ctx.arc(x,y,11,0,Math.PI*2);ctx.fillStyle=g===0?tok('--line'):g===1?tok('--accent'):tok('--warm');ctx.fill();
+      if(activo){ctx.lineWidth=3;ctx.strokeStyle=tok('--ink');ctx.stroke();}
+      ctx.fillStyle=g===0?tok('--ink'):tok('--card');ctx.font='600 12px '+tok('--f-mono');ctx.fillText(t,x,y+.5);};
+    for(let i=0;i<nA();i++)punto(xa,Y(i,nA()),grado(0,i),i+1,sel===i);
+    for(let j=0;j<nB();j++)punto(xb,Y(j,nB()),grado(1,j),letras[j],false);
+  });
+  function leer(){
+    $('#c9e-a-o').textContent=nA();$('#c9e-b-o').textContent=nB();
+    lineas=lineas.filter(([a,b])=>a<nA()&&b<nB());
+    dibujar();
+    const sinA=[],dobleA=[],sinB=[],dobleB=[];
+    for(let i=0;i<nA();i++){const g=grado(0,i);if(!g)sinA.push(i+1);if(g>1)dobleA.push(i+1);}
+    for(let j=0;j<nB();j++){const g=grado(1,j);if(!g)sinB.push(letras[j]);if(g>1)dobleB.push(letras[j]);}
+    const funcion=!sinA.length&&!dobleA.length;
+    const iny=funcion&&!dobleB.length,sob=funcion&&!sinB.length;
+    let s='<span>'+lineas.length+' líneas. '+(funcion?'Es una función de A en B: cada elemento de A tiene exactamente una línea.':'Todavía no es una función de A en B: '+(sinA.length?'sin línea: '+sinA.join(', ')+'. ':'')+(dobleA.length?'con varias líneas: '+dobleA.join(', ')+'.':''))+'</span>';
+    if(funcion)s+='<span>'+(iny?'Inyectiva: ningún elemento de B recibe dos líneas.':'No inyectiva: '+dobleB.join(', ')+' recibe dos o más.')+' '+(sob?'Sobreyectiva: no sobra nadie en B.':'No sobreyectiva: sobra '+sinB.join(', ')+' en B.')+'</span>';
+    if(iny&&sob)s+='<span class="ok">Biyección: |A| = |B| = '+nA()+', y no tuviste que contar.</span>';
+    else if(nA()!==nB())s+='<span class="warn">Con '+nA()+' y '+nB()+' elementos no hay biyección: '+(nA()>nB()?'algún elemento de B tendría que recibir dos líneas (palomar).':'algún elemento de B se quedaría sin pareja.')+'</span>';
+    else s+='<span>Los tamaños coinciden: hay biyección, sigue uniendo.</span>';
+    $('#c9e-out').innerHTML=s;
+  }
+  $('#c9e-c').addEventListener('click',ev=>{
+    if(!geo)return;const r=ev.currentTarget.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top;
+    const cerca=(cx,n)=>{for(let i=0;i<n;i++){if(Math.hypot(x-cx,y-geo.Y(i,n))<20)return i;}return -1;};
+    const a=cerca(geo.xa,nA()),b=cerca(geo.xb,nB());
+    if(a>=0){sel=sel===a?null:a;}else if(b>=0&&sel!==null){toggle(sel,b);sel=null;}
+    leer();
+  });
+  $('#c9e-unir').addEventListener('click',()=>{toggle(+$('#c9e-sa').value,+$('#c9e-sb').value);leer();});
+  $('#c9e-orden').addEventListener('click',()=>{lineas=[];for(let i=0;i<nA();i++)lineas.push([i,Math.min(i,nB()-1)]);leer();});
+  $('#c9e-azar').addEventListener('click',()=>{lineas=[];for(let i=0;i<nA();i++)lineas.push([i,Math.floor(Math.random()*nB())]);leer();});
+  $('#c9e-borrar').addEventListener('click',()=>{lineas=[];sel=null;leer();});
+  ['#c9e-a','#c9e-b'].forEach(s=>$(s).addEventListener('input',()=>{selects();sel=null;leer();}));
+  selects();leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const tri=d=>d*(d+1)/2;
+  const cantor=(i,j)=>tri(i+j)+j;
+  // Cada regla: mover(n) para los huéspedes, nuevo(q) da el cuarto del recién llegado número q (q = 1, 2, …) o null,
+  // marca para los autobuses: (b, s) -> cuarto. ok: si la regla funciona en general y por qué.
+  const R={
+    uno:[
+      {id:'n1',t:'n ↦ n + 1',mover:n=>n+1,nuevo:q=>q===1?1:null,ok:true,why:'Cada huésped baja un cuarto: nadie comparte y el cuarto 1 queda libre para el que llega.'},
+      {id:'n0',t:'nadie se mueve (n ↦ n)',mover:n=>n,nuevo:q=>null,ok:false,why:'Si nadie se mueve no queda ningún cuarto libre: el hotel está lleno y el recién llegado se queda en la calle.'},
+      {id:'mitad',t:'n ↦ ⌈n/2⌉ (comprimir)',mover:n=>Math.ceil(n/2),nuevo:q=>null,ok:false,why:'La regla no es inyectiva: 1 y 2 caen en el cuarto 1, 3 y 4 en el 2… Dos huéspedes comparten cuarto.'}
+    ],
+    k:[
+      {id:'nk',t:'n ↦ n + k',mover:(n,k)=>n+k,nuevo:(q,k)=>q<=k?q:null,ok:true,why:'Cada huésped baja k cuartos: quedan libres los cuartos 1 a k, uno por recién llegado.'},
+      {id:'n1',t:'n ↦ n + 1',mover:n=>n+1,nuevo:q=>q===1?1:null,ok:'parcial',why:'Solo queda libre el cuarto 1: si llega más de un huésped, los demás se quedan sin cuarto.'},
+      {id:'n2k',t:'n ↦ n + 2k',mover:(n,k)=>n+2*k,nuevo:(q,k)=>q<=k?q:null,ok:true,why:'También sirve: quedan libres 2k cuartos y sobran k vacíos. Una mudanza inyectiva no tiene que llenar el hotel.'}
+    ],
+    bus:[
+      {id:'2n',t:'n ↦ 2n; pasajero q al cuarto 2q − 1',mover:n=>2*n,nuevo:q=>2*q-1,ok:true,why:'Los huéspedes ocupan los pares y quedan libres todos los impares: el pasajero q va al impar número q.'},
+      {id:'nk',t:'n ↦ n + 1000',mover:n=>n+1000,nuevo:q=>q<=1000?q:null,ok:false,why:'Quedan libres 1000 cuartos, pero el autobús trae infinitos pasajeros: el 1001 y todos los siguientes se quedan sin cuarto.'},
+      {id:'sq',t:'n ↦ n²; pasajeros a los no cuadrados',mover:n=>n*n,nuevo:q=>{let c=0;for(let m=1;;m++){const r=Math.round(Math.sqrt(m));if(r*r!==m){c++;if(c===q)return m;}}},ok:true,why:'Otra solución: n ↦ n² es inyectiva y deja libres infinitos cuartos (los que no son cuadrados: 2, 3, 5, 6, 7, 8, 10…), que se reparten en orden.'}
+    ],
+    buses:[
+      {id:'diag',t:'n ↦ 2n; autobús b, asiento s al impar 2·π(b−1, s−1) + 1',mover:n=>2*n,nuevo:null,bus:(b,s)=>2*cantor(b-1,s-1)+1,ok:true,why:'Los impares se reparten entre los autobuses con el emparejamiento de Cantor: cada par (autobús, asiento) recibe un impar distinto.'},
+      {id:'mal',t:'n ↦ 2n; autobús b, asiento s al cuarto 2s − 1',mover:n=>2*n,nuevo:null,bus:(b,s)=>2*s-1,ok:false,why:'Todos los autobuses mandan su asiento s al mismo cuarto: el asiento 1 de cada autobús cae en el cuarto 1. Hay infinitos choques.'},
+      {id:'prim',t:'n ↦ 2n; autobús b, asiento s al cuarto 3^b · 5^s',mover:n=>2*n,nuevo:null,bus:(b,s)=>Math.pow(3,b)*Math.pow(5,s),ok:true,why:'También funciona: por la factorización única, cada (b, s) da un número impar distinto. Sobran cuartos vacíos (los impares que no son de esa forma), y eso no importa.'}
+    ]
+  };
+  const ev=()=>$('#c9h-ev').value;
+  function llenarReglas(){const s=$('#c9h-regla');s.innerHTML=R[ev()].map((r,i)=>'<option value="'+i+'">'+r.t+'</option>').join('');}
+  const regla=()=>R[ev()][+$('#c9h-regla').value||0];
+  const K=()=>+$('#c9h-k').value;
+  let N=16;
+  function estado(){
+    const r=regla(),k=K(),e=ev();
+    // ocupación de los primeros N cuartos después de la mudanza
+    const occ=Array.from({length:N+1},()=>[]);
+    const flechas=[];
+    for(let n=1;n<=4*N;n++){const m=r.mover(n,k);if(m<=N)occ[m].push({tipo:'viejo',n});if(n<=N)flechas.push([n,m]);}
+    if(e==='buses'){for(let b=1;b<=6;b++)for(let s=1;s<=40;s++){const m=r.bus(b,s);if(m<=N)occ[m].push({tipo:'nuevo',q:'b'+b+'s'+s});}}
+    else{const tope=e==='uno'?1:e==='k'?k:400;for(let q=1;q<=tope;q++){const m=r.nuevo(q,k);if(m!==null&&m<=N)occ[m].push({tipo:'nuevo',q});}}
+    return {occ,flechas};
+  }
+  const dibujar=canvasWidget($('#c9h-c'),w=>(w<520?230:210)/w,(ctx,w,h)=>{
+    N=w<520?10:16;
+    const {occ,flechas}=estado();
+    ctx.clearRect(0,0,w,h);
+    const L=8,paso=(w-L*2-18)/N,bw=Math.min(40,paso*.78),ya=34,yb=h-58,bh=26;
+    const X=n=>L+(n-.5)*paso;
+    ctx.font='600 11px '+tok('--f-display');ctx.fillStyle=tok('--muted');ctx.textAlign='left';ctx.textBaseline='alphabetic';
+    ctx.fillText('ANTES',L,20);ctx.fillText('DESPUÉS',L,yb-10);
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    for(let n=1;n<=N;n++){
+      ctx.fillStyle=tok('--accent');ctx.fillRect(X(n)-bw/2,ya,bw,bh);
+      ctx.fillStyle=tok('--card');ctx.font='600 12px '+tok('--f-mono');ctx.fillText(n,X(n),ya+bh/2);
+      const o=occ[n];let c=tok('--line');
+      if(o.length>1)c=tok('--warm');else if(o.length===1)c=o[0].tipo==='nuevo'?tok('--good'):tok('--accent');
+      ctx.fillStyle=c;ctx.fillRect(X(n)-bw/2,yb,bw,bh);
+      ctx.fillStyle=o.length?tok('--card'):tok('--muted');ctx.fillText(n,X(n),yb+bh/2);
+      if(o.length>1){ctx.fillStyle=tok('--warm');ctx.font='600 11px '+tok('--f-mono');ctx.fillText('×'+o.length,X(n),yb+bh+14);}
+      else if(o.length===1&&o[0].tipo==='nuevo'){ctx.fillStyle=tok('--good');ctx.font='600 10px '+tok('--f-mono');ctx.fillText('nuevo',X(n),yb+bh+14);}
+    }
+    ctx.fillStyle=tok('--muted');ctx.font='600 14px '+tok('--f-mono');ctx.fillText('…',w-14,ya+bh/2);ctx.fillText('…',w-14,yb+bh/2);
+    ctx.lineWidth=1.3;
+    flechas.forEach(([n,m])=>{
+      const x0=X(n),y0=ya+bh+2;
+      if(m<=N){ctx.strokeStyle=occ[m].length>1?tok('--warm'):tok('--muted');ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(X(m),yb-3);ctx.stroke();
+        const a=Math.atan2(yb-3-y0,X(m)-x0);ctx.fillStyle=ctx.strokeStyle;ctx.beginPath();ctx.moveTo(X(m),yb-3);ctx.lineTo(X(m)-7*Math.cos(a-.4),yb-3-7*Math.sin(a-.4));ctx.lineTo(X(m)-7*Math.cos(a+.4),yb-3-7*Math.sin(a+.4));ctx.fill();}
+      else{ctx.strokeStyle=tok('--muted');ctx.setLineDash([3,3]);const xe=Math.min(w-6,x0+paso*1.2);ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(xe,(y0+yb)/2);ctx.stroke();ctx.setLineDash([]);}
+    });
+  });
+  function leer(){
+    const e=ev(),r=regla(),k=K();
+    $('#c9h-k-o').textContent=k;
+    $('#c9h-k').disabled=e!=='k';$('#c9h-k').closest('.ctls').style.opacity=e==='k'?1:.45;
+    dibujar();
+    const {occ}=estado();
+    const choques=[];let vacios=[];for(let n=1;n<=N;n++){if(occ[n].length>1)choques.push(n);if(!occ[n].length)vacios.push(n);}
+    const ej=[1,2,3,4,5].map(n=>n+' → '+r.mover(n,k)).join(', ');
+    let extra='';
+    if(e==='buses'){const ej2=[[1,1],[1,2],[2,1],[2,2],[3,1]].map(([b,s])=>'(autobús '+b+', asiento '+s+') → '+r.bus(b,s)).join(', ');extra='<span>'+ej2+'</span>';}
+    else if(e!=='uno'||r.nuevo(1,k)!==null){const tope=e==='uno'?1:e==='k'?Math.min(k,5):5;const l=[];for(let q=1;q<=tope;q++){const m=r.nuevo(q,k);l.push('llegado '+q+' → '+(m===null?'sin cuarto':m));}extra='<span>'+l.join(', ')+'</span>';}
+    const cls=r.ok===true?'ok':'warn';
+    const veredicto=r.ok===true?'La mudanza funciona: nadie comparte y todos los que llegan tienen cuarto.':(r.ok==='parcial'&&k===1?'Con k = 1 alcanza; sube k para verla fallar.':'La mudanza falla.');
+    $('#c9h-out').innerHTML='<span>Huéspedes: '+ej+', …</span>'+extra+
+      '<span>En los primeros '+N+' cuartos: '+(choques.length?'<b>choques en '+choques.join(', ')+'</b>':'sin choques')+'; '+(vacios.length?'vacíos: '+vacios.join(', '):'ninguno vacío')+'.</span>'+
+      '<span class="'+(r.ok==='parcial'&&k===1?'ok':cls)+'">'+veredicto+'</span><span class="c9h-nota">'+r.why+'</span>';
+  }
+  $('#c9h-ev').addEventListener('change',()=>{llenarReglas();leer();});
+  $('#c9h-regla').addEventListener('change',leer);
+  $('#c9h-k').addEventListener('input',leer);
+  llenarReglas();leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const tri=d=>d*(d+1)/2;
+  const despar=n=>{const d=Math.floor((Math.sqrt(8*n+1)-1)/2);const j=n-tri(d);return [d-j,j];};
+  const par=(i,j)=>tri(i+j)+j;
+  const gcd=(a,b)=>b?gcd(b,a%b):a;
+  const zde=n=>n%2===0?n/2:-(n+1)/2;
+  const nde=z=>z>=0?2*z:-2*z-1;
+  const modo=()=>$('#c9s-modo').value,N=()=>+$('#c9s-n').value;
+  // Recorrido: lista de celdas visitadas en orden, con su número (o null si se salta)
+  function recorrido(n){
+    const m=modo(),out=[];
+    if(m==='z'){for(let k=0;k<=n;k++)out.push({z:zde(k),num:k});}
+    else if(m==='nn'){for(let k=0;k<=n;k++){const [i,j]=despar(k);out.push({i,j,num:k});}}
+    else if(m==='filas'){for(let k=0;k<=n;k++){const [r,p]=despar(k);out.push({i:p,j:r,num:k});}} // fila r = primera coordenada, lugar p = segunda, como en el capítulo
+    else{let num=0;for(let k=0;out.length<=n;k++){const [i,j]=despar(k);const p=i+1,q=j+1;const ok=gcd(p,q)===1;out.push({i,j,p,q,num:ok?num:null});if(ok)num++;}}
+    return out;
+  }
+  const dibujar=canvasWidget($('#c9s-c'),w=>modo()==='z'?Math.min(.5,200/w):Math.min(.95,Math.max(.6,340/w)),(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const m=modo(),R=recorrido(N()),ult=R[R.length-1];
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    if(m==='z'){
+      const Z=Math.min(10,Math.floor((w-30)/34/2)),X=z=>w/2+z*(w-30)/(2*Z+1),y=h*.62;
+      ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(8,y);ctx.lineTo(w-8,y);ctx.stroke();
+      ctx.strokeStyle=tok('--c-apl');ctx.lineWidth=1.6;
+      for(let k=1;k<R.length;k++){const a=R[k-1].z,b=R[k].z;if(Math.abs(a)>Z||Math.abs(b)>Z)continue;const hh=14+k*2.2;ctx.beginPath();ctx.moveTo(X(a),y-14);ctx.quadraticCurveTo((X(a)+X(b))/2,y-14-Math.min(hh,y-30),X(b),y-14);ctx.stroke();}
+      for(let z=-Z;z<=Z;z++){const vis=R.find(r=>r.z===z);ctx.beginPath();ctx.arc(X(z),y,12,0,7);ctx.fillStyle=vis?(vis===ult?tok('--warm'):tok('--accent')):tok('--line');ctx.fill();
+        ctx.fillStyle=vis?tok('--card'):tok('--ink');ctx.font='600 11px '+tok('--f-mono');ctx.fillText(String(z).replace('-','−'),X(z),y);
+        if(vis){ctx.fillStyle=tok('--c-apl');ctx.fillText(vis.num,X(z),y+26);}}
+      ctx.fillStyle=tok('--muted');ctx.font='500 11px '+tok('--f-display');ctx.textAlign='left';ctx.fillText('número de lista, debajo de cada entero',8,h-8);
+      return;
+    }
+    const G=m==='q'?8:8,L=36,T=12,cs=Math.min((w-L-10)/G,(h-T-34)/G);
+    const cx=i=>L+cs*(i+.5),cy=j=>T+cs*(G-j-.5);
+    ctx.font='500 10px '+tok('--f-mono');ctx.fillStyle=tok('--muted');
+    for(let i=0;i<G;i++)ctx.fillText(m==='q'?'p='+(i+1):m==='filas'?'k='+i:'i='+i,cx(i),T+cs*G+12);
+    for(let j=0;j<G;j++)ctx.fillText(m==='q'?'q='+(j+1):m==='filas'?'':'j='+j,L-18,cy(j));
+    const cols=['--c-red','--c-tra','--c-apl','--c-enl','--c-fis','--c-red','--c-tra','--c-apl'];
+    for(let i=0;i<G;i++)for(let j=0;j<G;j++){
+      const v=R.find(r=>r.i===i&&r.j===j);
+      // filas: la fila n es A_n, la columna k su elemento a_nk: dibujamos la fila n horizontal (y = n)
+      ctx.fillStyle=v?(v===ult?tok('--warm'):(v.num===null?tok('--line'):(m==='filas'?tok(cols[j]):tok('--accent')))):tok('--paper');
+      ctx.globalAlpha=v&&m==='filas'&&v!==ult?.85:1;
+      ctx.fillRect(cx(i)-cs*.44,cy(j)-cs*.44,cs*.88,cs*.88);ctx.globalAlpha=1;
+      ctx.fillStyle=v&&v.num!==null?tok('--card'):tok('--muted');
+      const fs=Math.max(9,Math.min(13,cs*.32));ctx.font='600 '+fs+'px '+tok('--f-mono');
+      if(m==='q')ctx.fillText((i+1)+'/'+(j+1),cx(i),cy(j)-(v&&v.num!==null?fs*.5:0));
+      else if(m==='filas')ctx.fillText('a'+j+','+i,cx(i),cy(j)-(v?fs*.5:0));
+      if(v&&v.num!==null){ctx.font='700 '+fs+'px '+tok('--f-mono');ctx.fillText(v.num,cx(i),cy(j)+(m==='nn'?0:fs*.6));}
+    }
+    if(m==='filas'){ctx.font='600 10px '+tok('--f-mono');for(let j=0;j<G;j++){ctx.fillStyle=tok(cols[j]);ctx.fillText('A'+j,L-18,cy(j));}}
+    ctx.strokeStyle=tok('--ink');ctx.globalAlpha=.5;ctx.lineWidth=2;ctx.beginPath();
+    R.forEach((r,k)=>{if(r.i>=G||r.j>=G)return;k?ctx.lineTo(cx(r.i),cy(r.j)):ctx.moveTo(cx(r.i),cy(r.j));});ctx.stroke();ctx.globalAlpha=1;
+  });
+  function consulta(){
+    const m=modo(),t=$('#c9s-q').value.trim().replace(/\s/g,'').replace('−','-');
+    if(m==='z'){const z=parseInt(t,10);if(isNaN(z))return 'Escribe un entero, por ejemplo -3.';return 'El entero '+z+' recibe el número '+nde(z)+' (fórmula: 2z si z ≥ 0; −2z − 1 si z < 0).';}
+    const p=t.split(/[,/]/).map(Number);if(p.length!==2||p.some(isNaN)||p.some(v=>v<0))return 'Escribe dos naturales separados por coma, por ejemplo 3,2.';
+    const [i,j]=p;
+    if(m==='nn')return 'El par ('+i+', '+j+') recibe π('+i+', '+j+') = '+(i+j)+'·'+(i+j+1)+'/2 + '+j+' = '+par(i,j)+'.';
+    if(m==='filas')return 'El elemento a'+i+','+j+' (fila A'+i+', lugar '+j+') recibe el número π('+i+', '+j+') = '+par(i,j)+'.';
+    const P=i,Q=j;if(P<1||Q<1)return 'En los racionales escribe p,q con p y q ≥ 1, por ejemplo 3,2.';
+    const g=gcd(P,Q),pr=P/g,qr=Q/g;let num=0;for(let k=0;;k++){const [a,b]=despar(k);if(a+1===pr&&b+1===qr)break;if(gcd(a+1,b+1)===1)num++;}
+    return (g>1?P+'/'+Q+' no está reducida: es '+pr+'/'+qr+', que ':'La fracción '+P+'/'+Q+' ')+'recibe el número '+num+'.';
+  }
+  function leer(){
+    $('#c9s-n-o').textContent=N();dibujar();
+    const R=recorrido(N()),u=R[R.length-1],m=modo();
+    let actual='';
+    if(m==='z')actual='El número '+u.num+' es el entero '+String(u.z).replace('-','−')+'.';
+    else if(m==='nn')actual='El número '+u.num+' es el par ('+u.i+', '+u.j+'), en la diagonal '+(u.i+u.j)+'.';
+    else if(m==='filas')actual='El número '+u.num+' es a'+u.j+','+u.i+': el elemento '+u.i+' del conjunto A'+u.j+'.';
+    else actual=u.num===null?'La casilla '+u.p+'/'+u.q+' no está reducida y no recibe número: ese racional ya salió antes.':'El número '+u.num+' es el racional '+u.p+'/'+u.q+'.';
+    const vistos=m==='q'?R.filter(r=>r.num!==null).length:R.length;
+    $('#c9s-out').innerHTML='<span class="big">'+actual+'</span><span>Elementos numerados hasta ahora: '+vistos+'. Ninguno se repite y ninguno se salta.</span><span>'+consulta()+'</span>';
+  }
+  let timer=null;
+  $('#c9s-play').addEventListener('click',()=>{
+    if(timer){clearInterval(timer);timer=null;$('#c9s-play').textContent='Avanzar solo';return;}
+    if(N()>=44)$('#c9s-n').value=0;
+    $('#c9s-play').textContent='Detener';
+    timer=setInterval(()=>{const v=N();if(v>=44){clearInterval(timer);timer=null;$('#c9s-play').textContent='Avanzar solo';return;}$('#c9s-n').value=v+1;leer();},450);
+  });
+  $('#c9s-mas').addEventListener('click',()=>{$('#c9s-n').value=Math.min(44,N()+1);leer();});
+  $('#c9s-n').addEventListener('input',leer);
+  $('#c9s-q').addEventListener('input',leer);
+  $('#c9s-modo').addEventListener('change',()=>{const m=modo();$('#c9s-q').value=m==='z'?'-3':'3,2';leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const C=9; // cifras visibles
+  let filas=[];
+  const azarFila=()=>Array.from({length:C},()=>Math.floor(Math.random()*10));
+  const inicial=()=>[[1,4,1,5,9,2,6,5,3],[5,0,0,0,0,0,0,0,0],[7,1,8,2,8,1,8,2,8],[3,3,3,3,3,3,3,3,3],[1,2,5,0,0,0,0,0,0],[4,1,4,2,1,3,5,6,2]];
+  function mitades(){const r=[];for(let n=1;n<=6;n++){const s=(1/Math.pow(2,n)).toFixed(C).split('.')[1];r.push(s.split('').map(Number));}return r;}
+  const y=()=>{const d=[];for(let k=0;k<C;k++){if(k<filas.length){d.push(filas[k][k]===5?4:5);}else d.push(5);}return d;};
+  let geo=null;
+  const dibujar=canvasWidget($('#c9d-c'),w=>Math.min(1.1,(70+(filas.length+1)*34)/w),(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const izq=Math.min(96,w*.24),cw=Math.min(40,(w-izq-14)/C),rh=34,top=26;
+    geo={izq,cw,rh,top};
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.font='600 10px '+tok('--f-display');ctx.fillStyle=tok('--muted');
+    for(let k=0;k<C;k++)ctx.fillText(k+1,izq+cw*(k+.5),12);
+    const fs=Math.min(16,cw*.5);
+    filas.forEach((f,n)=>{
+      const yy=top+rh*n+rh/2;
+      ctx.textAlign='right';ctx.font='500 '+Math.min(13,fs)+'px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.fillText('s('+(n+1)+') = 0,',izq-4,yy);
+      ctx.textAlign='center';
+      f.forEach((d,k)=>{
+        if(k===n){ctx.fillStyle=tok('--c-apl-s');ctx.fillRect(izq+cw*k+2,yy-rh/2+3,cw-4,rh-6);ctx.strokeStyle=tok('--c-apl');ctx.lineWidth=2;ctx.strokeRect(izq+cw*k+2,yy-rh/2+3,cw-4,rh-6);}
+        ctx.fillStyle=k===n?tok('--c-apl'):tok('--ink');ctx.font=(k===n?'700 ':'400 ')+fs+'px '+tok('--f-mono');ctx.fillText(d,izq+cw*(k+.5),yy);
+      });
+    });
+    const yy=top+rh*filas.length+rh/2+6;
+    ctx.fillStyle=tok('--good-soft');ctx.fillRect(4,yy-rh/2+2,w-8,rh-4);
+    ctx.textAlign='right';ctx.font='700 13px '+tok('--f-mono');ctx.fillStyle=tok('--good');ctx.fillText('y = 0,',izq-4,yy);
+    ctx.textAlign='center';ctx.font='700 '+fs+'px '+tok('--f-mono');
+    y().forEach((d,k)=>ctx.fillText(d,izq+cw*(k+.5),yy));
+  });
+  function selects(){
+    $('#c9d-f').innerHTML=filas.map((_,n)=>'<option value="'+n+'">s('+(n+1)+')</option>').join('');
+    $('#c9d-k').innerHTML=Array.from({length:C},(_,k)=>'<option value="'+k+'">cifra '+(k+1)+'</option>').join('');
+  }
+  function leer(){
+    dibujar();
+    const yd=y(),ys='0,'+yd.join('')+'…';
+    const lineas=filas.map((f,n)=>n<C?'difiere de s('+(n+1)+') = 0,'+f.join('')+'… en la cifra '+(n+1)+' ('+f[n]+' frente a '+yd[n]+')':'s('+(n+1)+'): la diagonal sigue más allá de la cifra '+C+' (no se ve)');
+    $('#c9d-out').innerHTML='<span class="big">y = '+ys+'</span>'+lineas.map(l=>'<span>'+l+'</span>').join('')+
+      '<span class="ok">y tiene solo cifras 4 y 5: no termina en nueves, así que no puede ser ningún s(n) escrito de otra forma.</span>'+
+      (filas.length>=C?'<span class="warn">La lista ya tiene '+filas.length+' filas; con infinitas filas la diagonal sigue para siempre y y sigue faltando.</span>':'');
+  }
+  function inc(n,k){filas[n][k]=(filas[n][k]+1)%10;leer();}
+  $('#c9d-c').addEventListener('click',ev=>{
+    if(!geo)return;const r=ev.currentTarget.getBoundingClientRect(),x=ev.clientX-r.left,yy=ev.clientY-r.top;
+    const k=Math.floor((x-geo.izq)/geo.cw),n=Math.floor((yy-geo.top)/geo.rh);
+    if(k>=0&&k<C&&n>=0&&n<filas.length)inc(n,k);
+  });
+  $('#c9d-inc').addEventListener('click',()=>inc(+$('#c9d-f').value,+$('#c9d-k').value));
+  $('#c9d-azar').addEventListener('click',()=>{filas=Array.from({length:6},azarFila);selects();leer();});
+  $('#c9d-mitades').addEventListener('click',()=>{filas=mitades();selects();leer();});
+  $('#c9d-add').addEventListener('click',()=>{if(filas.length<12){filas.push(y());selects();leer();}});
+  $('#c9d-reset').addEventListener('click',()=>{filas=inicial();selects();leer();});
+  filas=inicial();selects();leer();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const n=6;
+  let f=[[1,2],[3,5],[1,3,4],[],[2,5,6],[1,6]].map(s=>new Set(s));
+  const D=()=>{const d=new Set();for(let x=1;x<=n;x++)if(!f[x-1].has(x))d.add(x);return d;};
+  const txt=s=>s.size?'{'+[...s].sort((a,b)=>a-b).join(', ')+'}':'∅';
+  function pintar(){
+    const t=$('#c9c-t');let h='<span></span>';
+    for(let y=1;y<=n;y++)h+='<span class="c9c-h">'+y+'</span>';
+    for(let x=1;x<=n;x++){h+='<span class="c9c-r">f('+x+')</span>';
+      for(let y=1;y<=n;y++){const on=f[x-1].has(y);h+='<button type="button" data-x="'+x+'" data-y="'+y+'" aria-pressed="'+on+'" class="'+(x===y?'c9c-diag':'')+'" aria-label="'+y+(on?' pertenece':' no pertenece')+' a f('+x+')">'+(on?'✓':'')+'</button>';}}
+    const d=D();h+='<span class="c9c-sep"></span><span class="c9c-r" style="color:var(--good);font-weight:700">D</span>';
+    for(let y=1;y<=n;y++)h+='<span class="c9c-d'+(d.has(y)?' on':'')+'">'+(d.has(y)?'✓':'')+'</span>';
+    t.innerHTML=h;
+    const lineas=[];
+    for(let x=1;x<=n;x++){const en=f[x-1].has(x);lineas.push('<span>f('+x+') = '+txt(f[x-1])+' ≠ D: '+(en?x+' está en f('+x+') y no en D':x+' no está en f('+x+') y sí en D')+'.</span>');}
+    let iguales=0;for(let x=1;x<=n;x++)if(txt(f[x-1])===txt(d))iguales++;
+    $('#c9c-out').innerHTML='<span class="big" style="font-family:var(--f-mono)">D = {x : x ∉ f(x)} = '+txt(d)+'</span>'+lineas.join('')+
+      '<span class="ok">D difiere de cada fila justo en la casilla de la diagonal: ninguna x alcanza D. '+(iguales?'':'')+'</span>'+
+      '<span>Hay 2⁶ = 64 subconjuntos de {1,…,6} y solo 6 filas; pero lo notable es que la receta de D funciona igual cuando A es infinito.</span>';
+  }
+  $('#c9c-t').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const x=+b.dataset.x,y=+b.dataset.y,s=f[x-1];s.has(y)?s.delete(y):s.add(y);pintar();const nb=$('#c9c-t').querySelector('button[data-x="'+x+'"][data-y="'+y+'"]');if(nb)nb.focus();});
+  $('#c9c-azar').addEventListener('click',()=>{f=f.map(()=>{const s=new Set();for(let y=1;y<=n;y++)if(Math.random()<.45)s.add(y);return s;});pintar();});
+  $('#c9c-vacia').addEventListener('click',()=>{f=f.map(()=>new Set());pintar();});
+  $('#c9c-id').addEventListener('click',()=>{f=f.map((_,i)=>new Set([i+1]));pintar();});
+  $('#c9c-copiar').addEventListener('click',()=>{f[0]=new Set(D());pintar();});
+  pintar();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,959 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cardinales · Lógica y conjuntos · Lógica y conjuntos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="El lenguaje en que se escribe toda la matemática: proposiciones y cuantificadores, métodos de demostración, conjuntos, relaciones, funciones, órdenes, cardinalidad e infinito, y los axiomas de Zermelo-Fraenkel con el axioma de elección.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="cardinales">
+<header class="topbar"><a class="brand" href="index.html">Lógica y <b>conjuntos</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 10 DE 12</span><h1>Schröder-Bernstein y la aritmética de los cardinales</h1><p class="lede">Para saber que dos conjuntos tienen el mismo tamaño no hace falta construir la biyección: basta meter cada uno dentro del otro. Con esa herramienta, el teorema de Cantor-Schröder-Bernstein, el segmento, la recta y el plano resultan del mismo tamaño, los infinitos se suman y se multiplican, y aparece una pregunta que la matemática demostró que no puede responder.</p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>Ordenar cardinales: inyecciones en los dos sentidos</h2><div class="prose"><p>En el <a href="09-cardinalidad.html">capítulo 9</a> aprendimos a decir «del mismo tamaño»: existe una biyección. Falta decir «más chico». Piensa en un estacionamiento: si cada auto de la cuadra cabe en un lugar distinto del estacionamiento, aunque sobren lugares, hay a lo sumo tantos autos como lugares. No hace falta que se llenen todos: basta que nadie comparta.</p></div><div class="enunciado enunciado-definicion" id="c10-menor"><p class="enunciado-t"><b>Definición 10.1</b> <span class="nombre">(orden entre cardinales)</span></p><p>Escribimos <span class="math">|A| \le |B|</span> si existe una función inyectiva <span class="math">f\colon A \to B</span>, y <span class="math">|A| &lt; |B|</span> si <span class="math">|A| \le |B|</span> y <span class="math">|A| \ne |B|</span>.</p></div><div class="prose"><p>Ejemplo: <span class="math">|\mathbb{N}| \le |\mathbb{R}|</span>, con la inclusión <span class="math">n \mapsto n</span>. Contraejemplo: <span class="math">|\{1,2,3\}| \le |\{x, y\}|</span> es falso, porque toda función de tres elementos en dos repite un valor (el lema del palomar del capítulo 9). Ojo con una trampa: <span class="math">|A| &lt; |B|</span> <b>no</b> significa que haya una inyección que no es sobreyectiva. La función <span class="math">n \mapsto 2n</span> es inyectiva de <span class="math">\mathbb{N}</span> en <span class="math">\mathbb{N}</span> y no sobreyectiva, y sin embargo <span class="math">|\mathbb{N}| = |\mathbb{N}|</span>. Lo estricto exige que <b>ninguna</b> función sea biyectiva.</p><p>Con esta definición, el teorema de Cantor del capítulo 9 se lee como una desigualdad estricta: <span class="math">x \mapsto \{x\}</span> es una inyección de <span class="math">A</span> en <span class="math">\mathcal{P}(A)</span>, y no hay biyección, así que <span class="math">|A| &lt; |\mathcal{P}(A)|</span> para todo conjunto <span class="math">A</span>.</p></div><div class="enunciado enunciado-proposicion" id="c10-preorden"><p class="enunciado-t"><b>Proposición 10.2</b> <span class="nombre">(propiedades del orden)</span></p><p>Para conjuntos cualesquiera: (1) <span class="math">|A| \le |A|</span>; (2) si <span class="math">|A| \le |B|</span> y <span class="math">|B| \le |C|</span>, entonces <span class="math">|A| \le |C|</span>; (3) si <span class="math">|A| = |A'|</span> y <span class="math">|B| = |B'|</span>, entonces <span class="math">|A| \le |B|</span> equivale a <span class="math">|A'| \le |B'|</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c10-preorden">Proposición 10.2</a></summary><p>(1) La identidad es inyectiva. (2) La composición de inyectivas es inyectiva. (3) Si <span class="math">\alpha\colon A \to A'</span> y <span class="math">\beta\colon B \to B'</span> son biyecciones y <span class="math">f\colon A \to B</span> es inyectiva, <span class="math">\beta \circ f \circ \alpha^{-1}\colon A' \to B'</span> es inyectiva; la otra dirección es igual con las inversas. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La propiedad (3) dice que <span class="math">\le</span> compara tamaños, no conjuntos concretos. Lo que falta para que <span class="math">\le</span> sea un orden como los del <a href="08-ordenes.html">capítulo 8</a> es la <b>antisimetría</b>: si <span class="math">|A| \le |B|</span> y <span class="math">|B| \le |A|</span>, ¿es <span class="math">|A| = |B|</span>? Con conjuntos finitos es obvio, porque se cuentan. Con infinitos no lo es: tener una inyección hacia cada lado no da, de inmediato, ninguna biyección.</p></div><figure class="fig fig-esquema" id="10-diagrama-1"><div class="lienzo"><svg viewBox="0 0 790 370" style="min-width:660px" role="img" aria-label="Arriba, el intervalo abierto 0 1 y el cerrado 0 1 como dos segmentos; la flecha f manda el abierto dentro del cerrado sin alcanzar 0 ni 1; la flecha g manda el cerrado dentro del abierto, encogido al tramo un cuarto tres cuartos. Abajo, la escalera de cardinales: 0, 1, 2, alef cero, el continuo, dos elevado al continuo">
+<defs><marker id="c10d1-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-red)"/></marker><marker id="c10d1-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker><marker id="c10d1-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red">f: (0, 1) → [0, 1]  Y  g: [0, 1] → (0, 1)</text>
+<text x="30" y="75" class="t t-b k-red">A = (0, 1)</text>
+<text x="30" y="195" class="t t-b k-tra">B = [0, 1]</text>
+<path d="M120.0 70.0 L680.0 70.0" class="ln" style="stroke:var(--c-red);stroke-width:4"/>
+<circle cx="120.0" cy="70.0" r="6" class="caja" style="stroke:var(--c-red);stroke-width:2"/>
+<circle cx="680.0" cy="70.0" r="6" class="caja" style="stroke:var(--c-red);stroke-width:2"/>
+<path d="M120.0 190.0 L680.0 190.0" class="ln" style="stroke:var(--c-tra);stroke-width:4"/>
+<circle cx="120.0" cy="190.0" r="6" class="c-tra" style="fill:var(--c-tra)"/>
+<circle cx="680.0" cy="190.0" r="6" class="c-tra" style="fill:var(--c-tra)"/>
+<path d="M204.0 78.0 L204.0 181.0" class="ln" style="stroke:var(--c-red);stroke-width:1.3" marker-end="url(#c10d1-r)"/>
+<path d="M344.0 78.0 L344.0 181.0" class="ln" style="stroke:var(--c-red);stroke-width:1.3" marker-end="url(#c10d1-r)"/>
+<path d="M512.0 78.0 L512.0 181.0" class="ln" style="stroke:var(--c-red);stroke-width:1.3" marker-end="url(#c10d1-r)"/>
+<path d="M624.0 78.0 L624.0 181.0" class="ln" style="stroke:var(--c-red);stroke-width:1.3" marker-end="url(#c10d1-r)"/>
+<text x="271.2" y="132.0" class="t t-s t-b k-red" text-anchor="middle">f(x) = x</text>
+<text x="400.0" y="220.0" class="t t-s k-warm" text-anchor="middle">f no alcanza los extremos 0 y 1 de [0, 1]</text>
+<path d="M120.0 182.0 Q 230.0 130.0 260.0 79.0" class="ln" style="stroke:var(--c-tra);stroke-width:1.3;stroke-dasharray:5 3" marker-end="url(#c10d1-t)"/>
+<path d="M400.0 182.0 Q 440.0 130.0 400.0 79.0" class="ln" style="stroke:var(--c-tra);stroke-width:1.3;stroke-dasharray:5 3" marker-end="url(#c10d1-t)"/>
+<path d="M680.0 182.0 Q 650.0 130.0 540.0 79.0" class="ln" style="stroke:var(--c-tra);stroke-width:1.3;stroke-dasharray:5 3" marker-end="url(#c10d1-t)"/>
+<path d="M260.0 56.0 L540.0 56.0" class="ln" style="stroke:var(--c-tra);stroke-width:2"/>
+<text x="400.0" y="48.0" class="t t-s t-b k-tra" text-anchor="middle">g([0, 1]) = [1/4, 3/4]</text>
+<text x="579.2" y="132.0" class="t t-s t-b k-tra" text-anchor="middle">g(x) = 1/4 + x/2</text>
+<rect x="15" y="250" width="760" height="110" rx="12" class="caja"/>
+<text x="30" y="274" class="t t-xs t-b k-enl">LA ESCALERA DE LOS CARDINALES</text>
+<rect x="40" y="296" width="34" height="30" rx="6" class="c-enl"/>
+<text x="57.0" y="316.0" class="t t-s t-b k-enl" text-anchor="middle">0</text>
+<text x="90" y="316" class="t t-b k-enl" text-anchor="middle">&lt;</text>
+<rect x="106" y="296" width="34" height="30" rx="6" class="c-enl"/>
+<text x="123.0" y="316.0" class="t t-s t-b k-enl" text-anchor="middle">1</text>
+<text x="156" y="316" class="t t-b k-enl" text-anchor="middle">&lt;</text>
+<rect x="172" y="296" width="34" height="30" rx="6" class="c-enl"/>
+<text x="189.0" y="316.0" class="t t-s t-b k-enl" text-anchor="middle">2</text>
+<text x="222" y="316" class="t t-b k-enl" text-anchor="middle">&lt;</text>
+<text x="250" y="316" class="t t-b k-enl" text-anchor="middle">…</text>
+<text x="278" y="316" class="t t-b k-enl" text-anchor="middle">&lt;</text>
+<rect x="294" y="296" width="96" height="30" rx="6" class="c-enl"/>
+<text x="342.0" y="316.0" class="t t-s t-b k-enl" text-anchor="middle">ℵ₀ = |ℕ|</text>
+<text x="406" y="316" class="t t-b k-enl" text-anchor="middle">&lt;</text>
+<rect x="422" y="296" width="96" height="30" rx="6" class="c-enl"/>
+<text x="470.0" y="316.0" class="t t-s t-b k-enl" text-anchor="middle">𝔠 = |ℝ|</text>
+<text x="534" y="316" class="t t-b k-enl" text-anchor="middle">&lt;</text>
+<rect x="550" y="296" width="86" height="30" rx="6" class="c-enl"/>
+<text x="593.0" y="316.0" class="t t-s t-b k-enl" text-anchor="middle">|P(ℝ)|</text>
+<text x="652" y="316" class="t t-b k-enl" text-anchor="middle">&lt;</text>
+<text x="680" y="316" class="t t-b k-enl" text-anchor="middle">…</text>
+</svg></div><figcaption><b>Inyecciones en los dos sentidos.</b> Arriba, <span class="math">A = (0,1)</span> y <span class="math">B = [0,1]</span> como dos segmentos. La flecha <span class="math">f</span> manda <span class="math">(0,1)</span> dentro de <span class="math">[0,1]</span> sin tocar los extremos 0 y 1 (en rojo, lo que <span class="math">f</span> no alcanza); la flecha <span class="math">g</span> manda <span class="math">[0,1]</span> dentro de <span class="math">(0,1)</span>, encogido al tramo <span class="math">[1/4, 3/4]</span>. Ninguna de las dos es biyectiva. Abajo, la escalera de los cardinales que conocemos: <span class="math">0 &lt; 1 &lt; 2 &lt; \cdots &lt; \aleph_0 &lt; |\mathbb{R}| &lt; |\mathcal{P}(\mathbb{R})| &lt; \cdots</span></figcaption></figure><div class="lab" id="10-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Inyecciones en los dos sentidos: entre (0, 1) y [0, 1] dibuja una inyección de cada lado y mira por qué la biyección directa cuesta más</h3></div><p class="hint">Elige la función y mueve el punto <span class="math">x</span> con el deslizador. Con <span class="math">f</span>, el punto sube del intervalo abierto al cerrado y los extremos 0 y 1 quedan sin nadie. Con <span class="math">g</span>, el cerrado entero cae dentro del tramo <span class="math">[1/4, 3/4]</span>. La tercera opción es una biyección directa: los puntos <span class="math">0, 1, 1/2, 1/3, \dots</span> se corren como en el hotel de Hilbert y todos los demás se quedan quietos. La lectura dice la imagen de <span class="math">x</span> y si está en la sucesión que se mueve.</p><div class="opciones">
+  <label>Función
+    <select id="c10j-fn">
+      <option value="f" selected>f: (0, 1) → [0, 1], f(x) = x</option>
+      <option value="g">g: [0, 1] → (0, 1), g(x) = 1/4 + x/2</option>
+      <option value="h">h: [0, 1] → (0, 1), biyección del hotel</option>
+    </select></label>
+  <label>Saltar a un punto especial
+    <select id="c10j-esp">
+      <option value="">—</option>
+      <option value="0">0</option><option value="1000">1</option><option value="500">1/2</option><option value="333.333">1/3</option><option value="250">1/4</option><option value="200">1/5</option><option value="700">0,7</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">x <output id="c10j-x-o"></output>
+    <input id="c10j-x" type="range" min="0" max="1000" step="1" value="500"></label>
+</div>
+<canvas id="c10j-c" role="img" aria-label="Dos segmentos, el dominio arriba y el codominio abajo, con una flecha del punto x a su imagen y la parte del codominio que la función alcanza"></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>x</span><span><i style="background:var(--good)"></i>imagen de x</span><span><i style="background:var(--warm)"></i>lo que la función no alcanza</span><span><i style="background:var(--c-apl)"></i>puntos 0, 1, 1/2, 1/3, … que se mueven</span></div>
+<div class="readout texto" id="c10j-out" aria-live="polite"></div></div><div class="prose"><p>Dos comentarios antes del teorema. Primero, que dos cardinales cualesquiera <b>se puedan comparar</b> (<span class="math">|A| \le |B|</span> o <span class="math">|B| \le |A|</span>) no se puede demostrar sin el axioma de elección: Friedrich Hartogs probó en 1915 que esa comparabilidad equivale al axioma, que se estudia en el <a href="12-axioma-de-eleccion.html">capítulo 12</a>. Segundo, si hay una sobreyección de <span class="math">B</span> sobre <span class="math">A \ne \varnothing</span>, elegir una preimagen para cada elemento de <span class="math">A</span> da una inyección <span class="math">A \to B</span>; en general esa elección también necesita el axioma, salvo cuando <span class="math">B \subseteq \mathbb{N}</span>, donde se toma el mínimo (como en el capítulo 9).</p></div></section>
+<section><h2>El teorema de Cantor-Schröder-Bernstein, con demostración completa</h2><div class="enunciado enunciado-teorema" id="c10-csb"><p class="enunciado-t"><b>Teorema 10.3</b> <span class="nombre">(Cantor-Schröder-Bernstein)</span></p><p>Si existen funciones inyectivas <span class="math">f\colon A \to B</span> y <span class="math">g\colon B \to A</span>, existe una biyección <span class="math">h\colon A \to B</span>. Es decir, si <span class="math">|A| \le |B|</span> y <span class="math">|B| \le |A|</span>, entonces <span class="math">|A| = |B|</span>.</p></div><div class="prose"><p>La historia del teorema es enredada, y por eso lleva tres nombres. Cantor lo enunció en 1887 sin demostrarlo; su argumento posterior, de 1895, dependía en el fondo de que todo conjunto se puede bien ordenar. Richard Dedekind lo demostró ese mismo 1887 sin elección, pero no lo publicó. Ernst Schröder anunció una prueba en 1896 y la publicó en 1898, y Alwin Korselt encontró que tenía un error. Felix Bernstein, con 19 años y alumno del seminario de Cantor, dio en 1897 una demostración correcta, que Émile Borel publicó en su libro de 1898. Ninguna de las demostraciones de Dedekind y de Bernstein usa el axioma de elección, y la que sigue tampoco.</p><p>La idea de la demostración: se usa <span class="math">f</span> donde hace falta y <span class="math">g^{-1}</span> en el resto. Los puntos de <span class="math">A</span> que <b>no</b> están en la imagen de <span class="math">g</span> no tienen otra opción que ir por <span class="math">f</span>; esa obligación se propaga por las cadenas <span class="math">x \mapsto g(f(x))</span>, y todo lo que no queda obligado se manda por <span class="math">g^{-1}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c10-csb">Teorema 10.3</a></summary><p>Define por recursión los subconjuntos de <span class="math">A</span></p><div class="math-display">C_0 = A \setminus g(B), \qquad C_{n+1} = g\big(f(C_n)\big),</div><p>sea <span class="math">C = \bigcup_{n \in \mathbb{N}} C_n</span>, y define <span class="math">h\colon A \to B</span> por</p><div class="math-display" id="eq:c10-h">h(x) = \begin{cases} f(x) &amp; \text{si } x \in C, \\ g^{-1}(x) &amp; \text{si } x \notin C. \end{cases}\tag{10.1}</div><p><b><span class="math">h</span> está bien definida.</b> Si <span class="math">x \notin C</span>, en particular <span class="math">x \notin C_0</span>, así que <span class="math">x \in g(B)</span>; como <span class="math">g</span> es inyectiva, hay un único <span class="math">b \in B</span> con <span class="math">g(b) = x</span>, y ese es <span class="math">g^{-1}(x)</span>.</p><p><b><span class="math">h</span> es inyectiva.</b> Sean <span class="math">x \ne y</span> en <span class="math">A</span>. Si los dos están en <span class="math">C</span>, <span class="math">h(x) = f(x) \ne f(y) = h(y)</span> porque <span class="math">f</span> es inyectiva. Si ninguno está en <span class="math">C</span>, <span class="math">g(h(x)) = x \ne y = g(h(y))</span>, así que <span class="math">h(x) \ne h(y)</span>. Si <span class="math">x \in C</span> y <span class="math">y \notin C</span>, supongamos <span class="math">h(x) = h(y)</span>, es decir, <span class="math">f(x) = g^{-1}(y)</span>. Aplicando <span class="math">g</span>, <span class="math">y = g(f(x))</span>. Como <span class="math">x \in C_n</span> para algún <span class="math">n</span>, resulta <span class="math">y \in g(f(C_n)) = C_{n+1} \subseteq C</span>, una contradicción.</p><p><b><span class="math">h</span> es sobreyectiva.</b> Sea <span class="math">b \in B</span> y mira <span class="math">g(b) \in A</span>. Si <span class="math">g(b) \notin C</span>, entonces <span class="math">h(g(b)) = g^{-1}(g(b)) = b</span>. Si <span class="math">g(b) \in C</span>, no está en <span class="math">C_0</span> (está en la imagen de <span class="math">g</span>), así que <span class="math">g(b) \in C_{n+1} = g(f(C_n))</span> para algún <span class="math">n</span>: existe <span class="math">x \in C_n</span> con <span class="math">g(b) = g(f(x))</span>. Como <span class="math">g</span> es inyectiva, <span class="math">b = f(x) = h(x)</span>, porque <span class="math">x \in C</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Observa que <span class="math">C</span> está definido sin elegir nada: es una unión de conjuntos que la recursión fija, uno tras otro.</p></div><figure class="fig fig-esquema" id="10-diagrama-2"><div class="lienzo"><svg viewBox="0 0 790 380" style="min-width:660px" role="img" aria-label="Esquema de la demostración de Schröder-Bernstein: A partido en C, en verde, y A menos C, en morado; B partido en f de C y B menos f de C. La flecha verde h igual a f va de C a f de C; la morada g va de B menos f de C a A menos C y h es su inversa. A la derecha, cómo se arma C: C0 es A menos g de B, C1 es g de f de C0, y así">
+<defs><marker id="c10d2-e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-enl)"/></marker><marker id="c10d2-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker><marker id="c10d2-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-enl">h = f EN C  Y  h = g⁻¹ FUERA DE C</text>
+<text x="150" y="58" class="t t-b" text-anchor="middle">A</text>
+<text x="560" y="58" class="t t-b" text-anchor="middle">B</text>
+<rect x="70" y="70" width="160" height="150" rx="12" class="c-enl"/>
+<rect x="70" y="226" width="160" height="110" rx="12" class="c-tra"/>
+<rect x="480" y="70" width="160" height="150" rx="12" class="c-enl"/>
+<rect x="480" y="226" width="160" height="110" rx="12" class="c-tra"/>
+<text x="150" y="96" class="t t-b k-enl" text-anchor="middle">C</text>
+<text x="150" y="116" class="t t-s k-enl" text-anchor="middle">C₀ ∪ C₁ ∪ C₂ ∪ …</text>
+<text x="150" y="285" class="t t-b k-tra" text-anchor="middle">A ∖ C</text>
+<text x="560" y="96" class="t t-b k-enl" text-anchor="middle">f(C)</text>
+<text x="560" y="285" class="t t-b k-tra" text-anchor="middle">B ∖ f(C)</text>
+<path d="M234.0 150.0 L476.0 150.0" class="ln" style="stroke:var(--c-enl);stroke-width:2.5" marker-end="url(#c10d2-e)"/>
+<text x="355" y="140" class="t t-b k-enl" text-anchor="middle">h = f</text>
+<path d="M476.0 280.0 L234.0 280.0" class="ln" style="stroke:var(--c-tra);stroke-width:2.5" marker-end="url(#c10d2-t)"/>
+<text x="355" y="270" class="t t-s k-tra" text-anchor="middle">g lleva B ∖ f(C) sobre A ∖ C</text>
+<text x="355" y="300" class="t t-b k-tra" text-anchor="middle">h = g⁻¹ (al revés)</text>
+<rect x="660" y="70" width="120" height="266" rx="12" class="caja"/>
+<text x="672" y="92" class="t t-xs t-b k-enl">CÓMO SE ARMA C</text>
+<text x="720" y="120" class="t t-s t-b k-enl" text-anchor="middle">C₀ = A ∖ g(B)</text>
+<path d="M720.0 126.0 L720.0 146.0" class="ln" style="stroke-width:1.2" marker-end="url(#c10d2-m)"/>
+<text x="720" y="158" class="t t-s" text-anchor="middle">f(C₀) ⊆ B</text>
+<path d="M720.0 164.0 L720.0 184.0" class="ln" style="stroke-width:1.2" marker-end="url(#c10d2-m)"/>
+<text x="720" y="196" class="t t-s t-b k-enl" text-anchor="middle">C₁ = g(f(C₀))</text>
+<path d="M720.0 202.0 L720.0 222.0" class="ln" style="stroke-width:1.2" marker-end="url(#c10d2-m)"/>
+<text x="720" y="234" class="t t-s" text-anchor="middle">f(C₁) ⊆ B</text>
+<path d="M720.0 240.0 L720.0 260.0" class="ln" style="stroke-width:1.2" marker-end="url(#c10d2-m)"/>
+<text x="720" y="272" class="t t-s t-b k-enl" text-anchor="middle">C₂ = g(f(C₁))</text>
+<path d="M720.0 278.0 L720.0 298.0" class="ln" style="stroke-width:1.2" marker-end="url(#c10d2-m)"/>
+<text x="720" y="310" class="t t-s" text-anchor="middle">…</text>
+<text x="355" y="364" class="t t-s t-m" text-anchor="middle">C₀ son los puntos de A a los que g no llega: no les queda otra que ir por f.</text>
+</svg></div><figcaption><b>El esquema de la demostración.</b> A la izquierda, <span class="math">A</span> partido en dos: <span class="math">C</span> (en verde), que se manda por <span class="math">f</span>, y <span class="math">A \setminus C</span> (en morado), que se manda por <span class="math">g^{-1}</span>. A la derecha, <span class="math">B</span> partido igual en <span class="math">f(C)</span> y <span class="math">B \setminus f(C)</span>. En la columna de la derecha, cómo se arma <span class="math">C</span>: empieza en <span class="math">C_0 = A \setminus g(B)</span>, lo que <span class="math">g</span> no alcanza, y sigue <span class="math">C_0 \to f(C_0) \to C_1 \to f(C_1) \to C_2 \to \cdots</span> Las dos mitades de <span class="math">h</span> son biyecciones entre las partes correspondientes, y juntas forman una sola.</figcaption></figure><div class="prose"><p>Hay una forma muy visual de leer la demostración. Pon cada elemento de <span class="math">A</span> y de <span class="math">B</span> como un punto y dibuja las flechas de <span class="math">f</span> (de <span class="math">A</span> a <span class="math">B</span>) y las de <span class="math">g</span> (de <span class="math">B</span> a <span class="math">A</span>). Desde cada punto sale una flecha, y a cada punto llega a lo sumo una. Siguiendo las flechas hacia adelante y hacia atrás, cada punto queda en una <b>cadena</b> (<i>chain</i>) de uno de cuatro tipos: un ciclo finito, una cadena infinita en los dos sentidos, una que empieza en un punto de <span class="math">A</span> sin flecha que llegue (un elemento de <span class="math">C_0</span>), o una que empieza en un punto de <span class="math">B</span> sin flecha que llegue. En las que empiezan en <span class="math">A</span> se empareja cada elemento de <span class="math">A</span> con el siguiente por <span class="math">f</span>; en las demás, con el anterior por <span class="math">g^{-1}</span>. Eso es exactamente <a class="ref" href="#eq:c10-h">(10.1)</a>.</p></div><figure class="fig fig-esquema" id="10-diagrama-3"><div class="lienzo"><svg viewBox="0 0 790 352" style="min-width:660px" role="img" aria-label="Los cuatro tipos de cadenas de la demostración: un ciclo a1, b1, a2, b2 que se cierra; una cadena infinita en los dos sentidos; una que empieza en un punto de A fuera de la imagen de g, donde h usa f; y una que empieza en un punto de B fuera de la imagen de f, donde h usa la inversa de g">
+<defs><marker id="c10d3-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-red)"/></marker><marker id="c10d3-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<rect x="15" y="15" width="180" height="300" rx="12" class="caja"/>
+<text x="27" y="38" class="t t-xs t-b k-red">CICLO</text>
+<rect x="210" y="15" width="180" height="300" rx="12" class="caja"/>
+<text x="222" y="38" class="t t-xs t-b k-red">SIN PRINCIPIO NI FIN</text>
+<rect x="405" y="15" width="180" height="300" rx="12" class="caja"/>
+<text x="417" y="38" class="t t-xs t-b k-red">EMPIEZA EN A</text>
+<rect x="600" y="15" width="180" height="300" rx="12" class="caja"/>
+<text x="612" y="38" class="t t-xs t-b k-red">EMPIEZA EN B</text>
+<circle cx="65.0" cy="110.0" r="13" class="c-red"/><text x="65" y="114" class="t t-s t-b k-red" text-anchor="middle">a₁</text><circle cx="145.0" cy="110.0" r="13" class="c-red"/><text x="145" y="114" class="t t-s t-b k-red" text-anchor="middle">a₂</text><circle cx="65.0" cy="220.0" r="13" class="c-tra"/><text x="65" y="224" class="t t-s t-b k-tra" text-anchor="middle">b₁</text><circle cx="145.0" cy="220.0" r="13" class="c-tra"/><text x="145" y="224" class="t t-s t-b k-tra" text-anchor="middle">b₂</text>
+<path d="M65.0 124.0 L65.0 205.0" class="ln" style="stroke:var(--c-red);stroke-width:1.5" marker-end="url(#c10d3-f)"/>
+<path d="M77.0 210.0 L133.0 120.0" class="ln" style="stroke:var(--c-tra);stroke-width:1.5;stroke-dasharray:5 3" marker-end="url(#c10d3-g)"/>
+<path d="M145.0 124.0 L145.0 205.0" class="ln" style="stroke:var(--c-red);stroke-width:1.5" marker-end="url(#c10d3-f)"/>
+<path d="M133.0 228.0 Q 20.0 300.0 60.0 122.0" class="ln" style="stroke:var(--c-tra);stroke-width:1.5;stroke-dasharray:5 3" marker-end="url(#c10d3-g)"/>
+<text x="105" y="290" class="t t-s t-m" text-anchor="middle">se cierra</text>
+<circle cx="240.0" cy="110.0" r="13" class="c-red"/><text x="240" y="114" class="t t-s t-b k-red" text-anchor="middle"></text>
+<circle cx="280.0" cy="220.0" r="13" class="c-tra"/><text x="280" y="224" class="t t-s t-b k-tra" text-anchor="middle"></text>
+<circle cx="320.0" cy="110.0" r="13" class="c-red"/><text x="320" y="114" class="t t-s t-b k-red" text-anchor="middle"></text>
+<circle cx="360.0" cy="220.0" r="13" class="c-tra"/><text x="360" y="224" class="t t-s t-b k-tra" text-anchor="middle"></text>
+<path d="M246.0 122.0 L274.0 208.0" class="ln" style="stroke:var(--c-red);stroke-width:1.5" marker-end="url(#c10d3-f)"/>
+<path d="M286.0 208.0 L314.0 122.0" class="ln" style="stroke:var(--c-tra);stroke-width:1.5;stroke-dasharray:5 3" marker-end="url(#c10d3-g)"/>
+<path d="M326.0 122.0 L354.0 208.0" class="ln" style="stroke:var(--c-red);stroke-width:1.5" marker-end="url(#c10d3-f)"/>
+<text x="222" y="170" class="t t-b">…</text>
+<text x="375" y="170" class="t t-b">…</text>
+<text x="300" y="290" class="t t-s t-m" text-anchor="middle">infinita hacia los dos lados</text>
+<circle cx="435.0" cy="110.0" r="13" class="c-red"/><text x="435" y="114" class="t t-s t-b k-red" text-anchor="middle"></text>
+<circle cx="475.0" cy="220.0" r="13" class="c-tra"/><text x="475" y="224" class="t t-s t-b k-tra" text-anchor="middle"></text>
+<circle cx="515.0" cy="110.0" r="13" class="c-red"/><text x="515" y="114" class="t t-s t-b k-red" text-anchor="middle"></text>
+<circle cx="555.0" cy="220.0" r="13" class="c-tra"/><text x="555" y="224" class="t t-s t-b k-tra" text-anchor="middle"></text>
+<path d="M422.0 86.0 L448.0 86.0" class="ln" style="stroke:var(--ink);stroke-width:3"/>
+<text x="435" y="78" class="t t-s t-b" text-anchor="middle">∉ g(B)</text>
+<path d="M441.0 122.0 L469.0 208.0" class="ln" style="stroke:var(--c-enl);stroke-width:2.6" marker-end="url(#c10d3-f)"/>
+<path d="M481.0 208.0 L509.0 122.0" class="ln" style="stroke:var(--c-tra);stroke-width:1.5;stroke-dasharray:5 3" marker-end="url(#c10d3-g)"/>
+<path d="M521.0 122.0 L549.0 208.0" class="ln" style="stroke:var(--c-enl);stroke-width:2.6" marker-end="url(#c10d3-f)"/>
+<text x="575" y="170" class="t t-b">…</text>
+<text x="495" y="280" class="t t-s t-b k-enl" text-anchor="middle">h usa f</text>
+<text x="495" y="298" class="t t-s t-m" text-anchor="middle">(en verde)</text>
+<circle cx="630.0" cy="220.0" r="13" class="c-tra"/><text x="630" y="224" class="t t-s t-b k-tra" text-anchor="middle"></text>
+<circle cx="670.0" cy="110.0" r="13" class="c-red"/><text x="670" y="114" class="t t-s t-b k-red" text-anchor="middle"></text>
+<circle cx="710.0" cy="220.0" r="13" class="c-tra"/><text x="710" y="224" class="t t-s t-b k-tra" text-anchor="middle"></text>
+<circle cx="750.0" cy="110.0" r="13" class="c-red"/><text x="750" y="114" class="t t-s t-b k-red" text-anchor="middle"></text>
+<path d="M617.0 244.0 L643.0 244.0" class="ln" style="stroke:var(--ink);stroke-width:3"/>
+<text x="630" y="262" class="t t-s t-b" text-anchor="middle">∉ f(A)</text>
+<path d="M636.0 208.0 L664.0 122.0" class="ln" style="stroke:var(--c-tra);stroke-width:2.6" marker-end="url(#c10d3-g)"/>
+<path d="M676.0 122.0 L704.0 208.0" class="ln" style="stroke:var(--c-red);stroke-width:1.5" marker-end="url(#c10d3-f)"/>
+<path d="M716.0 208.0 L744.0 122.0" class="ln" style="stroke:var(--c-tra);stroke-width:2.6" marker-end="url(#c10d3-g)"/>
+<text x="770" y="170" class="t t-b">…</text>
+<text x="690" y="290" class="t t-s t-b k-tra" text-anchor="middle">h usa g⁻¹</text>
+<text x="395" y="340" class="t t-s t-m" text-anchor="middle">puntos de A arriba (azules), de B abajo (morados); f baja con línea llena, g sube con línea cortada</text>
+</svg></div><figcaption><b>Los cuatro tipos de cadenas.</b> Puntos de <span class="math">A</span> arriba (azules) y de <span class="math">B</span> abajo (morados), con flechas <span class="math">f</span> hacia abajo y <span class="math">g</span> hacia arriba. Primero, un ciclo <span class="math">a_1 \to b_1 \to a_2 \to b_2 \to a_1</span>. Segundo, una cadena infinita en los dos sentidos. Tercero, una cadena que empieza en un punto de <span class="math">A</span> fuera de la imagen de <span class="math">g</span> (marcado con una barra): ahí <span class="math">h</span> usa <span class="math">f</span>, la flecha verde. Cuarto, una que empieza en un punto de <span class="math">B</span> fuera de la imagen de <span class="math">f</span>: ahí <span class="math">h</span> usa <span class="math">g^{-1}</span>, la flecha morada al revés. En los dos primeros tipos se puede usar cualquiera de las dos; la demostración usa <span class="math">g^{-1}</span>.</figcaption></figure><div class="lab" id="10-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La demostración de Schröder-Bernstein dibujada: sigue las cadenas de flechas y mira cómo se arma la biyección</h3></div><p class="hint">Elige un par de inyecciones <span class="math">f</span> y <span class="math">g</span> y avanza por las etapas: primero las flechas de <span class="math">f</span>, luego las de <span class="math">g</span>, luego las cadenas pintadas según su tipo y al final la biyección <span class="math">h</span>. Toca un punto (o elígelo en la lista) para seguir su cadena hacia atrás: la lectura dice dónde empieza, de qué tipo es y cuánto vale <span class="math">h</span> allí.</p><div class="opciones">
+  <label>Inyecciones
+    <select id="c10b-ej">
+      <option value="suc" selected>A = B = ℕ, f(n) = n + 1, g(n) = n + 1</option>
+      <option value="dob">A = B = ℕ, f(n) = 2n, g(n) = 2n</option>
+      <option value="mix">A = B = ℕ, f(n) = n + 1, g(n) = 2n</option>
+      <option value="id">A = B = ℕ, f = g = identidad (solo ciclos)</option>
+      <option value="z">A = B = ℤ, f(z) = z + 1, g(z) = z (cadenas sin principio)</option>
+    </select></label>
+  <label>Elemento para seguir su cadena
+    <select id="c10b-sel"></select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Etapa <output id="c10b-e-o"></output>
+    <input id="c10b-e" type="range" min="1" max="4" step="1" value="3"></label>
+</div>
+<canvas id="c10b-c" role="img" aria-label="Elementos de A arriba y de B abajo, con las flechas de f hacia abajo y de g hacia arriba, coloreados según el tipo de cadena, y la biyección h"></canvas>
+<div class="legend"><span><i style="background:var(--good)"></i>cadena que empieza en A: h = f</span><span><i style="background:var(--c-tra)"></i>empieza en B: h = g⁻¹</span><span><i style="background:var(--warm)"></i>ciclo o sin principio: h = g⁻¹</span></div>
+<div class="readout texto" id="c10b-out" aria-live="polite"></div></div><div class="enunciado enunciado-ejemplo" id="c10-ej-nz"><p class="enunciado-t"><b>Ejemplo 10.4</b> <span class="nombre">(N y Z sin buscar la biyección)</span></p><p>Para ver que <span class="math">|\mathbb{N}| = |\mathbb{Z}|</span> ya no hace falta el zigzag del capítulo 9. La inclusión <span class="math">\mathbb{N} \to \mathbb{Z}</span> es inyectiva, y <span class="math">g(z) = 2z</span> si <span class="math">z \ge 0</span>, <span class="math">g(z) = -2z + 1</span> si <span class="math">z &lt; 0</span> es una inyección de <span class="math">\mathbb{Z}</span> en <span class="math">\mathbb{N}</span> (pares para los no negativos, impares para los negativos). El teorema da la biyección. Basta encontrar dos inyecciones, que suele ser mucho más fácil.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Schröder-Bernstein en la computadora: una biyección entre N y N × N con dos inyecciones</h3></div><p>Vas a programar la construcción de la demostración para dos inyecciones concretas, <span class="math">f(n) = (n, 0)</span> de <span class="math">\mathbb{N}</span> en <span class="math">\mathbb{N} \times \mathbb{N}</span> y <span class="math">g(i, j) = 2^i 3^j</span> de vuelta, y a comprobar que la <span class="math">h</span> que sale es inyectiva y no se salta ningún par. SymPy da <code>multiplicity</code>, que cuenta cuántas veces divide un primo a un número. Entra a la carpeta <code>logica</code> del capítulo 1 y activa su entorno. Si no la tienes, créala como en el <a href="01-proposiciones-y-conectivos.html">capítulo 1</a>.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\logica</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/logica</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>schroder.py</code> dentro de <code>logica</code>. La función <code>en_C</code> sigue la cadena de <span class="math">n</span> hacia atrás: si se detiene en <span class="math">A</span> (un número que no es de la forma <span class="math">2^i 3^j</span>), <span class="math">n</span> está en <span class="math">C</span>; si se detiene en <span class="math">B</span> (un par <span class="math">(i, j)</span> con <span class="math">j \ne 0</span>, que no viene de <span class="math">f</span>), no.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Schröder-Bernstein en la computadora: una biyección entre N y N x N armada con dos inyecciones.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python schroder.py</span>
+<span class="ln">"""</span>
+<span class="ln">from itertools import product</span>
+<span class="ln">from sympy import multiplicity</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def f(n):                 # f: N -&gt; N x N, inyectiva, no sobreyectiva</span>
+<span class="ln">    return (n, 0)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def g(par):               # g: N x N -&gt; N, inyectiva (factorización única), no sobreyectiva</span>
+<span class="ln">    i, j = par</span>
+<span class="ln">    return 2**i * 3**j</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def g_inv(n):             # el par (i, j) con g(i, j) = n, o None si n no está en la imagen de g</span>
+<span class="ln">    if n &lt; 1:</span>
+<span class="ln">        return None</span>
+<span class="ln">    i, j = multiplicity(2, n), multiplicity(3, n)</span>
+<span class="ln">    return (i, j) if 2**i * 3**j == n else None</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def en_C(n):</span>
+<span class="ln">    """¿Está n en C? Se sigue su cadena hacia atrás: n &lt;- g &lt;- f &lt;- g ... hasta detenerse."""</span>
+<span class="ln">    while True:</span>
+<span class="ln">        b = g_inv(n)</span>
+<span class="ln">        if b is None:     # n no tiene antecesor por g: la cadena empieza en A, n está en C</span>
+<span class="ln">            return True</span>
+<span class="ln">        i, j = b</span>
+<span class="ln">        if j != 0:        # b no tiene antecesor por f: la cadena empieza en B</span>
+<span class="ln">            return False</span>
+<span class="ln">        n = i             # b = f(i): seguimos hacia atrás desde i</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def h(n):</span>
+<span class="ln">    return f(n) if en_C(n) else g_inv(n)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">print("h(0..15):", [h(n) for n in range(16)])</span>
+<span class="ln">imagenes = [h(n) for n in range(300)]</span>
+<span class="ln">print("¿Inyectiva en 0..299?", len(set(imagenes)) == len(imagenes))</span>
+<span class="ln">faltan = [(i, j) for i in range(4) for j in range(4) if (i, j) not in imagenes]</span>
+<span class="ln">print("Pares (i, j) con i, j &lt; 4 que no salen de 0..299:", faltan)</span>
+<span class="ln"></span>
+<span class="ln"># Contar funciones: |B^A| = |B|^|A|</span>
+<span class="ln">A, B = ["x", "y", "z"], [0, 1]</span>
+<span class="ln">funciones = list(product(B, repeat=len(A)))        # cada función es la tupla (f(x), f(y), f(z))</span>
+<span class="ln">print(f"Funciones de {A} en {B}: {len(funciones)} = {len(B)}^{len(A)}")</span>
+<span class="ln">for t in funciones[:3]:</span>
+<span class="ln">    print("  ", dict(zip(A, t)), "-&gt; subconjunto", {a for a, v in zip(A, t) if v == 1})</span>
+<span class="ln">for a, b in [(2, 3), (3, 3), (4, 2), (0, 5)]:</span>
+<span class="ln">    print(f"|A| = {a}, |B| = {b}: {len(list(product(range(b), repeat=a)))} funciones")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 54 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python schroder.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 schroder.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">h(0..15): [(0, 0), (1, 0), (2, 0), (0, 1), (4, 0), (5, 0), (1, 1), (7, 0), (3, 0), (0, 2), (10, 0), (11, 0), (2, 1), (13, 0), (14, 0), (15, 0)]</span>
+<span class="ln">¿Inyectiva en 0..299? True</span>
+<span class="ln">Pares (i, j) con i, j &lt; 4 que no salen de 0..299: []</span>
+<span class="ln">Funciones de ['x', 'y', 'z'] en [0, 1]: 8 = 2^3</span>
+<span class="ln">   {'x': 0, 'y': 0, 'z': 0} -&gt; subconjunto set()</span>
+<span class="ln">   {'x': 0, 'y': 0, 'z': 1} -&gt; subconjunto {'z'}</span>
+<span class="ln">   {'x': 0, 'y': 1, 'z': 0} -&gt; subconjunto {'y'}</span>
+<span class="ln">|A| = 2, |B| = 3: 9 funciones</span>
+<span class="ln">|A| = 3, |B| = 3: 27 funciones</span>
+<span class="ln">|A| = 4, |B| = 2: 16 funciones</span>
+<span class="ln">|A| = 0, |B| = 5: 1 funciones</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> <span class="math">h</span> usa <span class="math">f</span> en casi todos los números y <span class="math">g^{-1}</span> en unos pocos: <span class="math">h(3) = (0, 1)</span> porque <span class="math">3 = 2^0 3^1</span> viene de un par que no está en la imagen de <span class="math">f</span>, y <span class="math">h(8) = (3, 0)</span> porque <span class="math">8 = 2^3</span> está en una cadena que empieza en ese mismo par <span class="math">(0,1)</span> de <span class="math">B</span>. El 3 no se manda a <span class="math">(3, 0)</span>: ese par ya lo toma el 8. Ninguna imagen se repite y los dieciséis pares con <span class="math">i, j &lt; 4</span> aparecen. En la segunda parte, las funciones de <span class="math">A</span> en <span class="math">\{0, 1\}</span> son los subconjuntos de <span class="math">A</span>, y la cuenta <span class="math">|B|^{|A|}</span> vale también con <span class="math">A = \varnothing</span>: hay exactamente una función vacía.</p></div></section>
+<section><h2>Aplicaciones: el intervalo, la recta y el plano tienen el mismo cardinal</h2><div class="prose"><p>Con el teorema, las comparaciones que parecían difíciles se vuelven cortas. El primer caso es quitarle o ponerle los extremos a un intervalo.</p></div><div class="enunciado enunciado-proposicion" id="c10-intervalos"><p class="enunciado-t"><b>Proposición 10.5</b> <span class="nombre">(los extremos no importan)</span></p><p><span class="math">|(0,1)| = |[0,1]|</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c10-intervalos">Proposición 10.5</a></summary><p>La inclusión <span class="math">(0,1) \to [0,1]</span> es inyectiva, y <span class="math">g(x) = 1/4 + x/2</span> es inyectiva de <span class="math">[0,1]</span> en <span class="math">[1/4, 3/4] \subseteq (0,1)</span>. Por el <a class="ref" href="#c10-csb">Teorema 10.3</a>, <span class="math">|(0,1)| = |[0,1]|</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>También se puede dar la biyección a mano con el truco del hotel de Hilbert. Define <span class="math">h\colon [0,1] \to (0,1)</span> por <span class="math">h(0) = 1/2</span>, <span class="math">h(1/n) = 1/(n+2)</span> para <span class="math">n \ge 1</span>, y <span class="math">h(x) = x</span> para todos los demás. Los puntos <span class="math">0, 1, 1/2, 1/3, \dots</span> se corren dos lugares en la sucesión <span class="math">1/2, 1/3, 1/4, \dots</span> y dejan libre lo que hacía falta; el resto no se mueve.</p></div><figure class="fig fig-esquema" id="10-diagrama-4"><div class="lienzo"><svg viewBox="0 0 790 300" style="min-width:660px" role="img" aria-label="El hotel de Hilbert en un intervalo: arriba el cerrado 0 1 con los puntos 0, 1, un medio, un tercio y un cuarto; abajo el abierto. Las flechas mandan 0 a un medio, 1 a un tercio, un medio a un cuarto, un tercio a un quinto, un cuarto a un sexto; los puntos 0,7 y pi cuartos caen verticalmente sobre sí mismos">
+<defs><marker id="c10d4-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="c10d4-q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-apl">h: [0, 1] → (0, 1), BIYECTIVA: LA SUCESIÓN 0, 1, 1/2, 1/3, … SE CORRE DOS LUGARES</text>
+<text x="14" y="85" class="t t-s t-b">[0, 1]</text>
+<text x="14" y="235" class="t t-s t-b">(0, 1)</text>
+<path d="M60.0 80.0 L740.0 80.0" class="ln" style="stroke:var(--ink);stroke-width:3"/>
+<path d="M60.0 230.0 L740.0 230.0" class="ln" style="stroke:var(--ink);stroke-width:3"/>
+<circle cx="60.0" cy="80.0" r="5" class="c-apl" style="fill:var(--c-apl)"/>
+<circle cx="740.0" cy="80.0" r="5" class="c-apl" style="fill:var(--c-apl)"/>
+<circle cx="60.0" cy="230.0" r="6" class="caja" style="stroke:var(--ink);stroke-width:2"/>
+<circle cx="740.0" cy="230.0" r="6" class="caja" style="stroke:var(--ink);stroke-width:2"/>
+<text x="60" y="66" class="t t-s t-b k-apl" text-anchor="middle">0</text>
+<circle cx="400.0" cy="230.0" r="5" class="c-apl" style="fill:var(--c-apl)"/>
+<path d="M60.0 88.0 Q 230.0 145.0 400.0 222.0" class="ln" style="stroke:var(--c-apl);stroke-width:1.5" marker-end="url(#c10d4-m)"/>
+<text x="740" y="66" class="t t-s t-b k-apl" text-anchor="middle">1</text>
+<circle cx="286.7" cy="230.0" r="5" class="c-apl" style="fill:var(--c-apl)"/>
+<path d="M740.0 88.0 Q 513.3 145.0 286.7 222.0" class="ln" style="stroke:var(--c-apl);stroke-width:1.5" marker-end="url(#c10d4-m)"/>
+<circle cx="400.0" cy="80.0" r="5" class="c-apl" style="fill:var(--c-apl)"/>
+<text x="400.0" y="66.0" class="t t-s t-b k-apl" text-anchor="middle">1/2</text>
+<circle cx="230.0" cy="230.0" r="5" class="c-apl" style="fill:var(--c-apl)"/>
+<path d="M400.0 88.0 Q 315.0 145.0 230.0 222.0" class="ln" style="stroke:var(--c-apl);stroke-width:1.5" marker-end="url(#c10d4-m)"/>
+<circle cx="286.7" cy="80.0" r="5" class="c-apl" style="fill:var(--c-apl)"/>
+<text x="286.7" y="66.0" class="t t-s t-b k-apl" text-anchor="middle">1/3</text>
+<circle cx="196.0" cy="230.0" r="5" class="c-apl" style="fill:var(--c-apl)"/>
+<path d="M286.7 88.0 Q 241.3 145.0 196.0 222.0" class="ln" style="stroke:var(--c-apl);stroke-width:1.5" marker-end="url(#c10d4-m)"/>
+<circle cx="230.0" cy="80.0" r="5" class="c-apl" style="fill:var(--c-apl)"/>
+<text x="230.0" y="66.0" class="t t-s t-b k-apl" text-anchor="middle">1/4</text>
+<circle cx="173.3" cy="230.0" r="5" class="c-apl" style="fill:var(--c-apl)"/>
+<path d="M230.0 88.0 Q 201.7 145.0 173.3 222.0" class="ln" style="stroke:var(--c-apl);stroke-width:1.5" marker-end="url(#c10d4-m)"/>
+<text x="400.0" y="252.0" class="t t-xs k-apl" text-anchor="middle">1/2</text>
+<text x="286.7" y="252.0" class="t t-xs k-apl" text-anchor="middle">1/3</text>
+<text x="230.0" y="252.0" class="t t-xs k-apl" text-anchor="middle">1/4</text>
+<text x="196.0" y="252.0" class="t t-xs k-apl" text-anchor="middle">1/5</text>
+<text x="173.3" y="252.0" class="t t-xs k-apl" text-anchor="middle">1/6</text>
+<path d="M536.0 86.0 L536.0 222.0" class="ln" style="stroke-width:1.2;stroke-dasharray:3 3" marker-end="url(#c10d4-q)"/>
+<text x="536.0" y="66.0" class="t t-s t-m" text-anchor="middle">0,7</text>
+<path d="M594.1 86.0 L594.1 222.0" class="ln" style="stroke-width:1.2;stroke-dasharray:3 3" marker-end="url(#c10d4-q)"/>
+<text x="594.1" y="66.0" class="t t-s t-m" text-anchor="middle">π/4</text>
+<text x="395" y="286" class="t t-s t-mono" text-anchor="middle">0 ↦ 1/2,  1 ↦ 1/3,  1/n ↦ 1/(n + 2);  los demás puntos se quedan quietos</text>
+</svg></div><figcaption><b>El hotel de Hilbert dentro de un intervalo.</b> Arriba, <span class="math">[0,1]</span> con los puntos <span class="math">0, 1, 1/2, 1/3, 1/4, \dots</span> marcados; abajo, <span class="math">(0,1)</span> con los extremos abiertos. Las flechas: <span class="math">0 \mapsto 1/2</span>, <span class="math">1 \mapsto 1/3</span>, <span class="math">1/2 \mapsto 1/4</span>, <span class="math">1/3 \mapsto 1/5</span>… Cada punto de la sucesión se corre dos lugares hacia el 0; los demás puntos, como <span class="math">0{,}7</span> o <span class="math">\pi/4</span>, caen verticalmente sobre sí mismos.</figcaption></figure><div class="prose"><p>Para pasar del intervalo a la recta hace falta estirar: acercarse a un extremo debe llevar al infinito.</p></div><div class="enunciado enunciado-proposicion" id="c10-recta"><p class="enunciado-t"><b>Proposición 10.6</b> <span class="nombre">(el intervalo y la recta)</span></p><p>La función <span class="math">\varphi\colon (0,1) \to \mathbb{R}</span>, <span class="math">\varphi(x) = \tan\big(\pi(x - \tfrac12)\big)</span>, es una biyección. Por eso <span class="math">|(0,1)| = |\mathbb{R}|</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c10-recta">Proposición 10.6</a></summary><p>La función <span class="math">x \mapsto \pi(x - 1/2)</span> es una biyección creciente de <span class="math">(0,1)</span> en <span class="math">(-\pi/2, \pi/2)</span>, y la tangente es una biyección creciente de <span class="math">(-\pi/2, \pi/2)</span> en <span class="math">\mathbb{R}</span>, con inversa el arcotangente. La composición es biyectiva, con inversa <span class="math">\varphi^{-1}(y) = \tfrac12 + \tfrac1\pi \arctan y</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La continuidad y el carácter creciente de la tangente se demuestran en <a href="https://aaramirez.github.io/mate-funciones/temario.html" target="_blank" rel="noopener">Funciones</a>. Si prefieres una fórmula sin trigonometría, <span class="math">x \mapsto (2x - 1)/\big(x(1-x)\big)</span> también es una biyección creciente de <span class="math">(0,1)</span> en <span class="math">\mathbb{R}</span> (el ejercicio 4 lo pide). A ese cardinal común se le llama el <b>continuo</b> (<i>continuum</i>) y se escribe <span class="math">\mathfrak{c} = |\mathbb{R}|</span>.</p></div><figure class="fig fig-esquema" id="10-diagrama-5"><div class="lienzo"><svg viewBox="0 0 790 355" style="min-width:660px" role="img" aria-label="A la izquierda, la gráfica de y igual a tangente de pi por x menos un medio en el intervalo 0 1, con asíntotas en x igual 0 y x igual 1; los puntos 0,1, 0,5 y 0,9 van a menos 3,08, 0 y 3,08. A la derecha, el intervalo doblado en semicírculo y rayos desde el centro que lo proyectan sobre la recta">
+<defs><marker id="c10d5-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-red)"/></marker></defs>
+<text x="20" y="22" class="t t-xs t-b k-red">y = tan(π(x − 1/2))</text>
+<path d="M60.0 180.0 L380.0 180.0" class="ln" style="stroke-width:1"/>
+<path d="M220.0 30.0 L220.0 330.0" class="ln" style="stroke-width:1"/>
+<path d="M60.0 30.0 L60.0 330.0" class="ln" style="stroke:var(--warm);stroke-dasharray:4 4;stroke-width:1.2"/>
+<path d="M380.0 30.0 L380.0 330.0" class="ln" style="stroke:var(--warm);stroke-width:1.2;stroke-dasharray:4 4"/>
+<path d="M79.2 326.8 L80.0 320.8 L80.8 315.2 L81.6 310.1 L82.4 305.3 L83.2 300.8 L84.0 296.6 L84.8 292.7 L85.6 289.1 L86.4 285.6 L87.2 282.4 L88.0 279.3 L88.8 276.4 L89.6 273.6 L90.4 271.0 L91.2 268.5 L92.0 266.2 L92.8 263.9 L93.6 261.8 L94.4 259.7 L95.2 257.8 L96.0 255.9 L96.8 254.1 L97.6 252.4 L98.4 250.7 L99.2 249.1 L100.0 247.6 L100.8 246.1 L101.6 244.7 L102.4 243.3 L103.2 242.0 L104.0 240.7 L104.8 239.5 L105.6 238.3 L106.4 237.2 L107.2 236.0 L108.0 235.0 L108.8 233.9 L109.6 232.9 L110.4 231.9 L111.2 230.9 L112.0 230.0 L112.8 229.1 L113.6 228.2 L114.4 227.3 L115.2 226.5 L116.0 225.7 L116.8 224.9 L117.6 224.1 L118.4 223.4 L119.2 222.6 L120.0 221.9 L120.8 221.2 L121.6 220.5 L122.4 219.8 L123.2 219.2 L124.0 218.5 L124.8 217.9 L125.6 217.3 L126.4 216.7 L127.2 216.1 L128.0 215.5 L128.8 214.9 L129.6 214.4 L130.4 213.8 L131.2 213.3 L132.0 212.8 L132.8 212.3 L133.6 211.8 L134.4 211.3 L135.2 210.8 L136.0 210.3 L136.8 209.8 L137.6 209.4 L138.4 208.9 L139.2 208.4 L140.0 208.0 L140.8 207.6 L141.6 207.1 L142.4 206.7 L143.2 206.3 L144.0 205.9 L144.8 205.5 L145.6 205.1 L146.4 204.7 L147.2 204.3 L148.0 203.9 L148.8 203.5 L149.6 203.2 L150.4 202.8 L151.2 202.4 L152.0 202.1 L152.8 201.7 L153.6 201.4 L154.4 201.0 L155.2 200.7 L156.0 200.3 L156.8 200.0 L157.6 199.7 L158.4 199.4 L159.2 199.0 L160.0 198.7 L160.8 198.4 L161.6 198.1 L162.4 197.8 L163.2 197.5 L164.0 197.2 L164.8 196.9 L165.6 196.6 L166.4 196.3 L167.2 196.0 L168.0 195.7 L168.8 195.4 L169.6 195.1 L170.4 194.8 L171.2 194.5 L172.0 194.3 L172.8 194.0 L173.6 193.7 L174.4 193.4 L175.2 193.2 L176.0 192.9 L176.8 192.6 L177.6 192.4 L178.4 192.1 L179.2 191.9 L180.0 191.6 L180.8 191.3 L181.6 191.1 L182.4 190.8 L183.2 190.6 L184.0 190.3 L184.8 190.1 L185.6 189.8 L186.4 189.6 L187.2 189.3 L188.0 189.1 L188.8 188.9 L189.6 188.6 L190.4 188.4 L191.2 188.1 L192.0 187.9 L192.8 187.7 L193.6 187.4 L194.4 187.2 L195.2 187.0 L196.0 186.7 L196.8 186.5 L197.6 186.3 L198.4 186.0 L199.2 185.8 L200.0 185.6 L200.8 185.3 L201.6 185.1 L202.4 184.9 L203.2 184.7 L204.0 184.4 L204.8 184.2 L205.6 184.0 L206.4 183.8 L207.2 183.5 L208.0 183.3 L208.8 183.1 L209.6 182.9 L210.4 182.6 L211.2 182.4 L212.0 182.2 L212.8 182.0 L213.6 181.8 L214.4 181.5 L215.2 181.3 L216.0 181.1 L216.8 180.9 L217.6 180.7 L218.4 180.4 L219.2 180.2 L220.0 180.0 L220.8 179.8 L221.6 179.6 L222.4 179.3 L223.2 179.1 L224.0 178.9 L224.8 178.7 L225.6 178.5 L226.4 178.2 L227.2 178.0 L228.0 177.8 L228.8 177.6 L229.6 177.4 L230.4 177.1 L231.2 176.9 L232.0 176.7 L232.8 176.5 L233.6 176.2 L234.4 176.0 L235.2 175.8 L236.0 175.6 L236.8 175.3 L237.6 175.1 L238.4 174.9 L239.2 174.7 L240.0 174.4 L240.8 174.2 L241.6 174.0 L242.4 173.7 L243.2 173.5 L244.0 173.3 L244.8 173.0 L245.6 172.8 L246.4 172.6 L247.2 172.3 L248.0 172.1 L248.8 171.9 L249.6 171.6 L250.4 171.4 L251.2 171.1 L252.0 170.9 L252.8 170.7 L253.6 170.4 L254.4 170.2 L255.2 169.9 L256.0 169.7 L256.8 169.4 L257.6 169.2 L258.4 168.9 L259.2 168.7 L260.0 168.4 L260.8 168.1 L261.6 167.9 L262.4 167.6 L263.2 167.4 L264.0 167.1 L264.8 166.8 L265.6 166.6 L266.4 166.3 L267.2 166.0 L268.0 165.7 L268.8 165.5 L269.6 165.2 L270.4 164.9 L271.2 164.6 L272.0 164.3 L272.8 164.0 L273.6 163.7 L274.4 163.4 L275.2 163.1 L276.0 162.8 L276.8 162.5 L277.6 162.2 L278.4 161.9 L279.2 161.6 L280.0 161.3 L280.8 161.0 L281.6 160.6 L282.4 160.3 L283.2 160.0 L284.0 159.7 L284.8 159.3 L285.6 159.0 L286.4 158.6 L287.2 158.3 L288.0 157.9 L288.8 157.6 L289.6 157.2 L290.4 156.8 L291.2 156.5 L292.0 156.1 L292.8 155.7 L293.6 155.3 L294.4 154.9 L295.2 154.5 L296.0 154.1 L296.8 153.7 L297.6 153.3 L298.4 152.9 L299.2 152.4 L300.0 152.0 L300.8 151.6 L301.6 151.1 L302.4 150.6 L303.2 150.2 L304.0 149.7 L304.8 149.2 L305.6 148.7 L306.4 148.2 L307.2 147.7 L308.0 147.2 L308.8 146.7 L309.6 146.2 L310.4 145.6 L311.2 145.1 L312.0 144.5 L312.8 143.9 L313.6 143.3 L314.4 142.7 L315.2 142.1 L316.0 141.5 L316.8 140.8 L317.6 140.2 L318.4 139.5 L319.2 138.8 L320.0 138.1 L320.8 137.4 L321.6 136.6 L322.4 135.9 L323.2 135.1 L324.0 134.3 L324.8 133.5 L325.6 132.7 L326.4 131.8 L327.2 130.9 L328.0 130.0 L328.8 129.1 L329.6 128.1 L330.4 127.1 L331.2 126.1 L332.0 125.0 L332.8 124.0 L333.6 122.8 L334.4 121.7 L335.2 120.5 L336.0 119.3 L336.8 118.0 L337.6 116.7 L338.4 115.3 L339.2 113.9 L340.0 112.4 L340.8 110.9 L341.6 109.3 L342.4 107.6 L343.2 105.9 L344.0 104.1 L344.8 102.2 L345.6 100.3 L346.4 98.2 L347.2 96.1 L348.0 93.8 L348.8 91.5 L349.6 89.0 L350.4 86.4 L351.2 83.6 L352.0 80.7 L352.8 77.6 L353.6 74.4 L354.4 70.9 L355.2 67.3 L356.0 63.4 L356.8 59.2 L357.6 54.7 L358.4 49.9 L359.2 44.8 L360.0 39.2 L360.8 33.2" class="ln" style="stroke:var(--c-red);stroke-width:2.5"/>
+<circle cx="92.0" cy="266.2" r="5" class="c-apl" style="fill:var(--c-apl)"/>
+<path d="M92.0 266.2 L54.0 266.2" class="ln" style="stroke:var(--c-apl);stroke-width:1;stroke-dasharray:2 3"/>
+<text x="50.0" y="270.2" class="t t-s k-apl" text-anchor="end">−3,08</text>
+<text x="92.0" y="198.0" class="t t-s t-m" text-anchor="middle">0,1</text>
+<circle cx="220.0" cy="180.0" r="5" class="c-apl" style="fill:var(--c-apl)"/>
+<path d="M220.0 180.0 L54.0 180.0" class="ln" style="stroke:var(--c-apl);stroke-width:1;stroke-dasharray:2 3"/>
+<text x="50.0" y="184.0" class="t t-s k-apl" text-anchor="end">0</text>
+<text x="220.0" y="198.0" class="t t-s t-m" text-anchor="middle">0,5</text>
+<circle cx="348.0" cy="93.8" r="5" class="c-apl" style="fill:var(--c-apl)"/>
+<path d="M348.0 93.8 L54.0 93.8" class="ln" style="stroke:var(--c-apl);stroke-width:1;stroke-dasharray:2 3"/>
+<text x="50.0" y="97.8" class="t t-s k-apl" text-anchor="end">3,08</text>
+<text x="348.0" y="198.0" class="t t-s t-m" text-anchor="middle">0,9</text>
+<text x="60" y="348" class="t t-xs k-warm" text-anchor="middle">x = 0</text>
+<text x="380" y="348" class="t t-xs k-warm" text-anchor="middle">x = 1</text>
+<rect x="420" y="15" width="360" height="330" rx="12" class="caja"/>
+<text x="434" y="38" class="t t-xs t-b k-tra">LA MISMA IDEA, CON GEOMETRÍA</text>
+<path d="M510 150 A 90 90 0 0 0 690 150" class="ln" style="stroke:var(--c-tra);stroke-width:3"/>
+<circle cx="510.0" cy="150.0" r="5" class="caja" style="stroke:var(--c-tra);stroke-width:2"/>
+<circle cx="690.0" cy="150.0" r="5" class="caja" style="stroke:var(--c-tra);stroke-width:2"/>
+<path d="M430.0 285.0 L770.0 285.0" class="ln" style="stroke:var(--ink);stroke-width:2"/>
+<text x="765" y="277" class="t t-b" text-anchor="end">ℝ</text>
+<path d="M600.0 150.0 L465.0 285.0" class="ln" style="stroke:var(--c-red);stroke-width:1.1;stroke-dasharray:4 3" marker-end="url(#c10d5-m)"/>
+<circle cx="536.4" cy="213.6" r="4" class="c-tra" style="fill:var(--c-tra)"/>
+<path d="M600.0 150.0 L545.5 285.0" class="ln" style="stroke:var(--c-red);stroke-width:1.1;stroke-dasharray:4 3" marker-end="url(#c10d5-m)"/>
+<circle cx="566.3" cy="233.4" r="4" class="c-tra" style="fill:var(--c-tra)"/>
+<path d="M600.0 150.0 L600.0 285.0" class="ln" style="stroke:var(--c-red);stroke-width:1.1;stroke-dasharray:4 3" marker-end="url(#c10d5-m)"/>
+<circle cx="600.0" cy="240.0" r="4" class="c-tra" style="fill:var(--c-tra)"/>
+<path d="M600.0 150.0 L654.5 285.0" class="ln" style="stroke:var(--c-red);stroke-width:1.1;stroke-dasharray:4 3" marker-end="url(#c10d5-m)"/>
+<circle cx="633.7" cy="233.4" r="4" class="c-tra" style="fill:var(--c-tra)"/>
+<path d="M600.0 150.0 L735.0 285.0" class="ln" style="stroke:var(--c-red);stroke-width:1.1;stroke-dasharray:4 3" marker-end="url(#c10d5-m)"/>
+<circle cx="663.6" cy="213.6" r="4" class="c-tra" style="fill:var(--c-tra)"/>
+<circle cx="600.0" cy="150.0" r="4" class="c-red" style="fill:var(--c-red)"/>
+<text x="600" y="140" class="t t-xs t-m" text-anchor="middle">centro</text>
+<text x="600" y="325" class="t t-s" text-anchor="middle">el semicírculo abierto es (0, 1) doblado;</text>
+<text x="600" y="341" class="t t-s" text-anchor="middle">los rayos desde el centro lo proyectan en ℝ</text>
+</svg></div><figcaption><b>Del intervalo a la recta.</b> La gráfica de <span class="math">y = \tan(\pi(x - 1/2))</span> sobre <span class="math">(0,1)</span>, con asíntotas punteadas en <span class="math">x = 0</span> y <span class="math">x = 1</span>. Tres puntos del intervalo, <span class="math">0{,}1</span>, <span class="math">0{,}5</span> y <span class="math">0{,}9</span>, con sus imágenes <span class="math">-3{,}08</span>, <span class="math">0</span> y <span class="math">3{,}08</span> sobre el eje vertical. A la derecha, la versión geométrica: el intervalo doblado en semicírculo y los rayos desde el centro que lo proyectan sobre la recta entera.</figcaption></figure><div class="lab" id="10-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Del intervalo a la recta: arrastra un punto de (0, 1) y mira su imagen correr hacia el infinito</h3></div><p class="hint">Mueve el punto <span class="math">x</span> con el deslizador o arrastrándolo sobre la gráfica. La curva lleva <span class="math">x</span> a <span class="math">\varphi(x)</span>, y la lectura muestra <span class="math">x</span>, su imagen y la inversa de vuelta. Acércate a 0 o a 1: la imagen se dispara. Cambia a la fórmula racional y compara: dos biyecciones distintas entre los mismos conjuntos.</p><div class="opciones">
+  <label>Biyección de (0, 1) en ℝ
+    <select id="c10t-fn">
+      <option value="tan" selected>φ(x) = tan(π(x − 1/2))</option>
+      <option value="rac">ψ(x) = (2x − 1) / (x(1 − x))</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">x <output id="c10t-x-o"></output>
+    <input id="c10t-x" type="range" min="1" max="999" step="1" value="800"></label>
+</div>
+<canvas id="c10t-c" role="img" aria-label="Gráfica de la biyección sobre el intervalo (0, 1) con asíntotas en 0 y 1; el punto x y su imagen en el eje vertical"></canvas>
+<p class="hint">También puedes arrastrar sobre la gráfica para mover x.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>la curva</span><span><i style="background:var(--good)"></i>x en el intervalo</span><span><i style="background:var(--c-apl)"></i>su imagen en ℝ</span></div>
+<div class="readout" id="c10t-out" aria-live="polite"></div></div><div class="prose"><p>El resultado más sorprendente es el del plano. Cantor se lo comunicó a Dedekind en 1877 con una frase que se volvió famosa: «lo veo, pero no lo creo».</p></div><div class="enunciado enunciado-teorema" id="c10-plano"><p class="enunciado-t"><b>Teorema 10.7</b> <span class="nombre">(el plano y la recta)</span></p><p><span class="math">|\mathbb{R} \times \mathbb{R}| = |\mathbb{R}|</span>.</p></div><div class="prose"><p>La idea de la demostración: un par de números entre 0 y 1 se convierte en un solo número intercalando sus cifras, <span class="math">0{,}a_1 b_1 a_2 b_2 \dots</span> Eso da una inyección; la otra es obvia, y el teorema hace el resto.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c10-plano">Teorema 10.7</a></summary><p>Como <span class="math">\varphi</span> es biyectiva, <span class="math">(x, y) \mapsto (\varphi(x), \varphi(y))</span> es una biyección de <span class="math">(0,1) \times (0,1)</span> en <span class="math">\mathbb{R} \times \mathbb{R}</span>, así que basta ver <span class="math">|(0,1)^2| = |(0,1)|</span>.</p><p>Una inyección <span class="math">(0,1) \to (0,1)^2</span> es <span class="math">x \mapsto (x, 1/2)</span>. Para la otra, escribe <span class="math">x = 0{,}a_1 a_2 a_3 \dots</span> y <span class="math">y = 0{,}b_1 b_2 b_3 \dots</span> con sus desarrollos decimales sin colas de nueves, y define</p><div class="math-display">z(x, y) = 0{,}a_1 b_1 a_2 b_2 a_3 b_3 \dots</div><p>El desarrollo de <span class="math">z</span> no termina en nueves: si así fuera, desde algún lugar todas las <span class="math">a_k</span> y todas las <span class="math">b_k</span> serían 9. Así que esa es la escritura única de <span class="math">z</span>. Además <span class="math">z &gt; 0</span>, porque alguna <span class="math">a_k</span> no es 0, y <span class="math">z &lt; 1</span>, porque no todas sus cifras son 9. Si <span class="math">(x, y) \ne (x', y')</span>, sus cifras difieren en algún lugar, las cifras de <span class="math">z</span> y <span class="math">z'</span> también, y por la unicidad <span class="math">z \ne z'</span>: la función es inyectiva. Por el <a class="ref" href="#c10-csb">Teorema 10.3</a>, <span class="math">|(0,1)^2| = |(0,1)|</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La función <span class="math">z</span> no es sobreyectiva: el número <span class="math">0{,}1909090\dots</span> separaría en <span class="math">x = 0{,}1000\dots = 0{,}1</span> y <span class="math">y = 0{,}9999\dots</span>, que no es un desarrollo permitido. Por eso hace falta el teorema. Por inducción, <span class="math">|\mathbb{R}^n| = |\mathbb{R}|</span> para todo <span class="math">n \ge 1</span>. El tamaño no distingue dimensiones; lo que las distingue es la continuidad: no hay una biyección continua con inversa continua entre <span class="math">\mathbb{R}</span> y <span class="math">\mathbb{R}^2</span>, un resultado de <a href="https://aaramirez.github.io/mate-topologia/temario.html" target="_blank" rel="noopener">Topología</a>.</p></div><figure class="fig fig-esquema" id="10-diagrama-6"><div class="lienzo"><svg viewBox="0 0 790 330" style="min-width:660px" role="img" aria-label="A la izquierda, el cuadrado unidad con el punto x igual 0,2718 e y igual 0,5772. En el centro, las cifras de x en azul y de y en rosa se alternan para formar z igual 0,25771782. A la derecha, el segmento 0 1 con z marcado. Abajo, el caso que falla: 0,190909 se separaría en 0,1000 y 0,9999, una escritura prohibida">
+<defs><marker id="c10d6-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red">(x, y) ↦ z INTERCALANDO CIFRAS</text>
+<rect x="40" y="50" width="180" height="180" class="caja" style="stroke:var(--ink)"/>
+<circle cx="88.9" cy="126.1" r="6" class="c-apl" style="fill:var(--c-apl)"/>
+<path d="M88.9 230.0 L88.9 126.1" class="ln" style="stroke:var(--c-red);stroke-dasharray:3 3"/>
+<path d="M40.0 126.1 L88.9 126.1" class="ln" style="stroke:var(--c-apl);stroke-dasharray:3 3"/>
+<text x="88.9" y="248.0" class="t t-s t-b k-red" text-anchor="middle">x</text>
+<text x="30.0" y="130.1" class="t t-s t-b k-apl" text-anchor="end">y</text>
+<text x="130.0" y="270.0" class="t t-s t-mono" text-anchor="middle">(0,2718…, 0,5772…)</text>
+<text x="260" y="90" class="t t-mono t-b k-red">x = 0,</text>
+<text x="260" y="130" class="t t-mono t-b k-apl">y = 0,</text>
+<text x="260" y="200" class="t t-mono t-b">z = 0,</text>
+<text x="320" y="90" class="t t-mono t-b k-red" text-anchor="middle">2</text>
+<text x="345" y="130" class="t t-mono t-b k-apl" text-anchor="middle">5</text>
+<path d="M320.0 96.0 L320.0 182.0" class="ln" style="stroke-width:1;stroke:var(--c-red)" marker-end="url(#c10d6-m)"/>
+<path d="M345.0 136.0 L345.0 182.0" class="ln" style="stroke-width:1;stroke:var(--c-apl)" marker-end="url(#c10d6-m)"/>
+<text x="320" y="200" class="t t-mono t-b k-red" text-anchor="middle">2</text>
+<text x="345" y="200" class="t t-mono t-b k-apl" text-anchor="middle">5</text>
+<text x="370" y="90" class="t t-mono t-b k-red" text-anchor="middle">7</text>
+<text x="395" y="130" class="t t-mono t-b k-apl" text-anchor="middle">7</text>
+<path d="M370.0 96.0 L370.0 182.0" class="ln" style="stroke-width:1;stroke:var(--c-red)" marker-end="url(#c10d6-m)"/>
+<path d="M395.0 136.0 L395.0 182.0" class="ln" style="stroke-width:1;stroke:var(--c-apl)" marker-end="url(#c10d6-m)"/>
+<text x="370" y="200" class="t t-mono t-b k-red" text-anchor="middle">7</text>
+<text x="395" y="200" class="t t-mono t-b k-apl" text-anchor="middle">7</text>
+<text x="420" y="90" class="t t-mono t-b k-red" text-anchor="middle">1</text>
+<text x="445" y="130" class="t t-mono t-b k-apl" text-anchor="middle">7</text>
+<path d="M420.0 96.0 L420.0 182.0" class="ln" style="stroke-width:1;stroke:var(--c-red)" marker-end="url(#c10d6-m)"/>
+<path d="M445.0 136.0 L445.0 182.0" class="ln" style="stroke-width:1;stroke:var(--c-apl)" marker-end="url(#c10d6-m)"/>
+<text x="420" y="200" class="t t-mono t-b k-red" text-anchor="middle">1</text>
+<text x="445" y="200" class="t t-mono t-b k-apl" text-anchor="middle">7</text>
+<text x="470" y="90" class="t t-mono t-b k-red" text-anchor="middle">8</text>
+<text x="495" y="130" class="t t-mono t-b k-apl" text-anchor="middle">2</text>
+<path d="M470.0 96.0 L470.0 182.0" class="ln" style="stroke-width:1;stroke:var(--c-red)" marker-end="url(#c10d6-m)"/>
+<path d="M495.0 136.0 L495.0 182.0" class="ln" style="stroke-width:1;stroke:var(--c-apl)" marker-end="url(#c10d6-m)"/>
+<text x="470" y="200" class="t t-mono t-b k-red" text-anchor="middle">8</text>
+<text x="495" y="200" class="t t-mono t-b k-apl" text-anchor="middle">2</text>
+<text x="530" y="200" class="t t-mono">…</text>
+<path d="M580.0 140.0 L770.0 140.0" class="ln" style="stroke:var(--ink);stroke-width:3"/>
+<circle cx="580.0" cy="140.0" r="5" class="caja" style="stroke:var(--ink);stroke-width:2"/>
+<circle cx="770.0" cy="140.0" r="5" class="caja" style="stroke:var(--ink);stroke-width:2"/>
+<circle cx="629.0" cy="140.0" r="6" class="c-enl" style="fill:var(--c-enl)"/>
+<text x="629.0" y="124.0" class="t t-s t-b k-enl" text-anchor="middle">z</text>
+<text x="580" y="162" class="t t-s" text-anchor="middle">0</text>
+<text x="770" y="162" class="t t-s" text-anchor="middle">1</text>
+<text x="675" y="190" class="t t-s t-mono" text-anchor="middle">z = 0,25771782…</text>
+<rect x="240" y="250" width="535" height="70" rx="12" class="caja"/>
+<text x="254" y="272" class="t t-xs t-b k-warm">NO ES SOBREYECTIVA</text>
+<text x="254" y="296" class="t t-s t-mono">z = 0,1 9 0 9 0 9 …  →  x = 0,1000… y  y = 0,9999… (prohibido)</text>
+<text x="254" y="312" class="t t-s t-m">por eso la biyección sale de Schröder-Bernstein</text>
+</svg></div><figcaption><b>Intercalar cifras.</b> A la izquierda, el cuadrado unidad con el punto <span class="math">(x, y) = (0{,}2718\dots, 0{,}5772\dots)</span>. En el centro, las cifras de <span class="math">x</span> (azules) y de <span class="math">y</span> (rosas) se alternan para formar <span class="math">z = 0{,}25771782\dots</span>. A la derecha, el segmento <span class="math">(0,1)</span> con <span class="math">z</span> marcado. Abajo, el caso que falla: <span class="math">0{,}1909090\dots</span> separaría en <span class="math">0{,}1000\dots</span> y <span class="math">0{,}9999\dots</span>, una escritura prohibida.</figcaption></figure><div class="lab" id="10-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Del cuadrado al segmento: intercala los dígitos de dos números y mira cómo cae el punto</h3></div><p class="hint">Mueve <span class="math">x</span> y <span class="math">y</span> con los deslizadores o toca un punto del cuadrado. Las cifras de <span class="math">x</span> y de <span class="math">y</span> se intercalan para formar <span class="math">z</span>, que aparece en el segmento de la derecha. Escribe ocho cifras en el campo de <span class="math">z</span> para hacer el camino de vuelta: el laboratorio las separa en <span class="math">x</span> y <span class="math">y</span>, y avisa si alguna de las dos termina en nueves.</p><div class="ctls">
+  <label class="ctl">x <output id="c10i-x-o"></output>
+    <input id="c10i-x" type="range" min="1" max="9999" step="1" value="2718"></label>
+  <label class="ctl">y <output id="c10i-y-o"></output>
+    <input id="c10i-y" type="range" min="1" max="9999" step="1" value="5772"></label>
+</div>
+<div class="opciones">
+  <label>Camino de vuelta: escribe 8 cifras de z
+    <input id="c10i-z" type="text" inputmode="numeric" maxlength="8" placeholder="por ejemplo 19090909" style="font:500 .95rem var(--f-mono);padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)"></label>
+  <label>&nbsp;<button type="button" id="c10i-ej">Probar 0,19090909…</button></label>
+</div>
+<canvas id="c10i-c" role="img" aria-label="A la izquierda el cuadrado con el punto (x, y); en el centro las cifras intercaladas; a la derecha el segmento con el punto z"></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>cifras de x</span><span><i style="background:var(--c-apl)"></i>cifras de y</span><span><i style="background:var(--good)"></i>z</span></div>
+<div class="readout" id="c10i-out" aria-live="polite"></div></div></section>
+<section><h2>Suma, producto y potencia de cardinales</h2><div class="prose"><p>Con conjuntos finitos, <span class="math">2 + 3 = 5</span> porque al juntar una bolsa de 2 canicas con una de 3, sin que se mezclen las identidades, hay 5. <span class="math">2 \cdot 3 = 6</span> porque hay 6 pares (canica de la primera, canica de la segunda). Y <span class="math">3^2 = 9</span> porque hay 9 maneras de asignar a cada una de 2 personas una de 3 camisetas. Las tres cuentas son operaciones con conjuntos, y por eso se pueden hacer también con infinitos.</p></div><div class="enunciado enunciado-definicion" id="c10-operaciones"><p class="enunciado-t"><b>Definición 10.8</b> <span class="nombre">(suma, producto y potencia)</span></p><p>Sean <span class="math">\kappa = |A|</span> y <span class="math">\lambda = |B|</span>. Definimos</p><div class="math-display">\kappa + \lambda = \big|(A \times \{0\}) \cup (B \times \{1\})\big|, \qquad \kappa \cdot \lambda = |A \times B|, \qquad \kappa^{\lambda} = |A^B|,</div><p>donde <span class="math">A^B</span> es el conjunto de todas las funciones de <span class="math">B</span> en <span class="math">A</span>.</p></div><div class="prose"><p>Las etiquetas <span class="math">\{0\}</span> y <span class="math">\{1\}</span> hacen que las dos copias no se mezclen: es la <b>unión disjunta</b> (<i>disjoint union</i>). Ejemplo: <span class="math">2 + 3 = 5</span>, <span class="math">2 \cdot 3 = 6</span> y <span class="math">3^2 = 9</span> con los conjuntos de las canicas y las camisetas. Contraejemplo de lo que <b>no</b> es la suma: <span class="math">|\{1,2\} \cup \{2,3\}| = 3 \ne 2 + 2</span>, porque esa unión no es disjunta. En la potencia, el orden importa: <span class="math">\kappa^\lambda</span> cuenta las funciones <b>de</b> un conjunto de tamaño <span class="math">\lambda</span> <b>en</b> uno de tamaño <span class="math">\kappa</span>. Para conjuntos finitos coincide con la cuenta de siempre, <span class="math">|A^B| = |A|^{|B|}</span>, que se demuestra por inducción en <a href="https://aaramirez.github.io/matematicas-discretas/02-conteo.html" target="_blank" rel="noopener">Matemáticas discretas</a>.</p></div><div class="enunciado enunciado-proposicion" id="c10-bien-definidas"><p class="enunciado-t"><b>Proposición 10.9</b> <span class="nombre">(las operaciones están bien definidas)</span></p><p>Si <span class="math">|A| = |A'|</span> y <span class="math">|B| = |B'|</span>, entonces la unión disjunta, el producto y el conjunto de funciones de <span class="math">A, B</span> y de <span class="math">A', B'</span> son equipotentes.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c10-bien-definidas">Proposición 10.9</a></summary><p>Sean <span class="math">\alpha\colon A \to A'</span> y <span class="math">\beta\colon B \to B'</span> biyecciones. Para la suma, <span class="math">(a, 0) \mapsto (\alpha(a), 0)</span> y <span class="math">(b, 1) \mapsto (\beta(b), 1)</span> es una biyección entre las uniones disjuntas. Para el producto, <span class="math">(a, b) \mapsto (\alpha(a), \beta(b))</span>. Para la potencia, <span class="math">F(u) = \alpha \circ u \circ \beta^{-1}</span> manda una función <span class="math">u\colon B \to A</span> a una función <span class="math">B' \to A'</span>, y <span class="math">u' \mapsto \alpha^{-1} \circ u' \circ \beta</span> es su inversa. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-proposicion" id="c10-leyes"><p class="enunciado-t"><b>Proposición 10.10</b> <span class="nombre">(las leyes de los exponentes)</span></p><p>Para cardinales cualesquiera <span class="math">\kappa, \lambda, \mu</span>: (1) <span class="math">\kappa^{\lambda + \mu} = \kappa^\lambda \cdot \kappa^\mu</span>; (2) <span class="math">(\kappa^\lambda)^\mu = \kappa^{\lambda \cdot \mu}</span>; (3) <span class="math">(\kappa \cdot \lambda)^\mu = \kappa^\mu \cdot \lambda^\mu</span>; (4) si <span class="math">\kappa \le \kappa'</span>, entonces <span class="math">\kappa^\lambda \le \kappa'^\lambda</span>.</p></div><div class="prose"><p>La idea de la demostración: cada igualdad es una biyección natural entre conjuntos de funciones. La (2) es la que en programación se llama <b>currificar</b> (<i>currying</i>): una función de dos argumentos es lo mismo que una función que devuelve funciones.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c10-leyes">Proposición 10.10</a></summary><p>Sean <span class="math">\kappa = |K|</span>, <span class="math">\lambda = |L|</span>, <span class="math">\mu = |M|</span>, y escribe <span class="math">L \sqcup M</span> para la unión disjunta. (1) Una función <span class="math">u\colon L \sqcup M \to K</span> es lo mismo que un par de funciones, su restricción a <span class="math">L</span> y su restricción a <span class="math">M</span>; <span class="math">u \mapsto (u|_L, u|_M)</span> es una biyección de <span class="math">K^{L \sqcup M}</span> en <span class="math">K^L \times K^M</span>. (2) A una función <span class="math">u\colon M \to K^L</span> le corresponde <span class="math">\tilde u\colon M \times L \to K</span>, <span class="math">\tilde u(m, l) = u(m)(l)</span>; el paso inverso es <span class="math">v \mapsto \big(m \mapsto (l \mapsto v(m,l))\big)</span>. Así <span class="math">(K^L)^M</span> y <span class="math">K^{M \times L}</span> son equipotentes, y <span class="math">|M \times L| = \lambda \cdot \mu</span>. (3) Una función <span class="math">u\colon M \to K \times L</span> es un par de funciones, sus dos coordenadas. (4) Si <span class="math">i\colon K \to K'</span> es inyectiva, <span class="math">u \mapsto i \circ u</span> es inyectiva de <span class="math">K^L</span> en <span class="math">K'^L</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>El caso más importante es la base 2. Por la biyección entre subconjuntos y funciones características del <a href="07-funciones-como-conjuntos.html">capítulo 7</a>, <span class="math">\mathcal{P}(A)</span> es equipotente a <span class="math">\{0,1\}^A</span>.</p></div><div class="enunciado enunciado-proposicion" id="c10-partes"><p class="enunciado-t"><b>Proposición 10.11</b> <span class="nombre">(el conjunto de las partes)</span></p><p><span class="math">|\mathcal{P}(A)| = 2^{|A|}</span>, y para todo cardinal <span class="math">\kappa</span>, <span class="math">\kappa &lt; 2^\kappa</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c10-partes">Proposición 10.11</a></summary><p>La función que manda <span class="math">S \subseteq A</span> a su función característica <span class="math">\chi_S\colon A \to \{0,1\}</span> es una biyección de <span class="math">\mathcal{P}(A)</span> en <span class="math">\{0,1\}^A</span>, cuyo cardinal es <span class="math">2^{|A|}</span> por definición. La desigualdad estricta es el teorema de Cantor del capítulo 9, leído con el <a class="ref" href="#c10-menor">Definición 10.1</a>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="10-diagrama-7"><div class="lienzo"><svg viewBox="0 0 790 295" style="min-width:660px" role="img" aria-label="A la izquierda, un árbol: de la raíz salen tres ramas con el valor de f de p y de cada una tres más con el valor de f de q; las nueve hojas son los pares 1 1 hasta 3 3. A la derecha, un árbol binario de cuatro niveles con un camino resaltado 1, 0, 1, 1: cada camino infinito es una sucesión de ceros y unos">
+<text x="20" y="26" class="t t-xs t-b k-tra">LAS 3² = 9 FUNCIONES DE {p, q} EN {1, 2, 3}</text>
+<circle cx="240.0" cy="60.0" r="10" class="c-tra"/>
+<path d="M240.0 70.0 L110.0 118.0" class="ln" style="stroke-width:1.4"/>
+<circle cx="110.0" cy="130.0" r="12" class="c-red"/>
+<text x="110" y="134" class="t t-s t-b k-red" text-anchor="middle">1</text>
+<path d="M110.0 142.0 L70.0 198.0" class="ln" style="stroke-width:1.2"/>
+<circle cx="70.0" cy="210.0" r="11" class="c-apl"/>
+<text x="70" y="214" class="t t-s t-b k-apl" text-anchor="middle">1</text>
+<text x="70" y="240" class="t t-xs t-mono" text-anchor="middle">(1,1)</text>
+<path d="M110.0 142.0 L110.0 198.0" class="ln" style="stroke-width:1.2"/>
+<circle cx="110.0" cy="210.0" r="11" class="c-apl"/>
+<text x="110" y="214" class="t t-s t-b k-apl" text-anchor="middle">2</text>
+<text x="110" y="240" class="t t-xs t-mono" text-anchor="middle">(1,2)</text>
+<path d="M110.0 142.0 L150.0 198.0" class="ln" style="stroke-width:1.2"/>
+<circle cx="150.0" cy="210.0" r="11" class="c-apl"/>
+<text x="150" y="214" class="t t-s t-b k-apl" text-anchor="middle">3</text>
+<text x="150" y="240" class="t t-xs t-mono" text-anchor="middle">(1,3)</text>
+<path d="M240.0 70.0 L240.0 118.0" class="ln" style="stroke-width:1.4"/>
+<circle cx="240.0" cy="130.0" r="12" class="c-red"/>
+<text x="240" y="134" class="t t-s t-b k-red" text-anchor="middle">2</text>
+<path d="M240.0 142.0 L200.0 198.0" class="ln" style="stroke-width:1.2"/>
+<circle cx="200.0" cy="210.0" r="11" class="c-apl"/>
+<text x="200" y="214" class="t t-s t-b k-apl" text-anchor="middle">1</text>
+<text x="200" y="240" class="t t-xs t-mono" text-anchor="middle">(2,1)</text>
+<path d="M240.0 142.0 L240.0 198.0" class="ln" style="stroke-width:1.2"/>
+<circle cx="240.0" cy="210.0" r="11" class="c-apl"/>
+<text x="240" y="214" class="t t-s t-b k-apl" text-anchor="middle">2</text>
+<text x="240" y="240" class="t t-xs t-mono" text-anchor="middle">(2,2)</text>
+<path d="M240.0 142.0 L280.0 198.0" class="ln" style="stroke-width:1.2"/>
+<circle cx="280.0" cy="210.0" r="11" class="c-apl"/>
+<text x="280" y="214" class="t t-s t-b k-apl" text-anchor="middle">3</text>
+<text x="280" y="240" class="t t-xs t-mono" text-anchor="middle">(2,3)</text>
+<path d="M240.0 70.0 L370.0 118.0" class="ln" style="stroke-width:1.4"/>
+<circle cx="370.0" cy="130.0" r="12" class="c-red"/>
+<text x="370" y="134" class="t t-s t-b k-red" text-anchor="middle">3</text>
+<path d="M370.0 142.0 L330.0 198.0" class="ln" style="stroke-width:1.2"/>
+<circle cx="330.0" cy="210.0" r="11" class="c-apl"/>
+<text x="330" y="214" class="t t-s t-b k-apl" text-anchor="middle">1</text>
+<text x="330" y="240" class="t t-xs t-mono" text-anchor="middle">(3,1)</text>
+<path d="M370.0 142.0 L370.0 198.0" class="ln" style="stroke-width:1.2"/>
+<circle cx="370.0" cy="210.0" r="11" class="c-apl"/>
+<text x="370" y="214" class="t t-s t-b k-apl" text-anchor="middle">2</text>
+<text x="370" y="240" class="t t-xs t-mono" text-anchor="middle">(3,2)</text>
+<path d="M370.0 142.0 L410.0 198.0" class="ln" style="stroke-width:1.2"/>
+<circle cx="410.0" cy="210.0" r="11" class="c-apl"/>
+<text x="410" y="214" class="t t-s t-b k-apl" text-anchor="middle">3</text>
+<text x="410" y="240" class="t t-xs t-mono" text-anchor="middle">(3,3)</text>
+<text x="20" y="214" class="t t-xs t-m">f(q)</text>
+<text x="20" y="134" class="t t-xs t-m">f(p)</text>
+<rect x="440" y="40" width="340" height="245" rx="12" class="caja"/>
+<text x="454" y="62" class="t t-xs t-b k-enl">2^ℕ: CAMINOS INFINITOS DE 0 Y 1</text>
+<circle cx="610.0" cy="82.0" r="4" class="c-enl" style="fill:var(--c-enl)"/>
+<path d="M610.0 82.0 L530.0 120.0" class="ln" style="stroke-width:1"/>
+<circle cx="530.0" cy="120.0" r="3.5" class="caja"/>
+<text x="516.0" y="112.0" class="t t-xs t-m" text-anchor="middle">0</text>
+<path d="M530.0 120.0 L490.0 158.0" class="ln" style="stroke-width:1"/>
+<circle cx="490.0" cy="158.0" r="3.5" class="caja"/>
+<path d="M490.0 158.0 L470.0 196.0" class="ln" style="stroke-width:1"/>
+<circle cx="470.0" cy="196.0" r="3.5" class="caja"/>
+<path d="M470.0 196.0 L460.0 234.0" class="ln" style="stroke-width:1"/>
+<circle cx="460.0" cy="234.0" r="3.5" class="caja"/>
+<path d="M470.0 196.0 L480.0 234.0" class="ln" style="stroke-width:1"/>
+<circle cx="480.0" cy="234.0" r="3.5" class="caja"/>
+<path d="M490.0 158.0 L510.0 196.0" class="ln" style="stroke-width:1"/>
+<circle cx="510.0" cy="196.0" r="3.5" class="caja"/>
+<path d="M510.0 196.0 L500.0 234.0" class="ln" style="stroke-width:1"/>
+<circle cx="500.0" cy="234.0" r="3.5" class="caja"/>
+<path d="M510.0 196.0 L520.0 234.0" class="ln" style="stroke-width:1"/>
+<circle cx="520.0" cy="234.0" r="3.5" class="caja"/>
+<path d="M530.0 120.0 L570.0 158.0" class="ln" style="stroke-width:1"/>
+<circle cx="570.0" cy="158.0" r="3.5" class="caja"/>
+<path d="M570.0 158.0 L550.0 196.0" class="ln" style="stroke-width:1"/>
+<circle cx="550.0" cy="196.0" r="3.5" class="caja"/>
+<path d="M550.0 196.0 L540.0 234.0" class="ln" style="stroke-width:1"/>
+<circle cx="540.0" cy="234.0" r="3.5" class="caja"/>
+<path d="M550.0 196.0 L560.0 234.0" class="ln" style="stroke-width:1"/>
+<circle cx="560.0" cy="234.0" r="3.5" class="caja"/>
+<path d="M570.0 158.0 L590.0 196.0" class="ln" style="stroke-width:1"/>
+<circle cx="590.0" cy="196.0" r="3.5" class="caja"/>
+<path d="M590.0 196.0 L580.0 234.0" class="ln" style="stroke-width:1"/>
+<circle cx="580.0" cy="234.0" r="3.5" class="caja"/>
+<path d="M590.0 196.0 L600.0 234.0" class="ln" style="stroke-width:1"/>
+<circle cx="600.0" cy="234.0" r="3.5" class="caja"/>
+<path d="M610.0 82.0 L690.0 120.0" class="ln" style="stroke:var(--c-enl);stroke-width:3"/>
+<circle cx="690.0" cy="120.0" r="3.5" class="c-enl" style="fill:var(--c-enl)"/>
+<text x="704.0" y="112.0" class="t t-xs t-m" text-anchor="middle">1</text>
+<path d="M690.0 120.0 L650.0 158.0" class="ln" style="stroke:var(--c-enl);stroke-width:3"/>
+<circle cx="650.0" cy="158.0" r="3.5" class="c-enl" style="fill:var(--c-enl)"/>
+<path d="M650.0 158.0 L630.0 196.0" class="ln" style="stroke-width:1"/>
+<circle cx="630.0" cy="196.0" r="3.5" class="caja"/>
+<path d="M630.0 196.0 L620.0 234.0" class="ln" style="stroke-width:1"/>
+<circle cx="620.0" cy="234.0" r="3.5" class="caja"/>
+<path d="M630.0 196.0 L640.0 234.0" class="ln" style="stroke-width:1"/>
+<circle cx="640.0" cy="234.0" r="3.5" class="caja"/>
+<path d="M650.0 158.0 L670.0 196.0" class="ln" style="stroke:var(--c-enl);stroke-width:3"/>
+<circle cx="670.0" cy="196.0" r="3.5" class="c-enl" style="fill:var(--c-enl)"/>
+<path d="M670.0 196.0 L660.0 234.0" class="ln" style="stroke-width:1"/>
+<circle cx="660.0" cy="234.0" r="3.5" class="caja"/>
+<path d="M670.0 196.0 L680.0 234.0" class="ln" style="stroke:var(--c-enl);stroke-width:3"/>
+<circle cx="680.0" cy="234.0" r="3.5" class="c-enl" style="fill:var(--c-enl)"/>
+<path d="M690.0 120.0 L730.0 158.0" class="ln" style="stroke-width:1"/>
+<circle cx="730.0" cy="158.0" r="3.5" class="caja"/>
+<path d="M730.0 158.0 L710.0 196.0" class="ln" style="stroke-width:1"/>
+<circle cx="710.0" cy="196.0" r="3.5" class="caja"/>
+<path d="M710.0 196.0 L700.0 234.0" class="ln" style="stroke-width:1"/>
+<circle cx="700.0" cy="234.0" r="3.5" class="caja"/>
+<path d="M710.0 196.0 L720.0 234.0" class="ln" style="stroke-width:1"/>
+<circle cx="720.0" cy="234.0" r="3.5" class="caja"/>
+<path d="M730.0 158.0 L750.0 196.0" class="ln" style="stroke-width:1"/>
+<circle cx="750.0" cy="196.0" r="3.5" class="caja"/>
+<path d="M750.0 196.0 L740.0 234.0" class="ln" style="stroke-width:1"/>
+<circle cx="740.0" cy="234.0" r="3.5" class="caja"/>
+<path d="M750.0 196.0 L760.0 234.0" class="ln" style="stroke-width:1"/>
+<circle cx="760.0" cy="234.0" r="3.5" class="caja"/>
+<text x="610" y="274" class="t t-xs" text-anchor="middle">camino verde: 1, 0, 1, 1, …  ·  profundidad n: 2ⁿ prefijos</text>
+</svg></div><figcaption><b>Las <span class="math">3^2 = 9</span> funciones de <span class="math">\{p, q\}</span> en <span class="math">\{1, 2, 3\}</span> como un árbol.</b> De la raíz salen tres ramas, el valor de <span class="math">p</span>; de cada una, tres más, el valor de <span class="math">q</span>. Las nueve hojas son las nueve funciones, escritas como pares <span class="math">(f(p), f(q))</span>. A la derecha, el caso <span class="math">2^{\mathbb{N}}</span>: un árbol binario infinito (se ven sus cuatro primeros niveles) donde cada camino que baja para siempre es una sucesión de ceros y unos; los caminos hasta la profundidad <span class="math">n</span> son <span class="math">2^n</span>.</figcaption></figure><div class="lab" id="10-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Contar funciones: elige |A| y |B| y mira que hay |B|^|A| funciones; luego pasa a 2^ℕ</h3></div><p class="hint">En el modo finito, elige los tamaños con los deslizadores y recorre las funciones una por una con «Siguiente»: el diagrama de flechas muestra la actual y el contador, cuántas hay. En el modo <span class="math">2^{\mathbb{N}}</span>, cada sucesión de ceros y unos es un camino en un árbol binario; activa o apaga bits y mira el punto de <span class="math">[0,1]</span> que les corresponde en binario, y cómo los <span class="math">2^n</span> prefijos parten el segmento.</p><style>
+[id="10-lab-5"] .c10f-bits{display:flex;flex-wrap:wrap;gap:4px}
+[id="10-lab-5"] .c10f-bits button{min-width:34px;font-family:var(--f-mono)}
+</style>
+<div class="opciones">
+  <label>Modo
+    <select id="c10f-modo">
+      <option value="fin" selected>Finito: funciones de A en B</option>
+      <option value="inf">2^ℕ: sucesiones infinitas de 0 y 1</option>
+    </select></label>
+</div>
+<div id="c10f-pfin">
+  <div class="ctls">
+    <label class="ctl">|A| <output id="c10f-a-o"></output><input id="c10f-a" type="range" min="0" max="4" step="1" value="2"></label>
+    <label class="ctl">|B| <output id="c10f-b-o"></output><input id="c10f-b" type="range" min="1" max="4" step="1" value="3"></label>
+  </div>
+  <div class="btns"><button type="button" id="c10f-ant">← Anterior</button><button type="button" class="primary" id="c10f-sig">Siguiente →</button></div>
+</div>
+<div id="c10f-pinf" hidden>
+  <div class="ctls"><label class="ctl">Profundidad n <output id="c10f-n-o"></output><input id="c10f-n" type="range" min="1" max="10" step="1" value="4"></label></div>
+  <div class="c10f-bits" id="c10f-bits" role="group" aria-label="Bits de la sucesión: toca uno para cambiarlo"></div>
+</div>
+<canvas id="c10f-c" role="img" aria-label="En el modo finito, un diagrama de flechas de A en B con la función actual; en el modo infinito, el segmento [0, 1] partido en 2ⁿ intervalos y el punto que corresponde a la sucesión"></canvas>
+<div class="readout" id="c10f-out" aria-live="polite"></div></div></section>
+<section><h2>ℵ₀ y el continuo 𝔠</h2><div class="prose"><p>Ahora podemos hacer cuentas con los dos infinitos del capítulo 9. Para <span class="math">\aleph_0 = |\mathbb{N}|</span>, las cuentas son las del hotel de Hilbert.</p></div><div class="enunciado enunciado-proposicion" id="c10-alef"><p class="enunciado-t"><b>Proposición 10.12</b> <span class="nombre">(aritmética de álef cero)</span></p><p>Para todo <span class="math">n \in \mathbb{N}</span> con <span class="math">n \ge 1</span>: <span class="math">n + \aleph_0 = \aleph_0 + \aleph_0 = \aleph_0</span>, <span class="math">n \cdot \aleph_0 = \aleph_0 \cdot \aleph_0 = \aleph_0</span> y <span class="math">\aleph_0^n = \aleph_0</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c10-alef">Proposición 10.12</a></summary><p><span class="math">\aleph_0 + \aleph_0 = \aleph_0</span>: <span class="math">(k, 0) \mapsto 2k</span> y <span class="math">(k, 1) \mapsto 2k + 1</span> es una biyección de la unión disjunta de dos copias de <span class="math">\mathbb{N}</span> en <span class="math">\mathbb{N}</span>. <span class="math">\aleph_0 \cdot \aleph_0 = \aleph_0</span> es el emparejamiento de Cantor del capítulo 9. Para <span class="math">n</span> finito, <span class="math">\aleph_0 \le n + \aleph_0 \le \aleph_0 + \aleph_0 = \aleph_0</span> y <span class="math">\aleph_0 \le n \cdot \aleph_0 \le \aleph_0 \cdot \aleph_0 = \aleph_0</span>, y el <a class="ref" href="#c10-csb">Teorema 10.3</a> cierra. Por último, <span class="math">\aleph_0^1 = \aleph_0</span> y <span class="math">\aleph_0^{n+1} = \aleph_0^n \cdot \aleph_0 = \aleph_0 \cdot \aleph_0 = \aleph_0</span>, por inducción. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con el infinito numerable, sumar y multiplicar no hacen crecer nada. La potencia sí: <span class="math">2^{\aleph_0} &gt; \aleph_0</span> por Cantor. ¿Cuánto vale <span class="math">2^{\aleph_0}</span>? Es el tamaño de los reales.</p></div><div class="enunciado enunciado-teorema" id="c10-continuo"><p class="enunciado-t"><b>Teorema 10.13</b> <span class="nombre">(el continuo)</span></p><p><span class="math">2^{\aleph_0} = \mathfrak{c}</span>, es decir, <span class="math">|\mathcal{P}(\mathbb{N})| = |\{0,1\}^{\mathbb{N}}| = |\mathbb{R}|</span>.</p></div><div class="prose"><p>La idea de la demostración: un real es casi lo mismo que una sucesión de ceros y unos (su desarrollo binario), pero el «casi» de las escrituras dobles se evita con dos inyecciones y Schröder-Bernstein.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c10-continuo">Teorema 10.13</a></summary><p>Basta comparar <span class="math">\{0,1\}^{\mathbb{N}}</span> con <span class="math">\mathbb{R}</span>.</p><p><i>Una inyección <span class="math">\{0,1\}^{\mathbb{N}} \to \mathbb{R}</span>.</i> A la sucesión <span class="math">s</span> le asignamos <span class="math">T(s) = \sum_{n \ge 0} 2 s_n / 3^{n+1}</span>, el número cuyas cifras en base 3 son <span class="math">0</span> o <span class="math">2</span>. Si <span class="math">s \ne s'</span> y <span class="math">k</span> es el primer lugar donde difieren, digamos <span class="math">s_k = 1</span> y <span class="math">s'_k = 0</span>, entonces</p><div class="math-display">T(s) - T(s') \ge \frac{2}{3^{k+1}} - \sum_{n &gt; k} \frac{2}{3^{n+1}} = \frac{2}{3^{k+1}} - \frac{1}{3^{k+1}} &gt; 0,</div><p>así que <span class="math">T</span> es inyectiva. (Usar base 3 con las cifras 0 y 2 evita las escrituras dobles, que en base 2 aparecen con <span class="math">0{,}0111\dots = 0{,}1000\dots</span>)</p><p><i>Una inyección <span class="math">\mathbb{R} \to \mathcal{P}(\mathbb{Q})</span>.</i> A cada real <span class="math">x</span> le asignamos <span class="math">Q(x) = \{q \in \mathbb{Q} : q &lt; x\}</span>. Si <span class="math">x &lt; y</span>, hay un racional <span class="math">q</span> con <span class="math">x &lt; q &lt; y</span> (los racionales son densos), y <span class="math">q \in Q(y) \setminus Q(x)</span>: <span class="math">Q</span> es inyectiva. Como <span class="math">\mathbb{Q}</span> es numerable, <span class="math">|\mathcal{P}(\mathbb{Q})| = |\mathcal{P}(\mathbb{N})| = |\{0,1\}^{\mathbb{N}}|</span>.</p><p>Las dos inyecciones y el <a class="ref" href="#c10-csb">Teorema 10.3</a> dan <span class="math">|\{0,1\}^{\mathbb{N}}| = |\mathbb{R}|</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La imagen de <span class="math">T</span> es el <b>conjunto de Cantor</b> (<i>Cantor set</i>), que se estudia en <a href="https://aaramirez.github.io/mate-analisis-real/temario.html" target="_blank" rel="noopener">Análisis real</a>: tiene longitud cero y, sin embargo, tantos puntos como la recta. Con las leyes de los exponentes, las cuentas con <span class="math">\mathfrak{c}</span> salen solas.</p></div><div class="enunciado enunciado-corolario" id="c10-arit-continuo"><p class="enunciado-t"><b>Corolario 10.14</b> <span class="nombre">(aritmética del continuo)</span></p><p><span class="math">\mathfrak{c} + \mathfrak{c} = \mathfrak{c} \cdot \mathfrak{c} = \mathfrak{c}^{\aleph_0} = \aleph_0^{\aleph_0} = \mathfrak{c}</span>, y <span class="math">\mathfrak{c} &lt; 2^{\mathfrak{c}}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c10-arit-continuo">Corolario 10.14</a></summary><p>Producto: <span class="math">\mathfrak{c} \cdot \mathfrak{c} = 2^{\aleph_0} \cdot 2^{\aleph_0} = 2^{\aleph_0 + \aleph_0} = 2^{\aleph_0} = \mathfrak{c}</span>, por la ley (1) del <a class="ref" href="#c10-leyes">Proposición 10.10</a> y el <a class="ref" href="#c10-alef">Proposición 10.12</a>. Suma: <span class="math">\mathfrak{c} \le \mathfrak{c} + \mathfrak{c} = 2 \cdot \mathfrak{c} \le \mathfrak{c} \cdot \mathfrak{c} = \mathfrak{c}</span>. Potencia: <span class="math">\mathfrak{c}^{\aleph_0} = (2^{\aleph_0})^{\aleph_0} = 2^{\aleph_0 \cdot \aleph_0} = 2^{\aleph_0} = \mathfrak{c}</span>, por la ley (2). Además <span class="math">\mathfrak{c} = 2^{\aleph_0} \le \aleph_0^{\aleph_0} \le \mathfrak{c}^{\aleph_0} = \mathfrak{c}</span>, por la ley (4), y el <a class="ref" href="#c10-csb">Teorema 10.3</a> da la igualdad. Por último, <span class="math">\mathfrak{c} &lt; 2^\mathfrak{c}</span> es el <a class="ref" href="#c10-partes">Proposición 10.11</a>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Leídas en palabras: el plano tiene tantos puntos como la recta (<span class="math">\mathfrak{c} \cdot \mathfrak{c}</span>), las sucesiones de reales son tantas como los reales (<span class="math">\mathfrak{c}^{\aleph_0}</span>), y las sucesiones de naturales también (<span class="math">\aleph_0^{\aleph_0}</span>). En cambio, las funciones de <span class="math">\mathbb{R}</span> en <span class="math">\mathbb{R}</span> son <span class="math">\mathfrak{c}^{\mathfrak{c}} = 2^{\mathfrak{c}}</span>, estrictamente más (ejercicio 8).</p></div><figure class="fig fig-comparacion" id="10-diagrama-8"><div class="lienzo"><svg viewBox="0 0 790 385" style="min-width:660px" role="img" aria-label="Tabla de aritmética de cardinales con filas suma, producto, potencia finita, potencia alef cero y base 2, y columnas para alef cero y el continuo: sumar y multiplicar no hacen crecer; elevar 2 a un cardinal salta de nivel. Abajo, la escalera alef cero, el continuo, dos a la c y así">
+<text x="20" y="26" class="t t-xs t-b k-red">ARITMÉTICA DE CARDINALES (n FINITO, n ≥ 1)</text>
+<rect x="20" y="40" width="750" height="30" rx="6" class="caja"/>
+<text x="30" y="60" class="t t-s t-b">operación</text>
+<text x="200" y="60" class="t t-s t-b">con ℵ₀</text>
+<text x="490" y="60" class="t t-s t-b">con 𝔠</text>
+<rect x="20" y="78" width="750" height="32" rx="6" class="c-enl"/>
+<text x="30" y="99" class="t t-s t-b k-enl">suma</text>
+<text x="200" y="99" class="t t-s">n + ℵ₀ = ℵ₀ + ℵ₀ = ℵ₀</text>
+<text x="490" y="99" class="t t-s">ℵ₀ + 𝔠 = 𝔠 + 𝔠 = 𝔠</text>
+<rect x="20" y="116" width="750" height="32" rx="6" class="c-enl"/>
+<text x="30" y="137" class="t t-s t-b k-enl">producto</text>
+<text x="200" y="137" class="t t-s">n · ℵ₀ = ℵ₀ · ℵ₀ = ℵ₀</text>
+<text x="490" y="137" class="t t-s">𝔠 · 𝔠 = 𝔠  (el plano)</text>
+<rect x="20" y="154" width="750" height="32" rx="6" class="c-enl"/>
+<text x="30" y="175" class="t t-s t-b k-enl">potencia finita</text>
+<text x="200" y="175" class="t t-s">ℵ₀ⁿ = ℵ₀</text>
+<text x="490" y="175" class="t t-s">𝔠ⁿ = 𝔠  (ℝⁿ)</text>
+<rect x="20" y="192" width="750" height="32" rx="6" class="c-fis"/>
+<text x="30" y="213" class="t t-s t-b k-fis">potencia ℵ₀</text>
+<text x="200" y="213" class="t t-s">ℵ₀<tspan dy="-6" style="font-size:10px">ℵ₀</tspan><tspan dy="6"> </tspan> = 𝔠</text>
+<text x="490" y="213" class="t t-s">𝔠<tspan dy="-6" style="font-size:10px">ℵ₀</tspan><tspan dy="6"> </tspan> = 𝔠  (sucesiones)</text>
+<rect x="20" y="230" width="750" height="32" rx="6" class="c-apl"/>
+<text x="30" y="251" class="t t-s t-b k-apl">base 2</text>
+<text x="200" y="251" class="t t-s">2<tspan dy="-6" style="font-size:10px">ℵ₀</tspan><tspan dy="6"> </tspan> = 𝔠 > ℵ₀</text>
+<text x="490" y="251" class="t t-s">2<tspan dy="-6" style="font-size:10px">𝔠</tspan><tspan dy="6"> </tspan> > 𝔠  (P(ℝ))</text>
+<text x="30" y="290" class="t t-s t-m">verde: no crece · naranja: llega a 𝔠 · rosa: salta de nivel (Cantor)</text>
+<rect x="60" y="338" width="120" height="34" rx="6" class="c-tra"/>
+<text x="120" y="352" class="t t-s t-b k-tra" text-anchor="middle">ℵ₀</text>
+<text x="120" y="366" class="t t-xs" text-anchor="middle">ℕ, ℚ</text>
+<text x="215" y="358" class="t t-b k-tra" text-anchor="middle">&lt;</text>
+<rect x="250" y="328" width="120" height="34" rx="6" class="c-tra"/>
+<text x="310" y="342" class="t t-s t-b k-tra" text-anchor="middle">𝔠</text>
+<text x="310" y="356" class="t t-xs" text-anchor="middle">ℝ, ℝⁿ</text>
+<text x="405" y="348" class="t t-b k-tra" text-anchor="middle">&lt;</text>
+<rect x="440" y="318" width="120" height="34" rx="6" class="c-tra"/>
+<text x="500" y="332" class="t t-s t-b k-tra" text-anchor="middle">2<tspan dy="-6" style="font-size:10px">𝔠</tspan><tspan dy="6"> </tspan></text>
+<text x="500" y="346" class="t t-xs" text-anchor="middle">ℝ→ℝ</text>
+<text x="595" y="338" class="t t-b k-tra" text-anchor="middle">&lt;</text>
+<rect x="630" y="308" width="120" height="34" rx="6" class="c-tra"/>
+<text x="690" y="322" class="t t-s t-b k-tra" text-anchor="middle">|P(P(ℝ))|</text>
+<text x="690" y="336" class="t t-xs" text-anchor="middle">…</text>
+</svg></div><figcaption><b>Tabla de la aritmética de los cardinales.</b> Una fila por operación y dos columnas, las cuentas con <span class="math">\aleph_0</span> y con <span class="math">\mathfrak{c}</span> (<span class="math">n</span> es un natural <span class="math">\ge 1</span>). Sumar o multiplicar <span class="math">\aleph_0</span> y <span class="math">\mathfrak{c}</span> devuelve el mayor de los dos (<span class="math">\aleph_0 + \aleph_0 = \aleph_0</span>, <span class="math">\mathfrak{c} \cdot \mathfrak{c} = \mathfrak{c}</span>), en verde. La potencia es la única que salta de nivel: <span class="math">2^{\aleph_0} = \mathfrak{c}</span> y <span class="math">2^{\mathfrak{c}} &gt; \mathfrak{c}</span>, en rosa; <span class="math">\aleph_0^{\aleph_0}</span> y <span class="math">\mathfrak{c}^{\aleph_0}</span>, en naranja, caen en <span class="math">\mathfrak{c}</span>. Abajo, la escalera <span class="math">\aleph_0 &lt; \mathfrak{c} &lt; 2^\mathfrak{c} &lt; |\mathcal{P}(\mathcal{P}(\mathbb{R}))| &lt; \cdots</span> con un ejemplo en cada escalón: <span class="math">\mathbb{N}</span>, <span class="math">\mathbb{R}</span>, las funciones de <span class="math">\mathbb{R}</span> en <span class="math">\mathbb{R}</span>, y así.</figcaption></figure><div class="prose"><p>Que <span class="math">\kappa \cdot \kappa = \kappa</span> valga para <b>todo</b> cardinal infinito (no solo para <span class="math">\aleph_0</span> y <span class="math">\mathfrak{c}</span>) es un teorema que necesita el axioma de elección y los ordinales. Está, junto con la definición de cardinal como objeto, en <a href="https://aaramirez.github.io/mate-logica-matematica-avanzada/temario.html" target="_blank" rel="noopener">Lógica matemática avanzada</a>.</p></div></section>
+<section><h2>La hipótesis del continuo y por qué no se puede decidir</h2><div class="prose"><p>Conocemos dos infinitos en la recta: <span class="math">\aleph_0</span>, el de <span class="math">\mathbb{N}</span> y <span class="math">\mathbb{Q}</span>, y <span class="math">\mathfrak{c}</span>, el de <span class="math">\mathbb{R}</span>. La pregunta natural es si hay algo en medio: un conjunto de reales demasiado grande para ser una lista y demasiado chico para emparejarse con toda la recta.</p></div><div class="enunciado enunciado-definicion" id="c10-hc"><p class="enunciado-t"><b>Definición 10.15</b> <span class="nombre">(hipótesis del continuo)</span></p><p>La <b>hipótesis del continuo</b> (<i>continuum hypothesis</i>, HC) es la afirmación: no existe ningún conjunto <span class="math">X</span> con <span class="math">\aleph_0 &lt; |X| &lt; \mathfrak{c}</span>. Equivale a decir que todo subconjunto infinito de <span class="math">\mathbb{R}</span> es numerable o equipotente a <span class="math">\mathbb{R}</span>.</p></div><div class="prose"><p>Ejemplos que la respetan: <span class="math">\mathbb{N}</span>, <span class="math">\mathbb{Q}</span> y los algebraicos son numerables; los intervalos, los irracionales y el conjunto de Cantor tienen cardinal <span class="math">\mathfrak{c}</span>. Nadie ha encontrado un contraejemplo, y Cantor e Ivar Bendixson demostraron que no puede haber uno entre los conjuntos <b>cerrados</b> de la recta: todo cerrado no numerable tiene cardinal <span class="math">\mathfrak{c}</span>. Cantor la propuso en 1878 y pasó años intentando demostrarla.</p><p>En 1900, en el Congreso Internacional de Matemáticos de París, David Hilbert presentó una lista de problemas para el siglo que empezaba, y la hipótesis del continuo fue el primero. La respuesta llegó en dos mitades, y no fue la que nadie esperaba.</p></div><div class="enunciado enunciado-teorema" id="c10-independencia"><p class="enunciado-t"><b>Teorema 10.16</b> <span class="nombre">(Gödel y Cohen)</span></p><p>Si los axiomas de Zermelo-Fraenkel con elección (ZFC) son consistentes, entonces (1) no se puede refutar la hipótesis del continuo en ZFC (Kurt Gödel, 1938), y (2) no se puede demostrar en ZFC (Paul Cohen, 1963).</p></div><div class="prose"><p>No damos la demostración: ocupa buena parte de un curso. La idea de cada mitad cabe en una frase. Gödel construyó dentro de cualquier universo de conjuntos uno más delgado, el <b>universo construible</b> (<i>constructible universe</i>) <span class="math">L</span>, donde solo existen los conjuntos que se pueden definir paso a paso, y en <span class="math">L</span> la hipótesis es verdadera. Cohen inventó el <b>forcing</b>, una técnica para agrandar un universo agregando conjuntos nuevos de forma controlada, y agregó tantos subconjuntos de <span class="math">\mathbb{N}</span> que <span class="math">2^{\aleph_0}</span> quedó por encima del primer cardinal no numerable. Así la hipótesis es <b>independiente</b> (<i>independent</i>) de ZFC: los axiomas que usa toda la matemática no alcanzan para decidirla. Cohen recibió la medalla Fields en 1966 por este trabajo.</p></div><figure class="fig fig-esquema" id="10-diagrama-9"><div class="lienzo"><svg viewBox="0 0 790 345" style="min-width:660px" role="img" aria-label="Línea de tiempo de 1870 a 1970: 1874, los reales no son numerables; 1878, Cantor plantea la hipótesis; 1891, el argumento diagonal; 1900, Hilbert la pone primera; 1938, Gödel muestra que no se puede refutar; 1963, Cohen muestra que no se puede demostrar; 1966, medalla Fields. Debajo, dos universos de ZFC, uno donde la hipótesis es verdadera y otro donde es falsa">
+<text x="20" y="26" class="t t-xs t-b k-tra">LA HIPÓTESIS DEL CONTINUO EN EL TIEMPO</text>
+<path d="M50.0 120.0 L750.0 120.0" class="ln" style="stroke:var(--ink);stroke-width:2"/>
+<path d="M50.0 116.0 L50.0 124.0" class="ln" style="stroke-width:1"/>
+<path d="M120.0 116.0 L120.0 124.0" class="ln" style="stroke-width:1"/>
+<path d="M190.0 116.0 L190.0 124.0" class="ln" style="stroke-width:1"/>
+<path d="M260.0 116.0 L260.0 124.0" class="ln" style="stroke-width:1"/>
+<path d="M330.0 116.0 L330.0 124.0" class="ln" style="stroke-width:1"/>
+<text x="330.0" y="138.0" class="t t-xs t-m" text-anchor="middle">1910</text>
+<path d="M400.0 116.0 L400.0 124.0" class="ln" style="stroke-width:1"/>
+<text x="400.0" y="138.0" class="t t-xs t-m" text-anchor="middle">1920</text>
+<path d="M470.0 116.0 L470.0 124.0" class="ln" style="stroke-width:1"/>
+<text x="470.0" y="138.0" class="t t-xs t-m" text-anchor="middle">1930</text>
+<path d="M540.0 116.0 L540.0 124.0" class="ln" style="stroke-width:1"/>
+<path d="M610.0 116.0 L610.0 124.0" class="ln" style="stroke-width:1"/>
+<text x="610.0" y="138.0" class="t t-xs t-m" text-anchor="middle">1950</text>
+<path d="M680.0 116.0 L680.0 124.0" class="ln" style="stroke-width:1"/>
+<path d="M750.0 116.0 L750.0 124.0" class="ln" style="stroke-width:1"/>
+<path d="M78.0 120.0 L78.0 82.0" class="ln" style="stroke:var(--c-red);stroke-width:1.5"/>
+<circle cx="78.0" cy="120.0" r="5" class="c-red" style="fill:var(--c-red)"/>
+<text x="78.0" y="62.0" class="t t-s t-b k-red" text-anchor="middle">1874 · ℝ no es</text>
+<text x="78.0" y="78.0" class="t t-s" text-anchor="middle">numerable</text>
+<path d="M106.0 120.0 L106.0 168.0" class="ln" style="stroke:var(--c-apl);stroke-width:1.5"/>
+<circle cx="106.0" cy="120.0" r="5" class="c-apl" style="fill:var(--c-apl)"/>
+<text x="106.0" y="186.0" class="t t-s t-b k-apl" text-anchor="middle">1878 · Cantor plantea</text>
+<text x="106.0" y="202.0" class="t t-s" text-anchor="middle">la hipótesis</text>
+<path d="M197.0 120.0 L197.0 82.0" class="ln" style="stroke:var(--c-red);stroke-width:1.5"/>
+<circle cx="197.0" cy="120.0" r="5" class="c-red" style="fill:var(--c-red)"/>
+<text x="197.0" y="62.0" class="t t-s t-b k-red" text-anchor="middle">1891 · argumento</text>
+<text x="197.0" y="78.0" class="t t-s" text-anchor="middle">diagonal</text>
+<path d="M260.0 120.0 L260.0 168.0" class="ln" style="stroke:var(--c-tra);stroke-width:1.5"/>
+<circle cx="260.0" cy="120.0" r="5" class="c-tra" style="fill:var(--c-tra)"/>
+<text x="260.0" y="186.0" class="t t-s t-b k-tra" text-anchor="middle">1900 · Hilbert:</text>
+<text x="260.0" y="202.0" class="t t-s" text-anchor="middle">problema 1</text>
+<path d="M526.0 120.0 L526.0 82.0" class="ln" style="stroke:var(--c-enl);stroke-width:1.5"/>
+<circle cx="526.0" cy="120.0" r="5" class="c-enl" style="fill:var(--c-enl)"/>
+<text x="526.0" y="62.0" class="t t-s t-b k-enl" text-anchor="middle">1938 · Gödel: no se</text>
+<text x="526.0" y="78.0" class="t t-s" text-anchor="middle">puede refutar (L)</text>
+<path d="M701.0 120.0 L701.0 168.0" class="ln" style="stroke:var(--c-fis);stroke-width:1.5"/>
+<circle cx="701.0" cy="120.0" r="5" class="c-fis" style="fill:var(--c-fis)"/>
+<text x="701.0" y="186.0" class="t t-s t-b k-fis" text-anchor="middle">1963 · Cohen: no se</text>
+<text x="701.0" y="202.0" class="t t-s" text-anchor="middle">puede demostrar</text>
+<path d="M722.0 120.0 L722.0 82.0" class="ln" style="stroke:var(--c-fis);stroke-width:1.5"/>
+<circle cx="722.0" cy="120.0" r="5" class="c-fis" style="fill:var(--c-fis)"/>
+<text x="722.0" y="62.0" class="t t-s t-b k-fis" text-anchor="middle">1966 · medalla</text>
+<text x="722.0" y="78.0" class="t t-s" text-anchor="middle">Fields</text>
+<ellipse cx="230" cy="270" rx="170" ry="38" class="c-enl"/>
+<text x="230" y="266" class="t t-s" text-anchor="middle">un universo de ZFC donde</text>
+<text x="230" y="284" class="t t-s t-b k-enl" text-anchor="middle">HC es verdadera (por ejemplo, L)</text>
+<ellipse cx="570" cy="270" rx="170" ry="38" class="c-apl"/>
+<text x="570" y="266" class="t t-s" text-anchor="middle">otro universo de ZFC donde</text>
+<text x="570" y="284" class="t t-s t-b k-apl" text-anchor="middle">HC es falsa (con forcing)</text>
+<text x="400" y="330" class="t t-s t-m" text-anchor="middle">los dos son compatibles con los axiomas: HC es independiente de ZFC</text>
+</svg></div><figcaption><b>La hipótesis del continuo en el tiempo.</b> Una línea con siete hitos: 1874, Cantor demuestra que <span class="math">\mathbb{R}</span> no es numerable; 1878, plantea la hipótesis; 1891, el argumento diagonal; 1900, Hilbert la pone primera en su lista; 1938, Gödel muestra que no se puede refutar (el universo <span class="math">L</span>); 1963, Cohen muestra que no se puede demostrar (el forcing), y en 1966 recibe la medalla Fields. Debajo, dos burbujas: un universo donde HC es verdadera y otro donde es falsa, los dos compatibles con ZFC.</figcaption></figure><div class="prose"><p>Independiente no quiere decir «sin respuesta todavía», sino «los axiomas no la fijan», como el quinto postulado de Euclides no se deduce de los otros cuatro y por eso hay geometrías donde vale y otras donde no. Si conviene agregar un axioma nuevo que decida la hipótesis, y cuál, es una discusión abierta en la teoría de conjuntos. Las demostraciones de Gödel y de Cohen, con <span class="math">L</span>, el forcing y los álefs <span class="math">\aleph_1, \aleph_2, \dots</span>, están en <a href="https://aaramirez.github.io/mate-logica-matematica-avanzada/temario.html" target="_blank" rel="noopener">Lógica matemática avanzada</a>; los teoremas de incompletitud de Gödel, en <a href="https://aaramirez.github.io/logica-simbolica/temario.html" target="_blank" rel="noopener">Lógica simbólica</a>; y los axiomas ZFC, en el <a href="11-paradojas-y-zfc.html">capítulo 11</a>.</p></div><div class="ml"><b>En la práctica</b><p><b>La aritmética de cardinales en los tipos de datos.</b> En lenguajes como Haskell, Rust, TypeScript o Python con anotaciones, un tipo es un conjunto de valores y se combina con las mismas tres operaciones de este capítulo. Un tipo suma (<code>Either a b</code> en Haskell, un <code>enum</code> con datos en Rust) tiene <span class="math">|a| + |b|</span> valores; un par o una tupla <code>(a, b)</code>, <span class="math">|a| \cdot |b|</span>; una función <code>a -&gt; b</code>, <span class="math">|b|^{|a|}</span>. Por eso se habla de <b>tipos algebraicos</b> (<i>algebraic data types</i>): <code>Bool -&gt; Bool</code> tiene <span class="math">2^2 = 4</span> funciones, y currificar (<code>curry</code> y <code>uncurry</code>) es la ley <span class="math">(\kappa^\lambda)^\mu = \kappa^{\lambda \mu}</span>. Intercalar cifras tampoco es solo un truco de Cantor: el <b>orden Z</b> o curva de Morton (<i>Z-order curve</i>) intercala los bits de dos coordenadas para guardar puntos del plano en un índice de una sola dimensión, y los códigos geohash de los mapas intercalan los bits de la longitud y la latitud. En los verificadores de demostraciones, el teorema de este capítulo está formalizado: en Lean con Mathlib se llama <code>Function.Embedding.schroeder_bernstein</code>.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c10-ejr-1"><p class="enunciado-t"><b>Ejercicio 10.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Demuestra con el <a class="ref" href="#c10-csb">Teorema 10.3</a> que <span class="math">|[0,1)| = |(0,1)|</span> y que <span class="math">|[0,1]| = |[0,2] \cup [5,6]|</span>.</p></div><details class="pista"><summary>Pista</summary><p>En cada caso, una inclusión y una función lineal que encoge.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">(0,1) \subseteq [0,1)</span> da una inyección; <span class="math">x \mapsto 1/4 + x/2</span> manda <span class="math">[0,1)</span> dentro de <span class="math">(0,1)</span>. Para el segundo, <span class="math">x \mapsto 2x</span> es inyectiva de <span class="math">[0,1]</span> en <span class="math">[0,2] \subseteq [0,2] \cup [5,6]</span>, y <span class="math">x \mapsto x/6</span> es inyectiva de <span class="math">[0,2] \cup [5,6]</span> en <span class="math">[0,1]</span>. En los dos casos el teorema da la biyección.</p></details><div class="ejercicio" id="c10-ejr-2"><p class="enunciado-t"><b>Ejercicio 10.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Calcula cuántas funciones hay de <span class="math">\{a, b, c\}</span> en <span class="math">\{0, 1\}</span> y de <span class="math">\{0, 1\}</span> en <span class="math">\{a, b, c\}</span>, y explica por qué no coinciden.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">\kappa^\lambda</span> cuenta funciones de un conjunto de tamaño <span class="math">\lambda</span> en uno de tamaño <span class="math">\kappa</span>.</p></details><details class="solucion"><summary>Solución</summary><p>De <span class="math">\{a,b,c\}</span> en <span class="math">\{0,1\}</span> hay <span class="math">2^3 = 8</span> (una elección de 0 o 1 para cada letra; son los 8 subconjuntos). De <span class="math">\{0,1\}</span> en <span class="math">\{a,b,c\}</span> hay <span class="math">3^2 = 9</span> (una letra para el 0 y otra para el 1). La potencia no es conmutativa: <span class="math">2^3 \ne 3^2</span>.</p></details><div class="ejercicio" id="c10-ejr-3"><p class="enunciado-t"><b>Ejercicio 10.3</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Intercala las cifras de <span class="math">x = 0{,}1234</span> y <span class="math">y = 0{,}5678</span> (con ceros después) y separa <span class="math">z = 0{,}31415926</span> en <span class="math">x</span> y <span class="math">y</span>.</p></div><details class="pista"><summary>Pista</summary><p>Las cifras impares de <span class="math">z</span> son las de <span class="math">x</span>; las pares, las de <span class="math">y</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">z = 0{,}15263748</span>. Al revés, <span class="math">0{,}31415926</span> da <span class="math">x = 0{,}3452</span> (cifras 1.ª, 3.ª, 5.ª y 7.ª) y <span class="math">y = 0{,}1196</span> (cifras 2.ª, 4.ª, 6.ª y 8.ª).</p></details><div class="ejercicio" id="c10-ejr-4"><p class="enunciado-t"><b>Ejercicio 10.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que <span class="math">\psi(x) = (2x-1)/\big(x(1-x)\big)</span> es una biyección de <span class="math">(0,1)</span> en <span class="math">\mathbb{R}</span>.</p></div><details class="pista"><summary>Pista</summary><p>Para la sobreyectividad, despeja <span class="math">x</span> de <span class="math">\psi(x) = y</span>: es una ecuación de segundo grado. Para la inyectividad, mira el signo de la derivada o resuelve con cuidado.</p></details><details class="solucion"><summary>Solución</summary><p>La derivada es <span class="math">\psi'(x) = (2x^2 - 2x + 1)/\big(x(1-x)\big)^2</span>, y el numerador <span class="math">2x^2 - 2x + 1 = 2(x - \tfrac12)^2 + \tfrac12 &gt; 0</span>, así que <span class="math">\psi</span> es estrictamente creciente en <span class="math">(0,1)</span>, luego inyectiva. Para <span class="math">y \in \mathbb{R}</span>, <span class="math">\psi(x) = y</span> equivale a <span class="math">y x^2 + (2 - y)x - 1 = 0</span>. Si <span class="math">y = 0</span>, <span class="math">x = 1/2</span>. Si <span class="math">y \ne 0</span>, sea <span class="math">p(x) = yx^2 + (2-y)x - 1</span>: <span class="math">p(0) = -1</span> y <span class="math">p(1) = 1</span> tienen signos opuestos, así que <span class="math">p</span> tiene una raíz en <span class="math">(0,1)</span> (por el teorema del valor intermedio), y esa raíz cumple <span class="math">\psi(x) = y</span> porque <span class="math">x(1-x) \ne 0</span>. Luego <span class="math">\psi</span> es sobreyectiva.</p></details><div class="ejercicio" id="c10-ejr-5"><p class="enunciado-t"><b>Ejercicio 10.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Con <span class="math">A = B = \mathbb{N}</span>, <span class="math">f(n) = n + 1</span> y <span class="math">g(n) = n + 1</span>, calcula los conjuntos <span class="math">C_0</span>, <span class="math">C_1</span>, <span class="math">C_2</span> de la demostración del <a class="ref" href="#c10-csb">Teorema 10.3</a>, el conjunto <span class="math">C</span> y la biyección <span class="math">h</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">C_0 = A \setminus g(B)</span>; luego aplica <span class="math">g \circ f</span>, que suma 2.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">g(B) = \{1, 2, 3, \dots\}</span>, así que <span class="math">C_0 = \{0\}</span>, <span class="math">C_1 = \{g(f(0))\} = \{2\}</span>, <span class="math">C_2 = \{4\}</span>, y <span class="math">C</span> son los pares. Entonces <span class="math">h(n) = n + 1</span> si <span class="math">n</span> es par y <span class="math">h(n) = g^{-1}(n) = n - 1</span> si <span class="math">n</span> es impar: <span class="math">h</span> intercambia <span class="math">0 \leftrightarrow 1</span>, <span class="math">2 \leftrightarrow 3</span>, … Es biyectiva, como debía.</p></details><div class="ejercicio" id="c10-ejr-6"><p class="enunciado-t"><b>Ejercicio 10.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que el conjunto de las sucesiones de números reales <span class="math">\mathbb{R}^{\mathbb{N}}</span> y el conjunto de las funciones continuas de <span class="math">\mathbb{R}</span> en <span class="math">\mathbb{R}</span> tienen cardinal <span class="math">\mathfrak{c}</span>.</p></div><details class="pista"><summary>Pista</summary><p>Para las continuas, una función continua queda determinada por sus valores en los racionales.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">|\mathbb{R}^{\mathbb{N}}| = \mathfrak{c}^{\aleph_0} = \mathfrak{c}</span> por el <a class="ref" href="#c10-arit-continuo">Corolario 10.14</a>. Para las continuas: la restricción <span class="math">u \mapsto u|_{\mathbb{Q}}</span> es inyectiva, porque dos funciones continuas que coinciden en los racionales coinciden en todo <span class="math">\mathbb{R}</span> (todo real es límite de racionales y <span class="math">u(x) = \lim u(q_n)</span>). Así su cardinal es <span class="math">\le |\mathbb{R}^{\mathbb{Q}}| = \mathfrak{c}^{\aleph_0} = \mathfrak{c}</span>. Y es <span class="math">\ge \mathfrak{c}</span> por las funciones constantes. Por el <a class="ref" href="#c10-csb">Teorema 10.3</a>, es <span class="math">\mathfrak{c}</span>.</p></details><div class="ejercicio" id="c10-ejr-7"><p class="enunciado-t"><b>Ejercicio 10.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Sin usar el <a class="ref" href="#c10-csb">Teorema 10.3</a> directamente, da una biyección explícita entre <span class="math">\{0,1\}^{\mathbb{N}}</span> y <span class="math">\{0,1\}^{\mathbb{N}} \times \{0,1\}^{\mathbb{N}}</span>, y deduce de nuevo que <span class="math">\mathfrak{c} \cdot \mathfrak{c} = \mathfrak{c}</span>.</p></div><details class="pista"><summary>Pista</summary><p>Con sucesiones de bits no hay escrituras dobles: intercalar sí es biyectivo.</p></details><details class="solucion"><summary>Solución</summary><p>A la sucesión <span class="math">s</span> asígnale el par <span class="math">(t, u)</span> con <span class="math">t_n = s_{2n}</span> y <span class="math">u_n = s_{2n+1}</span>. La inversa intercala: dado <span class="math">(t, u)</span>, <span class="math">s_{2n} = t_n</span>, <span class="math">s_{2n+1} = u_n</span>. Las dos composiciones son la identidad, así que es biyectiva. Como <span class="math">|\{0,1\}^{\mathbb{N}}| = \mathfrak{c}</span> por el <a class="ref" href="#c10-continuo">Teorema 10.13</a> y las operaciones están bien definidas (<a class="ref" href="#c10-bien-definidas">Proposición 10.9</a>), <span class="math">\mathfrak{c} \cdot \mathfrak{c} = \mathfrak{c}</span>. La versión decimal necesitaba Schröder-Bernstein solo por las colas de nueves.</p></details><div class="ejercicio" id="c10-ejr-8"><p class="enunciado-t"><b>Ejercicio 10.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que el conjunto <span class="math">\mathbb{R}^{\mathbb{R}}</span> de todas las funciones de <span class="math">\mathbb{R}</span> en <span class="math">\mathbb{R}</span> tiene cardinal <span class="math">2^{\mathfrak{c}}</span>, estrictamente mayor que <span class="math">\mathfrak{c}</span>.</p></div><details class="pista"><summary>Pista</summary><p>Acota <span class="math">2^\mathfrak{c} \le \mathfrak{c}^\mathfrak{c} \le (2^\mathfrak{c})^\mathfrak{c}</span> y usa las leyes de los exponentes.</p></details><details class="solucion"><summary>Solución</summary><p>Por la ley (4) del <a class="ref" href="#c10-leyes">Proposición 10.10</a>, como <span class="math">2 \le \mathfrak{c} \le 2^\mathfrak{c}</span>, se tiene <span class="math">2^\mathfrak{c} \le \mathfrak{c}^\mathfrak{c} \le (2^\mathfrak{c})^\mathfrak{c} = 2^{\mathfrak{c} \cdot \mathfrak{c}} = 2^\mathfrak{c}</span>, usando la ley (2) y <span class="math">\mathfrak{c} \cdot \mathfrak{c} = \mathfrak{c}</span>. Por el <a class="ref" href="#c10-csb">Teorema 10.3</a>, <span class="math">|\mathbb{R}^\mathbb{R}| = \mathfrak{c}^\mathfrak{c} = 2^\mathfrak{c}</span>, que es <span class="math">&gt; \mathfrak{c}</span> por el <a class="ref" href="#c10-partes">Proposición 10.11</a>. Comparado con el ejercicio 6: casi todas las funciones de <span class="math">\mathbb{R}</span> en <span class="math">\mathbb{R}</span> son discontinuas.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisar mi demostración</h3></div><div class="code-copia"><pre><code>Te paso mi demostración del teorema de Cantor-Schröder-Bernstein. No la reescribas: revisa si definí bien el conjunto que se manda por $f$, si probé la inyectividad en los tres casos y la sobreyectividad, y si en algún paso usé el axioma de elección sin darme cuenta.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Cardinales con ejemplos</h3></div><div class="code-copia"><pre><code>Dame cinco conjuntos que aparezcan en otras áreas (análisis, probabilidad, computación, álgebra lineal) y pídeme que adivine si su cardinal es finito, $\aleph_0$, $\mathfrak{c}$ o $2^\mathfrak{c}$. Después de cada respuesta mía, muéstrame las dos inyecciones que lo demuestran.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Para comparar tamaños basta meter un conjunto dentro del otro: <span class="math">|A| \le |B|</span> cuando hay una inyección. El teorema de Cantor-Schröder-Bernstein, demostrado sin elección con el conjunto <span class="math">C</span> de las cadenas que empiezan fuera de la imagen de <span class="math">g</span>, convierte dos inyecciones en una biyección. Con él, el intervalo con o sin extremos, la recta, el plano y el espacio tienen todos el cardinal <span class="math">\mathfrak{c}</span>. La suma, el producto y la potencia de cardinales son la unión disjunta, el producto cartesiano y el conjunto de funciones; sumar y multiplicar infinitos no los agranda, pero la potencia sí: <span class="math">2^{\aleph_0} = \mathfrak{c}</span> y <span class="math">\kappa &lt; 2^\kappa</span> siempre. Si hay un tamaño entre <span class="math">\aleph_0</span> y <span class="math">\mathfrak{c}</span> es la hipótesis del continuo, que Gödel y Cohen mostraron que ZFC no puede decidir. Si cada conjunto se inyecta en el otro, tienen el mismo cardinal.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué hay que exhibir para demostrar que <span class="math">|A| \le |B|</span>?</summary><p>Una función inyectiva de <span class="math">A</span> en <span class="math">B</span>; no hace falta que sea sobreyectiva.</p></details><details><summary>¿Por qué una inyección no sobreyectiva de <span class="math">A</span> en <span class="math">B</span> no demuestra <span class="math">|A| &lt; |B|</span>?</summary><p>Porque podría existir otra función que sí sea biyectiva: <span class="math">n \mapsto 2n</span> no es sobreyectiva y aun así <span class="math">|\mathbb{N}| = |\mathbb{N}|</span>.</p></details><details><summary>En la demostración de Schröder-Bernstein, ¿qué elementos de <span class="math">A</span> se mandan por <span class="math">f</span>?</summary><p>Los de <span class="math">C</span>: los que no están en la imagen de <span class="math">g</span> y todos los que salen de ellos aplicando <span class="math">g \circ f</span> una y otra vez.</p></details><details><summary>¿Por qué intercalar cifras decimales da una inyección y no una biyección del cuadrado en el segmento?</summary><p>Porque hay números, como <span class="math">0{,}1909090\dots</span>, que se separarían en un desarrollo terminado en nueves, que no está permitido.</p></details><details><summary>¿Cuánto valen <span class="math">\aleph_0 \cdot \aleph_0</span>, <span class="math">2^{\aleph_0}</span> y <span class="math">\mathfrak{c} \cdot \mathfrak{c}</span>?</summary><p><span class="math">\aleph_0</span>, <span class="math">\mathfrak{c}</span> y <span class="math">\mathfrak{c}</span>.</p></details><details><summary>¿Qué afirma la hipótesis del continuo y qué se sabe de ella?</summary><p>Que no hay un conjunto con cardinal estrictamente entre <span class="math">\aleph_0</span> y <span class="math">\mathfrak{c}</span>. Gödel (1938) y Cohen (1963) mostraron que, si ZFC es consistente, no se puede refutar ni demostrar en ZFC.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es el número de Hartogs y por qué permite construir un cardinal más grande sin usar el axioma de elección?<small>Pista: busca «Hartogs number».</small></li><li>¿Qué son <span class="math">\aleph_1</span> y la hipótesis generalizada del continuo, y por qué necesitan los ordinales?<small>Pista: busca «generalized continuum hypothesis aleph».</small></li><li>¿Cómo dan las fracciones continuas una biyección directa entre los irracionales de <span class="math">(0,1)</span> y los pares de irracionales, sin el problema de las colas de nueves?<small>Pista: busca «continued fractions bijection irrationals Baire space».</small></li><li>¿Cómo funciona una curva de Hilbert y en qué se diferencia de la curva de Peano que llena el cuadrado?<small>Pista: busca «curva de Peano curva de Hilbert».</small></li><li>¿Qué es el axioma de Martin y qué relación tiene con la hipótesis del continuo?<small>Pista: busca «Martin's axiom continuum hypothesis».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://plato.stanford.edu/entries/continuum-hypothesis/" target="_blank" rel="noopener">The Continuum Hypothesis <small>la hipótesis del continuo, de Cantor a la discusión actual, en la Stanford Encyclopedia of Philosophy, en inglés</small></a><a class="vid" href="https://mathshistory.st-andrews.ac.uk/Biographies/Bernstein_Felix/" target="_blank" rel="noopener">Felix Bernstein en MacTutor <small>la biografía del estudiante que demostró el teorema a los 19 años, en inglés</small></a><a class="vid" href="https://mathshistory.st-andrews.ac.uk/Biographies/Cohen/" target="_blank" rel="noopener">Paul Cohen en MacTutor <small>la biografía de quien inventó el forcing, en inglés</small></a><a class="vid" href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/Cardinal/SchroederBernstein.html" target="_blank" rel="noopener">Schröder-Bernstein en Mathlib <small>el teorema formalizado en Lean, con su demostración, en inglés</small></a><a class="vid" href="https://richardhammack.github.io/BookOfProof/" target="_blank" rel="noopener">Book of Proof <small>el libro abierto de Richard Hammack, cuyo capítulo de cardinalidad incluye Cantor-Bernstein-Schröder, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const especial=x=>{if(Math.abs(x)<1e-9)return {k:'0',img:.5,imgT:'1/2'};if(Math.abs(x-1)<1e-9)return {k:'1',img:1/3,imgT:'1/3'};
+    if(x<=0)return null;const n=Math.round(1/x);if(n>=2&&Math.abs(x*n-1)<1e-5)return {k:'1/'+n,img:1/(n+2),imgT:'1/'+(n+2)};return null;};
+  const F={
+    f:{dom:'(0, 1)',cod:'[0, 1]',abD:true,abC:false,map:x=>x,rango:[[0,1]],falta:'Los extremos 0 y 1 de [0, 1] no son imagen de nadie: f es inyectiva, no sobreyectiva.'},
+    g:{dom:'[0, 1]',cod:'(0, 1)',abD:false,abC:true,map:x=>.25+x/2,rango:[[.25,.75]],falta:'La imagen es solo [1/4, 3/4]: g es inyectiva, no sobreyectiva. Con f y g, Schröder-Bernstein asegura que hay una biyección.'},
+    h:{dom:'[0, 1]',cod:'(0, 1)',abD:false,abC:true,map:x=>{const e=especial(x);return e?e.img:x;},rango:[[0,1]],falta:'h no deja nada sin alcanzar: los puntos 0, 1, 1/2, 1/3, … se corren dos lugares en la sucesión 1/2, 1/3, 1/4, … y los demás se quedan quietos. Es la biyección directa.'}
+  };
+  const fn=()=>$('#c10j-fn').value;
+  function xval(){let x=+$('#c10j-x').value/1000;const e=$('#c10j-esp').value;if(e!=='')x=+e/1000;if(fn()==='f')x=Math.min(.999,Math.max(.001,x));return x;}
+  const dibujar=canvasWidget($('#c10j-c'),w=>Math.min(.5,220/w),(ctx,w,h)=>{
+    const d=F[fn()],x=xval(),y=d.map(x);ctx.clearRect(0,0,w,h);
+    const L=30,R=w-30,X=v=>L+v*(R-L),ya=50,yb=h-50;
+    ctx.font='600 12px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='left';ctx.textBaseline='middle';
+    ctx.fillText('dominio '+d.dom,L,18);ctx.fillText('codominio '+d.cod,L,h-16);
+    // codominio: zonas no alcanzadas en rojo
+    ctx.lineWidth=5;ctx.strokeStyle=tok('--warm');ctx.beginPath();ctx.moveTo(X(0),yb);ctx.lineTo(X(1),yb);ctx.stroke();
+    ctx.strokeStyle=tok('--ink');d.rango.forEach(([a,b])=>{ctx.beginPath();ctx.moveTo(X(a),yb);ctx.lineTo(X(b),yb);ctx.stroke();});
+    ctx.strokeStyle=tok('--ink');ctx.beginPath();ctx.moveTo(X(0),ya);ctx.lineTo(X(1),ya);ctx.stroke();
+    const extremo=(v,yy,abierto)=>{ctx.beginPath();ctx.arc(X(v),yy,6,0,7);ctx.fillStyle=abierto?tok('--card'):tok('--ink');ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=tok('--ink');ctx.stroke();};
+    extremo(0,ya,d.abD);extremo(1,ya,d.abD);
+    if(fn()==='f'){[0,1].forEach(v=>{ctx.beginPath();ctx.arc(X(v),yb,6,0,7);ctx.fillStyle=tok('--warm');ctx.fill();});}
+    else{extremo(0,yb,true);extremo(1,yb,true);}
+    if(fn()==='h'){ctx.fillStyle=tok('--c-apl');for(let n=2;n<=30;n++){ctx.beginPath();ctx.arc(X(1/n),ya,3,0,7);ctx.fill();ctx.beginPath();ctx.arc(X(1/n),yb,3,0,7);ctx.fill();}
+      ctx.beginPath();ctx.arc(X(0),ya,4,0,7);ctx.fill();ctx.beginPath();ctx.arc(X(1),ya,4,0,7);ctx.fill();}
+    // flecha
+    ctx.strokeStyle=tok('--good');ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(X(x),ya+8);ctx.lineTo(X(y),yb-10);ctx.stroke();
+    const a=Math.atan2(yb-10-ya-8,X(y)-X(x));ctx.fillStyle=tok('--good');ctx.beginPath();ctx.moveTo(X(y),yb-8);ctx.lineTo(X(y)-9*Math.cos(a-.4),yb-8-9*Math.sin(a-.4));ctx.lineTo(X(y)-9*Math.cos(a+.4),yb-8-9*Math.sin(a+.4));ctx.fill();
+    ctx.beginPath();ctx.arc(X(x),ya,7,0,7);ctx.fillStyle=tok('--accent');ctx.fill();
+    ctx.beginPath();ctx.arc(X(y),yb,7,0,7);ctx.fillStyle=tok('--good');ctx.fill();
+  });
+  const fx=v=>{const r=Math.round(v*10000)/10000;return String(r).replace('.',',');};
+  function leer(){
+    const d=F[fn()],x=xval(),y=d.map(x),e=especial(x);
+    $('#c10j-x-o').textContent=fx(x);dibujar();
+    let s='<span class="big">x = '+fx(x)+'  ↦  '+fx(y)+'</span>';
+    if(fn()==='h')s+='<span>'+(e?'x = '+e.k+' está en la sucesión: se corre a '+e.imgT+'.':'x no está en la sucesión 0, 1, 1/2, 1/3, …: se queda quieto.')+'</span>';
+    if(fn()==='f'&&(+$('#c10j-x').value===0||+$('#c10j-x').value===1000||$('#c10j-esp').value==='0'||$('#c10j-esp').value==='1000'))s+='<span class="warn">0 y 1 no están en (0, 1): el deslizador se detiene en 0,001 y 0,999.</span>';
+    s+='<span>'+d.falta+'</span>';
+    $('#c10j-out').innerHTML=s;
+  }
+  $('#c10j-fn').addEventListener('change',leer);
+  $('#c10j-esp').addEventListener('change',()=>{const e=$('#c10j-esp').value;if(e!=='')$('#c10j-x').value=Math.round(+e);leer();});
+  $('#c10j-x').addEventListener('input',()=>{$('#c10j-esp').value='';leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const E={
+    suc:{lo:0,f:n=>n+1,g:n=>n+1,fi:m=>m>=1?m-1:null,gi:m=>m>=1?m-1:null},
+    dob:{lo:0,f:n=>2*n,g:n=>2*n,fi:m=>m%2===0?m/2:null,gi:m=>m%2===0?m/2:null},
+    mix:{lo:0,f:n=>n+1,g:n=>2*n,fi:m=>m>=1?m-1:null,gi:m=>m%2===0?m/2:null},
+    id:{lo:0,f:n=>n,g:n=>n,fi:m=>m,gi:m=>m},
+    z:{lo:-5,f:n=>n+1,g:n=>n,fi:m=>m-1,gi:m=>m}
+  };
+  const ej=()=>E[$('#c10b-ej').value];
+  let K=12;
+  // Sigue la cadena de un elemento hacia atrás. lado 'A' o 'B'. Devuelve {tipo, pasos:[...]}
+  function traza(lado,v){
+    const e=ej(),pasos=[(lado==='A'?'a':'b')+v];let x=v,l=lado;const vistos=new Set();
+    for(let k=0;k<60;k++){
+      const key=l+x;if(vistos.has(key))return {tipo:'ciclo',pasos};vistos.add(key);
+      if(l==='A'){const b=e.gi(x);if(b===null)return {tipo:'A',pasos};x=b;l='B';pasos.push('b'+b);}
+      else{const a=e.fi(x);if(a===null)return {tipo:'B',pasos};x=a;l='A';pasos.push('a'+a);}
+    }
+    return {tipo:'inf',pasos};
+  }
+  const h=a=>{const t=traza('A',a).tipo;return t==='A'?{v:ej().f(a),por:'f'}:{v:ej().gi(a),por:'g⁻¹'};};
+  const colorTipo=t=>t==='A'?tok('--good'):t==='B'?tok('--c-tra'):tok('--warm');
+  function opciones(){
+    const e=ej(),s=$('#c10b-sel');let o='';
+    for(let i=0;i<K;i++)o+='<option value="A'+(e.lo+i)+'">a'+(e.lo+i)+' (en A)</option>';
+    for(let i=0;i<K;i++)o+='<option value="B'+(e.lo+i)+'">b'+(e.lo+i)+' (en B)</option>';
+    s.innerHTML=o;
+  }
+  let geo=null;
+  const dibujar=canvasWidget($('#c10b-c'),w=>Math.min(.6,250/w),(ctx,w,h0)=>{
+    const e=ej(),et=+$('#c10b-e').value;ctx.clearRect(0,0,w,h0);
+    const L=26,paso=(w-L-14)/K,X=v=>L+(v-e.lo+.5)*paso,ya=40,yb=h0-40,r=Math.min(12,paso*.36);
+    geo={X,ya,yb,r,paso};
+    const sel=$('#c10b-sel').value,selT=sel?traza(sel[0],+sel.slice(1)):null;
+    const enSel=new Set(selT?selT.pasos:[]);
+    ctx.font='600 12px '+tok('--f-display');ctx.fillStyle=tok('--muted');ctx.textAlign='left';ctx.textBaseline='middle';
+    ctx.fillText('A',4,ya);ctx.fillText('B',4,yb);
+    const flecha=(x0,y0,x1,y1,c,lw,dash)=>{ctx.strokeStyle=c;ctx.lineWidth=lw;ctx.setLineDash(dash||[]);ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.stroke();ctx.setLineDash([]);
+      const a=Math.atan2(y1-y0,x1-x0);ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x1-7*Math.cos(a-.45),y1-7*Math.sin(a-.45));ctx.lineTo(x1-7*Math.cos(a+.45),y1-7*Math.sin(a+.45));ctx.fill();};
+    const dentro=v=>v>=e.lo&&v<e.lo+K;
+    for(let i=0;i<K;i++){const v=e.lo+i;
+      if(et>=1&&et<4){const m=e.f(v);const ta=traza('A',v).tipo;if(dentro(m))flecha(X(v)+2,ya+r+2,X(m)-2,yb-r-3,et>=3?colorTipo(ta):tok('--muted'),enSel.has('a'+v)&&enSel.has('b'+m)?3:1.3);}
+      if(et>=2&&et<4){const m=e.g(v);const tb=traza('B',v).tipo;if(dentro(m))flecha(X(v)-2,yb-r-2,X(m)+2,ya+r+3,et>=3?colorTipo(tb):tok('--muted'),enSel.has('b'+v)&&enSel.has('a'+m)?3:1.3,[5,3]);}
+      if(et===4){const hv=h(v);if(dentro(hv.v)){const t=traza('A',v).tipo;flecha(X(v),ya+r+2,X(hv.v),yb-r-3,colorTipo(t),2.6);}}
+    }
+    ctx.textAlign='center';
+    for(let i=0;i<K;i++){const v=e.lo+i;
+      [['A',ya,'a'],['B',yb,'b']].forEach(([l,y,p])=>{const t=traza(l,v).tipo;ctx.beginPath();ctx.arc(X(v),y,r,0,7);
+        ctx.fillStyle=et>=3?colorTipo(t):(l==='A'?tok('--accent'):tok('--c-tra'));ctx.fill();
+        if(enSel.has(p+v)){ctx.lineWidth=3;ctx.strokeStyle=tok('--ink');ctx.stroke();}
+        ctx.fillStyle=tok('--card');ctx.font='600 '+Math.max(9,Math.min(12,r))+'px '+tok('--f-mono');ctx.fillText(v,X(v),y+.5);
+        const sinPre=l==='A'?ej().gi(v)===null:ej().fi(v)===null;
+        if(sinPre){ctx.strokeStyle=tok('--ink');ctx.lineWidth=2.5;const yy=l==='A'?y-r-6:y+r+6;ctx.beginPath();ctx.moveTo(X(v)-r,yy);ctx.lineTo(X(v)+r,yy);ctx.stroke();}
+      });
+    }
+    ctx.fillStyle=tok('--muted');ctx.font='500 11px '+tok('--f-display');ctx.textAlign='right';ctx.fillText('… raya: sin flecha que llegue',w-6,h0-8);
+  });
+  const nom={A:'empieza en A (en un elemento al que g no llega)',B:'empieza en B (en un elemento al que f no llega)',ciclo:'es un ciclo',inf:'no tiene principio (se probó hasta 60 pasos atrás)'};
+  function leer(){
+    const et=+$('#c10b-e').value;$('#c10b-e-o').textContent=['','flechas de f','f y g','cadenas por tipo','la biyección h'][et];
+    dibujar();
+    const sel=$('#c10b-sel').value,l=sel[0],v=+sel.slice(1),t=traza(l,v);
+    let s='<span>Cadena de '+(l==='A'?'a':'b')+v+' hacia atrás: '+t.pasos.slice(0,10).join(' ← ')+(t.tipo==='inf'||t.pasos.length>10?' ← …':'')+'.</span><span>La cadena '+nom[t.tipo]+'.</span>';
+    if(l==='A'){const hv=h(v);s+='<span class="ok">h(a'+v+') = '+(hv.por==='f'?'f':'g⁻¹')+'(a'+v+') = b'+hv.v+'.</span>';}
+    else{let pre=null;for(let i=-40;i<200;i++){if(ej().lo>i)continue;const hv=h(i);if(hv.v===v){pre=i;break;}}s+='<span class="ok">b'+v+' = h(a'+pre+'): nadie más llega a b'+v+'.</span>';}
+    s+='<span>Regla: en las cadenas que empiezan en A se usa f; en todas las demás, g⁻¹. Así cada elemento de B recibe exactamente una flecha de h.</span>';
+    $('#c10b-out').innerHTML=s;
+  }
+  $('#c10b-c').addEventListener('click',ev=>{if(!geo)return;const r=ev.currentTarget.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top,e=ej();
+    const v=Math.round((x-26)/geo.paso-.5)+e.lo;if(v<e.lo||v>=e.lo+K)return;
+    if(Math.abs(y-geo.ya)<22)$('#c10b-sel').value='A'+v;else if(Math.abs(y-geo.yb)<22)$('#c10b-sel').value='B'+v;else return;leer();});
+  $('#c10b-ej').addEventListener('change',()=>{opciones();leer();});
+  $('#c10b-sel').addEventListener('change',leer);
+  $('#c10b-e').addEventListener('input',leer);
+  opciones();leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve,dot,fmt}=window.Lab;
+  const F={tan:{f:x=>Math.tan(Math.PI*(x-.5)),inv:y=>.5+Math.atan(y)/Math.PI,nom:'φ',invT:'1/2 + arctan(y)/π'},
+           rac:{f:x=>(2*x-1)/(x*(1-x)),inv:y=>{if(Math.abs(y)<1e-12)return .5;const a=y,b=2-y,c=-1;const d=Math.sqrt(b*b-4*a*c);const r1=(-b+d)/(2*a),r2=(-b-d)/(2*a);return (r1>0&&r1<1)?r1:r2;},nom:'ψ',invT:'raíz en (0, 1) de y·x² + (2 − y)·x − 1'}};
+  const fn=()=>F[$('#c10t-fn').value],X=()=>+$('#c10t-x').value/1000;
+  let Fr=null;
+  const dibujar=canvasWidget($('#c10t-c'),Lab.wide,(ctx,w,h)=>{
+    const d=fn(),x=X(),y=d.f(x);
+    Fr=frame(ctx,w,h,{x0:-.1,x1:1.1,y0:-12,y1:12,sx:.25,sy:4});
+    ctx.strokeStyle=tok('--warm');ctx.setLineDash([5,4]);ctx.lineWidth=1.3;[0,1].forEach(v=>{ctx.beginPath();ctx.moveTo(Fr.X(v),Fr.p.t);ctx.lineTo(Fr.X(v),Fr.p.t+Fr.ph);ctx.stroke();});ctx.setLineDash([]);
+    curve(ctx,Fr,t=>(t>0&&t<1)?d.f(t):NaN,tok('--accent'),2.5);
+    const yc=Math.max(-12,Math.min(12,y));
+    ctx.strokeStyle=tok('--c-apl');ctx.setLineDash([3,3]);ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(Fr.X(x),Fr.Y(0));ctx.lineTo(Fr.X(x),Fr.Y(yc));ctx.lineTo(Fr.X(0),Fr.Y(yc));ctx.stroke();ctx.setLineDash([]);
+    dot(ctx,Fr.X(x),Fr.Y(0),tok('--good'),6);
+    if(Math.abs(y)<=12){dot(ctx,Fr.X(x),Fr.Y(y),tok('--accent'),5);dot(ctx,Fr.X(0),Fr.Y(y),tok('--c-apl'),6);}
+    else{ctx.fillStyle=tok('--c-apl');ctx.font='700 13px '+tok('--f-mono');ctx.textAlign='left';ctx.fillText((y>0?'↑ ':'↓ ')+fmt(y,1),Fr.X(0)+8,y>0?Fr.p.t+12:Fr.p.t+Fr.ph-6);}
+  });
+  function leer(){
+    const d=fn(),x=X(),y=d.f(x),v=d.inv(y);
+    $('#c10t-x-o').textContent=fmt(x,3).replace('.',',');dibujar();
+    const c=n=>fmt(n,4).replace('.',',').replace('-','−');
+    let s='<span class="big">x = '+c(x)+'  ↦  '+d.nom+'(x) = '+c(y)+'</span><span>De vuelta: '+d.invT+' = '+c(v)+'</span>';
+    if(x>=.99||x<=.01)s+='<span class="warn">Muy cerca del borde: la imagen se dispara. En x = 0 o x = 1 no está definida, y por eso el intervalo tiene que ser abierto.</span>';
+    else s+='<span>La función es creciente y no tiene techo ni piso: cada real y tiene exactamente una x. Por eso |(0, 1)| = |ℝ|.</span>';
+    $('#c10t-out').innerHTML=s;
+  }
+  let arrastrando=false;
+  const mover=ev=>{if(!Fr)return;const r=$('#c10t-c').getBoundingClientRect();const x=Fr.IX(ev.clientX-r.left);$('#c10t-x').value=Math.max(1,Math.min(999,Math.round(x*1000)));leer();};
+  $('#c10t-c').addEventListener('pointerdown',ev=>{arrastrando=true;mover(ev);});
+  window.addEventListener('pointermove',ev=>{if(arrastrando)mover(ev);});
+  window.addEventListener('pointerup',()=>{arrastrando=false;});
+  $('#c10t-x').addEventListener('input',leer);$('#c10t-fn').addEventListener('change',leer);
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  let modo='ida',zdig='';
+  const cif=v=>String(v).padStart(4,'0');
+  function estado(){
+    if(modo==='vuelta'){const d=(zdig+'00000000').slice(0,8);const xs=d[0]+d[2]+d[4]+d[6],ys=d[1]+d[3]+d[5]+d[7];return {xs,ys,zs:d};}
+    const xs=cif($('#c10i-x').value),ys=cif($('#c10i-y').value);let zs='';for(let k=0;k<4;k++)zs+=xs[k]+ys[k];return {xs,ys,zs};
+  }
+  let geo=null;
+  const dibujar=canvasWidget($('#c10i-c'),w=>w<520?.95:.42,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);const {xs,ys,zs}=estado();
+    const x=+('0.'+xs),y=+('0.'+ys),z=+('0.'+zs);
+    const movil=w<520,s=movil?Math.min(w*.42,170):Math.min(h-40,200),sx=16,sy=movil?14:(h-s)/2;
+    geo={sx,sy,s};
+    ctx.strokeStyle=tok('--ink');ctx.lineWidth=1.5;ctx.strokeRect(sx,sy,s,s);
+    ctx.setLineDash([3,3]);ctx.strokeStyle=tok('--accent');ctx.beginPath();ctx.moveTo(sx+x*s,sy+s);ctx.lineTo(sx+x*s,sy+s-y*s);ctx.stroke();
+    ctx.strokeStyle=tok('--c-apl');ctx.beginPath();ctx.moveTo(sx,sy+s-y*s);ctx.lineTo(sx+x*s,sy+s-y*s);ctx.stroke();ctx.setLineDash([]);
+    ctx.beginPath();ctx.arc(sx+x*s,sy+s-y*s,6,0,7);ctx.fillStyle=tok('--ink');ctx.fill();
+    ctx.font='600 11px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.textBaseline='top';ctx.fillText('(x, y)',sx+s/2,sy+s+4);
+    // cifras
+    const cx0=movil?sx+s+20:sx+s+30,cw=movil?Math.min(20,(w-cx0-60)/8):24,top=movil?sy+10:sy+30;
+    ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='700 15px '+tok('--f-mono');
+    ctx.fillStyle=tok('--accent');ctx.textAlign='left';ctx.fillText('x=0,',cx0-4,top);ctx.fillStyle=tok('--c-apl');ctx.fillText('y=0,',cx0-4,top+30);
+    ctx.textAlign='center';
+    const xoff=cx0+44;
+    for(let k=0;k<4;k++){ctx.fillStyle=tok('--accent');ctx.fillText(xs[k],xoff+k*cw*2,top);ctx.fillStyle=tok('--c-apl');ctx.fillText(ys[k],xoff+k*cw*2+cw,top+30);}
+    ctx.fillStyle=tok('--good');ctx.textAlign='left';ctx.fillText('z=0,',cx0-4,top+70);ctx.textAlign='center';
+    for(let k=0;k<8;k++){ctx.fillStyle=k%2===0?tok('--accent'):tok('--c-apl');ctx.fillText(zs[k],xoff+(k)*cw,top+70);}
+    // segmento
+    const s0=movil?sx:cx0,s1=w-16,yseg=movil?sy+s+60:top+130;
+    ctx.strokeStyle=tok('--ink');ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(s0,yseg);ctx.lineTo(s1,yseg);ctx.stroke();
+    ctx.font='500 11px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.fillText('0',s0,yseg+16);ctx.fillText('1',s1,yseg+16);
+    ctx.beginPath();ctx.arc(s0+z*(s1-s0),yseg,7,0,7);ctx.fillStyle=tok('--good');ctx.fill();
+    ctx.fillStyle=tok('--good');ctx.font='700 12px '+tok('--f-mono');ctx.fillText('z',s0+z*(s1-s0),yseg-16);
+  });
+  function leer(){
+    const {xs,ys,zs}=estado();
+    $('#c10i-x-o').textContent='0,'+cif($('#c10i-x').value);$('#c10i-y-o').textContent='0,'+cif($('#c10i-y').value);
+    dibujar();
+    let s='<span class="big">z = 0,'+zs+'…</span><span>x = 0,'+xs+'…  ·  y = 0,'+ys+'…</span>';
+    if(modo==='ida')s+='<span>Cifras 1.ª, 3.ª, 5.ª, 7.ª de z: las de x. Cifras 2.ª, 4.ª, 6.ª, 8.ª: las de y. Distintos pares dan distintas z: la función es inyectiva.</span>';
+    else{
+      // posición impar de z (1.ª, 3.ª, …) = cifra de x; posición par = cifra de y
+      let xd='',yd='';for(let k=0;k<zdig.length;k++){if(k%2===0)xd+=zdig[k];else yd+=zdig[k];}
+      const colaX=xd.length>=2&&/99$/.test(xd),colaY=yd.length>=2&&/99$/.test(yd);
+      if(colaX&&colaY)s+='<span class="warn">Si las cifras siguen en 9 para siempre, x y y terminan las dos en nueves: ninguno de los dos desarrollos está permitido, y este z no viene de ningún par.</span>';
+      else if(colaY)s+='<span class="warn">Si las cifras pares de z siguen en 9 para siempre, y termina en nueves: y = 0,'+ys+'999… no es un desarrollo permitido. Este z no viene de ningún par: la función no es sobreyectiva.</span>';
+      else if(colaX)s+='<span class="warn">Si las cifras impares de z siguen en 9 para siempre, x termina en nueves: x = 0,'+xs+'999… no es un desarrollo permitido, y este z no viene de ningún par.</span>';
+      else s+='<span class="ok">Las cifras se separan en x y y sin problema (si después no aparecen colas de nueves).</span>';
+      s+='<span>Mueve un deslizador para volver al camino de ida.</span>';
+    }
+    $('#c10i-out').innerHTML=s;
+  }
+  ['#c10i-x','#c10i-y'].forEach(q=>$(q).addEventListener('input',()=>{modo='ida';leer();}));
+  $('#c10i-z').addEventListener('input',()=>{zdig=$('#c10i-z').value.replace(/\D/g,'').slice(0,8);modo=zdig?'vuelta':'ida';leer();});
+  $('#c10i-ej').addEventListener('click',()=>{$('#c10i-z').value='19090909';zdig='19090909';modo='vuelta';leer();});
+  $('#c10i-c').addEventListener('click',ev=>{if(!geo)return;const r=ev.currentTarget.getBoundingClientRect(),px=ev.clientX-r.left,py=ev.clientY-r.top;
+    const x=(px-geo.sx)/geo.s,y=(geo.sy+geo.s-py)/geo.s;if(x<=0||x>=1||y<=0||y>=1)return;
+    $('#c10i-x').value=Math.max(1,Math.min(9999,Math.round(x*1e4)));$('#c10i-y').value=Math.max(1,Math.min(9999,Math.round(y*1e4)));modo='ida';leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  let idx=0,bits=[1,0,1,1,0,0,1,0,1,0];
+  const modo=()=>$('#c10f-modo').value,nA=()=>+$('#c10f-a').value,nB=()=>+$('#c10f-b').value,N=()=>+$('#c10f-n').value;
+  const total=()=>Math.pow(nB(),nA());
+  const fun=k=>{const v=[];for(let i=0;i<nA();i++){v.unshift(k%nB());k=Math.floor(k/nB());}return v;}; // odómetro
+  const LA='pqrs',LB='1234';
+  function botones(){const n=N();$('#c10f-bits').innerHTML=bits.slice(0,10).map((b,i)=>'<button type="button" data-i="'+i+'" aria-pressed="'+(b===1)+'"'+(i>=n?' disabled':'')+'>s'+i+'='+b+'</button>').join('');}
+  const dibujar=canvasWidget($('#c10f-c'),w=>modo()==='fin'?Math.min(.6,260/w):Math.min(.5,220/w),(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);ctx.textAlign='center';ctx.textBaseline='middle';
+    if(modo()==='fin'){
+      const a=nA(),b=nB(),v=fun(idx),xa=w*.25,xb=w*.75,Y=(i,n)=>30+(h-60)*(n<=1?.5:i/(n-1));
+      ctx.font='600 12px '+tok('--f-display');ctx.fillStyle=tok('--muted');ctx.fillText('A',xa,12);ctx.fillText('B',xb,12);
+      if(a===0){ctx.fillStyle=tok('--muted');ctx.font='500 13px '+tok('--f-body');ctx.fillText('A = ∅: la única función es la vacía, sin flechas',w/2,h/2);}
+      for(let i=0;i<a;i++){ctx.strokeStyle=tok('--good');ctx.lineWidth=2.4;const y0=Y(i,a),y1=Y(v[i],b);ctx.beginPath();ctx.moveTo(xa+14,y0);ctx.lineTo(xb-16,y1);ctx.stroke();
+        const ang=Math.atan2(y1-y0,xb-16-xa-14);ctx.fillStyle=tok('--good');ctx.beginPath();ctx.moveTo(xb-14,y1);ctx.lineTo(xb-14-9*Math.cos(ang-.4),y1-9*Math.sin(ang-.4));ctx.lineTo(xb-14-9*Math.cos(ang+.4),y1-9*Math.sin(ang+.4));ctx.fill();}
+      for(let i=0;i<a;i++){ctx.beginPath();ctx.arc(xa,Y(i,a),13,0,7);ctx.fillStyle=tok('--accent');ctx.fill();ctx.fillStyle=tok('--card');ctx.font='700 12px '+tok('--f-mono');ctx.fillText(LA[i],xa,Y(i,a));}
+      for(let j=0;j<b;j++){ctx.beginPath();ctx.arc(xb,Y(j,b),13,0,7);ctx.fillStyle=tok('--c-apl');ctx.fill();ctx.fillStyle=tok('--card');ctx.font='700 12px '+tok('--f-mono');ctx.fillText(LB[j],xb,Y(j,b));}
+      ctx.fillStyle=tok('--ink');ctx.font='700 14px '+tok('--f-mono');ctx.fillText('función '+(idx+1)+' de '+total(),w/2,h-12);
+    }else{
+      const n=N(),L=16,R=w-16,yb=h-40,X=v=>L+v*(R-L);
+      // árbol de intervalos diádicos: nivel k en altura
+      const lev=k=>20+(yb-30)*k/n;
+      for(let k=0;k<=n;k++){const m=Math.pow(2,k);ctx.strokeStyle=tok('--line');ctx.lineWidth=1;
+        for(let j=0;j<=m;j++){ctx.beginPath();ctx.moveTo(X(j/m),lev(k)-4);ctx.lineTo(X(j/m),lev(k)+4);ctx.stroke();}
+        ctx.beginPath();ctx.moveTo(X(0),lev(k));ctx.lineTo(X(1),lev(k));ctx.stroke();}
+      let lo=0,hi=1;
+      for(let k=0;k<n;k++){const mid=(lo+hi)/2;const nlo=bits[k]?mid:lo,nhi=bits[k]?hi:mid;
+        ctx.strokeStyle=tok('--good');ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(X((lo+hi)/2),lev(k));ctx.lineTo(X((nlo+nhi)/2),lev(k+1));ctx.stroke();
+        ctx.fillStyle=tok('--good-soft');ctx.fillRect(X(nlo),lev(k+1)-5,X(nhi)-X(nlo),10);lo=nlo;hi=nhi;}
+      ctx.strokeStyle=tok('--ink');ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(X(0),yb+14);ctx.lineTo(X(1),yb+14);ctx.stroke();
+      ctx.beginPath();ctx.arc(X(lo),yb+14,6,0,7);ctx.fillStyle=tok('--c-apl');ctx.fill();
+      ctx.fillStyle=tok('--muted');ctx.font='500 11px '+tok('--f-mono');ctx.fillText('0',X(0),yb+30);ctx.fillText('1',X(1),yb+30);
+    }
+  });
+  function leer(){
+    const m=modo();$('#c10f-pfin').hidden=m!=='fin';$('#c10f-pinf').hidden=m==='fin';
+    $('#c10f-a-o').textContent=nA();$('#c10f-b-o').textContent=nB();$('#c10f-n-o').textContent=N();
+    if(idx>=total())idx=0;
+    dibujar();
+    if(m==='fin'){const v=fun(idx);
+      $('#c10f-out').innerHTML='<span class="big">'+(nA()?v.map((y,i)=>'f('+LA[i]+') = '+LB[y]).join(', '):'f = ∅')+'</span><span>Hay |B|^|A| = '+nB()+'^'+nA()+' = '+total()+' funciones: cada uno de los '+nA()+' elementos de A elige uno de los '+nB()+' de B, de forma independiente.</span>'+(nB()===2?'<span class="ok">Con |B| = 2, cada función es un subconjunto de A (los que van a 2): 2^|A| subconjuntos.</span>':'');}
+    else{const n=N(),pref=bits.slice(0,n);let val=0;pref.forEach((b,k)=>val+=b/Math.pow(2,k+1));
+      $('#c10f-out').innerHTML='<span class="big">s = '+pref.join('')+'…  ↦  0,'+pref.join('')+'…₂ ≈ '+String(Math.round(val*1e5)/1e5).replace('.',',')+'</span><span>Con n = '+n+' bits hay 2^'+n+' = '+Math.pow(2,n)+' prefijos, uno por intervalo de largo 1/'+Math.pow(2,n)+'. Una sucesión infinita elige un intervalo en cada nivel y se encoge a un punto de [0, 1].</span><span>Por eso 2^ℵ₀ y |[0, 1]| son el mismo cardinal 𝔠 (las escrituras dobles como 0,0111…₂ = 0,1₂ se arreglan con Schröder-Bernstein).</span>';}
+  }
+  $('#c10f-modo').addEventListener('change',()=>{botones();leer();});
+  ['#c10f-a','#c10f-b'].forEach(q=>$(q).addEventListener('input',()=>{idx=0;leer();}));
+  $('#c10f-n').addEventListener('input',()=>{botones();leer();});
+  $('#c10f-sig').addEventListener('click',()=>{idx=(idx+1)%total();leer();});
+  $('#c10f-ant').addEventListener('click',()=>{idx=(idx-1+total())%total();leer();});
+  $('#c10f-bits').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const i=+b.dataset.i;bits[i]=1-bits[i];botones();leer();const nb=$('#c10f-bits').querySelector('[data-i="'+i+'"]');if(nb)nb.focus();});
+  botones();leer();
+})();
+</script>
+</body>
+</html>

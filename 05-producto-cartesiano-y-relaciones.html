@@ -1,0 +1,912 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Relaciones · Lógica y conjuntos · Lógica y conjuntos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="El lenguaje en que se escribe toda la matemática: proposiciones y cuantificadores, métodos de demostración, conjuntos, relaciones, funciones, órdenes, cardinalidad e infinito, y los axiomas de Zermelo-Fraenkel con el axioma de elección.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="producto-cartesiano-y-relaciones">
+<header class="topbar"><a class="brand" href="index.html">Lógica y <b>conjuntos</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 05 DE 12</span><h1>Producto cartesiano y relaciones</h1><p class="lede">Una entrada de cine dice «fila 7, asiento 12», y no es lo mismo que «fila 12, asiento 7». Con esa idea, el orden dentro de un par, se arman el plano cartesiano, las tablas de una base de datos y todas las relaciones de la matemática: «es menor que», «divide a», «sigue a», «está inscrito en». Este capítulo las define como conjuntos de pares y estudia sus propiedades.</p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>El par ordenado y la definición de Kuratowski</h2><div class="prose"><p>En una sala de cine, tu entrada dice «fila 7, asiento 12». Si alguien se sienta en la fila 12, asiento 7, está en otro lugar, aunque los dos números sean los mismos. El conjunto <span class="math">\{7, 12\}</span> no sirve para describir el asiento: por la extensionalidad del <a href="04-conjuntos-y-operaciones.html">capítulo 4</a>, <span class="math">\{7,12\}=\{12,7\}</span>, porque un conjunto solo dice qué elementos tiene, no en qué orden. Hace falta un objeto nuevo que recuerde cuál va primero.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en el par ordenado como en un formulario con dos casillas rotuladas, «primero» y «segundo». Lo único que te importa del formulario es poder leer las dos casillas y saber que dos formularios son iguales cuando coinciden casilla por casilla. Cómo esté impreso el formulario (el papel, la tinta, el diseño) da igual, siempre que cumpla eso.</p></div><div class="prose"><p>Un <b>par ordenado</b> (<i>ordered pair</i>) <span class="math">(a,b)</span> es un objeto con una <b>primera coordenada</b> <span class="math">a</span> y una <b>segunda coordenada</b> <span class="math">b</span>, que cumple la <b>propiedad característica</b>:</p><div class="math-display" id="eq:c05-caracteristica">(a,b)=(c,d) \;\Leftrightarrow\; a=c \,\wedge\, b=d.\tag{5.1}</div><p>Esa propiedad es todo lo que se usa de los pares. Pero en este curso todo es un conjunto, así que hay que construir un conjunto que la cumpla. La primera idea, <span class="math">\{a,b\}</span>, falla porque olvida el orden. La segunda, marcar cada coordenada con llaves distintas, sí funciona.</p></div><div class="enunciado enunciado-definicion" id="c05-def-kuratowski"><p class="enunciado-t"><b>Definición 5.1</b> <span class="nombre">(par de Kuratowski)</span></p><p>El <b>par ordenado</b> de <span class="math">a</span> y <span class="math">b</span> es el conjunto</p><div class="math-display">(a,b) = \{\{a\},\{a,b\}\}.</div></div><div class="enunciado enunciado-ejemplo" id="c05-ej-kuratowski"><p class="enunciado-t"><b>Ejemplo 5.2</b> <span class="nombre">(tres pares)</span></p><p><span class="math">(1,2)=\{\{1\},\{1,2\}\}</span> y <span class="math">(2,1)=\{\{2\},\{1,2\}\}</span>: los dos tienen el miembro <span class="math">\{1,2\}</span>, pero el miembro de un solo elemento cambia, así que son conjuntos distintos. En cambio, <span class="math">(3,3)=\{\{3\},\{3,3\}\}</span>, y como <span class="math">\{3,3\}=\{3\}</span>, ese conjunto es <span class="math">\{\{3\}\}</span>: tiene un solo miembro.</p></div><div class="prose"><p>El contraejemplo muestra que no cualquier truco con llaves sirve. Si se definiera el par como <span class="math">\{\{a\},\{b\}\}</span>, se tendría <span class="math">\{\{1\},\{2\}\}=\{\{2\},\{1\}\}</span>: otra vez, el orden se pierde. La definición de Kuratowski funciona porque el miembro <span class="math">\{a\}</span> «señala» a la primera coordenada: es el único miembro que sale en las dos llaves.</p></div><figure class="fig fig-comparacion" id="05-diagrama-1"><div class="lienzo"><svg viewBox="0 0 900 372" style="min-width:680px" role="img" aria-label="Tres columnas: el conjunto {7, 12} es igual a {12, 7}; el intento {{7}, {12}} también es igual al intercambiar; el par de Kuratowski {{7}, {7, 12}} es distinto de {{12}, {7, 12}}; abajo, el par (3, 3) es {{3}}, dibujado como una caja exterior con una sola caja {3} adentro">
+<rect x="20" y="15" width="280" height="250" rx="12" class="caja"/>
+<text x="34" y="40" class="t t-xs t-b k-red" text-anchor="start">CONJUNTO</text>
+<text x="160" y="95" class="t t-mono" text-anchor="middle" style="font-size:17px">{7, 12}</text>
+<text x="160" y="145" class="t t-b" text-anchor="middle" style="font-size:24px">=</text>
+<text x="160" y="195" class="t t-mono" text-anchor="middle" style="font-size:17px">{12, 7}</text>
+<text x="160" y="245" class="t t-s k-apl" text-anchor="middle">el orden se pierde</text>
+<rect x="310" y="15" width="280" height="250" rx="12" class="caja"/>
+<text x="324" y="40" class="t t-xs t-b k-red" text-anchor="start">PAR INGENUO</text>
+<text x="450" y="95" class="t t-mono" text-anchor="middle" style="font-size:17px">{{7}, {12}}</text>
+<text x="450" y="145" class="t t-b" text-anchor="middle" style="font-size:24px">=</text>
+<text x="450" y="195" class="t t-mono" text-anchor="middle" style="font-size:17px">{{12}, {7}}</text>
+<text x="450" y="245" class="t t-s k-apl" text-anchor="middle">también se pierde</text>
+<rect x="600" y="15" width="280" height="250" rx="12" class="caja"/>
+<text x="614" y="40" class="t t-xs t-b k-red" text-anchor="start">PAR DE KURATOWSKI</text>
+<rect x="630" y="55" width="220" height="62" rx="10" class="caja" style="stroke:var(--ink)"/>
+<rect x="645" y="69" width="60" height="34" rx="6" class="c-tra"/>
+<text x="675" y="91" class="t t-mono" text-anchor="middle">{7}</text>
+<rect x="720" y="69" width="115" height="34" rx="6" class="c-red"/>
+<text x="777" y="91" class="t t-mono" text-anchor="middle">{7, 12}</text>
+<rect x="630" y="165" width="220" height="62" rx="10" class="caja" style="stroke:var(--ink)"/>
+<rect x="645" y="179" width="60" height="34" rx="6" class="c-fis"/>
+<text x="675" y="201" class="t t-mono" text-anchor="middle">{12}</text>
+<rect x="720" y="179" width="115" height="34" rx="6" class="c-red"/>
+<text x="777" y="201" class="t t-mono" text-anchor="middle">{7, 12}</text>
+<text x="740" y="150" class="t t-b k-enl" text-anchor="middle" style="font-size:22px">≠</text>
+<text x="740" y="248" class="t t-s k-enl" text-anchor="middle">recuerda el orden</text>
+<text x="390" y="312" class="t t-mono" text-anchor="middle">Caso a = b:   (3, 3) = {{3}, {3, 3}} = {{3}}</text>
+<rect x="680" y="285" width="120" height="50" rx="10" class="caja" style="stroke:var(--ink)"/>
+<rect x="710" y="295" width="60" height="30" rx="6" class="c-tra"/>
+<text x="740" y="315" class="t t-mono" text-anchor="middle">{3}</text>
+<text x="450" y="358" class="t t-s t-m" text-anchor="middle">la caja exterior tiene una sola caja adentro: el par tiene un solo miembro</text>
+</svg></div><figcaption><b>Conjunto, par ingenuo y par de Kuratowski.</b> Tres columnas con los mismos números 7 y 12. A la izquierda, el conjunto <span class="math">\{7,12\}</span>: al intercambiarlos se obtiene el mismo conjunto (signo igual). Al centro, el intento <span class="math">\{\{7\},\{12\}\}</span>: también es igual al intercambiar, así que no recuerda el orden. A la derecha, el par de Kuratowski dibujado como cajas anidadas: la caja exterior contiene la caja <span class="math">\{7\}</span> y la caja <span class="math">\{7,12\}</span>; al intercambiar, la caja chica pasa a ser <span class="math">\{12\}</span> y el par cambia (signo distinto). Abajo, el caso <span class="math">a=b</span>: <span class="math">(3,3)=\{\{3\}\}</span>, una caja exterior con una sola caja, <span class="math">\{3\}</span>, adentro.</figcaption></figure><div class="enunciado enunciado-teorema" id="c05-teo-par"><p class="enunciado-t"><b>Teorema 5.3</b> <span class="nombre">(propiedad característica del par)</span></p><p>Para todos <span class="math">a,b,c,d</span>: <span class="math">\{\{a\},\{a,b\}\}=\{\{c\},\{c,d\}\}</span> si y solo si <span class="math">a=c</span> y <span class="math">b=d</span>.</p></div><div class="prose"><p>La idea de la demostración es contar miembros: el par tiene un solo miembro cuando <span class="math">a=b</span> y dos cuando <span class="math">a\neq b</span>. En cada caso, el miembro de un elemento da la primera coordenada y el de dos elementos da la segunda.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c05-teo-par">Teorema 5.3</a></summary><p>Si <span class="math">a=c</span> y <span class="math">b=d</span>, los dos conjuntos se escriben igual. Para la otra dirección, supongamos <span class="math">\{\{a\},\{a,b\}\}=\{\{c\},\{c,d\}\}</span>.</p><p><i>Caso <span class="math">a=b</span>.</i> El lado izquierdo es <span class="math">\{\{a\}\}</span>, con un solo miembro. Entonces <span class="math">\{c\}\in\{\{a\}\}</span> y <span class="math">\{c,d\}\in\{\{a\}\}</span>, es decir, <span class="math">\{c\}=\{a\}</span> y <span class="math">\{c,d\}=\{a\}</span>. De lo primero, <span class="math">c=a</span>; de lo segundo, <span class="math">d\in\{a\}</span>, así que <span class="math">d=a=b</span>.</p><p><i>Caso <span class="math">a\neq b</span>.</i> El lado izquierdo tiene dos miembros distintos, <span class="math">\{a\}</span> con un elemento y <span class="math">\{a,b\}</span> con dos. Si fuera <span class="math">c=d</span>, el lado derecho sería <span class="math">\{\{c\}\}</span>, con un solo miembro, y los conjuntos no serían iguales; luego <span class="math">c\neq d</span>, y el lado derecho tiene un miembro de un elemento, <span class="math">\{c\}</span>, y uno de dos, <span class="math">\{c,d\}</span>. Como los conjuntos son iguales, sus miembros de un elemento coinciden: <span class="math">\{a\}=\{c\}</span>, así que <span class="math">a=c</span>. Y sus miembros de dos elementos también: <span class="math">\{a,b\}=\{c,d\}=\{a,d\}</span>. Entonces <span class="math">b\in\{a,d\}</span>, y como <span class="math">b\neq a</span>, es <span class="math">b=d</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Del par se recuperan sus coordenadas con operaciones de conjuntos, lo que confirma que no se perdió información.</p></div><div class="enunciado enunciado-observacion" id="c05-obs-recuperar"><p class="enunciado-t"><b>Observación 5.4</b> <span class="nombre">(leer las coordenadas)</span></p><p>Si <span class="math">p=(a,b)=\{\{a\},\{a,b\}\}</span>, entonces <span class="math">\bigcap p=\{a\}\cap\{a,b\}=\{a\}</span> y <span class="math">\bigcup p=\{a,b\}</span>. La primera coordenada es el único elemento de <span class="math">\bigcap p</span>. La segunda es el único elemento de <span class="math">\bigcup p\setminus\bigcap p</span> si ese conjunto no es vacío, y es <span class="math">a</span> si lo es (el caso <span class="math">a=b</span>).</p></div><div class="prose"><p>La historia de la definición es corta. En 1914, Norbert Wiener propuso la primera definición del par con conjuntos, <span class="math">\{\{\{a\},\varnothing\},\{\{b\}\}\}</span>, y Felix Hausdorff otra, <span class="math">\{\{a,1\},\{b,2\}\}</span>, con dos objetos 1 y 2 distintos de <span class="math">a</span> y <span class="math">b</span>. En 1921, el matemático polaco Kazimierz Kuratowski (1896–1980) publicó en la revista <i>Fundamenta Mathematicae</i> la versión de dos llaves que hoy usan casi todos los libros.</p></div><figure class="fig fig-esquema" id="05-diagrama-2"><div class="lienzo"><svg viewBox="0 0 900 230" style="min-width:680px" role="img" aria-label="Línea de tiempo: 1637 Descartes y las coordenadas; 1914 Wiener y Hausdorff, primeros pares hechos de conjuntos; 1921 Kuratowski, el par {{a}, {a, b}}; 1970 Codd, una tabla es una relación">
+<line x1="40.0" y1="80.0" x2="860.0" y2="80.0" class="ln" style="stroke-width:2"/>
+<circle cx="120.0" cy="80.0" r="9" class="c-tra"/>
+<text x="120" y="55" class="t t-b" text-anchor="middle" style="font-size:18px">1637</text>
+<text x="120" y="112" class="t t-b k-tra" text-anchor="middle">Descartes</text>
+<text x="120" y="136" class="t t-s" text-anchor="middle">La Géométrie:</text>
+<text x="120" y="154" class="t t-s" text-anchor="middle">un punto es un par</text>
+<text x="120" y="172" class="t t-s" text-anchor="middle">de números</text>
+<circle cx="340.0" cy="80.0" r="9" class="c-tra"/>
+<text x="340" y="55" class="t t-b" text-anchor="middle" style="font-size:18px">1914</text>
+<text x="340" y="112" class="t t-b k-tra" text-anchor="middle">Wiener y Hausdorff</text>
+<text x="340" y="136" class="t t-s" text-anchor="middle">primeras definiciones</text>
+<text x="340" y="154" class="t t-s" text-anchor="middle">del par hechas</text>
+<text x="340" y="172" class="t t-s" text-anchor="middle">con conjuntos</text>
+<circle cx="560.0" cy="80.0" r="9" class="c-tra"/>
+<text x="560" y="55" class="t t-b" text-anchor="middle" style="font-size:18px">1921</text>
+<text x="560" y="112" class="t t-b k-tra" text-anchor="middle">Kuratowski</text>
+<text x="560" y="136" class="t t-s t-mono" text-anchor="middle">(a, b) = {{a}, {a, b}}</text>
+<text x="560" y="154" class="t t-s" text-anchor="middle">en Fundamenta</text>
+<text x="560" y="172" class="t t-s" text-anchor="middle">Mathematicae</text>
+<circle cx="780.0" cy="80.0" r="9" class="c-tra"/>
+<text x="780" y="55" class="t t-b" text-anchor="middle" style="font-size:18px">1970</text>
+<text x="780" y="112" class="t t-b k-tra" text-anchor="middle">Codd</text>
+<text x="780" y="136" class="t t-s" text-anchor="middle">modelo relacional:</text>
+<text x="780" y="154" class="t t-s" text-anchor="middle">una tabla es</text>
+<text x="780" y="172" class="t t-s" text-anchor="middle">una relación</text>
+<text x="450" y="218" class="t t-xs t-m" text-anchor="middle">escala no proporcional</text>
+</svg></div><figcaption><b>Una línea de tiempo del par y la relación.</b> De izquierda a derecha: 1637, Descartes publica <i>La Géométrie</i> con las coordenadas; 1914, Wiener y Hausdorff dan las primeras definiciones del par con conjuntos; 1921, Kuratowski publica el par de dos llaves en <i>Fundamenta Mathematicae</i>; 1970, Codd propone el modelo relacional de bases de datos, donde una tabla es una relación. Debajo de cada fecha, la fórmula o la idea que aportó.</figcaption></figure><div class="lab" id="05-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El par de Kuratowski: elige a y b y mira el conjunto {{a}, {a, b}}; intercámbialos y mira que cambia, salvo cuando a = b</h3></div><p class="hint">Elige <span class="math">a</span> y <span class="math">b</span> con los selectores y mira el par dibujado como cajas anidadas, junto al conjunto <span class="math">\{a,b\}</span>. Pulsa «Intercambiar» y compara: el conjunto no cambia, el par sí. Prueba <span class="math">a=b</span> y mira cuántos miembros quedan. La lectura recupera las dos coordenadas con <span class="math">\bigcap p</span> y <span class="math">\bigcup p</span>.</p><style>
+[id="05-lab-3"] svg{width:100%;max-width:640px;height:auto;display:block;margin:0 auto}
+</style>
+<div class="opciones">
+  <label>a<select id="c5l3-a"><option>1</option><option>2</option><option selected>3</option><option>7</option><option>12</option></select></label>
+  <label>b<select id="c5l3-b"><option>1</option><option>2</option><option>3</option><option selected>7</option><option>12</option></select></label>
+</div>
+<div class="btns"><button type="button" class="primary" id="c5l3-x">Intercambiar a y b</button></div>
+<svg id="c5l3-g" viewBox="0 0 640 300" role="img" aria-label="El par de Kuratowski de a y b como cajas anidadas, junto al par intercambiado y a los conjuntos {a, b} y {b, a}"></svg>
+<div class="readout" id="c5l3-out" aria-live="polite"></div></div><div class="prose"><p>Nadie piensa en <span class="math">\{\{7\},\{7,12\}\}</span> cuando compra una entrada de cine. Un programador reconocerá la situación: el par es una <b>interfaz</b> (<i>interface</i>), con la propiedad <a class="ref" href="#eq:c05-caracteristica">(5.1)</a> como contrato, y la definición de Kuratowski es una <b>implementación</b> (<i>implementation</i>). Lo que sigue del curso usa solo el contrato. Con él se definen también las ternas, <span class="math">(a,b,c)=((a,b),c)</span>, y en general las <span class="math">n</span>-<b>tuplas</b> (<i>tuples</i>), que cumplen la propiedad correspondiente coordenada por coordenada.</p></div></section>
+<section><h2>El producto cartesiano y el plano</h2><div class="prose"><p>Una tienda vende una camiseta en tres tallas, S, M y L, y en dos colores, rojo y azul. Cada variante del inventario es un par (talla, color): (S, rojo), (S, azul), (M, rojo), y así hasta seis. La tienda no inventa las variantes una por una: las obtiene combinando todas las tallas con todos los colores.</p></div><div class="enunciado enunciado-definicion" id="c05-def-producto"><p class="enunciado-t"><b>Definición 5.5</b> <span class="nombre">(producto cartesiano)</span></p><p>El <b>producto cartesiano</b> (<i>Cartesian product</i>) de dos conjuntos <span class="math">A</span> y <span class="math">B</span> es el conjunto de todos los pares cuya primera coordenada está en <span class="math">A</span> y cuya segunda coordenada está en <span class="math">B</span>:</p><div class="math-display">A\times B=\{(a,b) : a\in A \,\wedge\, b\in B\}.</div></div><div class="enunciado enunciado-ejemplo" id="c05-ej-producto"><p class="enunciado-t"><b>Ejemplo 5.6</b> <span class="nombre">(tallas y colores)</span></p><p>Con <span class="math">T=\{S,M,L\}</span> y <span class="math">C=\{\text{rojo},\text{azul}\}</span>, el producto <span class="math">T\times C</span> tiene seis pares. En cambio, <span class="math">C\times T</span> tiene los seis pares con las coordenadas al revés, como <span class="math">(\text{rojo},S)</span>, y <b>no</b> es el mismo conjunto: <span class="math">(S,\text{rojo})\neq(\text{rojo},S)</span> porque <span class="math">S\neq\text{rojo}</span>. El producto no es conmutativo. Además, <span class="math">\varnothing</span> es absorbente: <span class="math">A\times\varnothing=\varnothing</span>, porque no hay segunda coordenada que elegir.</p></div><figure class="fig fig-esquema" id="05-diagrama-3"><div class="lienzo"><svg viewBox="0 0 900 320" style="min-width:680px" role="img" aria-label="Dos árboles de decisiones: T × C empieza por la talla y tiene seis hojas de (S, rojo) a (L, azul); C × T empieza por el color y sus hojas son los pares invertidos">
+<text x="200" y="22" class="t t-b k-tra" text-anchor="middle">T × C: primero la talla</text>
+<text x="680" y="22" class="t t-b k-fis" text-anchor="middle">C × T: primero el color</text>
+<circle cx="40.0" cy="165.0" r="6" class="c-tra"/>
+<line x1="46.0" y1="165.0" x2="150.0" y2="70.0" class="ln" style="stroke-width:1.4"/>
+<circle cx="165.0" cy="70.0" r="15" class="caja" style="stroke:var(--ink)"/>
+<text x="165" y="75" class="t t-b" text-anchor="middle">S</text>
+<line x1="180.0" y1="70.0" x2="268.0" y2="48.0" class="ln" style="stroke-width:1.4"/>
+<text x="275" y="52" class="t t-s t-mono" text-anchor="start">(S, rojo)</text>
+<line x1="180.0" y1="70.0" x2="268.0" y2="92.0" class="ln" style="stroke-width:1.4"/>
+<text x="275" y="96" class="t t-s t-mono" text-anchor="start">(S, azul)</text>
+<line x1="46.0" y1="165.0" x2="150.0" y2="165.0" class="ln" style="stroke-width:1.4"/>
+<circle cx="165.0" cy="165.0" r="15" class="caja" style="stroke:var(--ink)"/>
+<text x="165" y="170" class="t t-b" text-anchor="middle">M</text>
+<line x1="180.0" y1="165.0" x2="268.0" y2="143.0" class="ln" style="stroke-width:1.4"/>
+<text x="275" y="147" class="t t-s t-mono" text-anchor="start">(M, rojo)</text>
+<line x1="180.0" y1="165.0" x2="268.0" y2="187.0" class="ln" style="stroke-width:1.4"/>
+<text x="275" y="191" class="t t-s t-mono" text-anchor="start">(M, azul)</text>
+<line x1="46.0" y1="165.0" x2="150.0" y2="260.0" class="ln" style="stroke-width:1.4"/>
+<circle cx="165.0" cy="260.0" r="15" class="caja" style="stroke:var(--ink)"/>
+<text x="165" y="265" class="t t-b" text-anchor="middle">L</text>
+<line x1="180.0" y1="260.0" x2="268.0" y2="238.0" class="ln" style="stroke-width:1.4"/>
+<text x="275" y="242" class="t t-s t-mono" text-anchor="start">(L, rojo)</text>
+<line x1="180.0" y1="260.0" x2="268.0" y2="282.0" class="ln" style="stroke-width:1.4"/>
+<text x="275" y="286" class="t t-s t-mono" text-anchor="start">(L, azul)</text>
+<circle cx="500.0" cy="165.0" r="6" class="c-fis"/>
+<line x1="506.0" y1="165.0" x2="590.0" y2="95.0" class="ln" style="stroke-width:1.4"/>
+<rect x="590" y="81" width="56" height="28" rx="8" class="c-fis"/>
+<text x="618" y="100" class="t t-s" text-anchor="middle">rojo</text>
+<line x1="646.0" y1="95.0" x2="740.0" y2="55.0" class="ln" style="stroke-width:1.4"/>
+<text x="747" y="59" class="t t-s t-mono" text-anchor="start">(rojo, S)</text>
+<line x1="646.0" y1="95.0" x2="740.0" y2="95.0" class="ln" style="stroke-width:1.4"/>
+<text x="747" y="99" class="t t-s t-mono" text-anchor="start">(rojo, M)</text>
+<line x1="646.0" y1="95.0" x2="740.0" y2="135.0" class="ln" style="stroke-width:1.4"/>
+<text x="747" y="139" class="t t-s t-mono" text-anchor="start">(rojo, L)</text>
+<line x1="506.0" y1="165.0" x2="590.0" y2="235.0" class="ln" style="stroke-width:1.4"/>
+<rect x="590" y="221" width="56" height="28" rx="8" class="c-fis"/>
+<text x="618" y="240" class="t t-s" text-anchor="middle">azul</text>
+<line x1="646.0" y1="235.0" x2="740.0" y2="195.0" class="ln" style="stroke-width:1.4"/>
+<text x="747" y="199" class="t t-s t-mono" text-anchor="start">(azul, S)</text>
+<line x1="646.0" y1="235.0" x2="740.0" y2="235.0" class="ln" style="stroke-width:1.4"/>
+<text x="747" y="239" class="t t-s t-mono" text-anchor="start">(azul, M)</text>
+<line x1="646.0" y1="235.0" x2="740.0" y2="275.0" class="ln" style="stroke-width:1.4"/>
+<text x="747" y="279" class="t t-s t-mono" text-anchor="start">(azul, L)</text>
+<text x="200" y="308" class="t t-b" text-anchor="middle">3 · 2 = 6 hojas</text>
+<text x="680" y="308" class="t t-b" text-anchor="middle">2 · 3 = 6 hojas, otros pares</text>
+</svg></div><figcaption><b>El producto como árbol de decisiones.</b> De la raíz salen tres ramas, una por talla (S, M, L); de cada talla salen dos, una por color. Las seis hojas son los pares de <span class="math">T\times C</span>, de <span class="math">(S,\text{rojo})</span> a <span class="math">(L,\text{azul})</span>. Cada camino de la raíz a una hoja es una elección de primera coordenada seguida de una de segunda: por eso hay <span class="math">3\cdot 2=6</span> hojas. A la derecha, la misma cuenta para <span class="math">C\times T</span>: el árbol empieza por el color y sus hojas son los pares invertidos.</figcaption></figure><div class="enunciado enunciado-proposicion" id="c05-prop-cardinal"><p class="enunciado-t"><b>Proposición 5.7</b> <span class="nombre">(cardinal del producto)</span></p><p>Si <span class="math">A</span> y <span class="math">B</span> son finitos, <span class="math">|A\times B|=|A|\cdot|B|</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c05-prop-cardinal">Proposición 5.7</a></summary><p>Para cada <span class="math">a\in A</span>, el conjunto <span class="math">\{a\}\times B=\{(a,b):b\in B\}</span> tiene <span class="math">|B|</span> elementos, porque <span class="math">b\mapsto(a,b)</span> no repite pares (por el <a class="ref" href="#c05-teo-par">Teorema 5.3</a>, <span class="math">(a,b)=(a,b')</span> implica <span class="math">b=b'</span>). Además <span class="math">A\times B=\bigcup_{a\in A}\{a\}\times B</span>, y esos conjuntos son disjuntos dos a dos, porque pares con primera coordenada distinta son distintos. La unión de <span class="math">|A|</span> conjuntos disjuntos de <span class="math">|B|</span> elementos tiene <span class="math">|A|\cdot|B|</span> elementos. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Esa cuenta es la <b>regla del producto</b> (<i>product rule</i>), la base de la combinatoria; sus variantes están en el <a href="https://aaramirez.github.io/matematicas-discretas/02-conteo.html" target="_blank" rel="noopener">capítulo de conteo de Matemáticas discretas</a>. El producto se lleva bien con la unión y con la intersección.</p></div><div class="enunciado enunciado-proposicion" id="c05-prop-distributiva"><p class="enunciado-t"><b>Proposición 5.8</b> <span class="nombre">(el producto distribuye)</span></p><p>Para todos los conjuntos <span class="math">A,B,C</span>:</p><div class="math-display">A\times(B\cup C)=(A\times B)\cup(A\times C),\qquad A\times(B\cap C)=(A\times B)\cap(A\times C).</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c05-prop-distributiva">Proposición 5.8</a></summary><p>Demostramos la primera por doble inclusión; la segunda es igual, cambiando «o» por «y». Un elemento de cualquiera de los dos lados es un par, así que basta mirar pares <span class="math">(x,y)</span>:</p><div class="math-display">(x,y)\in A\times(B\cup C)\Leftrightarrow x\in A\wedge(y\in B\vee y\in C)\Leftrightarrow (x\in A\wedge y\in B)\vee(x\in A\wedge y\in C),</div><p>y el último enunciado dice <span class="math">(x,y)\in(A\times B)\cup(A\times C)</span>. La segunda equivalencia es la distributividad de <span class="math">\wedge</span> sobre <span class="math">\vee</span> del <a href="01-proposiciones-y-conectivos.html">capítulo 1</a>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>¿Es <span class="math">A\times B</span> un conjunto? En la teoría de conjuntos con axiomas del <a href="11-paradojas-y-zfc.html">capítulo 11</a> no se puede formar un conjunto con cualquier condición, así que la pregunta tiene sentido. La respuesta usa el par de Kuratowski: si <span class="math">a\in A</span> y <span class="math">b\in B</span>, los miembros <span class="math">\{a\}</span> y <span class="math">\{a,b\}</span> son subconjuntos de <span class="math">A\cup B</span>, así que <span class="math">(a,b)\subseteq\mathcal P(A\cup B)</span>, es decir, <span class="math">(a,b)\in\mathcal P(\mathcal P(A\cup B))</span>. El producto se obtiene separando, dentro de ese conjunto que ya existe, los elementos que son pares con coordenadas en <span class="math">A</span> y en <span class="math">B</span>.</p><h3>El plano de Descartes</h3><p>El nombre del producto honra a René Descartes, que en <i>La Géométrie</i> (1637) describió los puntos del plano con dos números medidos desde unos ejes. Pierre de Fermat llegó a la misma idea por su cuenta en la misma época. Hoy el plano es, por definición, <span class="math">\mathbb R^2=\mathbb R\times\mathbb R</span>: un punto es un par de reales, y <span class="math">(2,5)\neq(5,2)</span> es exactamente la observación de la entrada de cine.</p></div><figure class="fig fig-comparacion" id="05-diagrama-4"><div class="lienzo"><svg viewBox="0 0 900 330" style="min-width:680px" role="img" aria-label="A la izquierda, A × B con A = {1, 2, 3} y B = {x, y} como seis puntos de una cuadrícula; a la derecha, el plano R × R con los puntos (4, 1) y (1, 4) en lugares distintos y el rectángulo [1, 3] × [0, 2] sombreado">
+<defs><marker id="c5d4-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="200" y="25" class="t t-b" text-anchor="middle">A × B, con A = {1, 2, 3} y B = {x, y}</text>
+<path d="M70 270L370 270" class="ln" style="stroke-width:1.4;stroke:var(--muted)" marker-end="url(#c5d4-muted)"/>
+<path d="M70 270L70 60" class="ln" style="stroke-width:1.4;stroke:var(--muted)" marker-end="url(#c5d4-muted)"/>
+<text x="150" y="292" class="t t-b" text-anchor="middle">1</text>
+<text x="54" y="200" class="t t-b" text-anchor="middle">x</text>
+<line x1="150.0" y1="270.0" x2="150.0" y2="195.0" class="ln ln-d" style="stroke-width:1"/>
+<circle cx="150.0" cy="195.0" r="7" class="c-tra"/>
+<text x="160" y="185" class="t t-s t-mono" text-anchor="start">(1, x)</text>
+<text x="54" y="125" class="t t-b" text-anchor="middle">y</text>
+<line x1="150.0" y1="270.0" x2="150.0" y2="120.0" class="ln ln-d" style="stroke-width:1"/>
+<circle cx="150.0" cy="120.0" r="7" class="c-tra"/>
+<text x="160" y="110" class="t t-s t-mono" text-anchor="start">(1, y)</text>
+<text x="230" y="292" class="t t-b" text-anchor="middle">2</text>
+<line x1="230.0" y1="270.0" x2="230.0" y2="195.0" class="ln ln-d" style="stroke-width:1"/>
+<circle cx="230.0" cy="195.0" r="7" class="c-tra"/>
+<text x="240" y="185" class="t t-s t-mono" text-anchor="start">(2, x)</text>
+<line x1="230.0" y1="270.0" x2="230.0" y2="120.0" class="ln ln-d" style="stroke-width:1"/>
+<circle cx="230.0" cy="120.0" r="7" class="c-tra"/>
+<text x="240" y="110" class="t t-s t-mono" text-anchor="start">(2, y)</text>
+<text x="310" y="292" class="t t-b" text-anchor="middle">3</text>
+<line x1="310.0" y1="270.0" x2="310.0" y2="195.0" class="ln ln-d" style="stroke-width:1"/>
+<circle cx="310.0" cy="195.0" r="7" class="c-tra"/>
+<text x="320" y="185" class="t t-s t-mono" text-anchor="start">(3, x)</text>
+<line x1="310.0" y1="270.0" x2="310.0" y2="120.0" class="ln ln-d" style="stroke-width:1"/>
+<circle cx="310.0" cy="120.0" r="7" class="c-tra"/>
+<text x="320" y="110" class="t t-s t-mono" text-anchor="start">(3, y)</text>
+<text x="700" y="25" class="t t-b" text-anchor="middle">R × R, el plano</text>
+<rect x="570" y="180" width="100" height="100" rx="0" class="c-enl"/>
+<text x="620" y="235" class="t t-s" text-anchor="middle">[1, 3] × [0, 2]</text>
+<path d="M510 280L820 280" class="ln" style="stroke-width:1.4;stroke:var(--muted)" marker-end="url(#c5d4-muted)"/>
+<path d="M520 290L520 40.0" class="ln" style="stroke-width:1.4;stroke:var(--muted)" marker-end="url(#c5d4-muted)"/>
+<text x="570" y="298" class="t t-s t-m" text-anchor="middle">1</text>
+<text x="620" y="298" class="t t-s t-m" text-anchor="middle">2</text>
+<text x="670" y="298" class="t t-s t-m" text-anchor="middle">3</text>
+<text x="720" y="298" class="t t-s t-m" text-anchor="middle">4</text>
+<text x="770" y="298" class="t t-s t-m" text-anchor="middle">5</text>
+<text x="508" y="234" class="t t-s t-m" text-anchor="middle">1</text>
+<text x="508" y="184" class="t t-s t-m" text-anchor="middle">2</text>
+<text x="508" y="134" class="t t-s t-m" text-anchor="middle">3</text>
+<text x="508" y="84" class="t t-s t-m" text-anchor="middle">4</text>
+<circle cx="720.0" cy="230.0" r="6" class="c-apl"/>
+<text x="730" y="220" class="t t-s t-mono" text-anchor="start">(4, 1)</text>
+<circle cx="570.0" cy="80.0" r="6" class="c-apl"/>
+<text x="580" y="84" class="t t-s t-mono" text-anchor="start">(1, 4)</text>
+</svg></div><figcaption><b>Del producto finito al plano.</b> A la izquierda, <span class="math">A=\{1,2,3\}</span> en el eje horizontal y <span class="math">B=\{x,y\}</span> en el vertical: los seis pares de <span class="math">A\times B</span> son los seis puntos de una cuadrícula de <span class="math">3\times2</span>. A la derecha, <span class="math">\mathbb R\times\mathbb R</span>: el plano entero, con el punto <span class="math">(4,1)</span> y su intercambiado <span class="math">(1,4)</span> en lugares distintos, y el rectángulo <span class="math">[1,3]\times[0,2]</span> sombreado, que es el producto de dos intervalos.</figcaption></figure><div class="prose"><p>Los productos de intervalos son rectángulos, y el producto de tres copias de <span class="math">\mathbb R</span> es el espacio <span class="math">\mathbb R^3</span>. En general, <span class="math">A_1\times\cdots\times A_n</span> es el conjunto de las <span class="math">n</span>-tuplas con la coordenada <span class="math">i</span> en <span class="math">A_i</span>, y <span class="math">A^n</span> es el producto de <span class="math">n</span> copias de <span class="math">A</span>.</p><p>En la computación, <code>itertools.product</code> de Python genera <span class="math">A\times B</span>; <code>CROSS JOIN</code> de SQL combina cada fila de una tabla con cada fila de otra; un <code>struct</code> de C, una tupla de Python o el tipo <code>α × β</code> de Lean son <b>tipos producto</b> (<i>product types</i>).</p></div></section>
+<section><h2>Una relación es un subconjunto de A × B</h2><div class="prose"><p>Una escuela guarda las inscripciones en una lista: «Ana está inscrita en Álgebra», «Ana está inscrita en Historia», «Beto está inscrito en Álgebra». La lista no explica por qué; solo dice qué parejas estudiante–curso cumplen la condición. Con ella se contesta todo lo que se puede preguntar sobre las inscripciones. Esa es la idea central del capítulo: una relación <b>es</b> la lista de las parejas que la cumplen.</p></div><div class="enunciado enunciado-definicion" id="c05-def-relacion"><p class="enunciado-t"><b>Definición 5.9</b> <span class="nombre">(relación)</span></p><p>Una <b>relación binaria</b> (<i>binary relation</i>) de <span class="math">A</span> en <span class="math">B</span> es un subconjunto <span class="math">R\subseteq A\times B</span>. Se escribe <span class="math">a\,R\,b</span> cuando <span class="math">(a,b)\in R</span>. Si <span class="math">A=B</span>, se dice que <span class="math">R</span> es una relación <b>sobre</b> <span class="math">A</span>.</p></div><div class="enunciado enunciado-ejemplo" id="c05-ej-relaciones"><p class="enunciado-t"><b>Ejemplo 5.10</b> <span class="nombre">(relaciones de todos los días)</span></p><ul><li>Sean <span class="math">E</span> el conjunto de los estudiantes Ana, Beto y Carla, y <span class="math">K</span> el de los cursos Álgebra, Historia y Física. La relación de inscripción es un subconjunto de <span class="math">E\times K</span>; por ejemplo, el formado por los tres pares (Ana, Álgebra), (Ana, Historia) y (Beto, Álgebra).</li><li>El orden <span class="math">\le</span> sobre <span class="math">\mathbb N</span> es el conjunto <span class="math">\{(m,n)\in\mathbb N\times\mathbb N : m\le n\}</span>, que contiene <span class="math">(2,5)</span> y no contiene <span class="math">(5,2)</span>.</li><li>La circunferencia unitaria es la relación <span class="math">\{(x,y)\in\mathbb R^2 : x^2+y^2=1\}</span> sobre <span class="math">\mathbb R</span>.</li><li>En toda <span class="math">A</span> hay tres relaciones especiales: la <b>vacía</b> <span class="math">\varnothing</span>, la <b>total</b> <span class="math">A\times A</span> y la <b>identidad</b> <span class="math">\Delta_A=\{(a,a):a\in A\}</span>, también escrita <span class="math">\mathrm{id}_A</span>.</li></ul></div><div class="enunciado enunciado-ejemplo" id="c05-ej-regla"><p class="enunciado-t"><b>Ejemplo 5.11</b> <span class="nombre">(dos reglas, una relación)</span></p><p>Sobre <span class="math">A=\{1,2,3\}</span>, la regla «<span class="math">x+y=4</span>» y la regla «<span class="math">y</span> es el reflejo de <span class="math">x</span> respecto de 2» se escriben distinto, pero dan el mismo conjunto <span class="math">\{(1,3),(2,2),(3,1)\}</span>: son <b>la misma relación</b>. Al revés, la misma regla «<span class="math">x&lt;y</span>» sobre <span class="math">\{1,2\}</span> y sobre <span class="math">\{1,2,3\}</span> da dos relaciones distintas, <span class="math">\{(1,2)\}</span> y <span class="math">\{(1,2),(1,3),(2,3)\}</span>. Una relación no es una regla: es su conjunto de pares, junto con los conjuntos <span class="math">A</span> y <span class="math">B</span> donde vive.</p></div><div class="prose"><p>Como <span class="math">A\times B</span> tiene <span class="math">|A|\cdot|B|</span> pares y una relación es elegir cuáles entran, sobre conjuntos finitos hay <span class="math">2^{|A|\cdot|B|}</span> relaciones de <span class="math">A</span> en <span class="math">B</span>: son los elementos de <span class="math">\mathcal P(A\times B)</span>. Sobre un conjunto de 3 elementos ya hay <span class="math">2^9=512</span>. Casi todas son caóticas; las útiles tienen alguna de las propiedades de la quinta sección.</p></div><div class="lab" id="05-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El producto como cuadrícula: pon A y B en los ejes y marca «x &lt; y» o «x divide a y» como puntos del plano</h3></div><p class="hint">Elige el tamaño de <span class="math">A=\{1,\dots,m\}</span> y de <span class="math">B=\{1,\dots,n\}</span> con los deslizadores y una condición de la lista. Los <span class="math">m\cdot n</span> puntos grises son el producto <span class="math">A\times B</span>; los que se encienden son la relación. Toca un punto para ver si el par está en la relación y por qué. Compara «x &lt; y» con «x divide a y»: las dos son subconjuntos de la misma cuadrícula, con formas muy distintas.</p><style>
+[id="05-lab-4"] svg{width:100%;height:auto;display:block;max-width:560px;margin:0 auto;touch-action:manipulation}
+[id="05-lab-4"] svg circle.c5l4-p{cursor:pointer}
+</style>
+<div class="opciones"><label>Condición sobre (x, y)<select id="c5l4-r">
+  <option value="lt">x &lt; y</option>
+  <option value="div">x divide a y</option>
+  <option value="eq">x = y (la identidad)</option>
+  <option value="par">x + y es par</option>
+  <option value="cuad">y = x²</option>
+  <option value="cop">x e y no tienen divisores comunes (mcd = 1)</option>
+</select></label></div>
+<div class="ctls">
+  <label class="ctl">A = {1, …, m}, m = <output id="c5l4-m-o"></output><input id="c5l4-m" type="range" min="2" max="12" value="8"></label>
+  <label class="ctl">B = {1, …, n}, n = <output id="c5l4-n-o"></output><input id="c5l4-n" type="range" min="2" max="12" value="8"></label>
+</div>
+<svg id="c5l4-g" viewBox="0 0 400 400" role="img" aria-label="Cuadrícula del producto A × B con los pares de la relación encendidos"></svg>
+<div class="legend"><span><i style="background:var(--line)"></i>par de A × B</span><span><i style="background:var(--c-red)"></i>par de la relación</span><span><i style="background:var(--warm)"></i>par elegido</span></div>
+<div class="readout" id="c5l4-out" aria-live="polite"></div></div><div class="prose"><p>Las funciones son un tipo especial de relación: aquellas en que cada <span class="math">a\in A</span> está relacionado con exactamente un <span class="math">b\in B</span>. La circunferencia no es una función de <span class="math">x</span> (el punto <span class="math">x=0</span> tiene dos <span class="math">y</span>, <span class="math">1</span> y <span class="math">-1</span>), y la relación de inscripción tampoco. El <a href="07-funciones-como-conjuntos.html">capítulo 7</a> parte de esa definición.</p></div></section>
+<section><h2>Dominio, imagen, relación inversa y composición</h2><div class="prose"><p>No todos los estudiantes se inscriben en algo, y no todos los cursos tienen inscritos. Esas dos preguntas, quién participa por la izquierda y quién por la derecha, tienen nombre.</p></div><div class="enunciado enunciado-definicion" id="c05-def-dominio"><p class="enunciado-t"><b>Definición 5.12</b> <span class="nombre">(dominio e imagen)</span></p><p>Sea <span class="math">R\subseteq A\times B</span>. Su <b>dominio</b> (<i>domain</i>) y su <b>imagen</b> (<i>image</i> o <i>range</i>) son</p><div class="math-display">\operatorname{dom} R=\{a\in A : \exists b\ (a\,R\,b)\},\qquad \operatorname{im} R=\{b\in B : \exists a\ (a\,R\,b)\}.</div></div><div class="prose"><p>En la inscripción del <a class="ref" href="#c05-ej-relaciones">Ejemplo 5.10</a>, <span class="math">\operatorname{dom}R=\{\text{Ana},\text{Beto}\}</span> e <span class="math">\operatorname{im}R=\{\text{Álgebra},\text{Historia}\}</span>. Es el contraejemplo de una confusión frecuente: el dominio no tiene por qué ser todo <span class="math">A</span> (Carla no está), ni la imagen todo <span class="math">B</span> (Física no tiene inscritos). Para <span class="math">\le</span> sobre <span class="math">\mathbb N</span>, en cambio, el dominio y la imagen son todo <span class="math">\mathbb N</span>.</p></div><figure class="fig fig-esquema" id="05-diagrama-5"><div class="lienzo"><svg viewBox="0 0 800 320" style="min-width:620px" role="img" aria-label="Flechas de la inscripción: Ana a Álgebra y a Historia, Beto a Álgebra; el dominio, Ana y Beto, y la imagen, Álgebra e Historia, sombreados en verde; Carla y Física quedan fuera">
+<defs><marker id="c5d5-c-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<ellipse cx="180" cy="160" rx="120" ry="125" class="caja"/>
+<ellipse cx="600" cy="160" rx="120" ry="125" class="caja"/>
+<text x="180" y="22" class="t t-b" text-anchor="middle">E (estudiantes)</text>
+<text x="600" y="22" class="t t-b" text-anchor="middle">K (cursos)</text>
+<rect x="130" y="77" width="100" height="36" rx="18" class="c-enl"/>
+<text x="180" y="100" class="t" text-anchor="middle">Ana</text>
+<rect x="130" y="142" width="100" height="36" rx="18" class="c-enl"/>
+<text x="180" y="165" class="t" text-anchor="middle">Beto</text>
+<rect x="130" y="207" width="100" height="36" rx="18" class="caja"/>
+<text x="180" y="230" class="t" text-anchor="middle">Carla</text>
+<rect x="545" y="77" width="110" height="36" rx="18" class="c-enl"/>
+<text x="600" y="100" class="t" text-anchor="middle">Álgebra</text>
+<rect x="545" y="142" width="110" height="36" rx="18" class="c-enl"/>
+<text x="600" y="165" class="t" text-anchor="middle">Historia</text>
+<rect x="545" y="207" width="110" height="36" rx="18" class="caja"/>
+<text x="600" y="230" class="t" text-anchor="middle">Física</text>
+<path d="M232.0 95.0L541.0 95.0" class="ln" style="stroke-width:1.6;stroke:var(--c-tra)" marker-end="url(#c5d5-c-tra)"/>
+<path d="M232.0 95.0L541.0 159.6" class="ln" style="stroke-width:1.6;stroke:var(--c-tra)" marker-end="url(#c5d5-c-tra)"/>
+<path d="M232.0 160.0L541.0 95.4" class="ln" style="stroke-width:1.6;stroke:var(--c-tra)" marker-end="url(#c5d5-c-tra)"/>
+<text x="180" y="305" class="t t-s k-enl" text-anchor="middle">dom R = {Ana, Beto}</text>
+<text x="600" y="305" class="t t-s k-enl" text-anchor="middle">im R = {Álgebra, Historia}</text>
+</svg></div><figcaption><b>Una relación como flechas entre dos conjuntos.</b> A la izquierda, el óvalo <span class="math">E</span> con Ana, Beto y Carla; a la derecha, el óvalo <span class="math">K</span> con Álgebra, Historia y Física. Las tres flechas son los pares de la inscripción. Sombreados en verde, el dominio (los estudiantes de los que sale alguna flecha) y la imagen (los cursos a los que llega alguna). Carla y Física quedan sin sombrear: están en los conjuntos, pero no en la relación.</figcaption></figure><div class="enunciado enunciado-definicion" id="c05-def-inversa"><p class="enunciado-t"><b>Definición 5.13</b> <span class="nombre">(relación inversa)</span></p><p>La <b>relación inversa</b> (<i>inverse relation</i>) de <span class="math">R\subseteq A\times B</span> es <span class="math">R^{-1}=\{(b,a)\in B\times A:(a,b)\in R\}</span>.</p></div><div class="prose"><p>La inversa de «<span class="math">x</span> está inscrito en <span class="math">y</span>» es «<span class="math">y</span> tiene inscrito a <span class="math">x</span>»; la de <span class="math">\le</span> es <span class="math">\ge</span>; la de «<span class="math">x</span> es madre o padre de <span class="math">y</span>» es «<span class="math">x</span> es hija o hijo de <span class="math">y</span>». Siempre <span class="math">(R^{-1})^{-1}=R</span>, <span class="math">\operatorname{dom}R^{-1}=\operatorname{im}R</span> e <span class="math">\operatorname{im}R^{-1}=\operatorname{dom}R</span>. La inversa existe para <b>toda</b> relación; en el capítulo 7 se verá que la inversa de una función no siempre es una función.</p></div><div class="enunciado enunciado-definicion" id="c05-def-composicion"><p class="enunciado-t"><b>Definición 5.14</b> <span class="nombre">(composición)</span></p><p>Si <span class="math">R\subseteq A\times B</span> y <span class="math">S\subseteq B\times C</span>, su <b>composición</b> (<i>composition</i>) es</p><div class="math-display">S\circ R=\{(a,c)\in A\times C : \exists b\in B\ (a\,R\,b\wedge b\,S\,c)\}.</div></div><div class="prose"><p>Se escribe <span class="math">S\circ R</span>, con <span class="math">R</span> a la derecha, como en las funciones: primero se da un paso por <span class="math">R</span> y después uno por <span class="math">S</span>. El <span class="math">b</span> que une <span class="math">a</span> con <span class="math">c</span> se llama a veces el <b>testigo</b> (<i>witness</i>) del par.</p></div><div class="enunciado enunciado-ejemplo" id="c05-ej-abuelos"><p class="enunciado-t"><b>Ejemplo 5.15</b> <span class="nombre">(madres, padres y abuelos)</span></p><p>Sea <span class="math">P</span> la relación «<span class="math">x</span> es madre o padre de <span class="math">y</span>» sobre las personas. Entonces <span class="math">x\,(P\circ P)\,z</span> si existe <span class="math">y</span> con <span class="math">x</span> progenitor de <span class="math">y</span> e <span class="math">y</span> progenitor de <span class="math">z</span>: <span class="math">P\circ P</span> es «<span class="math">x</span> es abuela o abuelo de <span class="math">z</span>». Y <span class="math">P^{-1}\circ P</span> relaciona <span class="math">x</span> con <span class="math">z</span> si existe <span class="math">y</span> con <span class="math">x</span> progenitor de <span class="math">y</span> y <span class="math">z</span> progenitor de <span class="math">y</span>: «<span class="math">x</span> y <span class="math">z</span> tienen un hijo en común», que incluye a cada persona con hijos consigo misma.</p></div><div class="enunciado enunciado-ejemplo" id="c05-ej-no-conmuta"><p class="enunciado-t"><b>Ejemplo 5.16</b> <span class="nombre">(la composición no conmuta)</span></p><p>Sobre <span class="math">\{1,2,3\}</span>, sean <span class="math">R=\{(1,2)\}</span> y <span class="math">S=\{(2,3)\}</span>. Entonces <span class="math">S\circ R=\{(1,3)\}</span>: de 1 se va a 2 por <span class="math">R</span> y de 2 a 3 por <span class="math">S</span>. Pero <span class="math">R\circ S=\varnothing</span>: de 2 se va a 3 por <span class="math">S</span>, y de 3 no sale ninguna flecha de <span class="math">R</span>. El orden en que se componen importa.</p></div><figure class="fig fig-esquema" id="05-diagrama-6"><div class="lienzo"><svg viewBox="0 0 900 300" style="min-width:700px" role="img" aria-label="Composición: R va de A = {1, 2, 3} a B = {p, q, r} en morado y S de B a C = {u, v} en ámbar; a la derecha, S ∘ R va directo de A a C; el par (1, v) tiene dos testigos, p y q; r no recibe flechas de R">
+<defs><marker id="c5d6-c-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker><marker id="c5d6-c-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-fis)"/></marker><marker id="c5d6-c-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-red)"/></marker></defs>
+<text x="70" y="28" class="t t-b" text-anchor="middle">A</text>
+<text x="260" y="28" class="t t-b" text-anchor="middle">B</text>
+<text x="450" y="28" class="t t-b" text-anchor="middle">C</text>
+<text x="165" y="285" class="t t-b k-tra" text-anchor="middle">R</text>
+<text x="355" y="285" class="t t-b k-fis" text-anchor="middle">S</text>
+<path d="M85.0 70.0L243.0 70.0" class="ln" style="stroke-width:1.6;stroke:var(--c-tra)" marker-end="url(#c5d6-c-tra)"/>
+<path d="M83.8 75.8L244.3 143.4" class="ln" style="stroke-width:1.6;stroke:var(--c-tra)" marker-end="url(#c5d6-c-tra)"/>
+<path d="M85.0 150.0L243.0 150.0" class="ln" style="stroke-width:1.6;stroke:var(--c-tra)" marker-end="url(#c5d6-c-tra)"/>
+<path d="M272.7 78.0L435.6 180.9" class="ln" style="stroke-width:1.6;stroke:var(--c-fis)" marker-end="url(#c5d6-c-fis)"/>
+<path d="M274.7 153.1L433.4 186.5" class="ln" style="stroke-width:1.6;stroke:var(--c-fis)" marker-end="url(#c5d6-c-fis)"/>
+<path d="M274.7 146.9L433.4 113.5" class="ln" style="stroke-width:1.6;stroke:var(--c-fis)" marker-end="url(#c5d6-c-fis)"/>
+<path d="M272.7 222.0L435.6 119.1" class="ln" style="stroke-width:1.6;stroke:var(--c-fis)" marker-end="url(#c5d6-c-fis)"/>
+<circle cx="70.0" cy="70.0" r="15" class="caja" style="stroke:var(--ink)"/>
+<text x="70" y="75" class="t t-b" text-anchor="middle">1</text>
+<circle cx="70.0" cy="150.0" r="15" class="caja" style="stroke:var(--ink)"/>
+<text x="70" y="155" class="t t-b" text-anchor="middle">2</text>
+<circle cx="70.0" cy="230.0" r="15" class="caja" style="stroke:var(--ink)"/>
+<text x="70" y="235" class="t t-b" text-anchor="middle">3</text>
+<circle cx="260.0" cy="70.0" r="15" class="caja" style="stroke:var(--ink)"/>
+<text x="260" y="75" class="t t-b" text-anchor="middle">p</text>
+<circle cx="260.0" cy="150.0" r="15" class="caja" style="stroke:var(--ink)"/>
+<text x="260" y="155" class="t t-b" text-anchor="middle">q</text>
+<circle cx="260.0" cy="230.0" r="15" class="caja" style="stroke:var(--ink)"/>
+<text x="260" y="235" class="t t-b" text-anchor="middle">r</text>
+<circle cx="450.0" cy="110.0" r="15" class="caja" style="stroke:var(--ink)"/>
+<text x="450" y="115" class="t t-b" text-anchor="middle">u</text>
+<circle cx="450.0" cy="190.0" r="15" class="caja" style="stroke:var(--ink)"/>
+<text x="450" y="195" class="t t-b" text-anchor="middle">v</text>
+<line x1="540.0" y1="20.0" x2="540.0" y2="280.0" class="ln ln-d" style="stroke-width:1"/>
+<text x="720" y="28" class="t t-b k-red" text-anchor="middle">S ∘ R</text>
+<path d="M644.7 73.1L803.4 106.5" class="ln" style="stroke-width:1.6;stroke:var(--c-red)" marker-end="url(#c5d6-c-red)"/>
+<path d="M642.7 78.0L805.6 180.9" class="ln" style="stroke-width:1.6;stroke:var(--c-red)" marker-end="url(#c5d6-c-red)"/>
+<path d="M644.7 146.9L803.4 113.5" class="ln" style="stroke-width:1.6;stroke:var(--c-red)" marker-end="url(#c5d6-c-red)"/>
+<path d="M644.7 153.1L803.4 186.5" class="ln" style="stroke-width:1.6;stroke:var(--c-red)" marker-end="url(#c5d6-c-red)"/>
+<circle cx="630.0" cy="70.0" r="15" class="caja" style="stroke:var(--ink)"/>
+<text x="630" y="75" class="t t-b" text-anchor="middle">1</text>
+<circle cx="630.0" cy="150.0" r="15" class="caja" style="stroke:var(--ink)"/>
+<text x="630" y="155" class="t t-b" text-anchor="middle">2</text>
+<circle cx="630.0" cy="230.0" r="15" class="caja" style="stroke:var(--ink)"/>
+<text x="630" y="235" class="t t-b" text-anchor="middle">3</text>
+<circle cx="820.0" cy="110.0" r="15" class="caja" style="stroke:var(--ink)"/>
+<text x="820" y="115" class="t t-b" text-anchor="middle">u</text>
+<circle cx="820.0" cy="190.0" r="15" class="caja" style="stroke:var(--ink)"/>
+<text x="820" y="195" class="t t-b" text-anchor="middle">v</text>
+<text x="720" y="270" class="t t-s" text-anchor="middle">(1, v): testigos p y q</text>
+<text x="720" y="288" class="t t-s t-m" text-anchor="middle">3 no llega a nada</text>
+</svg></div><figcaption><b>La composición como caminos de dos pasos.</b> Tres columnas de puntos: <span class="math">A=\{1,2,3\}</span>, <span class="math">B=\{p,q,r\}</span> y <span class="math">C=\{u,v\}</span>. Las flechas moradas de <span class="math">A</span> a <span class="math">B</span> son <span class="math">R</span>; las ámbar de <span class="math">B</span> a <span class="math">C</span>, <span class="math">S</span>. A la derecha, en azul, <span class="math">S\circ R</span> dibujada directamente de <span class="math">A</span> a <span class="math">C</span>: hay una flecha de <span class="math">a</span> a <span class="math">c</span> por cada camino morado-ámbar, y el par <span class="math">(1,v)</span> tiene dos testigos, <span class="math">p</span> y <span class="math">q</span>, pero aparece una sola vez. El punto <span class="math">r</span> de <span class="math">B</span> no tiene flecha de llegada, así que las flechas que salen de él no producen nada, y el 3, que no tiene flechas de <span class="math">R</span>, no llega a ningún punto de <span class="math">C</span>.</figcaption></figure><div class="lab" id="05-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Componer relaciones: dibuja R y S como flechas y mira aparecer S ∘ R</h3></div><p class="hint">Toca las casillas de las matrices de <span class="math">R</span> (de <span class="math">A</span> en <span class="math">B</span>) y de <span class="math">S</span> (de <span class="math">B</span> en <span class="math">C</span>) para agregar o quitar flechas. A la derecha, las flechas de <span class="math">S\circ R</span> aparecen de <span class="math">A</span> a <span class="math">C</span>. Toca un par de la composición en la lista para iluminar sus testigos en <span class="math">B</span>. Prueba el ejemplo «R y S que no se tocan»: si ninguna flecha de <span class="math">R</span> llega a donde sale una de <span class="math">S</span>, la composición queda vacía.</p><style>
+[id="05-lab-2"] .c5l2-mats{display:flex;flex-wrap:wrap;gap:18px;justify-content:center}
+[id="05-lab-2"] .c5l2-rot{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;display:block;margin:0 0 4px;text-align:center}
+[id="05-lab-2"] table.c5l2-m{width:auto;border-collapse:collapse}
+[id="05-lab-2"] table.c5l2-m th{padding:2px 6px;border:0;color:var(--muted);font:700 .85rem var(--f-mono);text-align:center}
+[id="05-lab-2"] table.c5l2-m td{padding:0;border:0}
+[id="05-lab-2"] table.c5l2-m button{width:36px;height:36px;padding:0;margin:1px;font:700 .9rem var(--f-mono);background:var(--card);color:var(--muted)}
+[id="05-lab-2"] .c5l2-R button[aria-pressed="true"]{background:var(--c-tra-s);color:var(--c-tra);border-color:var(--c-tra)}
+[id="05-lab-2"] .c5l2-S button[aria-pressed="true"]{background:var(--c-fis-s);color:var(--c-fis);border-color:var(--c-fis)}
+[id="05-lab-2"] svg{width:100%;max-width:620px;height:auto;display:block;margin:0 auto}
+[id="05-lab-2"] .c5l2-lista{display:flex;flex-wrap:wrap;gap:6px}
+[id="05-lab-2"] .c5l2-lista button{font-family:var(--f-mono)}
+</style>
+<div class="opciones"><label>Ejemplo<select id="c5l2-ej">
+  <option value="fig">El de la figura</option>
+  <option value="nada">R y S que no se tocan</option>
+  <option value="id">R es la identidad de A en B</option>
+  <option value="todo">R y S totales</option>
+</select></label></div>
+<div class="c5l2-mats">
+  <div><span class="c5l2-rot" style="color:var(--c-tra)">R ⊆ A × B</span><table class="c5l2-m c5l2-R" id="c5l2-r"></table></div>
+  <div><span class="c5l2-rot" style="color:var(--c-fis)">S ⊆ B × C</span><table class="c5l2-m c5l2-S" id="c5l2-s"></table></div>
+</div>
+<svg id="c5l2-g" viewBox="0 0 640 260" role="img" aria-label="Flechas de R de A en B, de S de B en C y, a la derecha, de la composición S ∘ R de A en C"></svg>
+<div class="c5l2-lista" id="c5l2-l" aria-label="Pares de S ∘ R"></div>
+<div class="readout texto" id="c5l2-out" aria-live="polite"></div></div><div class="enunciado enunciado-proposicion" id="c05-prop-composicion"><p class="enunciado-t"><b>Proposición 5.17</b> <span class="nombre">(álgebra de la composición)</span></p><p>Sean <span class="math">R\subseteq A\times B</span>, <span class="math">S\subseteq B\times C</span> y <span class="math">T\subseteq C\times D</span>. Entonces:</p><ol class="steps"><li><span>la composición es <b>asociativa</b>: <span class="math">T\circ(S\circ R)=(T\circ S)\circ R</span>;</span></li><li><span>la identidad es <b>neutra</b>: <span class="math">\Delta_B\circ R=R=R\circ\Delta_A</span>;</span></li><li><span>la inversa de una composición <b>invierte el orden</b>: <span class="math">(S\circ R)^{-1}=R^{-1}\circ S^{-1}</span>.</span></li></ol></div><div class="prose"><p>La idea: cada lado de (1) dice «hay un camino de tres pasos por <span class="math">R</span>, <span class="math">S</span> y <span class="math">T</span>», y (3) dice que un camino recorrido al revés pasa por los mismos puntos en orden contrario.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c05-prop-composicion">Proposición 5.17</a></summary><p>(1) Para <span class="math">(a,d)\in A\times D</span>, desarrollamos las definiciones:</p><div class="math-display">a\,[T\circ(S\circ R)]\,d \Leftrightarrow \exists c\,\big(\exists b\,(a\,R\,b\wedge b\,S\,c)\wedge c\,T\,d\big)\Leftrightarrow \exists b\,\exists c\,(a\,R\,b\wedge b\,S\,c\wedge c\,T\,d),</div><p>donde se sacó el <span class="math">\exists b</span> hacia afuera (vale porque <span class="math">c\,T\,d</span> no depende de <span class="math">b</span>). Con el mismo cálculo, <span class="math">a\,[(T\circ S)\circ R]\,d</span> equivale a <span class="math">\exists b\,(a\,R\,b\wedge\exists c\,(b\,S\,c\wedge c\,T\,d))</span>, que es la misma fórmula. Las dos relaciones tienen los mismos pares.</p><p>(2) <span class="math">a\,(\Delta_B\circ R)\,b</span> si existe <span class="math">b'</span> con <span class="math">a\,R\,b'</span> y <span class="math">b'=b</span>, es decir, si <span class="math">a\,R\,b</span>. La otra igualdad es análoga.</p><p>(3) Para <span class="math">(c,a)\in C\times A</span>: <span class="math">(c,a)\in(S\circ R)^{-1}</span> si y solo si <span class="math">(a,c)\in S\circ R</span>, si y solo si existe <span class="math">b</span> con <span class="math">a\,R\,b</span> y <span class="math">b\,S\,c</span>, si y solo si existe <span class="math">b</span> con <span class="math">c\,S^{-1}\,b</span> y <span class="math">b\,R^{-1}\,a</span>, que es la definición de <span class="math">(c,a)\in R^{-1}\circ S^{-1}</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="05-diagrama-7"><div class="lienzo"><svg viewBox="0 0 880 290" style="min-width:680px" role="img" aria-label="Calcetines y zapatos: arriba, R ponerse los calcetines y S ponerse los zapatos llevan de A a B a C; abajo, el regreso: primero S inversa, quitarse los zapatos, y después R inversa, quitarse los calcetines">
+<defs><marker id="c5d7-c-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker><marker id="c5d7-c-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-fis)"/></marker></defs>
+<rect x="40" y="115" width="200" height="60" rx="12" class="caja" style="stroke:var(--ink)"/>
+<text x="140" y="140" class="t t-b" text-anchor="middle">pies descalzos</text>
+<text x="140" y="160" class="t t-s t-m" text-anchor="middle">A</text>
+<rect x="340" y="115" width="200" height="60" rx="12" class="caja" style="stroke:var(--ink)"/>
+<text x="440" y="140" class="t t-b" text-anchor="middle">con calcetines</text>
+<text x="440" y="160" class="t t-s t-m" text-anchor="middle">B</text>
+<rect x="640" y="115" width="200" height="60" rx="12" class="caja" style="stroke:var(--ink)"/>
+<text x="740" y="140" class="t t-b" text-anchor="middle">calzados</text>
+<text x="740" y="160" class="t t-s t-m" text-anchor="middle">C</text>
+<path d="M180 110Q290 40 400 110" class="ln" style="stroke-width:2;stroke:var(--c-tra)" marker-end="url(#c5d7-c-tra)"/>
+<text x="290" y="55" class="t t-s k-tra" text-anchor="middle">R: ponerse los calcetines</text>
+<path d="M480 110Q590 40 700 110" class="ln" style="stroke-width:2;stroke:var(--c-fis)" marker-end="url(#c5d7-c-fis)"/>
+<text x="590" y="55" class="t t-s k-fis" text-anchor="middle">S: ponerse los zapatos</text>
+<path d="M700 180Q590 250 480 180" class="ln ln-d" style="stroke-width:2;stroke:var(--c-fis)" marker-end="url(#c5d7-c-fis)"/>
+<text x="590" y="245" class="t t-s k-fis" text-anchor="middle">① S⁻¹: quitarse los zapatos</text>
+<path d="M400 180Q290 250 180 180" class="ln ln-d" style="stroke-width:2;stroke:var(--c-tra)" marker-end="url(#c5d7-c-tra)"/>
+<text x="290" y="245" class="t t-s k-tra" text-anchor="middle">② R⁻¹: quitarse los calcetines</text>
+<text x="440" y="22" class="t t-b" text-anchor="middle">S ∘ R  (ida)</text>
+<text x="440" y="280" class="t t-b" text-anchor="middle">(S ∘ R)⁻¹ = R⁻¹ ∘ S⁻¹  (vuelta)</text>
+</svg></div><figcaption><b>Calcetines y zapatos.</b> Arriba, de izquierda a derecha, la composición <span class="math">S\circ R</span>: de los pies descalzos (<span class="math">A</span>) a los pies con calcetines (<span class="math">B</span>) por <span class="math">R</span>, «ponerse los calcetines», y de ahí a los pies calzados (<span class="math">C</span>) por <span class="math">S</span>, «ponerse los zapatos». Abajo, el regreso <span class="math">(S\circ R)^{-1}</span>, de derecha a izquierda: primero <span class="math">S^{-1}</span>, quitarse los zapatos, y después <span class="math">R^{-1}</span>, quitarse los calcetines. Por eso <span class="math">(S\circ R)^{-1}=R^{-1}\circ S^{-1}</span>: para deshacer, se deshace primero lo último que se hizo.</figcaption></figure><div class="prose"><p>La composición es la operación con que las bases de datos responden preguntas que cruzan tablas. Si la tabla <code>inscripcion(estudiante, curso)</code> es una relación <span class="math">R</span> y la tabla <code>horario(curso, aula)</code> es una relación <span class="math">S</span>, la consulta</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">SELECT DISTINCT i.estudiante, h.aula</span>
+<span class="ln">FROM inscripcion i JOIN horario h ON i.curso = h.curso;</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>devuelve exactamente <span class="math">S\circ R</span>: «el estudiante tiene clase en esa aula». El <code>JOIN</code> busca los testigos (el curso común) y la selección de columnas los olvida. Edgar F. Codd propuso en 1970 este modelo, en el que las tablas son relaciones matemáticas; el álgebra relacional y las consultas recursivas están en el <a href="https://aaramirez.github.io/matematicas-discretas/06-relaciones.html" target="_blank" rel="noopener">capítulo de relaciones de Matemáticas discretas</a>, y el diseño de bases de datos, en <a href="https://aaramirez.github.io/bases-de-datos/temario.html" target="_blank" rel="noopener">Bases de datos</a>.</p></div></section>
+<section><h2>Propiedades: reflexiva, simétrica, antisimétrica y transitiva</h2><div class="prose"><p>En una red social, «<span class="math">x</span> sigue a <span class="math">y</span>» no obliga a que <span class="math">y</span> siga a <span class="math">x</span>; en cambio, «<span class="math">x</span> es amigo de <span class="math">y</span>» sí, y «<span class="math">x</span> tiene la misma edad que <span class="math">y</span>» además se encadena: si Ana tiene la edad de Beto y Beto la de Carla, Ana tiene la de Carla. Esas diferencias son las propiedades de una relación.</p></div><div class="enunciado enunciado-definicion" id="c05-def-propiedades"><p class="enunciado-t"><b>Definición 5.18</b> <span class="nombre">(propiedades de una relación)</span></p><p>Sea <span class="math">R</span> una relación sobre <span class="math">A</span>. Se dice que <span class="math">R</span> es</p><ul><li><b>reflexiva</b> (<i>reflexive</i>) si <span class="math">\forall a\in A\ (a\,R\,a)</span>;</li><li><b>simétrica</b> (<i>symmetric</i>) si <span class="math">\forall a,b\in A\ (a\,R\,b\to b\,R\,a)</span>;</li><li><b>antisimétrica</b> (<i>antisymmetric</i>) si <span class="math">\forall a,b\in A\ (a\,R\,b\wedge b\,R\,a\to a=b)</span>;</li><li><b>transitiva</b> (<i>transitive</i>) si <span class="math">\forall a,b,c\in A\ (a\,R\,b\wedge b\,R\,c\to a\,R\,c)</span>.</li></ul></div><div class="prose"><p>La reflexividad es la única que depende de <span class="math">A</span> y no solo de los pares: <span class="math">\{(1,1)\}</span> es reflexiva sobre <span class="math">\{1\}</span> y no lo es sobre <span class="math">\{1,2\}</span>. Las otras tres son implicaciones universales, y por eso la relación vacía las cumple todas «por vacuidad», como se vio en el <a href="02-cuantificadores.html">capítulo 2</a>: no hay ningún par que ponga a prueba la hipótesis.</p></div><div class="enunciado enunciado-ejemplo" id="c05-ej-propiedades"><p class="enunciado-t"><b>Ejemplo 5.19</b> <span class="nombre">(cinco relaciones conocidas)</span></p><ul><li>La igualdad <span class="math">\Delta_A</span> es reflexiva, simétrica, antisimétrica y transitiva.</li><li><span class="math">\le</span> sobre <span class="math">\mathbb R</span> es reflexiva, antisimétrica y transitiva, pero no simétrica: <span class="math">1\le2</span> y <span class="math">2\not\le1</span>.</li><li><span class="math">&lt;</span> sobre <span class="math">\mathbb R</span> es transitiva y antisimétrica (por vacuidad: nunca pasan <span class="math">a&lt;b</span> y <span class="math">b&lt;a</span> a la vez), pero no reflexiva.</li><li>«<span class="math">a</span> divide a <span class="math">b</span>» sobre <span class="math">\mathbb N</span> es reflexiva, antisimétrica y transitiva. Sobre <span class="math">\mathbb Z</span> deja de ser antisimétrica: <span class="math">2\mid -2</span> y <span class="math">-2\mid 2</span>, con <span class="math">2\neq-2</span>.</li><li>«<span class="math">x</span> es hermano o hermana de <span class="math">y</span>» (con los mismos padres) es simétrica, pero <b>no</b> es reflexiva (nadie es su propio hermano) ni transitiva: si Ana es hermana de Beto, Beto es hermano de Ana, y Ana no es hermana de sí misma.</li></ul></div><div class="prose"><p>Simétrica y antisimétrica no son opuestas. La igualdad cumple las dos, y <span class="math">\{(1,2),(2,1),(1,3)\}</span> sobre <span class="math">\{1,2,3\}</span> no cumple ninguna. Las propiedades también se escriben sin elementos, con las operaciones de la sección anterior, y esa forma sirve para demostrar.</p></div><div class="enunciado enunciado-proposicion" id="c05-prop-algebraica"><p class="enunciado-t"><b>Proposición 5.20</b> <span class="nombre">(las propiedades sin elementos)</span></p><p>Sea <span class="math">R</span> una relación sobre <span class="math">A</span>. Entonces:</p><ol class="steps"><li><span><span class="math">R</span> es reflexiva si y solo si <span class="math">\Delta_A\subseteq R</span>;</span></li><li><span><span class="math">R</span> es simétrica si y solo si <span class="math">R^{-1}\subseteq R</span>, si y solo si <span class="math">R=R^{-1}</span>;</span></li><li><span><span class="math">R</span> es antisimétrica si y solo si <span class="math">R\cap R^{-1}\subseteq\Delta_A</span>;</span></li><li><span><span class="math">R</span> es transitiva si y solo si <span class="math">R\circ R\subseteq R</span>.</span></li></ol></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c05-prop-algebraica">Proposición 5.20</a></summary><p>(1) y (3) son la definición reescrita: <span class="math">(a,a)\in R</span> para todo <span class="math">a</span>, y «<span class="math">(a,b)\in R</span> y <span class="math">(a,b)\in R^{-1}</span>» significa «<span class="math">a\,R\,b</span> y <span class="math">b\,R\,a</span>».</p><p>(2) <span class="math">R^{-1}\subseteq R</span> dice: si <span class="math">(b,a)\in R</span>, entonces <span class="math">(a,b)\in R</span>, que es la simetría. Si además <span class="math">R^{-1}\subseteq R</span>, aplicando la inversa a los dos lados, <span class="math">R=(R^{-1})^{-1}\subseteq R^{-1}</span>, y con la otra inclusión, <span class="math">R=R^{-1}</span>. La recíproca es inmediata.</p><p>(4) Supongamos <span class="math">R</span> transitiva y sea <span class="math">(a,c)\in R\circ R</span>: existe <span class="math">b</span> con <span class="math">a\,R\,b</span> y <span class="math">b\,R\,c</span>, y por transitividad <span class="math">a\,R\,c</span>. Recíprocamente, si <span class="math">R\circ R\subseteq R</span> y <span class="math">a\,R\,b</span>, <span class="math">b\,R\,c</span>, entonces <span class="math">(a,c)\in R\circ R\subseteq R</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Hay una «demostración» famosa de que la reflexividad sobra: «si <span class="math">a\,R\,b</span>, por simetría <span class="math">b\,R\,a</span>, y por transitividad <span class="math">a\,R\,a</span>». Es falsa, y encontrar el error enseña a leer cuantificadores.</p></div><div class="enunciado enunciado-proposicion" id="c05-prop-trampa"><p class="enunciado-t"><b>Proposición 5.21</b> <span class="nombre">(simétrica y transitiva no implica reflexiva)</span></p><p>Si <span class="math">R</span> es simétrica y transitiva sobre <span class="math">A</span>, entonces <span class="math">a\,R\,a</span> para todo <span class="math">a\in\operatorname{dom}R</span>. Pero puede no ser reflexiva sobre <span class="math">A</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c05-prop-trampa">Proposición 5.21</a></summary><p>Si <span class="math">a\in\operatorname{dom}R</span>, existe <span class="math">b</span> con <span class="math">a\,R\,b</span>; por simetría <span class="math">b\,R\,a</span> y, por transitividad, <span class="math">a\,R\,a</span>. Para ver que no basta, tomemos <span class="math">A=\{1,2\}</span> y <span class="math">R=\{(1,1)\}</span>: es simétrica (su único par es su propio inverso) y transitiva (el único camino de dos pasos, <span class="math">1\,R\,1\,R\,1</span>, tiene su atajo), pero <span class="math">(2,2)\notin R</span>. El argumento falla justo en el 2, que no tiene ningún <span class="math">b</span> con el que empezar. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="05-diagrama-8"><div class="lienzo"><svg viewBox="0 0 980 470" style="min-width:760px" role="img" aria-label="Diagrama de Venn con tres círculos, reflexivas, simétricas y transitivas, sobre las relaciones en {1, 2, 3}, con un ejemplo numerado en cada una de las ocho regiones y la lista de ejemplos a la derecha">
+<rect x="10" y="10" width="590" height="450" rx="12" class="caja"/>
+<circle cx="230.0" cy="180.0" r="130" class="c-red" style="fill-opacity:.35"/>
+<circle cx="370.0" cy="180.0" r="130" class="c-apl" style="fill-opacity:.35"/>
+<circle cx="300.0" cy="300.0" r="130" class="c-enl" style="fill-opacity:.35"/>
+<text x="120" y="60" class="t t-b k-red" text-anchor="middle">R reflexivas</text>
+<text x="480" y="60" class="t t-b k-apl" text-anchor="middle">S simétricas</text>
+<text x="300" y="452" class="t t-b k-enl" text-anchor="middle">T transitivas</text>
+<circle cx="45.0" cy="440.0" r="14" class="caja" style="stroke:var(--ink)"/>
+<text x="45" y="445" class="t t-b" text-anchor="middle">1</text>
+<circle cx="160.0" cy="160.0" r="14" class="caja" style="stroke:var(--ink)"/>
+<text x="160" y="165" class="t t-b" text-anchor="middle">2</text>
+<circle cx="440.0" cy="160.0" r="14" class="caja" style="stroke:var(--ink)"/>
+<text x="440" y="165" class="t t-b" text-anchor="middle">3</text>
+<circle cx="300.0" cy="405.0" r="14" class="caja" style="stroke:var(--ink)"/>
+<text x="300" y="410" class="t t-b" text-anchor="middle">4</text>
+<circle cx="300.0" cy="120.0" r="14" class="caja" style="stroke:var(--ink)"/>
+<text x="300" y="125" class="t t-b" text-anchor="middle">5</text>
+<circle cx="215.0" cy="285.0" r="14" class="caja" style="stroke:var(--ink)"/>
+<text x="215" y="290" class="t t-b" text-anchor="middle">6</text>
+<circle cx="385.0" cy="285.0" r="14" class="caja" style="stroke:var(--ink)"/>
+<text x="385" y="290" class="t t-b" text-anchor="middle">7</text>
+<circle cx="300.0" cy="225.0" r="14" class="caja" style="stroke:var(--ink)"/>
+<text x="300" y="230" class="t t-b" text-anchor="middle">8</text>
+<text x="620" y="40" class="t t-b" text-anchor="start">Ejemplos sobre {1, 2, 3}</text>
+<circle cx="632.0" cy="76.0" r="12" class="caja" style="stroke:var(--ink)"/>
+<text x="632" y="81" class="t t-s t-b" text-anchor="middle">1</text>
+<text x="652" y="74" class="t t-s t-b" text-anchor="start">ninguna</text>
+<text x="652" y="92" class="t t-s t-mono" text-anchor="start">{(1,2), (2,3)}</text>
+<circle cx="632.0" cy="124.0" r="12" class="caja" style="stroke:var(--ink)"/>
+<text x="632" y="129" class="t t-s t-b" text-anchor="middle">2</text>
+<text x="652" y="122" class="t t-s t-b" text-anchor="start">solo R</text>
+<text x="652" y="140" class="t t-s t-mono" text-anchor="start">Δ ∪ {(1,2), (2,3)}</text>
+<circle cx="632.0" cy="172.0" r="12" class="caja" style="stroke:var(--ink)"/>
+<text x="632" y="177" class="t t-s t-b" text-anchor="middle">3</text>
+<text x="652" y="170" class="t t-s t-b" text-anchor="start">solo S</text>
+<text x="652" y="188" class="t t-s t-mono" text-anchor="start">{(1,2), (2,1)}</text>
+<circle cx="632.0" cy="220.0" r="12" class="caja" style="stroke:var(--ink)"/>
+<text x="632" y="225" class="t t-s t-b" text-anchor="middle">4</text>
+<text x="652" y="218" class="t t-s t-b" text-anchor="start">solo T</text>
+<text x="652" y="236" class="t t-s t-mono" text-anchor="start">{(1,2)}</text>
+<circle cx="632.0" cy="268.0" r="12" class="caja" style="stroke:var(--ink)"/>
+<text x="632" y="273" class="t t-s t-b" text-anchor="middle">5</text>
+<text x="652" y="266" class="t t-s t-b" text-anchor="start">R y S</text>
+<text x="652" y="284" class="t t-s t-mono" text-anchor="start">Δ ∪ {(1,2), (2,1), (2,3), (3,2)}</text>
+<circle cx="632.0" cy="316.0" r="12" class="caja" style="stroke:var(--ink)"/>
+<text x="632" y="321" class="t t-s t-b" text-anchor="middle">6</text>
+<text x="652" y="314" class="t t-s t-b" text-anchor="start">R y T</text>
+<text x="652" y="332" class="t t-s t-mono" text-anchor="start">≤ sobre {1, 2, 3}</text>
+<circle cx="632.0" cy="364.0" r="12" class="caja" style="stroke:var(--ink)"/>
+<text x="632" y="369" class="t t-s t-b" text-anchor="middle">7</text>
+<text x="652" y="362" class="t t-s t-b" text-anchor="start">S y T</text>
+<text x="652" y="380" class="t t-s t-mono" text-anchor="start">{(1,1)}</text>
+<circle cx="632.0" cy="412.0" r="12" class="caja" style="stroke:var(--ink)"/>
+<text x="632" y="417" class="t t-s t-b" text-anchor="middle">8</text>
+<text x="652" y="410" class="t t-s t-b" text-anchor="start">R, S y T</text>
+<text x="652" y="428" class="t t-s t-mono" text-anchor="start">Δ ∪ {(1,2), (2,1)}: equivalencia</text>
+<text x="620" y="462" class="t t-xs t-m" text-anchor="start">Δ = {(1,1), (2,2), (3,3)}</text>
+</svg></div><figcaption><b>Las ocho combinaciones de reflexiva, simétrica y transitiva.</b> Un diagrama de Venn con tres círculos, R (reflexivas), S (simétricas) y T (transitivas), dentro del rectángulo de todas las relaciones sobre <span class="math">\{1,2,3\}</span>. En cada una de las ocho regiones hay un ejemplo, escrito con la diagonal <span class="math">\Delta</span> y los pares de fuera de ella: fuera de todo, <span class="math">\{(1,2),(2,3)\}</span>; solo R, <span class="math">\Delta\cup\{(1,2),(2,3)\}</span>; solo S, <span class="math">\{(1,2),(2,1)\}</span>; solo T, <span class="math">\{(1,2)\}</span>; R y S, <span class="math">\Delta\cup\{(1,2),(2,1),(2,3),(3,2)\}</span>; R y T, el orden <span class="math">\le</span>; S y T, <span class="math">\{(1,1)\}</span>; en el centro, las tres, <span class="math">\Delta\cup\{(1,2),(2,1)\}</span>. El centro es el tema del capítulo 6; la región de R y T con antisimetría, el del capítulo 8.</figcaption></figure><div class="prose"><p>Las combinaciones con nombre propio son dos. Una relación reflexiva, simétrica y transitiva es una <b>relación de equivalencia</b>, el tema del <a href="06-relaciones-de-equivalencia.html">capítulo 6</a>. Una reflexiva, antisimétrica y transitiva es un <b>orden parcial</b>, el del <a href="08-ordenes.html">capítulo 8</a>.</p></div><div class="lab" id="05-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Relaciones sobre un conjunto pequeño: marca pares en la matriz y el laboratorio dice qué propiedades cumple</h3></div><p class="hint">Toca las casillas de la matriz para poner o quitar pares de una relación sobre <span class="math">\{1,\dots,n\}</span>. A la derecha, cada propiedad dice si se cumple; si falla, toca su renglón para iluminar en la matriz los pares que la rompen. Busca las ocho regiones del diagrama de Venn, una relación simétrica y antisimétrica a la vez, y una simétrica y transitiva que no sea reflexiva.</p><style>
+[id="05-lab-1"] .c5l1-dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:640px){[id="05-lab-1"] .c5l1-dos{grid-template-columns:minmax(0,1fr)}}
+[id="05-lab-1"] .c5l1-rot{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin:4px 0 6px}
+[id="05-lab-1"] table.c5l1-m{width:auto;border-collapse:collapse;margin:0 auto}
+[id="05-lab-1"] table.c5l1-m th{padding:3px 6px;color:var(--muted);font:700 .85rem var(--f-mono);border:0;text-align:center}
+[id="05-lab-1"] table.c5l1-m td{padding:0;border:0}
+[id="05-lab-1"] table.c5l1-m button{width:38px;height:38px;padding:0;margin:1px;font:700 .95rem var(--f-mono);background:var(--card);color:var(--muted)}
+[id="05-lab-1"] table.c5l1-m button[aria-pressed="true"]{background:var(--c-red-s);color:var(--c-red);border-color:var(--c-red)}
+[id="05-lab-1"] table.c5l1-m button.diag{outline:1px dashed var(--muted);outline-offset:-5px}
+[id="05-lab-1"] table.c5l1-m button.mal{box-shadow:0 0 0 3px var(--warm) inset}
+[id="05-lab-1"] ul.c5l1-p{list-style:none;padding:0;margin:0;display:grid;gap:5px}
+[id="05-lab-1"] ul.c5l1-p li{border:1px solid var(--line);border-radius:8px;padding:6px 9px;background:var(--card);font-size:.92rem}
+[id="05-lab-1"] ul.c5l1-p li[role="button"]{cursor:pointer}
+[id="05-lab-1"] ul.c5l1-p b.si{color:var(--good)} [id="05-lab-1"] ul.c5l1-p b.no{color:var(--warm)}
+[id="05-lab-1"] ul.c5l1-p span{display:block;color:var(--muted);font-size:.82rem}
+[id="05-lab-1"] svg{width:100%;max-width:300px;height:auto;display:block;margin:0 auto}
+</style>
+<div class="opciones">
+  <label>Elementos<select id="c5l1-n"><option value="3">{1, 2, 3}</option><option value="4" selected>{1, 2, 3, 4}</option><option value="5">{1, 2, 3, 4, 5}</option></select></label>
+  <label>Empezar con<select id="c5l1-ej">
+    <option value="vacia">La relación vacía</option>
+    <option value="igual">La igualdad Δ</option>
+    <option value="le" selected>x ≤ y</option>
+    <option value="lt">x &lt; y</option>
+    <option value="div">x divide a y</option>
+    <option value="par">x + y es par</option>
+    <option value="herm">{(1,2), (2,1)}</option>
+    <option value="total">La relación total</option>
+  </select></label>
+</div>
+<div class="c5l1-dos">
+  <div>
+    <span class="c5l1-rot">Matriz: fila x, columna y (toca para cambiar)</span>
+    <div class="tbl"><table class="c5l1-m" id="c5l1-m"></table></div>
+    <span class="c5l1-rot">Grafo</span>
+    <svg id="c5l1-g" viewBox="0 0 300 280" role="img" aria-label="Grafo dirigido de la relación"></svg>
+  </div>
+  <div>
+    <span class="c5l1-rot">Propiedades (toca una que falle)</span>
+    <ul class="c5l1-p" id="c5l1-p" aria-live="polite"></ul>
+  </div>
+</div>
+<div class="readout texto" id="c5l1-out" aria-live="polite"></div></div></section>
+<section><h2>Representar una relación: matriz, grafo y tabla</h2><div class="prose"><p>Una relación sobre conjuntos finitos se puede escribir de tres maneras, y cada una muestra mejor una propiedad. Si <span class="math">A=\{a_1,\dots,a_m\}</span> y <span class="math">B=\{b_1,\dots,b_n\}</span>:</p><ul><li>la <b>matriz</b> (<i>relation matrix</i>) <span class="math">M_R</span> es la tabla de <span class="math">m\times n</span> con un 1 en la fila <span class="math">i</span> y la columna <span class="math">j</span> si <span class="math">a_i\,R\,b_j</span>, y un 0 si no;</li><li>el <b>grafo dirigido</b> o <b>dígrafo</b> (<i>directed graph</i>) tiene un punto por elemento y una flecha de <span class="math">a</span> a <span class="math">b</span> por cada par; si <span class="math">R</span> es sobre un solo conjunto, el par <span class="math">(a,a)</span> es un <b>lazo</b> (<i>loop</i>);</li><li>la <b>tabla</b> es la lista de los pares, una fila por par y dos columnas: la forma en que una base de datos la guarda.</li></ul></div><figure class="fig fig-comparacion" id="05-diagrama-9"><div class="lienzo"><svg viewBox="0 0 900 330" style="min-width:700px" role="img" aria-label="La relación divide a sobre {1, 2, 3, 4} en tres vistas: la tabla con ocho pares, la matriz de 4 por 4 con la diagonal llena y la fila del 1 llena, y el dígrafo con lazos y flechas del 1 al 2, 3 y 4 y del 2 al 4">
+<defs><marker id="c5d9-c-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-red)"/></marker></defs>
+<text x="110" y="25" class="t t-xs t-b k-red" text-anchor="middle">TABLA</text>
+<rect x="40" y="38" width="140" height="26" rx="4" class="c-red"/>
+<text x="75" y="56" class="t t-b" text-anchor="middle">x</text>
+<text x="145" y="56" class="t t-b" text-anchor="middle">y</text>
+<text x="75" y="82" class="t t-mono" text-anchor="middle">1</text>
+<text x="145" y="82" class="t t-mono" text-anchor="middle">1</text>
+<line x1="40.0" y1="91.0" x2="180.0" y2="91.0" class="ln" style="stroke-width:0.6"/>
+<text x="75" y="111" class="t t-mono" text-anchor="middle">1</text>
+<text x="145" y="111" class="t t-mono" text-anchor="middle">2</text>
+<line x1="40.0" y1="120.0" x2="180.0" y2="120.0" class="ln" style="stroke-width:0.6"/>
+<text x="75" y="140" class="t t-mono" text-anchor="middle">1</text>
+<text x="145" y="140" class="t t-mono" text-anchor="middle">3</text>
+<line x1="40.0" y1="149.0" x2="180.0" y2="149.0" class="ln" style="stroke-width:0.6"/>
+<text x="75" y="169" class="t t-mono" text-anchor="middle">1</text>
+<text x="145" y="169" class="t t-mono" text-anchor="middle">4</text>
+<line x1="40.0" y1="178.0" x2="180.0" y2="178.0" class="ln" style="stroke-width:0.6"/>
+<text x="75" y="198" class="t t-mono" text-anchor="middle">2</text>
+<text x="145" y="198" class="t t-mono" text-anchor="middle">2</text>
+<line x1="40.0" y1="207.0" x2="180.0" y2="207.0" class="ln" style="stroke-width:0.6"/>
+<text x="75" y="227" class="t t-mono" text-anchor="middle">2</text>
+<text x="145" y="227" class="t t-mono" text-anchor="middle">4</text>
+<line x1="40.0" y1="236.0" x2="180.0" y2="236.0" class="ln" style="stroke-width:0.6"/>
+<text x="75" y="256" class="t t-mono" text-anchor="middle">3</text>
+<text x="145" y="256" class="t t-mono" text-anchor="middle">3</text>
+<line x1="40.0" y1="265.0" x2="180.0" y2="265.0" class="ln" style="stroke-width:0.6"/>
+<text x="75" y="285" class="t t-mono" text-anchor="middle">4</text>
+<text x="145" y="285" class="t t-mono" text-anchor="middle">4</text>
+<line x1="40.0" y1="294.0" x2="180.0" y2="294.0" class="ln" style="stroke-width:0.6"/>
+<text x="420" y="25" class="t t-xs t-b k-red" text-anchor="middle">MATRIZ</text>
+<text x="352" y="60" class="t t-b t-m" text-anchor="middle">1</text>
+<text x="316" y="98" class="t t-b t-m" text-anchor="middle">1</text>
+<text x="398" y="60" class="t t-b t-m" text-anchor="middle">2</text>
+<text x="316" y="142" class="t t-b t-m" text-anchor="middle">2</text>
+<text x="442" y="60" class="t t-b t-m" text-anchor="middle">3</text>
+<text x="316" y="188" class="t t-b t-m" text-anchor="middle">3</text>
+<text x="488" y="60" class="t t-b t-m" text-anchor="middle">4</text>
+<text x="316" y="232" class="t t-b t-m" text-anchor="middle">4</text>
+<rect x="330" y="70" width="42" height="42" rx="4" class="c-red"/>
+<text x="352" y="96" class="t t-mono" text-anchor="middle">1</text>
+<rect x="375" y="70" width="42" height="42" rx="4" class="c-red"/>
+<text x="396" y="96" class="t t-mono" text-anchor="middle">1</text>
+<rect x="420" y="70" width="42" height="42" rx="4" class="c-red"/>
+<text x="442" y="96" class="t t-mono" text-anchor="middle">1</text>
+<rect x="465" y="70" width="42" height="42" rx="4" class="c-red"/>
+<text x="486" y="96" class="t t-mono" text-anchor="middle">1</text>
+<rect x="330" y="115" width="42" height="42" rx="4" class="caja"/>
+<text x="352" y="142" class="t t-mono t-m" text-anchor="middle">0</text>
+<rect x="375" y="115" width="42" height="42" rx="4" class="c-red"/>
+<text x="396" y="142" class="t t-mono" text-anchor="middle">1</text>
+<rect x="420" y="115" width="42" height="42" rx="4" class="caja"/>
+<text x="442" y="142" class="t t-mono t-m" text-anchor="middle">0</text>
+<rect x="465" y="115" width="42" height="42" rx="4" class="c-red"/>
+<text x="486" y="142" class="t t-mono" text-anchor="middle">1</text>
+<rect x="330" y="160" width="42" height="42" rx="4" class="caja"/>
+<text x="352" y="186" class="t t-mono t-m" text-anchor="middle">0</text>
+<rect x="375" y="160" width="42" height="42" rx="4" class="caja"/>
+<text x="396" y="186" class="t t-mono t-m" text-anchor="middle">0</text>
+<rect x="420" y="160" width="42" height="42" rx="4" class="c-red"/>
+<text x="442" y="186" class="t t-mono" text-anchor="middle">1</text>
+<rect x="465" y="160" width="42" height="42" rx="4" class="caja"/>
+<text x="486" y="186" class="t t-mono t-m" text-anchor="middle">0</text>
+<rect x="330" y="205" width="42" height="42" rx="4" class="caja"/>
+<text x="352" y="232" class="t t-mono t-m" text-anchor="middle">0</text>
+<rect x="375" y="205" width="42" height="42" rx="4" class="caja"/>
+<text x="396" y="232" class="t t-mono t-m" text-anchor="middle">0</text>
+<rect x="420" y="205" width="42" height="42" rx="4" class="caja"/>
+<text x="442" y="232" class="t t-mono t-m" text-anchor="middle">0</text>
+<rect x="465" y="205" width="42" height="42" rx="4" class="c-red"/>
+<text x="486" y="232" class="t t-mono" text-anchor="middle">1</text>
+<text x="420" y="270" class="t t-s" text-anchor="middle">diagonal llena: reflexiva</text>
+<text x="420" y="288" class="t t-s" text-anchor="middle">sin unos simétricos: antisimétrica</text>
+<text x="720" y="25" class="t t-xs t-b k-red" text-anchor="middle">DÍGRAFO</text>
+<path d="M733.6 90.2L824.8 158.6" class="ln" style="stroke-width:1.6;stroke:var(--c-red)" marker-end="url(#c5d9-c-red)"/>
+<path d="M706.4 90.2L615.2 158.6" class="ln" style="stroke-width:1.6;stroke:var(--c-red)" marker-end="url(#c5d9-c-red)"/>
+<path d="M720.0 97.0L720.0 241.0" class="ln" style="stroke-width:1.6;stroke:var(--c-red)" marker-end="url(#c5d9-c-red)"/>
+<path d="M826.4 180.2L735.2 248.6" class="ln" style="stroke-width:1.6;stroke:var(--c-red)" marker-end="url(#c5d9-c-red)"/>
+<circle cx="720.0" cy="54.0" r="10" class="ln" style="stroke:var(--c-red);stroke-width:1.5"/>
+<circle cx="720.0" cy="80.0" r="17" class="caja" style="stroke:var(--ink)"/>
+<text x="720" y="85" class="t t-b" text-anchor="middle">1</text>
+<circle cx="866.0" cy="170.0" r="10" class="ln" style="stroke:var(--c-red);stroke-width:1.5"/>
+<circle cx="840.0" cy="170.0" r="17" class="caja" style="stroke:var(--ink)"/>
+<text x="840" y="175" class="t t-b" text-anchor="middle">2</text>
+<circle cx="574.0" cy="170.0" r="10" class="ln" style="stroke:var(--c-red);stroke-width:1.5"/>
+<circle cx="600.0" cy="170.0" r="17" class="caja" style="stroke:var(--ink)"/>
+<text x="600" y="175" class="t t-b" text-anchor="middle">3</text>
+<circle cx="720.0" cy="286.0" r="10" class="ln" style="stroke:var(--c-red);stroke-width:1.5"/>
+<circle cx="720.0" cy="260.0" r="17" class="caja" style="stroke:var(--ink)"/>
+<text x="720" y="265" class="t t-b" text-anchor="middle">4</text>
+<text x="805" y="255" class="t t-s k-tra" text-anchor="start">1→4: atajo</text>
+<text x="805" y="273" class="t t-s k-tra" text-anchor="start">de 1→2→4</text>
+</svg></div><figcaption><b>Una relación, tres vistas.</b> La relación «<span class="math">x</span> divide a <span class="math">y</span>» sobre <span class="math">\{1,2,3,4\}</span>, con ocho pares. A la izquierda, la tabla de dos columnas, de <span class="math">(1,1)</span> a <span class="math">(4,4)</span>. Al centro, la matriz de <span class="math">4\times4</span>: la diagonal llena (reflexiva), ningún par de unos simétricos fuera de ella (antisimétrica) y la fila del 1 llena (el 1 divide a todos). A la derecha, el dígrafo: cuatro puntos con un lazo cada uno, flechas del 1 al 2, al 3 y al 4, y del 2 al 4. La flecha <span class="math">1\to4</span> es el atajo del camino <span class="math">1\to2\to4</span>: la transitividad se ve como triángulos cerrados.</figcaption></figure><div class="prose"><p>Cada propiedad tiene su cara en cada vista: la reflexividad es la diagonal llena de unos, o un lazo en cada punto; la simetría, que la matriz sea igual a su traspuesta, o que cada flecha tenga su vuelta; la antisimetría, que fuera de la diagonal no haya dos unos simétricos, o que no haya idas y vueltas entre puntos distintos; la transitividad, que todo camino de dos flechas tenga su atajo. Las operaciones también: la matriz de <span class="math">R^{-1}</span> es la <b>traspuesta</b> de <span class="math">M_R</span>, y la composición es un <b>producto booleano</b> (<i>Boolean product</i>) de matrices, en el que se suma con «o» y se multiplica con «y».</p></div><div class="enunciado enunciado-proposicion" id="c05-prop-booleano"><p class="enunciado-t"><b>Proposición 5.22</b> <span class="nombre">(la composición es un producto booleano)</span></p><p>Sean <span class="math">R\subseteq A\times B</span> y <span class="math">S\subseteq B\times C</span>, con <span class="math">B=\{b_1,\dots,b_n\}</span>. Entonces</p><div class="math-display">(M_{S\circ R})_{ac}=\bigvee_{k=1}^{n}\big((M_R)_{a b_k}\wedge(M_S)_{b_k c}\big).</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c05-prop-booleano">Proposición 5.22</a></summary><p>El lado derecho vale 1 si y solo si hay algún <span class="math">k</span> con <span class="math">(M_R)_{ab_k}=1</span> y <span class="math">(M_S)_{b_kc}=1</span>, es decir, si existe <span class="math">b\in B</span> con <span class="math">a\,R\,b</span> y <span class="math">b\,S\,c</span>. Esa es la definición de <span class="math">(a,c)\in S\circ R</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="lab" id="05-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Tres vistas sincronizadas: marca un par en la matriz, en el grafo o en la tabla y mira aparecer en las otras dos; transpone y obtienes la inversa</h3></div><p class="hint">Agrega o quita pares desde cualquiera de las tres vistas: tocando una casilla de la matriz, tocando dos puntos del grafo (primero el origen y después el destino) o eligiendo un par en la tabla. Las otras dos vistas se actualizan al instante. Pulsa «Transponer» y mira la matriz reflejarse en su diagonal, las flechas cambiar de sentido y las columnas de la tabla intercambiarse: es <span class="math">R^{-1}</span>.</p><style>
+[id="05-lab-5"] .c5l5-tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+@media (max-width:760px){[id="05-lab-5"] .c5l5-tres{grid-template-columns:minmax(0,1fr)}}
+[id="05-lab-5"] .c5l5-rot{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin:0 0 6px}
+[id="05-lab-5"] table.c5l5-m{width:auto;border-collapse:collapse;margin:0 auto}
+[id="05-lab-5"] table.c5l5-m th{padding:2px 6px;border:0;color:var(--muted);font:700 .85rem var(--f-mono);text-align:center}
+[id="05-lab-5"] table.c5l5-m td{padding:0;border:0}
+[id="05-lab-5"] table.c5l5-m button{width:38px;height:38px;padding:0;margin:1px;font:700 .9rem var(--f-mono);background:var(--card);color:var(--muted)}
+[id="05-lab-5"] table.c5l5-m button[aria-pressed="true"]{background:var(--c-red-s);color:var(--c-red);border-color:var(--c-red)}
+[id="05-lab-5"] table.c5l5-m button.nuevo{box-shadow:0 0 0 3px var(--warm) inset}
+[id="05-lab-5"] svg{width:100%;max-width:260px;height:auto;display:block;margin:0 auto}
+[id="05-lab-5"] svg g.c5l5-n{cursor:pointer}
+[id="05-lab-5"] table.c5l5-t{font:600 .9rem var(--f-mono)}
+[id="05-lab-5"] table.c5l5-t td,[id="05-lab-5"] table.c5l5-t th{padding:3px 8px}
+[id="05-lab-5"] table.c5l5-t button{padding:2px 8px}
+[id="05-lab-5"] .c5l5-add{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}
+[id="05-lab-5"] .c5l5-add select{width:auto}
+</style>
+<div class="btns"><button type="button" class="primary" id="c5l5-tr">Transponer (pasar a la inversa)</button><button type="button" id="c5l5-ej">Ejemplo: x &lt; y</button><button type="button" id="c5l5-v">Vaciar</button></div>
+<div class="c5l5-tres">
+  <div><span class="c5l5-rot">Matriz</span><table class="c5l5-m" id="c5l5-m"></table></div>
+  <div><span class="c5l5-rot">Grafo: toca origen y después destino</span><svg id="c5l5-g" viewBox="0 0 260 240" role="img" aria-label="Grafo dirigido de la relación sobre {1, 2, 3, 4}"></svg></div>
+  <div><span class="c5l5-rot">Tabla de pares</span>
+    <div class="tbl"><table class="c5l5-t" id="c5l5-t"></table></div>
+    <div class="c5l5-add"><select id="c5l5-x" aria-label="x"></select><select id="c5l5-y" aria-label="y"></select><button type="button" id="c5l5-a">Agregar</button></div>
+  </div>
+</div>
+<div class="readout" id="c5l5-out" aria-live="polite"></div></div><div class="prose"><h3>El cierre transitivo</h3><p>La relación «<span class="math">y</span> es la estación siguiente a <span class="math">x</span>» de una línea de metro no es transitiva, pero lo que suele interesar es «desde <span class="math">x</span> se puede llegar a <span class="math">y</span>». Para obtenerla hay que agregar los atajos que faltan, y ninguno más.</p></div><div class="enunciado enunciado-definicion" id="c05-def-cierre"><p class="enunciado-t"><b>Definición 5.23</b> <span class="nombre">(cierre transitivo)</span></p><p>El <b>cierre transitivo</b> o clausura transitiva (<i>transitive closure</i>) de una relación <span class="math">R</span> sobre <span class="math">A</span> es la menor relación transitiva que contiene a <span class="math">R</span>: una relación <span class="math">t(R)</span> transitiva, con <span class="math">R\subseteq t(R)</span>, y contenida en toda relación transitiva que contenga a <span class="math">R</span>.</p></div><div class="prose"><p>Por ejemplo, el cierre transitivo de <span class="math">\{(1,2),(2,3)\}</span> es <span class="math">\{(1,2),(2,3),(1,3)\}</span>. Un contraejemplo de lo que no es: la relación total <span class="math">A\times A</span> también es transitiva y contiene a <span class="math">R</span>, pero no es la <b>menor</b>. Que exista siempre una menor no es obvio, y lo da el teorema siguiente, con <span class="math">R^1=R</span> y <span class="math">R^{k+1}=R^k\circ R</span>: <span class="math">a\,R^k\,b</span> dice que hay un camino de <span class="math">k</span> flechas de <span class="math">a</span> a <span class="math">b</span>.</p></div><div class="enunciado enunciado-teorema" id="c05-teo-cierre"><p class="enunciado-t"><b>Teorema 5.24</b> <span class="nombre">(el cierre transitivo son los caminos)</span></p><p>Para toda relación <span class="math">R</span> sobre <span class="math">A</span>, <span class="math">\displaystyle t(R)=\bigcup_{k\ge1}R^k</span>.</p></div><div class="prose"><p>La idea: la unión de todas las potencias es «hay un camino», que es transitiva porque dos caminos se pegan, y cualquier relación transitiva que contenga a <span class="math">R</span> contiene todos los caminos, porque sus atajos los acortan uno a uno.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c05-teo-cierre">Teorema 5.24</a></summary><p>Sea <span class="math">T=\bigcup_{k\ge1}R^k</span>. Contiene a <span class="math">R=R^1</span>. Es transitiva: si <span class="math">a\,R^j\,b</span> y <span class="math">b\,R^k\,c</span>, pegando los dos caminos se obtiene <span class="math">a\,R^{j+k}\,c</span> (formalmente, <span class="math">R^k\circ R^j=R^{j+k}</span> por la asociatividad de la <a class="ref" href="#c05-prop-composicion">Proposición 5.17</a> y una inducción sobre <span class="math">k</span>). Por último, sea <span class="math">S\supseteq R</span> transitiva. Por inducción sobre <span class="math">k</span>, <span class="math">R^k\subseteq S</span>: para <span class="math">k=1</span> es la hipótesis, y si <span class="math">R^k\subseteq S</span>, entonces <span class="math">R^{k+1}=R^k\circ R\subseteq S\circ S\subseteq S</span>: la primera inclusión vale porque la composición es monótona (si las relaciones crecen, su composición también) y la segunda, por la <a class="ref" href="#c05-prop-algebraica">Proposición 5.20</a>. Luego <span class="math">T\subseteq S</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Sobre un conjunto finito el cierre se calcula por <b>rondas</b>: en cada ronda se agregan de una vez todos los atajos <span class="math">(a,c)</span> de los caminos <span class="math">a\to b\to c</span> que ya hay. Tras la primera ronda están los caminos de hasta 2 flechas; tras la segunda, los de hasta 4; tras la ronda <span class="math">k</span>, los de hasta <span class="math">2^k</span>. Como en un conjunto de <span class="math">n</span> elementos basta con caminos de a lo sumo <span class="math">n</span> flechas (el camino más corto no repite puntos), bastan unas <span class="math">\log_2 n</span> rondas. El <a href="https://aaramirez.github.io/matematicas-discretas/06-relaciones.html" target="_blank" rel="noopener">capítulo de relaciones de Matemáticas discretas</a> usa el cierre con otro enfoque, el de los algoritmos: allí está demostrado el de Warshall, que ordena el trabajo de otra manera y cuesta <span class="math">n^3</span> pasos.</p></div><div class="lab" id="05-lab-6"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Cierre transitivo paso a paso: el laboratorio agrega, ronda por ronda, las flechas que faltan para la transitividad hasta que no sale ninguna nueva</h3></div><p class="hint">Elige una relación inicial y pulsa «Siguiente ronda». En cada ronda aparecen, punteadas y en color, todas las flechas <span class="math">a\to c</span> que faltaban para algún camino <span class="math">a\to b\to c</span>. El contador dice cuántas se agregaron; cuando una ronda no agrega ninguna, la relación ya es transitiva. Compara la cadena de 8 puntos (se cierra en tres rondas) con el ciclo, cuyo cierre se llena por completo.</p><style>
+[id="05-lab-6"] svg{width:100%;max-width:440px;height:auto;display:block;margin:0 auto}
+</style>
+<div class="opciones"><label>Relación inicial<select id="c5l6-ej">
+  <option value="cadena">Cadena de 8 puntos: 1 → 2 → … → 8</option>
+  <option value="ciclo">Ciclo de 5 puntos: 1 → 2 → 3 → 4 → 5 → 1</option>
+  <option value="arbol">Árbol: 1 → 2, 1 → 3, 2 → 4, 2 → 5, 3 → 6</option>
+  <option value="dos">Dos cadenas sueltas: 1 → 2 → 3 y 4 → 5 → 6</option>
+  <option value="ida">Ida y vuelta: 1 ⇄ 2 y 2 → 3</option>
+</select></label></div>
+<div class="btns"><button type="button" class="primary" id="c5l6-sig">Siguiente ronda</button><button type="button" id="c5l6-re">Reiniciar</button></div>
+<svg id="c5l6-g" viewBox="0 0 440 400" role="img" aria-label="Grafo de la relación con las flechas agregadas en cada ronda del cierre transitivo"></svg>
+<div class="legend" id="c5l6-ley"></div>
+<div class="readout" id="c5l6-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Relaciones como conjuntos de pares en Python</h3></div><p>Vas a construir pares de Kuratowski con <code>frozenset</code>, productos con <code>itertools.product</code> y con SymPy, y a revisar las propiedades, la inversa, la composición y el cierre transitivo de una relación escrita como conjunto de tuplas. Entra a la carpeta <code>logica</code> del capítulo 1 y activa su entorno, que ya tiene SymPy. Si no la tienes, créala como en el <a href="01-proposiciones-y-conectivos.html">capítulo 1</a>.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\logica</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/logica</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>relaciones.py</code> dentro de <code>logica</code>:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Pares, productos y relaciones como conjuntos.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python relaciones.py</span>
+<span class="ln">"""</span>
+<span class="ln">from itertools import product</span>
+<span class="ln">from sympy import FiniteSet</span>
+<span class="ln"></span>
+<span class="ln">def par(a, b):</span>
+<span class="ln">    """El par de Kuratowski {{a}, {a, b}} como frozenset."""</span>
+<span class="ln">    return frozenset({frozenset({a}), frozenset({a, b})})</span>
+<span class="ln"></span>
+<span class="ln">print("(1,2) == (2,1)?", par(1, 2) == par(2, 1))</span>
+<span class="ln">print("{1,2} == {2,1}?", {1, 2} == {2, 1})</span>
+<span class="ln">print("miembros de (3,3):", len(par(3, 3)))</span>
+<span class="ln"></span>
+<span class="ln"># El producto cartesiano, con itertools y con SymPy</span>
+<span class="ln">A, B = [1, 2, 3], ["x", "y"]</span>
+<span class="ln">AxB = set(product(A, B))</span>
+<span class="ln">print("|A x B| =", len(AxB), " A x B == B x A?", AxB == set(product(B, A)))</span>
+<span class="ln">P = FiniteSet(*A) * FiniteSet(*B)</span>
+<span class="ln">print("SymPy:", P, "tiene", len(P), "elementos")</span>
+<span class="ln"></span>
+<span class="ln"># Una relación sobre {1,2,3,4}: «x divide a y»</span>
+<span class="ln">U = range(1, 5)</span>
+<span class="ln">R = {(x, y) for x in U for y in U if y % x == 0}</span>
+<span class="ln"></span>
+<span class="ln">def inversa(R):</span>
+<span class="ln">    return {(b, a) for (a, b) in R}</span>
+<span class="ln"></span>
+<span class="ln">def compuesta(S, R):</span>
+<span class="ln">    """S ∘ R: primero R, después S."""</span>
+<span class="ln">    return {(a, c) for (a, b) in R for (b2, c) in S if b == b2}</span>
+<span class="ln"></span>
+<span class="ln">def propiedades(R, A):</span>
+<span class="ln">    return {</span>
+<span class="ln">        "reflexiva": all((a, a) in R for a in A),</span>
+<span class="ln">        "simétrica": inversa(R) &lt;= R,</span>
+<span class="ln">        "antisimétrica": all(a == b for (a, b) in R &amp; inversa(R)),</span>
+<span class="ln">        "transitiva": compuesta(R, R) &lt;= R,</span>
+<span class="ln">    }</span>
+<span class="ln"></span>
+<span class="ln">def cierre(R):</span>
+<span class="ln">    """Cierre transitivo por rondas: agrega todos los atajos hasta que no salga ninguno."""</span>
+<span class="ln">    T, ronda = set(R), 0</span>
+<span class="ln">    while True:</span>
+<span class="ln">        nuevos = compuesta(T, T) - T</span>
+<span class="ln">        if not nuevos:</span>
+<span class="ln">            return T, ronda</span>
+<span class="ln">        ronda += 1</span>
+<span class="ln">        T |= nuevos</span>
+<span class="ln">        print(f"  ronda {ronda}: +{len(nuevos)} pares")</span>
+<span class="ln"></span>
+<span class="ln">print("divide:", sorted(R))</span>
+<span class="ln">print("propiedades:", propiedades(R, U))</span>
+<span class="ln">print("inversa == traspuesta:", sorted(inversa(R)))</span>
+<span class="ln"></span>
+<span class="ln">R1, S1 = {(1, 2)}, {(2, 3)}</span>
+<span class="ln">print("S o R =", compuesta(S1, R1), "  R o S =", compuesta(R1, S1))</span>
+<span class="ln"></span>
+<span class="ln">cadena = {(i, i + 1) for i in range(1, 8)}</span>
+<span class="ln">T, rondas = cierre(cadena)</span>
+<span class="ln">print("cadena de 8 puntos:", len(cadena), "pares -&gt;", len(T), "pares en", rondas, "rondas")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 62 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python relaciones.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 relaciones.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">(1,2) == (2,1)? False</span>
+<span class="ln">{1,2} == {2,1}? True</span>
+<span class="ln">miembros de (3,3): 1</span>
+<span class="ln">|A x B| = 6  A x B == B x A? False</span>
+<span class="ln">SymPy: ProductSet({1, 2, 3}, {x, y}) tiene 6 elementos</span>
+<span class="ln">divide: [(1, 1), (1, 2), (1, 3), (1, 4), (2, 2), (2, 4), (3, 3), (4, 4)]</span>
+<span class="ln">propiedades: {'reflexiva': True, 'simétrica': False, 'antisimétrica': True, 'transitiva': True}</span>
+<span class="ln">inversa == traspuesta: [(1, 1), (2, 1), (2, 2), (3, 1), (3, 3), (4, 1), (4, 2), (4, 4)]</span>
+<span class="ln">S o R = {(1, 3)}   R o S = set()</span>
+<span class="ln">  ronda 1: +6 pares</span>
+<span class="ln">  ronda 2: +9 pares</span>
+<span class="ln">  ronda 3: +6 pares</span>
+<span class="ln">cadena de 8 puntos: 7 pares -&gt; 28 pares en 3 rondas</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> <code>(1,2) == (2,1)?</code> da <code>False</code> y <code>{1,2} == {2,1}?</code> da <code>True</code>: el par de Kuratowski recuerda el orden y el conjunto no; <code>(3,3)</code> tiene un solo miembro. El producto tiene 6 elementos y no es igual a <span class="math">B\times A</span>; SymPy lo escribe como <code>ProductSet</code>. «Divide a» sobre <span class="math">\{1,2,3,4\}</span> tiene 8 pares y es reflexiva, antisimétrica y transitiva, pero no simétrica, y su inversa es «es múltiplo de». La composición de los dos pares da <code>{(1, 3)}</code> en un orden y <code>set()</code>, el conjunto vacío, en el otro. La cadena de 7 pares se cierra en 3 rondas, con 6, 9 y 6 pares nuevos (tras cada ronda están los caminos de hasta 2, 4 y 8 flechas), y llega a los <span class="math">\binom82=28</span> pares de «va antes que».</p></div><div class="ml"><b>En la práctica</b><p><b>Permisos como composición de relaciones.</b> Los sistemas de control de acceso basados en roles (<b>RBAC</b>, <i>role-based access control</i>), descritos en un estándar público de NIST y usados por gestores de bases de datos como PostgreSQL y por las nubes públicas, guardan dos relaciones: «el usuario <span class="math">u</span> tiene el rol <span class="math">r</span>» y «el rol <span class="math">r</span> concede el permiso <span class="math">p</span>». Los permisos efectivos de cada usuario son la composición de las dos. Cuando los roles heredan de otros roles («administrador incluye a editor»), la herencia es un cierre transitivo, y una auditoría de seguridad que pregunta «¿quién puede borrar esta tabla?» calcula la inversa de esa composición.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c05-ejr-1"><p class="enunciado-t"><b>Ejercicio 5.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Sean <span class="math">A=\{0,1\}</span> y <span class="math">B=\{a,b,c\}</span>. Escribe <span class="math">A\times B</span> y <span class="math">B\times A</span> por extensión. ¿Cuántos elementos tiene cada uno? ¿Tienen algún elemento en común?</p></div><details class="pista"><summary>Pista</summary><p>Un elemento común sería un par cuya primera coordenada esté a la vez en <span class="math">A</span> y en <span class="math">B</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">A\times B</span> tiene los pares <span class="math">(0,a)</span>, <span class="math">(0,b)</span>, <span class="math">(0,c)</span>, <span class="math">(1,a)</span>, <span class="math">(1,b)</span> y <span class="math">(1,c)</span>, y <span class="math">B\times A</span> tiene <span class="math">(a,0)</span>, <span class="math">(a,1)</span>, <span class="math">(b,0)</span>, <span class="math">(b,1)</span>, <span class="math">(c,0)</span> y <span class="math">(c,1)</span>: 6 elementos cada uno. No tienen elementos en común: si <span class="math">(x,y)</span> estuviera en los dos, sería <span class="math">x\in A\cap B=\varnothing</span>.</p></details><div class="ejercicio" id="c05-ejr-2"><p class="enunciado-t"><b>Ejercicio 5.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Escribe como conjuntos los pares de Kuratowski <span class="math">(1,1)</span>, <span class="math">(1,2)</span> y <span class="math">(2,1)</span>, y comprueba con la <a class="ref" href="#c05-obs-recuperar">Observación 5.4</a> cuál es la primera y cuál la segunda coordenada de <span class="math">\{\{2\},\{1,2\}\}</span>.</p></div><details class="pista"><summary>Pista</summary><p>Calcula la intersección y la unión de los dos miembros.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">(1,1)=\{\{1\}\}</span>, <span class="math">(1,2)=\{\{1\},\{1,2\}\}</span> y <span class="math">(2,1)=\{\{2\},\{1,2\}\}</span>. Para <span class="math">p=\{\{2\},\{1,2\}\}</span>: <span class="math">\bigcap p=\{2\}</span>, así que la primera coordenada es 2; <span class="math">\bigcup p\setminus\bigcap p=\{1\}</span>, así que la segunda es 1. Es el par <span class="math">(2,1)</span>.</p></details><div class="ejercicio" id="c05-ejr-3"><p class="enunciado-t"><b>Ejercicio 5.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que <span class="math">(A\times B)\cap(C\times D)=(A\cap C)\times(B\cap D)</span> para todos los conjuntos <span class="math">A,B,C,D</span>.</p></div><details class="pista"><summary>Pista</summary><p>Los dos lados contienen solo pares. Sigue un par <span class="math">(x,y)</span> y usa la asociatividad y la conmutatividad de <span class="math">\wedge</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Para un par <span class="math">(x,y)</span>: <span class="math">(x,y)\in(A\times B)\cap(C\times D)</span> si y solo si <span class="math">(x\in A\wedge y\in B)\wedge(x\in C\wedge y\in D)</span>, si y solo si <span class="math">(x\in A\wedge x\in C)\wedge(y\in B\wedge y\in D)</span>, si y solo si <span class="math">x\in A\cap C</span> e <span class="math">y\in B\cap D</span>, es decir, <span class="math">(x,y)\in(A\cap C)\times(B\cap D)</span>. Como los dos lados son conjuntos de pares, tienen los mismos elementos.</p></details><div class="ejercicio" id="c05-ejr-4"><p class="enunciado-t"><b>Ejercicio 5.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que <span class="math">(A\times B)\cup(C\times D)\subseteq(A\cup C)\times(B\cup D)</span> y encuentra conjuntos para los que la inclusión es estricta. Dibújalos como rectángulos en el plano.</p></div><details class="pista"><summary>Pista</summary><p>Prueba con <span class="math">A=B=\{0\}</span> y <span class="math">C=D=\{1\}</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Si <span class="math">(x,y)\in A\times B</span>, entonces <span class="math">x\in A\subseteq A\cup C</span> e <span class="math">y\in B\subseteq B\cup D</span>; lo mismo si <span class="math">(x,y)\in C\times D</span>. Con <span class="math">A=B=\{0\}</span> y <span class="math">C=D=\{1\}</span>, el lado izquierdo es <span class="math">\{(0,0),(1,1)\}</span> y el derecho, <span class="math">\{0,1\}\times\{0,1\}</span>, que además tiene <span class="math">(0,1)</span> y <span class="math">(1,0)</span>. En el plano: la unión de dos cuadrados en diagonal no llena el cuadrado grande que los contiene.</p></details><div class="ejercicio" id="c05-ejr-5"><p class="enunciado-t"><b>Ejercicio 5.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Decide qué propiedades (reflexiva, simétrica, antisimétrica, transitiva) tiene cada relación sobre <span class="math">\mathbb Z</span>, y da un contraejemplo para cada una que falle: (a) <span class="math">x\,R\,y</span> si <span class="math">|x-y|\le1</span>; (b) <span class="math">x\,R\,y</span> si <span class="math">xy&gt;0</span>; (c) <span class="math">x\,R\,y</span> si <span class="math">x\mid y</span>.</p></div><details class="pista"><summary>Pista</summary><p>En (b), mira qué pasa con el 0. En (c), compara <span class="math">2</span> y <span class="math">-2</span>.</p></details><details class="solucion"><summary>Solución</summary><p>(a) Reflexiva y simétrica. No antisimétrica: <span class="math">0\,R\,1</span> y <span class="math">1\,R\,0</span>. No transitiva: <span class="math">0\,R\,1</span>, <span class="math">1\,R\,2</span> y no <span class="math">0\,R\,2</span>. (b) Simétrica y transitiva (si <span class="math">xy&gt;0</span> e <span class="math">yz&gt;0</span>, <span class="math">x</span>, <span class="math">y</span>, <span class="math">z</span> tienen el mismo signo y <span class="math">xz&gt;0</span>). No reflexiva: <span class="math">0\cdot0=0</span>. No antisimétrica: <span class="math">1\,R\,2</span> y <span class="math">2\,R\,1</span>. Es el ejemplo de la <a class="ref" href="#c05-prop-trampa">Proposición 5.21</a>: es reflexiva en su dominio, <span class="math">\mathbb Z\setminus\{0\}</span>. (c) Reflexiva (<span class="math">x=1\cdot x</span>) y transitiva (si <span class="math">y=kx</span> y <span class="math">z=ly</span>, <span class="math">z=(lk)x</span>). No simétrica: <span class="math">1\mid2</span> y <span class="math">2\nmid1</span>. No antisimétrica: <span class="math">2\mid-2</span> y <span class="math">-2\mid2</span>.</p></details><div class="ejercicio" id="c05-ejr-6"><p class="enunciado-t"><b>Ejercicio 5.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que <span class="math">A\times B=B\times A</span> si y solo si <span class="math">A=B</span>, o <span class="math">A=\varnothing</span>, o <span class="math">B=\varnothing</span>.</p></div><details class="pista"><summary>Pista</summary><p>Para la dirección difícil, supón que <span class="math">A</span> y <span class="math">B</span> no son vacíos, toma <span class="math">a\in A</span> y <span class="math">b\in B</span>, y mira el par <span class="math">(a,b)</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Si <span class="math">A=B</span> es evidente, y si uno es vacío, los dos productos son vacíos. Recíprocamente, supongamos <span class="math">A\times B=B\times A</span> con <span class="math">A\neq\varnothing</span> y <span class="math">B\neq\varnothing</span>, y fijemos <span class="math">b_0\in B</span>. Para cada <span class="math">a\in A</span>, <span class="math">(a,b_0)\in A\times B=B\times A</span>, así que <span class="math">a\in B</span> por el <a class="ref" href="#c05-teo-par">Teorema 5.3</a>: <span class="math">A\subseteq B</span>. Fijando <span class="math">a_0\in A</span> y tomando <span class="math">(a_0,b)</span> para cada <span class="math">b\in B</span>, sale <span class="math">B\subseteq A</span>. Luego <span class="math">A=B</span>.</p></details><div class="ejercicio" id="c05-ejr-7"><p class="enunciado-t"><b>Ejercicio 5.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Sean <span class="math">R</span> y <span class="math">S</span> relaciones simétricas sobre <span class="math">A</span>. Demuestra que <span class="math">S\circ R</span> es simétrica si y solo si <span class="math">S\circ R=R\circ S</span>.</p></div><details class="pista"><summary>Pista</summary><p>Usa la <a class="ref" href="#c05-prop-composicion">Proposición 5.17</a> (3) y la <a class="ref" href="#c05-prop-algebraica">Proposición 5.20</a> (2).</p></details><details class="solucion"><summary>Solución</summary><p>Por la inversa de una composición y la simetría de <span class="math">R</span> y <span class="math">S</span>, <span class="math">(S\circ R)^{-1}=R^{-1}\circ S^{-1}=R\circ S</span>. Por la <a class="ref" href="#c05-prop-algebraica">Proposición 5.20</a>, <span class="math">S\circ R</span> es simétrica si y solo si <span class="math">S\circ R=(S\circ R)^{-1}</span>, es decir, si y solo si <span class="math">S\circ R=R\circ S</span>.</p></details><div class="ejercicio" id="c05-ejr-8"><p class="enunciado-t"><b>Ejercicio 5.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que si <span class="math">R</span> es reflexiva y transitiva sobre <span class="math">A</span>, entonces <span class="math">R\circ R=R</span>. Da un ejemplo de relación transitiva, no reflexiva, con <span class="math">R\circ R\neq R</span>.</p></div><details class="pista"><summary>Pista</summary><p>Una inclusión es la transitividad. Para la otra, escribe <span class="math">a\,R\,b</span> como un camino de dos pasos usando un lazo.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">R\circ R\subseteq R</span> es la transitividad (<a class="ref" href="#c05-prop-algebraica">Proposición 5.20</a>). Si <span class="math">a\,R\,b</span>, como <span class="math">a\,R\,a</span> por reflexividad, el par <span class="math">(a,b)</span> está en <span class="math">R\circ R</span> con testigo <span class="math">a</span>: <span class="math">R\subseteq R\circ R</span>. Ejemplo: <span class="math">R=\{(1,2)\}</span> sobre <span class="math">\{1,2\}</span> es transitiva (no hay caminos de dos pasos) y <span class="math">R\circ R=\varnothing\neq R</span>. También <span class="math">&lt;</span> sobre <span class="math">\mathbb N</span>: <span class="math">(0,1)\in{&lt;}</span> pero no hay <span class="math">b</span> con <span class="math">0&lt;b&lt;1</span>.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Buscar relaciones con propiedades dadas</h3></div><div class="code-copia"><pre><code>Para cada una de las 16 combinaciones de reflexiva, simétrica, antisimétrica y transitiva (sí o no), dame una relación sobre $\{1,2,3\}$ que tenga exactamente esas propiedades, o explícame por qué no existe. Escríbelas como matrices, una por mensaje, y espera a que yo verifique cada una antes de seguir.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisar mi demostración del par</h3></div><div class="code-copia"><pre><code>Te paso mi demostración de que $\{\{a\},\{a,b\}\}=\{\{c\},\{c,d\}\}$ implica $a=c$ y $b=d$. No me des una demostración nueva: dime si cubrí el caso $a=b$, si usé en algún paso que los conjuntos tienen «posiciones», y qué frase cambiarías para que sea completa.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Un conjunto no recuerda el orden; el par <span class="math">(a,b)=\{\{a\},\{a,b\}\}</span> de Kuratowski sí, y su única propiedad importante es que dos pares son iguales cuando coinciden coordenada a coordenada. Con pares se arma el producto <span class="math">A\times B</span>, que tiene <span class="math">|A|\cdot|B|</span> elementos y da el plano <span class="math">\mathbb R^2</span>. Una relación de <span class="math">A</span> en <span class="math">B</span> es cualquier subconjunto del producto: no es una regla, es su lista de pares. Con esa lista se calculan el dominio, la imagen, la inversa y la composición, que es asociativa y se invierte en orden contrario. Las propiedades reflexiva, simétrica, antisimétrica y transitiva son condiciones sobre esa lista, y se leen en la matriz, en el grafo y en la tabla. Una relación es solo un conjunto de pares: todo lo demás son propiedades de ese conjunto.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué no sirve <span class="math">\{a,b\}</span> como par ordenado?</summary><p>Porque <span class="math">\{a,b\}=\{b,a\}</span>: el conjunto no distingue cuál va primero, y el par debe cumplir <span class="math">(a,b)=(c,d)\Leftrightarrow a=c\wedge b=d</span>.</p></details><details><summary>¿Cuántos miembros tiene el par de Kuratowski <span class="math">(5,5)</span>?</summary><p>Uno: <span class="math">\{\{5\},\{5,5\}\}=\{\{5\}\}</span>.</p></details><details><summary>¿Cuántas relaciones hay de un conjunto de 2 elementos en uno de 3?</summary><p><span class="math">2^{2\cdot3}=64</span>, tantas como subconjuntos de un producto de 6 pares.</p></details><details><summary>Si <span class="math">R=\{(1,2)\}</span> y <span class="math">S=\{(2,3)\}</span>, ¿qué son <span class="math">S\circ R</span> y <span class="math">R\circ S</span>?</summary><p><span class="math">S\circ R=\{(1,3)\}</span> y <span class="math">R\circ S=\varnothing</span>: la composición no conmuta.</p></details><details><summary>¿Qué condición sobre <span class="math">R\circ R</span> equivale a la transitividad?</summary><p><span class="math">R\circ R\subseteq R</span>.</p></details><details><summary>¿Dónde falla el argumento «simétrica y transitiva implica reflexiva»?</summary><p>En los elementos que no están relacionados con nadie: para ellos no hay un <span class="math">b</span> con el que empezar.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Por qué el par «corto» <span class="math">\{a,\{a,b\}\}</span> también cumple la propiedad característica, y qué axioma de la teoría de conjuntos hace falta para demostrarlo?<small>Pista: busca «short ordered pair axiom of regularity».</small></li><li>¿Por qué Wiener usó <span class="math">\{\{b\}\}</span> y el conjunto vacío en su definición de 1914, y qué tenía que ver con la teoría de tipos de Russell y Whitehead?<small>Pista: busca «Wiener 1914 simplification of the logic of relations types».</small></li><li>¿Qué es el producto de una familia infinita de conjuntos, <span class="math">\prod_{i\in I}A_i</span>, y por qué no basta con pares para definirlo?<small>Pista: busca «producto cartesiano de una familia de conjuntos funciones de elección».</small></li><li>¿Qué estudiaron Augustus De Morgan y Charles S. Peirce con su «lógica de los relativos», antes de que existiera la teoría de conjuntos?<small>Pista: busca «Peirce logic of relatives 1870».</small></li><li>¿Qué es el álgebra de relaciones de Tarski y qué axiomas tiene la composición en ella?<small>Pista: busca «Tarski relation algebra 1941».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://doi.org/10.4064/fm-2-1-161-171" target="_blank" rel="noopener">Sur la notion de l'ordre dans la théorie des ensembles <small>el artículo de Kuratowski de 1921 en <i>Fundamenta Mathematicae</i>, en francés</small></a><a class="vid" href="https://mathshistory.st-andrews.ac.uk/Biographies/Kuratowski/" target="_blank" rel="noopener">Kazimierz Kuratowski en MacTutor <small>su biografía, en inglés</small></a><a class="vid" href="https://www.seas.upenn.edu/~zives/03f/cis550/codd.pdf" target="_blank" rel="noopener">A Relational Model of Data for Large Shared Data Banks <small>el artículo de Codd (1970) que convirtió las relaciones en tablas, en PDF, en inglés</small></a><a class="vid" href="https://ncatlab.org/nlab/show/relation" target="_blank" rel="noopener">Relation en el nLab <small>la relación como subconjunto de un producto, su inversa y su composición, en inglés</small></a><a class="vid" href="https://plato.stanford.edu/entries/set-theory/" target="_blank" rel="noopener">Set Theory en la Stanford Encyclopedia of Philosophy <small>una introducción a la teoría de conjuntos, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="05-lab-3"]');const q=s=>raiz.querySelector(s);
+  const txt=(x,y,s,st)=>`<text x="${x}" y="${y}" text-anchor="middle" style="fill:var(--ink);font:${st||'600 14px var(--f-mono)'}">${s}</text>`;
+  const caja=(x,y,w,h,col,fill)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" style="fill:${fill||'var(--card)'};stroke:${col};stroke-width:1.6"/>`;
+  function set(xs){return '{'+[...new Set(xs)].join(', ')+'}';}
+  function par(x0,a,b,tit){
+    let h=txt(x0+140,24,tit,'700 13px var(--f-display)');
+    h+=caja(x0+10,36,260,96,'var(--ink)');
+    if(a===b){h+=caja(x0+95,58,90,52,'var(--c-tra)','var(--c-tra-s)')+txt(x0+140,90,'{'+a+'}');}
+    else{h+=caja(x0+28,58,80,52,'var(--c-tra)','var(--c-tra-s)')+txt(x0+68,90,'{'+a+'}');h+=caja(x0+122,58,130,52,'var(--c-red)','var(--c-red-s)')+txt(x0+187,90,set([a,b]));}
+    h+=txt(x0+140,152,a===b?'{{'+a+'}}':'{{'+a+'}, '+set([a,b])+'}','600 13px var(--f-mono)');
+    return h;}
+  function pintar(){
+    const a=q('#c5l3-a').value,b=q('#c5l3-b').value;
+    const sv=q('#c5l3-g'),ang=sv.clientWidth&&sv.clientWidth<520,igPar=a===b;let h;
+    if(!ang){
+      h=par(0,a,b,'(a, b) = ('+a+', '+b+')')+par(340,b,a,'(b, a) = ('+b+', '+a+')');
+      h+=txt(320,92,igPar?'=':'≠','700 26px var(--f-display)');
+      h+=`<line x1="10" y1="178" x2="630" y2="178" style="stroke:var(--line);stroke-dasharray:4 4"/>`;
+      h+=txt(320,205,'Para comparar: los conjuntos {a, b} y {b, a}','700 13px var(--f-display)');
+      h+=caja(70,222,200,50,'var(--muted)')+txt(170,253,set([a,b]))+caja(370,222,200,50,'var(--muted)')+txt(470,253,set([b,a]));
+      h+=txt(320,253,'=','700 24px var(--f-display)');
+      sv.setAttribute('viewBox','0 0 640 300');
+    }else{
+      h=par(0,a,b,'(a, b) = ('+a+', '+b+')')+txt(140,188,igPar?'=':'≠','700 26px var(--f-display)')+'<g transform="translate(0,185)">'+par(0,b,a,'(b, a) = ('+b+', '+a+')')+'</g>';
+      h+=`<line x1="10" y1="355" x2="270" y2="355" style="stroke:var(--line);stroke-dasharray:4 4"/>`;
+      h+=txt(140,380,'Los conjuntos {a, b} y {b, a}','700 13px var(--f-display)');
+      h+=caja(10,395,110,46,'var(--muted)')+txt(65,423,set([a,b]))+caja(160,395,110,46,'var(--muted)')+txt(215,423,set([b,a]))+txt(140,425,'=','700 22px var(--f-display)');
+      sv.setAttribute('viewBox','0 0 280 450');
+    }
+    q('#c5l3-g').innerHTML=h;
+    const nm=a===b?1:2;
+    const inter='{'+a+'}',uni=set([a,b]);const resto=a===b?'∅':'{'+b+'}';
+    q('#c5l3-out').innerHTML=`<span>p = (${a}, ${b}) = ${a===b?'{{'+a+'}}':'{{'+a+'}, '+uni+'}'} · ${nm} ${nm===1?'miembro':'miembros'}</span>`+
+      `<span>⋂p = ${inter} → primera coordenada ${a}</span>`+
+      `<span>⋃p = ${uni}, ⋃p ∖ ⋂p = ${resto} → segunda coordenada ${a===b?a+' (el conjunto es vacío, así que es igual a la primera)':b}</span>`+
+      (igPar?`<span class="ok">a = b: el par y su intercambiado son el mismo conjunto, {{${a}}}.</span>`:`<span class="big">(${a}, ${b}) ≠ (${b}, ${a}), aunque {${a}, ${b}} = {${b}, ${a}}</span><span>El miembro de un solo elemento cambia de {${a}} a {${b}}: es el que marca cuál va primero.</span>`);}
+  q('#c5l3-a').addEventListener('change',pintar);q('#c5l3-b').addEventListener('change',pintar);
+  q('#c5l3-x').addEventListener('click',()=>{const a=q('#c5l3-a').value;q('#c5l3-a').value=q('#c5l3-b').value;q('#c5l3-b').value=a;pintar();});
+  pintar();window.addEventListener('resize',pintar);
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="05-lab-4"]');const q=s=>raiz.querySelector(s);
+  const gcd=(a,b)=>b?gcd(b,a%b):a;
+  const REL={lt:[(x,y)=>x<y,(x,y,v)=>v?`${x} < ${y}`:`${x} no es menor que ${y}`],
+    div:[(x,y)=>y%x===0,(x,y,v)=>v?`${y} = ${y/x} · ${x}`:`${y} ÷ ${x} deja resto ${y%x}`],
+    eq:[(x,y)=>x===y,(x,y,v)=>v?'las coordenadas coinciden':`${x} ≠ ${y}`],
+    par:[(x,y)=>(x+y)%2===0,(x,y,v)=>`${x} + ${y} = ${x+y}, ${v?'par':'impar'}`],
+    cuad:[(x,y)=>y===x*x,(x,y,v)=>`${x}² = ${x*x}${v?'':' ≠ '+y}`],
+    cop:[(x,y)=>gcd(x,y)===1,(x,y,v)=>`mcd(${x}, ${y}) = ${gcd(x,y)}`]};
+  let sel=null;
+  function pintar(){
+    const m=+q('#c5l4-m').value,n=+q('#c5l4-n').value,k=q('#c5l4-r').value,[f,why]=REL[k];
+    q('#c5l4-m-o').textContent=m;q('#c5l4-n-o').textContent=n;
+    if(sel&&(sel[0]>m||sel[1]>n))sel=null;
+    const L=40,T=12,W=345,H=345,K=Math.max(m,n),dx=W/K,dy=H/K,X=x=>L+dx*(x-.5),Y=y=>T+H-dy*(y-.5);
+    let h=`<line x1="${L}" y1="${T+H}" x2="${L+W}" y2="${T+H}" style="stroke:var(--muted)"/><line x1="${L}" y1="${T}" x2="${L}" y2="${T+H}" style="stroke:var(--muted)"/>`;
+    for(let x=1;x<=m;x++)h+=`<text x="${X(x)}" y="${T+H+18}" text-anchor="middle" style="fill:var(--muted);font:600 12px var(--f-mono)">${x}</text>`;
+    for(let y=1;y<=n;y++)h+=`<text x="${L-10}" y="${Y(y)+4}" text-anchor="end" style="fill:var(--muted);font:600 12px var(--f-mono)">${y}</text>`;
+    h+=`<text x="${L+W}" y="${T+H+34}" text-anchor="end" style="fill:var(--muted);font:700 12px var(--f-display)">x ∈ A</text><text x="4" y="${T+8}" style="fill:var(--muted);font:700 12px var(--f-display)">y ∈ B</text>`;
+    let c=0;
+    for(let x=1;x<=m;x++)for(let y=1;y<=n;y++){const v=f(x,y);if(v)c++;const s=sel&&sel[0]===x&&sel[1]===y;
+      h+=`<circle class="c5l4-p" data-x="${x}" data-y="${y}" cx="${X(x)}" cy="${Y(y)}" r="${v?8:5}" style="fill:${s?'var(--warm)':v?'var(--c-red)':'var(--line)'};stroke:${s?'var(--ink)':'none'};stroke-width:2"/>`;}
+    const g=q('#c5l4-g');g.innerHTML=h;
+    g.querySelectorAll('circle.c5l4-p').forEach(p=>p.addEventListener('click',()=>{sel=[+p.dataset.x,+p.dataset.y];pintar();}));
+    let t=`<span>|A × B| = ${m} · ${n} = ${m*n} pares</span><span class="big">|R| = ${c} pares encendidos (${Math.round(100*c/(m*n))} % del producto)</span>`;
+    if(sel){const v=f(sel[0],sel[1]);t+=`<span class="${v?'ok':'warn'}">(${sel[0]}, ${sel[1]}) ${v?'∈':'∉'} R: ${why(sel[0],sel[1],v)}</span>`;}
+    else t+='<span>Toca un punto de la cuadrícula para preguntar por ese par.</span>';
+    q('#c5l4-out').innerHTML=t;}
+  ['#c5l4-m','#c5l4-n'].forEach(s=>q(s).addEventListener('input',pintar));q('#c5l4-r').addEventListener('change',()=>{sel=null;pintar();});
+  pintar();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="05-lab-2"]');const q=s=>raiz.querySelector(s);
+  const A=['1','2','3'],B=['p','q','r'],C=['u','v'];
+  let R,S,sel=null;
+  function preset(){const k=q('#c5l2-ej').value;
+    R=A.map(()=>B.map(()=>0));S=B.map(()=>C.map(()=>0));
+    if(k==='fig'){R[0][0]=R[0][1]=R[1][1]=1;S[0][1]=S[1][1]=S[1][0]=S[2][0]=1;}
+    if(k==='nada'){R[0][0]=R[1][0]=1;S[1][1]=S[2][0]=1;}
+    if(k==='id'){R[0][0]=R[1][1]=R[2][2]=1;S[0][0]=S[1][1]=S[2][1]=1;}
+    if(k==='todo'){R=A.map(()=>B.map(()=>1));S=B.map(()=>C.map(()=>1));}
+    sel=null;pintar();}
+  function mat(id,M,fil,col){
+    let h='<tr><th></th>'+col.map(c=>'<th>'+c+'</th>').join('')+'</tr>';
+    M.forEach((f,i)=>{h+='<tr><th>'+fil[i]+'</th>'+f.map((v,j)=>`<td><button type="button" data-i="${i}" data-j="${j}" aria-pressed="${v?'true':'false'}" aria-label="par (${fil[i]}, ${col[j]})">${v}</button></td>`).join('')+'</tr>';});
+    const t=q(id);t.innerHTML=h;t.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{M[+b.dataset.i][+b.dataset.j]^=1;sel=null;pintar();}));}
+  const comp=()=>{const out=[];A.forEach((_,a)=>C.forEach((_,c)=>{const w=[];B.forEach((_,b)=>{if(R[a][b]&&S[b][c])w.push(b);});if(w.length)out.push({a,c,w});}));return out;};
+  function fl(x1,y1,x2,y2,col,w,r){const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L;const sx=x1+ux*r,sy=y1+uy*r,ex=x2-ux*(r+2),ey=y2-uy*(r+2);
+    const a=Math.atan2(uy,ux),p1=[ex-Math.cos(a-.45)*8,ey-Math.sin(a-.45)*8],p2=[ex-Math.cos(a+.45)*8,ey-Math.sin(a+.45)*8];
+    return `<path d="M${sx.toFixed(1)} ${sy.toFixed(1)}L${ex.toFixed(1)} ${ey.toFixed(1)}" style="stroke:${col};stroke-width:${w}"/><polygon points="${ex.toFixed(1)},${ey.toFixed(1)} ${p1.map(v=>v.toFixed(1))} ${p2.map(v=>v.toFixed(1))}" style="fill:${col}"/>`;}
+  function nodo(x,y,t){return `<circle cx="${x}" cy="${y}" r="15" style="fill:var(--card);stroke:var(--ink);stroke-width:1.5"/><text x="${x}" y="${y+5}" text-anchor="middle" style="fill:var(--ink);font:700 14px var(--f-mono)">${t}</text>`;}
+  function pintar(){
+    mat('#c5l2-r',R,A,B);mat('#c5l2-s',S,B,C);
+    const sv=q('#c5l2-g'),ang=sv.clientWidth&&sv.clientWidth<520;sv.setAttribute('viewBox',ang?'0 0 400 260':'0 0 640 260');const ya=[50,130,210],yc=[90,170],X=ang?{a:22,b:105,c:188,a2:262,c2:378,m:225,s:320}:{a:40,b:170,c:300,a2:440,c2:600,m:370,s:520};const cs=comp();
+    const on=sel?{a:sel.a,c:sel.c,w:new Set(sel.w)}:null;
+    let h=`<text x="${X.a}" y="22" text-anchor="middle" style="fill:var(--muted);font:700 12px var(--f-display)">A</text><text x="${X.b}" y="22" text-anchor="middle" style="fill:var(--muted);font:700 12px var(--f-display)">B</text><text x="${X.c}" y="22" text-anchor="middle" style="fill:var(--muted);font:700 12px var(--f-display)">C</text><text x="${X.s}" y="22" text-anchor="middle" style="fill:var(--c-red);font:700 12px var(--f-display)">S ∘ R</text><line x1="${X.m}" y1="10" x2="${X.m}" y2="250" style="stroke:var(--line);stroke-dasharray:4 4"/>`;
+    R.forEach((f,a)=>f.forEach((v,b)=>{if(v){const hl=on&&on.a===a&&on.w.has(b);h+=fl(X.a,ya[a],X.b,ya[b],hl?'var(--warm)':'var(--c-tra)',hl?3:1.6,15);}}));
+    S.forEach((f,b)=>f.forEach((v,c)=>{if(v){const hl=on&&on.c===c&&on.w.has(b);h+=fl(X.b,ya[b],X.c,yc[c],hl?'var(--warm)':'var(--c-fis)',hl?3:1.6,15);}}));
+    cs.forEach(p=>{const hl=on&&on.a===p.a&&on.c===p.c;h+=fl(X.a2,ya[p.a],X.c2,yc[p.c],hl?'var(--warm)':'var(--c-red)',hl?3:1.6,15);});
+    A.forEach((t,i)=>{h+=nodo(X.a,ya[i],t)+nodo(X.a2,ya[i],t);});B.forEach((t,i)=>{h+=nodo(X.b,ya[i],t);});C.forEach((t,i)=>{h+=nodo(X.c,yc[i],t)+nodo(X.c2,yc[i],t);});
+    q('#c5l2-g').innerHTML=h;
+    const L=q('#c5l2-l');L.innerHTML='';
+    cs.forEach(p=>{const b=document.createElement('button');b.type='button';b.textContent='('+A[p.a]+', '+C[p.c]+')';b.setAttribute('aria-pressed',on&&on.a===p.a&&on.c===p.c?'true':'false');b.addEventListener('click',()=>{sel=p;pintar();});L.appendChild(b);});
+    let t;
+    if(!cs.length){t='<span class="warn">S ∘ R = ∅</span>: ninguna flecha de R llega a un punto de B del que salga una flecha de S.';}
+    else{t=`S ∘ R tiene <b>${cs.length}</b> pares: {${cs.map(p=>'('+A[p.a]+', '+C[p.c]+')').join(', ')}}.`;
+      if(sel)t+=`<br>El par (${A[sel.a]}, ${C[sel.c]}) tiene ${sel.w.length===1?'un testigo':sel.w.length+' testigos'} en B: ${sel.w.map(b=>B[b]).join(' y ')}. Aparece una sola vez en S ∘ R aunque haya varios caminos.`;
+      else t+='<br>Toca un par de la lista para iluminar sus caminos.';}
+    const sinLlegada=B.filter((_,b)=>!R.some(f=>f[b])&&S[b].some(v=>v));
+    if(sinLlegada.length)t+=`<br>De ${sinLlegada.join(', ')} salen flechas de S, pero no le llega ninguna de R: no aportan nada.`;
+    q('#c5l2-out').innerHTML='<div>'+t+'</div>';}
+  q('#c5l2-ej').addEventListener('change',preset);preset();window.addEventListener('resize',pintar);
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="05-lab-1"]');const q=s=>raiz.querySelector(s);
+  let n=4,M=[],mal=[];
+  const REG=['ninguna de las tres','solo reflexiva','solo simétrica','solo transitiva','reflexiva y simétrica','reflexiva y transitiva','simétrica y transitiva','las tres: equivalencia'];
+  function preset(){
+    n=+q('#c5l1-n').value;const k=q('#c5l1-ej').value;M=[];
+    for(let i=1;i<=n;i++){const f=[];for(let j=1;j<=n;j++){let v=false;
+      if(k==='igual')v=i===j;else if(k==='le')v=i<=j;else if(k==='lt')v=i<j;else if(k==='div')v=j%i===0;
+      else if(k==='par')v=(i+j)%2===0;else if(k==='herm')v=(i===1&&j===2)||(i===2&&j===1);else if(k==='total')v=true;
+      f.push(v?1:0);}M.push(f);}
+    mal=[];pintar();}
+  const P=(i,j)=>'('+(i+1)+', '+(j+1)+')';
+  function props(){
+    const r={};let f=null;
+    for(let i=0;i<n&&!f;i++)if(!M[i][i])f={t:'falta '+P(i,i),c:[[i,i]]};r.refl=f;f=null;
+    for(let i=0;i<n&&!f;i++)for(let j=0;j<n&&!f;j++)if(M[i][j]&&!M[j][i])f={t:P(i,j)+' está y '+P(j,i)+' no',c:[[i,j],[j,i]]};r.sim=f;f=null;
+    for(let i=0;i<n&&!f;i++)for(let j=0;j<n&&!f;j++)if(i!==j&&M[i][j]&&M[j][i])f={t:'están '+P(i,j)+' y '+P(j,i)+', con '+(i+1)+' ≠ '+(j+1),c:[[i,j],[j,i]]};r.anti=f;f=null;
+    for(let i=0;i<n&&!f;i++)for(let j=0;j<n&&!f;j++)if(M[i][j])for(let k=0;k<n&&!f;k++)if(M[j][k]&&!M[i][k])f={t:P(i,j)+' y '+P(j,k)+' están, pero falta '+P(i,k),c:[[i,j],[j,k],[i,k]]};r.tra=f;
+    return r;}
+  function tabla(){
+    const m=new Set(mal.map(c=>c.join(',')));let h='<tr><th></th>'+M.map((_,j)=>'<th>'+(j+1)+'</th>').join('')+'</tr>';
+    for(let i=0;i<n;i++){h+='<tr><th>'+(i+1)+'</th>';for(let j=0;j<n;j++)h+=`<td><button type="button" data-i="${i}" data-j="${j}" aria-pressed="${M[i][j]?'true':'false'}" aria-label="par ${P(i,j)}" class="${i===j?'diag':''}${m.has(i+','+j)?' mal':''}">${M[i][j]}</button></td>`;h+='</tr>';}
+    const t=q('#c5l1-m');t.innerHTML=h;
+    t.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{M[+b.dataset.i][+b.dataset.j]^=1;mal=[];pintar();}));}
+  function flecha(x1,y1,x2,y2,r,c,col,w){
+    const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L,cx=(x1+x2)/2+nx*c,cy=(y1+y2)/2+ny*c;
+    const a1=Math.atan2(cy-y1,cx-x1),a2=Math.atan2(y2-cy,x2-cx);
+    const sx=x1+Math.cos(a1)*r,sy=y1+Math.sin(a1)*r,ex=x2-Math.cos(a2)*(r+2),ey=y2-Math.sin(a2)*(r+2);
+    const p1=[ex-Math.cos(a2-.45)*8,ey-Math.sin(a2-.45)*8],p2=[ex-Math.cos(a2+.45)*8,ey-Math.sin(a2+.45)*8];
+    return `<path d="M${sx.toFixed(1)} ${sy.toFixed(1)}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}" style="fill:none;stroke:${col};stroke-width:${w}"/><polygon points="${ex.toFixed(1)},${ey.toFixed(1)} ${p1.map(v=>v.toFixed(1))} ${p2.map(v=>v.toFixed(1))}" style="fill:${col}"/>`;}
+  function grafo(){
+    const cx=150,cy=135,R=92,r=16,m=new Set(mal.map(c=>c.join(',')));
+    const Pt=M.map((_,i)=>{const a=-Math.PI/2+2*Math.PI*i/n;return [cx+R*Math.cos(a),cy+R*Math.sin(a),a];});let h='';
+    for(let i=0;i<n;i++)for(let j=0;j<n;j++){
+      const bad=m.has(i+','+j);
+      if(!M[i][j]){if(bad&&i!==j)h+=`<path d="M${Pt[i][0]} ${Pt[i][1]}L${Pt[j][0]} ${Pt[j][1]}" style="stroke:var(--warm);stroke-width:2;stroke-dasharray:5 4"/>`;continue;}
+      const col=bad?'var(--warm)':'var(--c-red)',w=bad?2.6:1.6;
+      if(i===j){const [x,y,a]=Pt[i];h+=`<circle cx="${(x+Math.cos(a)*(r+9)).toFixed(1)}" cy="${(y+Math.sin(a)*(r+9)).toFixed(1)}" r="10" style="fill:none;stroke:${col};stroke-width:${w}"/>`;}
+      else h+=flecha(Pt[i][0],Pt[i][1],Pt[j][0],Pt[j][1],r,M[j][i]?13:0,col,w);}
+    Pt.forEach(([x,y],i)=>{h+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" style="fill:var(--card);stroke:var(--ink);stroke-width:1.5"/><text x="${x.toFixed(1)}" y="${(y+5).toFixed(1)}" text-anchor="middle" style="fill:var(--ink);font:700 14px var(--f-mono)">${i+1}</text>`;});
+    q('#c5l1-g').innerHTML=h;}
+  function pintar(){
+    const r=props(),ul=q('#c5l1-p');ul.innerHTML='';
+    [['refl','Reflexiva'],['sim','Simétrica'],['anti','Antisimétrica'],['tra','Transitiva']].forEach(([k,nom])=>{
+      const li=document.createElement('li');
+      if(r[k]){li.innerHTML=`<b class="no">✗ ${nom}</b><span>${r[k].t}</span>`;li.setAttribute('role','button');li.tabIndex=0;
+        const ir=()=>{mal=r[k].c;tabla();grafo();};li.addEventListener('click',ir);li.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ir();}});}
+      else li.innerHTML=`<b class="si">✓ ${nom}</b>`;
+      ul.appendChild(li);});
+    tabla();grafo();
+    let c=0;M.forEach(f=>f.forEach(v=>c+=v));
+    const R=!r.refl,S=!r.sim,T=!r.tra;const reg=R&&S&&T?7:R&&S?4:R&&T?5:S&&T?6:R?1:S?2:T?3:0;
+    let t=`<div>La relación tiene <b>${c}</b> de los ${n*n} pares posibles de {1, …, ${n}} × {1, …, ${n}}. En el diagrama de Venn cae en la región <b>${reg+1}</b>: ${REG[reg]}.</div>`;
+    if(R&&!r.anti&&T)t+='<div>Reflexiva, antisimétrica y transitiva: es un <b>orden parcial</b> (capítulo 8).</div>';
+    if(R&&S&&T){const vis=new Set(),cl=[];for(let i=0;i<n;i++)if(!vis.has(i)){const b=[];for(let j=0;j<n;j++)if(M[i][j]){b.push(j+1);vis.add(j);}cl.push('{'+b.join(', ')+'}');}t+=`<div>Es una <b>equivalencia</b>, con clases ${cl.join(', ')} (capítulo 6).</div>`;}
+    if(S&&T&&!R)t+='<div>Simétrica y transitiva sin ser reflexiva: mira qué elementos no están relacionados con nadie.</div>';
+    q('#c5l1-out').innerHTML=t;}
+  q('#c5l1-n').addEventListener('change',preset);q('#c5l1-ej').addEventListener('change',preset);
+  preset();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="05-lab-5"]');const q=s=>raiz.querySelector(s);
+  const n=4;let M=[],ult=null,origen=null,inv=false,msg='';
+  const ej=()=>{M=[];for(let i=0;i<n;i++){M.push([]);for(let j=0;j<n;j++)M[i].push(i<j?1:0);}};
+  function poner(i,j,v,de){M[i][j]=v;ult=[i,j];msg=(v?'Agregaste':'Quitaste')+` (${i+1}, ${j+1}) desde ${de}; las otras dos vistas se actualizaron.`;pintar();}
+  function fl(x1,y1,x2,y2,c,col){const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),nx=-dy/L,ny=dx/L,cx=(x1+x2)/2+nx*c,cy=(y1+y2)/2+ny*c,r=16;
+    const a1=Math.atan2(cy-y1,cx-x1),a2=Math.atan2(y2-cy,x2-cx),sx=x1+Math.cos(a1)*r,sy=y1+Math.sin(a1)*r,ex=x2-Math.cos(a2)*(r+2),ey=y2-Math.sin(a2)*(r+2);
+    const p1=[ex-Math.cos(a2-.45)*8,ey-Math.sin(a2-.45)*8],p2=[ex-Math.cos(a2+.45)*8,ey-Math.sin(a2+.45)*8];
+    return `<path d="M${sx.toFixed(1)} ${sy.toFixed(1)}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}" style="fill:none;stroke:${col};stroke-width:1.7"/><polygon points="${ex.toFixed(1)},${ey.toFixed(1)} ${p1.map(v=>v.toFixed(1))} ${p2.map(v=>v.toFixed(1))}" style="fill:${col}"/>`;}
+  function pintar(){
+    const es=(i,j)=>ult&&ult[0]===i&&ult[1]===j;
+    let h='<tr><th></th>'+[1,2,3,4].map(j=>'<th>'+j+'</th>').join('')+'</tr>';
+    for(let i=0;i<n;i++){h+='<tr><th>'+(i+1)+'</th>';for(let j=0;j<n;j++)h+=`<td><button type="button" data-i="${i}" data-j="${j}" aria-pressed="${M[i][j]?'true':'false'}" aria-label="par (${i+1}, ${j+1})" class="${es(i,j)?'nuevo':''}">${M[i][j]}</button></td>`;h+='</tr>';}
+    const t=q('#c5l5-m');t.innerHTML=h;t.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i,j=+b.dataset.j;poner(i,j,1-M[i][j],'la matriz');}));
+    const P=[[130,40],[220,120],[130,200],[40,120]];let g='';
+    for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(M[i][j]){const col=es(i,j)?'var(--warm)':'var(--c-red)';
+      if(i===j){const [x,y]=P[i],dx=x-130,dy=y-120,L=Math.hypot(dx,dy);g+=`<circle cx="${x+dx/L*25}" cy="${y+dy/L*25}" r="10" style="fill:none;stroke:${col};stroke-width:1.7"/>`;}
+      else g+=fl(P[i][0],P[i][1],P[j][0],P[j][1],M[j][i]?12:0,col);}
+    P.forEach(([x,y],i)=>{g+=`<g class="c5l5-n" data-i="${i}" tabindex="0" role="button" aria-label="punto ${i+1}"><circle cx="${x}" cy="${y}" r="16" style="fill:${origen===i?'var(--accent-soft)':'var(--card)'};stroke:${origen===i?'var(--accent)':'var(--ink)'};stroke-width:${origen===i?3:1.5}"/><text x="${x}" y="${y+5}" text-anchor="middle" style="fill:var(--ink);font:700 14px var(--f-mono)">${i+1}</text></g>`;});
+    const sv=q('#c5l5-g');sv.innerHTML=g;
+    sv.querySelectorAll('g.c5l5-n').forEach(el=>{const go=()=>{const i=+el.dataset.i;if(origen===null){origen=i;msg=`Origen ${i+1}: ahora toca el destino.`;pintar();}else{const o=origen;origen=null;poner(o,i,1-M[o][i],'el grafo');}};
+      el.addEventListener('click',go);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});});
+    let tb='<tr><th>x</th><th>y</th><th></th></tr>',pares=[];
+    for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(M[i][j]){pares.push([i,j]);tb+=`<tr${es(i,j)?' style="background:var(--warm-soft)"':''}><td>${i+1}</td><td>${j+1}</td><td><button type="button" data-i="${i}" data-j="${j}" aria-label="quitar (${i+1}, ${j+1})">✕</button></td></tr>`;}
+    if(!pares.length)tb+='<tr><td colspan="3">(vacía)</td></tr>';
+    const tt=q('#c5l5-t');tt.innerHTML=tb;tt.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>poner(+b.dataset.i,+b.dataset.j,0,'la tabla')));
+    const dom=[],im=[];for(let i=0;i<n;i++){if(M[i].some(v=>v))dom.push(i+1);if(M.some(f=>f[i]))im.push(i+1);}
+    q('#c5l5-out').innerHTML=`<span class="big">${inv?'R⁻¹':'R'} tiene ${pares.length} pares: {${pares.map(([i,j])=>'('+(i+1)+', '+(j+1)+')').join(', ')}}</span><span>dom = {${dom.join(', ')}} · im = {${im.join(', ')}}</span>`+(msg?`<span>${msg}</span>`:'');}
+  ['#c5l5-x','#c5l5-y'].forEach(s=>{q(s).innerHTML=[1,2,3,4].map(v=>`<option value="${v-1}">${v}</option>`).join('');});
+  q('#c5l5-a').addEventListener('click',()=>poner(+q('#c5l5-x').value,+q('#c5l5-y').value,1,'la tabla'));
+  q('#c5l5-tr').addEventListener('click',()=>{M=M[0].map((_,j)=>M.map(f=>f[j]));inv=!inv;ult=null;origen=null;msg='Transpusiste: la matriz se reflejó en la diagonal, cada flecha cambió de sentido y cada fila (x, y) de la tabla pasó a ser (y, x). Además, el dominio y la imagen se intercambiaron.';pintar();});
+  q('#c5l5-ej').addEventListener('click',()=>{ej();inv=false;ult=null;msg='La relación x < y: unos arriba de la diagonal.';pintar();});
+  q('#c5l5-v').addEventListener('click',()=>{M=M.map(f=>f.map(()=>0));ult=null;msg='';pintar();});
+  ej();M[1][1]=1;M[3][0]=1;pintar();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="05-lab-6"]');const q=s=>raiz.querySelector(s);
+  const COL=['var(--c-red)','var(--warm)','var(--c-enl)','var(--c-tra)','var(--c-fis)','var(--c-apl)'];
+  const EJ={cadena:[8,[[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8]]],ciclo:[5,[[1,2],[2,3],[3,4],[4,5],[5,1]]],
+    arbol:[6,[[1,2],[1,3],[2,4],[2,5],[3,6]]],dos:[6,[[1,2],[2,3],[4,5],[5,6]]],ida:[3,[[1,2],[2,1],[2,3]]]};
+  let n,ron,rnd,fin,ult;
+  function reinicio(){const [m,E]=EJ[q('#c5l6-ej').value];n=m;ron={};E.forEach(([a,b])=>ron[(a-1)+','+(b-1)]=0);rnd=0;fin=false;ult=0;pintar();}
+  function ronda(){if(fin)return;const T=Object.keys(ron).map(k=>k.split(',').map(Number));const nuevos=[];
+    for(const [a,b] of T)for(const [c,d] of T)if(b===c&&!((a+','+d) in ron)&&!nuevos.includes(a+','+d))nuevos.push(a+','+d);
+    if(!nuevos.length){fin=true;ult=0;pintar();return;}
+    rnd++;nuevos.forEach(k=>ron[k]=rnd);ult=nuevos.length;pintar();}
+  function pos(i){const cad=q('#c5l6-ej').value==='cadena';const a=-Math.PI/2+2*Math.PI*i/n;return [220+155*Math.cos(a),200+160*Math.sin(a)];}
+  function fl(x1,y1,x2,y2,c,col,dash){const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),nx=-dy/L,ny=dx/L,cx=(x1+x2)/2+nx*c,cy=(y1+y2)/2+ny*c,r=16;
+    const a1=Math.atan2(cy-y1,cx-x1),a2=Math.atan2(y2-cy,x2-cx),sx=x1+Math.cos(a1)*r,sy=y1+Math.sin(a1)*r,ex=x2-Math.cos(a2)*(r+2),ey=y2-Math.sin(a2)*(r+2);
+    const p1=[ex-Math.cos(a2-.45)*8,ey-Math.sin(a2-.45)*8],p2=[ex-Math.cos(a2+.45)*8,ey-Math.sin(a2+.45)*8];
+    return `<path d="M${sx.toFixed(1)} ${sy.toFixed(1)}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}" style="fill:none;stroke:${col};stroke-width:${dash?1.5:2}${dash?';stroke-dasharray:5 3':''}"/><polygon points="${ex.toFixed(1)},${ey.toFixed(1)} ${p1.map(v=>v.toFixed(1))} ${p2.map(v=>v.toFixed(1))}" style="fill:${col}"/>`;}
+  function pintar(){
+    let h='';const P=[...Array(n).keys()].map(pos);
+    Object.entries(ron).forEach(([k,r])=>{const [a,b]=k.split(',').map(Number);const col=COL[Math.min(r,COL.length-1)];
+      if(a===b){const [x,y]=P[a],dx=x-220,dy=y-200,L=Math.hypot(dx,dy);h+=`<circle cx="${(x+dx/L*25).toFixed(1)}" cy="${(y+dy/L*25).toFixed(1)}" r="10" style="fill:none;stroke:${col};stroke-width:1.7${r?';stroke-dasharray:4 3':''}"/>`;}
+      else h+=fl(P[a][0],P[a][1],P[b][0],P[b][1],(`${b},${a}` in ron)?10:0,col,r>0);});
+    P.forEach(([x,y],i)=>{h+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="16" style="fill:var(--card);stroke:var(--ink);stroke-width:1.5"/><text x="${x.toFixed(1)}" y="${(y+5).toFixed(1)}" text-anchor="middle" style="fill:var(--ink);font:700 14px var(--f-mono)">${i+1}</text>`;});
+    q('#c5l6-g').innerHTML=h;
+    let ley='<span><i style="background:var(--c-red)"></i>relación inicial</span>';for(let r=1;r<=rnd;r++)ley+=`<span><i style="background:${COL[Math.min(r,COL.length-1)]}"></i>ronda ${r}</span>`;q('#c5l6-ley').innerHTML=ley;
+    const tot=Object.keys(ron).length,ini=Object.values(ron).filter(v=>v===0).length;
+    let t=`<span>Pares iniciales: ${ini} · pares ahora: ${tot} de ${n*n} posibles</span>`;
+    if(fin)t+=`<span class="ok">Una ronda más no agregó nada: la relación ya es transitiva. El cierre se obtuvo en ${rnd} ${rnd===1?'ronda':'rondas'}.</span>`;
+    else if(rnd)t+=`<span class="big">Ronda ${rnd}: +${ult} ${ult===1?'flecha nueva':'flechas nuevas'}</span><span>Ya están todos los caminos de hasta ${2**rnd} flechas. Pulsa otra vez para ver si falta algo.</span>`;
+    else t+='<span>Pulsa «Siguiente ronda»: se agregan a la vez todos los atajos a → c de los caminos a → b → c.</span>';
+    q('#c5l6-out').innerHTML=t;
+    q('#c5l6-sig').disabled=fin;}
+  q('#c5l6-sig').addEventListener('click',ronda);q('#c5l6-re').addEventListener('click',reinicio);q('#c5l6-ej').addEventListener('change',reinicio);
+  reinicio();
+})();
+</script>
+</body>
+</html>

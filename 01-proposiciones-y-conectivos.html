@@ -1,0 +1,970 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Proposiciones y conectivos · Lógica y conjuntos · Lógica y conjuntos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="El lenguaje en que se escribe toda la matemática: proposiciones y cuantificadores, métodos de demostración, conjuntos, relaciones, funciones, órdenes, cardinalidad e infinito, y los axiomas de Zermelo-Fraenkel con el axioma de elección.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="proposiciones-y-conectivos">
+<header class="topbar"><a class="brand" href="index.html">Lógica y <b>conjuntos</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 01 DE 12</span><h1>Proposiciones, conectivos y tablas de verdad</h1><p class="lede">Un contrato dice «si pagas antes del día 5, no hay recargo». ¿Qué promete exactamente, y qué no promete? La lógica proposicional responde con cinco palabras («no», «y», «o», «si… entonces», «si y solo si») y una herramienta que no se equivoca: la tabla de verdad. Con ellas se escribe, se lee y se niega cualquier enunciado matemático.</p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>Proposiciones: frases que son verdaderas o falsas</h2><div class="prose"><p>Lee esta cláusula de un contrato de internet: «Si pagas antes del día 5, no se cobra recargo». La empresa y el cliente pueden discutir mucho sobre ella, pero hay una pregunta que se puede responder sin ambigüedad cuando termina el mes: ¿la empresa cumplió o no cumplió? Para responderla no hace falta saber nada de redes ni de facturación. Hace falta saber qué dicen las dos partes de la frase y cómo las une la palabra «si».</p><p>La matemática entera está escrita con frases así. «Si <span class="math">n</span> es par, <span class="math">n^2</span> es par.» «Toda función continua en <span class="math">[a,b]</span> alcanza un máximo.» «Existe un número irracional.» Antes de demostrar nada hay que saber leerlas con exactitud, y eso empieza por las piezas más pequeñas: las frases que tienen un valor de verdad.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en un interruptor de luz. Está encendido o apagado; no hay un «medio encendido» ni un «depende». Una proposición es una frase que funciona como ese interruptor: una vez que sabes de qué habla, está en verdadero o en falso. Los conectivos son la forma de cablear varios interruptores para encender una sola bombilla.</p></div><div class="enunciado enunciado-definicion" id="c01-proposicion"><p class="enunciado-t"><b>Definición 1.1</b> <span class="nombre">(proposición)</span></p><p>Una <b>proposición</b> (<i>proposition</i>) es un enunciado declarativo que es verdadero o falso, pero no las dos cosas. Su <b>valor de verdad</b> (<i>truth value</i>) se escribe <span class="math">\mathrm{V}</span> si es verdadera y <span class="math">\mathrm{F}</span> si es falsa.</p></div><div class="prose"><p>«<span class="math">7</span> es un número primo» es una proposición verdadera. «<span class="math">2 + 2 = 5</span>» es una proposición falsa: ser falsa no le quita nada. «Todo número par mayor que 2 es suma de dos primos» (la conjetura de Goldbach) también es una proposición, aunque hoy nadie sepa si es verdadera: lo que importa es que tiene un valor, no que lo conozcamos.</p><p>En cambio, no son proposiciones:</p><ul><li>«¿Pagaste la factura?» es una pregunta; «Paga antes del 5» es una orden. Ninguna afirma nada.</li><li>«<span class="math">x &gt; 3</span>» no es verdadera ni falsa mientras no se sepa quién es <span class="math">x</span>. Es un <b>predicado</b>, y el <a href="02-cuantificadores.html">capítulo 2</a> está dedicado a ellos.</li><li>«Esta frase es falsa» no puede ser verdadera (diría que es falsa) ni falsa (entonces sería verdadera). Es la <b>paradoja del mentiroso</b> (<i>liar paradox</i>), y por eso la definición exige que haya exactamente un valor.</li><li>«El plan es barato» depende de a quién le preguntes. En matemática se evitan los adjetivos sin un criterio que los decida.</li></ul></div><figure class="fig fig-esquema" id="01-diagrama-1"><div class="lienzo"><svg viewBox="0 0 790 366" style="min-width:640px" role="img" aria-label="Filtro de tres preguntas para decidir si una frase es una proposición: 7 es primo, 2 más 2 igual a 5 y la conjetura de Goldbach pasan los tres; la pregunta cae en el primero, x mayor que 3 en el segundo y la paradoja del mentiroso en el tercero">
+<text x="20" y="24" class="t t-xs t-b t-m" text-anchor="start">LA FRASE</text>
+<text x="360" y="24" class="t t-s t-b" text-anchor="middle">¿Afirma algo?</text>
+<text x="480" y="24" class="t t-s t-b" text-anchor="middle">¿Está fijado de qué habla?</text>
+<text x="600" y="24" class="t t-s t-b" text-anchor="middle">¿Un solo valor?</text>
+<text x="712" y="24" class="t t-xs t-b t-m" text-anchor="middle">VEREDICTO</text>
+<rect x="14" y="44" width="276" height="38" rx="8" class="caja"/>
+<text x="26" y="68" class="t t-s" text-anchor="start">7 es un número primo</text>
+<rect x="330" y="50" width="60" height="26" rx="13" class="c-enl"/>
+<text x="360" y="68" class="t t-s t-b k-enl" text-anchor="middle">sí</text>
+<rect x="450" y="50" width="60" height="26" rx="13" class="c-enl"/>
+<text x="480" y="68" class="t t-s t-b k-enl" text-anchor="middle">sí</text>
+<rect x="570" y="50" width="60" height="26" rx="13" class="c-enl"/>
+<text x="600" y="68" class="t t-s t-b k-enl" text-anchor="middle">sí</text>
+<rect x="652" y="46" width="126" height="34" rx="8" class="c-enl"/>
+<text x="715" y="61" class="t t-s t-b" text-anchor="middle">proposición</text>
+<text x="715" y="75" class="t t-xs" text-anchor="middle">(verdadera)</text>
+<rect x="14" y="94" width="276" height="38" rx="8" class="caja"/>
+<text x="26" y="118" class="t t-s" text-anchor="start">2 + 2 = 5</text>
+<rect x="330" y="100" width="60" height="26" rx="13" class="c-enl"/>
+<text x="360" y="118" class="t t-s t-b k-enl" text-anchor="middle">sí</text>
+<rect x="450" y="100" width="60" height="26" rx="13" class="c-enl"/>
+<text x="480" y="118" class="t t-s t-b k-enl" text-anchor="middle">sí</text>
+<rect x="570" y="100" width="60" height="26" rx="13" class="c-enl"/>
+<text x="600" y="118" class="t t-s t-b k-enl" text-anchor="middle">sí</text>
+<rect x="652" y="96" width="126" height="34" rx="8" class="c-enl"/>
+<text x="715" y="111" class="t t-s t-b" text-anchor="middle">proposición</text>
+<text x="715" y="125" class="t t-xs" text-anchor="middle">(falsa)</text>
+<rect x="14" y="144" width="276" height="38" rx="8" class="caja"/>
+<text x="26" y="168" class="t t-s" text-anchor="start">Todo par mayor que 2 es suma de dos primos</text>
+<rect x="330" y="150" width="60" height="26" rx="13" class="c-enl"/>
+<text x="360" y="168" class="t t-s t-b k-enl" text-anchor="middle">sí</text>
+<rect x="450" y="150" width="60" height="26" rx="13" class="c-enl"/>
+<text x="480" y="168" class="t t-s t-b k-enl" text-anchor="middle">sí</text>
+<rect x="570" y="150" width="60" height="26" rx="13" class="c-enl"/>
+<text x="600" y="168" class="t t-s t-b k-enl" text-anchor="middle">sí</text>
+<rect x="652" y="146" width="126" height="34" rx="8" class="c-enl"/>
+<text x="715" y="161" class="t t-s t-b" text-anchor="middle">proposición</text>
+<text x="715" y="175" class="t t-xs" text-anchor="middle">(valor desconocido)</text>
+<rect x="14" y="194" width="276" height="38" rx="8" class="caja"/>
+<text x="26" y="218" class="t t-s" text-anchor="start">¿Pagaste la factura?</text>
+<rect x="330" y="200" width="60" height="26" rx="13" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="360" y="218" class="t t-s t-b k-warm" text-anchor="middle">no</text>
+<line x1="460" y1="213" x2="500" y2="213" class="ln ln-d"/>
+<line x1="580" y1="213" x2="620" y2="213" class="ln ln-d"/>
+<rect x="652" y="196" width="126" height="34" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="715" y="217" class="t t-s t-b k-warm" text-anchor="middle">no: una pregunta</text>
+<rect x="14" y="244" width="276" height="38" rx="8" class="caja"/>
+<text x="26" y="268" class="t t-s" text-anchor="start">x &gt; 3</text>
+<rect x="330" y="250" width="60" height="26" rx="13" class="c-enl"/>
+<text x="360" y="268" class="t t-s t-b k-enl" text-anchor="middle">sí</text>
+<rect x="450" y="250" width="60" height="26" rx="13" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="480" y="268" class="t t-s t-b k-warm" text-anchor="middle">no</text>
+<line x1="580" y1="263" x2="620" y2="263" class="ln ln-d"/>
+<rect x="652" y="246" width="126" height="34" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="715" y="267" class="t t-s t-b k-warm" text-anchor="middle">no: un predicado</text>
+<rect x="14" y="294" width="276" height="38" rx="8" class="caja"/>
+<text x="26" y="318" class="t t-s" text-anchor="start">Esta frase es falsa</text>
+<rect x="330" y="300" width="60" height="26" rx="13" class="c-enl"/>
+<text x="360" y="318" class="t t-s t-b k-enl" text-anchor="middle">sí</text>
+<rect x="450" y="300" width="60" height="26" rx="13" class="c-enl"/>
+<text x="480" y="318" class="t t-s t-b k-enl" text-anchor="middle">sí</text>
+<rect x="570" y="300" width="60" height="26" rx="13" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="600" y="318" class="t t-s t-b k-warm" text-anchor="middle">no</text>
+<rect x="652" y="296" width="126" height="34" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="715" y="317" class="t t-s t-b k-warm" text-anchor="middle">no: una paradoja</text>
+<text x="20" y="352" class="t t-s t-m" text-anchor="start">Pasa los tres filtros: es una proposición, aunque sea falsa o nadie conozca todavía su valor.</text>
+</svg></div><figcaption><b>¿Es una proposición? Un filtro en tres preguntas.</b> Cada frase de la izquierda baja por las preguntas de la derecha: ¿afirma algo?, ¿está fijado todo aquello de lo que habla?, ¿tiene un solo valor de verdad? Las que pasan los tres filtros (en verde) son proposiciones, aunque sean falsas o aunque no se sepa su valor, como Goldbach. Cada frase que se detiene muestra en naranja la pregunta donde cae.</figcaption></figure><div class="prose"><p>Las proposiciones se nombran con letras minúsculas: <span class="math">p</span>, <span class="math">q</span>, <span class="math">r</span>, <span class="math">s</span>. Una proposición que no se puede partir en proposiciones más simples es <b>atómica</b> (<i>atomic</i>); las que se arman con conectivos son <b>compuestas</b> (<i>compound</i>). «<span class="math">7</span> es primo y <span class="math">7</span> es impar» es compuesta: son dos proposiciones atómicas unidas por «y». Toda la gracia de la lógica proposicional es que el valor de verdad de una proposición compuesta depende <b>solo</b> de los valores de sus piezas, no de lo que significan. Esa es la idea que convierte el razonamiento en un cálculo.</p></div></section>
+<section><h2>Negación, conjunción y disyunción</h2><div class="prose"><p>Los tres primeros conectivos son los del habla diaria: «no», «y», «o». Cada uno se define por una tabla que dice qué valor tiene la proposición compuesta en cada combinación de valores de sus piezas. Esa tabla es la <b>tabla de verdad</b> (<i>truth table</i>) del conectivo.</p></div><div class="enunciado enunciado-definicion" id="c01-def-basicos"><p class="enunciado-t"><b>Definición 1.2</b> <span class="nombre">(negación, conjunción y disyunción)</span></p><p>Sean <span class="math">p</span> y <span class="math">q</span> proposiciones.</p><ul><li>La <b>negación</b> (<i>negation</i>) <span class="math">\neg p</span> («no <span class="math">p</span>») es verdadera cuando <span class="math">p</span> es falsa, y falsa cuando <span class="math">p</span> es verdadera.</li><li>La <b>conjunción</b> (<i>conjunction</i>) <span class="math">p \wedge q</span> («<span class="math">p</span> y <span class="math">q</span>») es verdadera solo cuando <span class="math">p</span> y <span class="math">q</span> son las dos verdaderas.</li><li>La <b>disyunción</b> (<i>disjunction</i>) <span class="math">p \vee q</span> («<span class="math">p</span> o <span class="math">q</span>») es falsa solo cuando <span class="math">p</span> y <span class="math">q</span> son las dos falsas.</li></ul></div><div class="prose"><div class="tbl"><table><thead><tr><th><span class="math">p</span></th><th><span class="math">q</span></th><th><span class="math">\neg p</span></th><th><span class="math">p \wedge q</span></th><th><span class="math">p \vee q</span></th><th><span class="math">p \oplus q</span></th></tr></thead><tbody><tr><td>V</td><td>V</td><td>F</td><td>V</td><td>V</td><td>F</td></tr><tr><td>V</td><td>F</td><td>F</td><td>F</td><td>V</td><td>V</td></tr><tr><td>F</td><td>V</td><td>V</td><td>F</td><td>V</td><td>V</td></tr><tr><td>F</td><td>F</td><td>V</td><td>F</td><td>F</td><td>F</td></tr></tbody></table></div><p>La negación de «<span class="math">7</span> es primo» es «<span class="math">7</span> no es primo», que es falsa. La conjunción «<span class="math">7</span> es primo y <span class="math">7</span> es par» es falsa porque falla una de las dos partes. La disyunción «<span class="math">7</span> es primo o <span class="math">7</span> es par» es verdadera porque basta una.</p><p>El «o» de la matemática es <b>inclusivo</b>: <span class="math">p \vee q</span> también es verdadera cuando las dos lo son. En el habla diaria a veces no es así. Si un menú dice «sopa o ensalada», el restaurante quiere decir una de las dos, no ambas. Ese «o» excluyente tiene su propio conectivo, la <b>disyunción exclusiva</b> (<i>exclusive or</i>, XOR), que se escribe <span class="math">p \oplus q</span> y es verdadera cuando exactamente una de las dos lo es (la última columna de la tabla). Cuando un enunciado matemático dice «o», es el inclusivo; si quiere el excluyente, lo dice: «o bien… o bien…, pero no los dos».</p></div><figure class="fig fig-comparacion" id="01-diagrama-2"><div class="lienzo"><svg viewBox="0 0 730 266" style="min-width:600px" role="img" aria-label="Tablas de verdad de la negación, la conjunción, la disyunción, la disyunción exclusiva, la implicación y la doble implicación, con las casillas verdaderas en verde y las falsas en naranja">
+<text x="53" y="36" class="t t-b t-mono" text-anchor="middle">p</text>
+<rect x="20" y="50" width="66" height="34" rx="6" class="caja"/>
+<text x="53" y="72" class="t t-b t-mono" text-anchor="middle">V</text>
+<rect x="20" y="94" width="66" height="34" rx="6" class="caja"/>
+<text x="53" y="116" class="t t-b t-mono" text-anchor="middle">V</text>
+<rect x="20" y="138" width="66" height="34" rx="6" class="caja"/>
+<text x="53" y="160" class="t t-b t-mono" text-anchor="middle">F</text>
+<rect x="20" y="182" width="66" height="34" rx="6" class="caja"/>
+<text x="53" y="204" class="t t-b t-mono" text-anchor="middle">F</text>
+<text x="139" y="36" class="t t-b t-mono" text-anchor="middle">q</text>
+<rect x="106" y="50" width="66" height="34" rx="6" class="caja"/>
+<text x="139" y="72" class="t t-b t-mono" text-anchor="middle">V</text>
+<rect x="106" y="94" width="66" height="34" rx="6" class="caja"/>
+<text x="139" y="116" class="t t-b t-mono" text-anchor="middle">F</text>
+<rect x="106" y="138" width="66" height="34" rx="6" class="caja"/>
+<text x="139" y="160" class="t t-b t-mono" text-anchor="middle">V</text>
+<rect x="106" y="182" width="66" height="34" rx="6" class="caja"/>
+<text x="139" y="204" class="t t-b t-mono" text-anchor="middle">F</text>
+<text x="241" y="36" class="t t-b t-mono" text-anchor="middle">¬p</text>
+<rect x="208" y="50" width="66" height="34" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/><text x="241.0" y="72.0" class="t t-b t-mono k-warm" text-anchor="middle">F</text>
+<rect x="208" y="94" width="66" height="34" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/><text x="241.0" y="116.0" class="t t-b t-mono k-warm" text-anchor="middle">F</text>
+<rect x="208" y="138" width="66" height="34" rx="6" class="c-enl"/><text x="241.0" y="160.0" class="t t-b t-mono k-enl" text-anchor="middle">V</text>
+<rect x="208" y="182" width="66" height="34" rx="6" class="c-enl"/><text x="241.0" y="204.0" class="t t-b t-mono k-enl" text-anchor="middle">V</text>
+<text x="327" y="36" class="t t-b t-mono" text-anchor="middle">p ∧ q</text>
+<rect x="294" y="50" width="66" height="34" rx="6" class="c-enl"/><text x="327.0" y="72.0" class="t t-b t-mono k-enl" text-anchor="middle">V</text>
+<rect x="294" y="94" width="66" height="34" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/><text x="327.0" y="116.0" class="t t-b t-mono k-warm" text-anchor="middle">F</text>
+<rect x="294" y="138" width="66" height="34" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/><text x="327.0" y="160.0" class="t t-b t-mono k-warm" text-anchor="middle">F</text>
+<rect x="294" y="182" width="66" height="34" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/><text x="327.0" y="204.0" class="t t-b t-mono k-warm" text-anchor="middle">F</text>
+<text x="413" y="36" class="t t-b t-mono" text-anchor="middle">p ∨ q</text>
+<rect x="380" y="50" width="66" height="34" rx="6" class="c-enl"/><text x="413.0" y="72.0" class="t t-b t-mono k-enl" text-anchor="middle">V</text>
+<rect x="380" y="94" width="66" height="34" rx="6" class="c-enl"/><text x="413.0" y="116.0" class="t t-b t-mono k-enl" text-anchor="middle">V</text>
+<rect x="380" y="138" width="66" height="34" rx="6" class="c-enl"/><text x="413.0" y="160.0" class="t t-b t-mono k-enl" text-anchor="middle">V</text>
+<rect x="380" y="182" width="66" height="34" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/><text x="413.0" y="204.0" class="t t-b t-mono k-warm" text-anchor="middle">F</text>
+<text x="499" y="36" class="t t-b t-mono" text-anchor="middle">p ⊕ q</text>
+<rect x="466" y="50" width="66" height="34" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/><text x="499.0" y="72.0" class="t t-b t-mono k-warm" text-anchor="middle">F</text>
+<rect x="466" y="94" width="66" height="34" rx="6" class="c-enl"/><text x="499.0" y="116.0" class="t t-b t-mono k-enl" text-anchor="middle">V</text>
+<rect x="466" y="138" width="66" height="34" rx="6" class="c-enl"/><text x="499.0" y="160.0" class="t t-b t-mono k-enl" text-anchor="middle">V</text>
+<rect x="466" y="182" width="66" height="34" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/><text x="499.0" y="204.0" class="t t-b t-mono k-warm" text-anchor="middle">F</text>
+<text x="585" y="36" class="t t-b t-mono" text-anchor="middle">p → q</text>
+<rect x="552" y="50" width="66" height="34" rx="6" class="c-enl"/><text x="585.0" y="72.0" class="t t-b t-mono k-enl" text-anchor="middle">V</text>
+<rect x="552" y="94" width="66" height="34" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/><text x="585.0" y="116.0" class="t t-b t-mono k-warm" text-anchor="middle">F</text>
+<rect x="552" y="138" width="66" height="34" rx="6" class="c-enl"/><text x="585.0" y="160.0" class="t t-b t-mono k-enl" text-anchor="middle">V</text>
+<rect x="552" y="182" width="66" height="34" rx="6" class="c-enl"/><text x="585.0" y="204.0" class="t t-b t-mono k-enl" text-anchor="middle">V</text>
+<text x="671" y="36" class="t t-b t-mono" text-anchor="middle">p ↔ q</text>
+<rect x="638" y="50" width="66" height="34" rx="6" class="c-enl"/><text x="671.0" y="72.0" class="t t-b t-mono k-enl" text-anchor="middle">V</text>
+<rect x="638" y="94" width="66" height="34" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/><text x="671.0" y="116.0" class="t t-b t-mono k-warm" text-anchor="middle">F</text>
+<rect x="638" y="138" width="66" height="34" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/><text x="671.0" y="160.0" class="t t-b t-mono k-warm" text-anchor="middle">F</text>
+<rect x="638" y="182" width="66" height="34" rx="6" class="c-enl"/><text x="671.0" y="204.0" class="t t-b t-mono k-enl" text-anchor="middle">V</text>
+<line x1="194" y1="44" x2="194" y2="226" class="ln"/>
+<text x="241" y="250" class="t t-s t-m" text-anchor="middle">invierte</text>
+<text x="327" y="250" class="t t-s t-m" text-anchor="middle">un solo V</text>
+<text x="413" y="250" class="t t-s t-m" text-anchor="middle">un solo F</text>
+<text x="499" y="250" class="t t-s t-m" text-anchor="middle">exactamente uno</text>
+<text x="585" y="250" class="t t-s t-m" text-anchor="middle">un solo F</text>
+<text x="671" y="250" class="t t-s t-m" text-anchor="middle">V si coinciden</text>
+</svg></div><figcaption><b>Las tablas de los conectivos, en colores.</b> Cada columna es un conectivo y cada fila, una de las cuatro combinaciones de <span class="math">p</span> y <span class="math">q</span>. Las casillas verdes son V y las naranjas, F. Fíjate en la forma de cada columna: la conjunción tiene un solo verde (arriba), la disyunción un solo naranja (abajo), la implicación un solo naranja (en la segunda fila) y la doble implicación es verde donde <span class="math">p</span> y <span class="math">q</span> coinciden. Esas cuatro formas resumen el capítulo.</figcaption></figure><div class="prose"><p>Con los conectivos se arman fórmulas tan largas como se quiera, y para que no haya dudas sobre cómo leerlas se define con precisión cuáles son.</p></div><div class="enunciado enunciado-definicion" id="c01-formula"><p class="enunciado-t"><b>Definición 1.3</b> <span class="nombre">(fórmula proposicional)</span></p><p>Las <b>fórmulas proposicionales</b> (<i>propositional formulas</i>) se construyen así: (1) toda letra <span class="math">p, q, r, \dots</span> es una fórmula; (2) si <span class="math">\varphi</span> y <span class="math">\psi</span> son fórmulas, también lo son <span class="math">\neg\varphi</span>, <span class="math">(\varphi \wedge \psi)</span>, <span class="math">(\varphi \vee \psi)</span>, <span class="math">(\varphi \to \psi)</span> y <span class="math">(\varphi \leftrightarrow \psi)</span>; (3) nada más es una fórmula.</p></div><div class="prose"><p>Los conectivos <span class="math">\to</span> y <span class="math">\leftrightarrow</span> se definen en las secciones siguientes. Las letras griegas <span class="math">\varphi</span> («fi») y <span class="math">\psi</span> («psi») nombran fórmulas cualesquiera, no letras sueltas. Así, <span class="math">\neg(p \wedge q) \vee r</span> es una fórmula; <span class="math">p \wedge \vee q</span> no lo es, porque ninguna regla la produce.</p><p>Para no escribir tantos paréntesis, el curso usa la <b>precedencia</b> (<i>precedence</i>) habitual: <span class="math">\neg</span> se aplica primero, después <span class="math">\wedge</span>, después <span class="math">\vee</span>, después <span class="math">\to</span> y al final <span class="math">\leftrightarrow</span>, como en aritmética la multiplicación va antes que la suma. Así, <span class="math">\neg p \wedge q</span> es <span class="math">(\neg p) \wedge q</span> y no <span class="math">\neg(p \wedge q)</span>, y <span class="math">p \vee q \to r</span> es <span class="math">(p \vee q) \to r</span>.</p><p>Toda fórmula tiene un <b>árbol sintáctico</b> (<i>syntax tree</i>): las hojas son las letras y cada nodo interno es un conectivo aplicado a sus hijos. Calcular el valor de verdad de la fórmula es recorrer el árbol de abajo hacia arriba.</p></div><figure class="fig fig-esquema" id="01-diagrama-3"><div class="lienzo"><svg viewBox="0 0 780 320" style="min-width:620px" role="img" aria-label="Árbol sintáctico de no p y q, o r: las hojas p, q y r con valores V, V y F; el nodo y vale V, la negación F y la raíz o vale F; a la derecha la misma cuenta como una fila de la tabla">
+<line x1="200" y1="50" x2="120" y2="120" class="ln" style="stroke-width:2"/>
+<line x1="200" y1="50" x2="290" y2="120" class="ln" style="stroke-width:2"/>
+<line x1="120" y1="120" x2="120" y2="190" class="ln" style="stroke-width:2"/>
+<line x1="120" y1="190" x2="70" y2="260" class="ln" style="stroke-width:2"/>
+<line x1="120" y1="190" x2="170" y2="260" class="ln" style="stroke-width:2"/>
+<circle cx="200" cy="50" r="20" class="c-red" style="stroke-width:3"/>
+<text x="200" y="56" class="t t-b t-mono" text-anchor="middle" style="font-size:17px">∨</text>
+<rect x="216" y="58" width="22" height="20" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/><text x="227.0" y="73.0" class="t t-b t-mono k-warm" text-anchor="middle" style="font-size:12px">F</text>
+<circle cx="120" cy="120" r="20" class="c-red" style="stroke-width:1.5"/>
+<text x="120" y="126" class="t t-b t-mono" text-anchor="middle" style="font-size:17px">¬</text>
+<rect x="136" y="128" width="22" height="20" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/><text x="147.0" y="143.0" class="t t-b t-mono k-warm" text-anchor="middle" style="font-size:12px">F</text>
+<circle cx="120" cy="190" r="20" class="c-red" style="stroke-width:1.5"/>
+<text x="120" y="196" class="t t-b t-mono" text-anchor="middle" style="font-size:17px">∧</text>
+<rect x="136" y="198" width="22" height="20" rx="6" class="c-enl"/><text x="147.0" y="213.0" class="t t-b t-mono k-enl" text-anchor="middle" style="font-size:12px">V</text>
+<circle cx="70" cy="260" r="20" class="caja" style="stroke-width:1.5"/>
+<text x="70" y="266" class="t t-b t-mono" text-anchor="middle" style="font-size:17px">p</text>
+<rect x="86" y="268" width="22" height="20" rx="6" class="c-enl"/><text x="97.0" y="283.0" class="t t-b t-mono k-enl" text-anchor="middle" style="font-size:12px">V</text>
+<circle cx="170" cy="260" r="20" class="caja" style="stroke-width:1.5"/>
+<text x="170" y="266" class="t t-b t-mono" text-anchor="middle" style="font-size:17px">q</text>
+<rect x="186" y="268" width="22" height="20" rx="6" class="c-enl"/><text x="197.0" y="283.0" class="t t-b t-mono k-enl" text-anchor="middle" style="font-size:12px">V</text>
+<circle cx="290" cy="120" r="20" class="caja" style="stroke-width:1.5"/>
+<text x="290" y="126" class="t t-b t-mono" text-anchor="middle" style="font-size:17px">r</text>
+<rect x="306" y="128" width="22" height="20" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/><text x="317.0" y="143.0" class="t t-b t-mono k-warm" text-anchor="middle" style="font-size:12px">F</text>
+<text x="236" y="46" class="t t-s k-red" text-anchor="start">conectivo principal</text>
+<text x="20" y="306" class="t t-s t-m" text-anchor="start">Hojas: las letras. Nodos internos: los conectivos.</text>
+<text x="400" y="40" class="t t-xs t-b k-tra" text-anchor="start">LA MISMA CUENTA COMO FILA</text>
+<text x="428" y="70" class="t t-s t-b t-mono" text-anchor="middle">p</text>
+<rect x="406" y="80" width="44" height="30" rx="6" class="c-enl"/><text x="428.0" y="100.0" class="t t-b t-mono k-enl" text-anchor="middle">V</text>
+<text x="490" y="70" class="t t-s t-b t-mono" text-anchor="middle">q</text>
+<rect x="468" y="80" width="44" height="30" rx="6" class="c-enl"/><text x="490.0" y="100.0" class="t t-b t-mono k-enl" text-anchor="middle">V</text>
+<text x="552" y="70" class="t t-s t-b t-mono" text-anchor="middle">r</text>
+<rect x="530" y="80" width="44" height="30" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/><text x="552.0" y="100.0" class="t t-b t-mono k-warm" text-anchor="middle">F</text>
+<text x="614" y="70" class="t t-s t-b t-mono" text-anchor="middle">p ∧ q</text>
+<rect x="592" y="80" width="44" height="30" rx="6" class="c-enl"/><text x="614.0" y="100.0" class="t t-b t-mono k-enl" text-anchor="middle">V</text>
+<text x="676" y="70" class="t t-s t-b t-mono" text-anchor="middle">¬(p ∧ q)</text>
+<rect x="654" y="80" width="44" height="30" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/><text x="676.0" y="100.0" class="t t-b t-mono k-warm" text-anchor="middle">F</text>
+<text x="738" y="70" class="t t-s t-b t-mono" text-anchor="middle">… ∨ r</text>
+<rect x="716" y="80" width="44" height="30" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/><text x="738.0" y="100.0" class="t t-b t-mono k-warm" text-anchor="middle">F</text>
+<text x="400" y="150" class="t t-s" text-anchor="start">① p ∧ q: V y V da V</text>
+<text x="400" y="178" class="t t-s" text-anchor="start">② ¬(p ∧ q): niega V, da F</text>
+<text x="400" y="206" class="t t-s" text-anchor="start">③ (…) ∨ r: F o F da F</text>
+<text x="400" y="234" class="t t-s t-b" text-anchor="start">La fórmula vale F en esta fila.</text>
+<text x="400" y="270" class="t t-s t-m" text-anchor="start">De abajo hacia arriba: cada nodo</text>
+<text x="400" y="288" class="t t-s t-m" text-anchor="start">solo mira el valor de sus hijos.</text>
+</svg></div><figcaption><b>El árbol de <span class="math">\neg(p \wedge q) \vee r</span>, evaluado de abajo hacia arriba.</b> Las hojas son las letras, con los valores <span class="math">p = \mathrm{V}</span>, <span class="math">q = \mathrm{V}</span>, <span class="math">r = \mathrm{F}</span>. Cada nodo calcula su valor con el de sus hijos: <span class="math">p \wedge q</span> vale V, su negación vale F, y la disyunción de F con F vale F. La raíz es el conectivo que se aplica al final, el <b>conectivo principal</b> (<i>main connective</i>) de la fórmula. A la derecha, la misma cuenta como una fila de la tabla de verdad.</figcaption></figure><div class="prose"><p>Esto no es solo de pizarra: <code>not</code>, <code>and</code> y <code>or</code> son estos conectivos en Python, <code>WHERE edad &gt;= 18 AND NOT moroso</code> es una fórmula sobre cada fila en SQL, y en un chip cada conectivo es una <b>compuerta lógica</b> (<i>logic gate</i>). Claude Shannon mostró en su tesis de maestría en el MIT (1937, publicada en 1938) que el álgebra de Boole describe los circuitos de relés: interruptores en serie hacen un «y» y en paralelo, un «o».</p></div></section>
+<section><h2>La implicación: por qué «si llueve, la calle se moja» es verdadera cuando no llueve</h2><div class="prose"><p>Volvamos al contrato: «Si pagas antes del día 5, no se cobra recargo». Llama <span class="math">p</span> a «pagas antes del día 5» y <span class="math">q</span> a «no se cobra recargo». Hay cuatro meses posibles:</p><ol class="steps"><li><span>Pagaste a tiempo y no hubo recargo: la empresa cumplió.</span></li><li><span>Pagaste a tiempo y hubo recargo: la empresa <b>incumplió</b>. Es el único caso en que puedes reclamar.</span></li><li><span>No pagaste a tiempo y no hubo recargo: la empresa fue generosa, pero no incumplió nada. La cláusula no hablaba de ese caso.</span></li><li><span>No pagaste a tiempo y hubo recargo: la empresa tampoco incumplió.</span></li></ol><p>Una promesa condicional solo se rompe cuando se da la condición y no se da lo prometido. Cuando la condición no se da, la promesa no se rompe: queda cumplida «por no aplicar». Esa es la regla de la implicación.</p></div><div class="enunciado enunciado-definicion" id="c01-implicacion"><p class="enunciado-t"><b>Definición 1.4</b> <span class="nombre">(implicación)</span></p><p>La <b>implicación</b> o condicional (<i>conditional</i>) <span class="math">p \to q</span>, «si <span class="math">p</span>, entonces <span class="math">q</span>», es falsa solo cuando <span class="math">p</span> es verdadera y <span class="math">q</span> es falsa; en las otras tres combinaciones es verdadera. La proposición <span class="math">p</span> es el <b>antecedente</b> (<i>antecedent</i>) o hipótesis, y <span class="math">q</span> es el <b>consecuente</b> (<i>consequent</i>) o conclusión.</p></div><div class="prose"><div class="tbl"><table><thead><tr><th><span class="math">p</span></th><th><span class="math">q</span></th><th><span class="math">p \to q</span></th></tr></thead><tbody><tr><td>V</td><td>V</td><td>V</td></tr><tr><td>V</td><td>F</td><td>F</td></tr><tr><td>F</td><td>V</td><td>V</td></tr><tr><td>F</td><td>F</td><td>V</td></tr></tbody></table></div><p>Las filas 3 y 4, donde el antecedente es falso, son las que sorprenden: se dice que la implicación es <b>verdadera por vacuidad</b> (<i>vacuously true</i>). «Si llueve, la calle se moja» no dice nada de los días secos; un día sin lluvia no la contradice, así que no puede ser falsa ese día, y como toda proposición es verdadera o falsa, es verdadera.</p><p>Hay un argumento matemático todavía más convincente. Todos aceptamos que «para todo número real <span class="math">x</span>, si <span class="math">x &gt; 2</span>, entonces <span class="math">x^2 &gt; 4</span>» es verdadera. Para que lo sea, la implicación tiene que ser verdadera con <b>cada</b> valor de <span class="math">x</span>:</p><ul><li>con <span class="math">x = 3</span>: <span class="math">3 &gt; 2</span> es V y <span class="math">9 &gt; 4</span> es V, la fila V → V;</li><li>con <span class="math">x = -3</span>: <span class="math">-3 &gt; 2</span> es F y <span class="math">9 &gt; 4</span> es V, la fila F → V;</li><li>con <span class="math">x = 1</span>: <span class="math">1 &gt; 2</span> es F y <span class="math">1 &gt; 4</span> es F, la fila F → F.</li></ul><p>Si alguna de esas dos últimas filas diera F, el enunciado sería falso por culpa de números que ni siquiera cumplen la hipótesis. La tabla de la implicación es la única que hace verdaderos los teoremas que todos aceptamos.</p></div><figure class="fig fig-comparacion" id="01-diagrama-4"><div class="lienzo"><svg viewBox="0 0 780 344" style="min-width:620px" role="img" aria-label="Cuadrícula de dos por dos de la implicación con el contrato: tres casillas verdes donde la empresa cumplió o la cláusula no aplicaba y una casilla naranja, pagaste a tiempo y hubo recargo, la promesa rota">
+<text x="390" y="24" class="t t-b" text-anchor="middle">Si pagas antes del día 5 (p), no se cobra recargo (q)</text>
+<text x="320" y="58" class="t t-s t-b k-tra" text-anchor="middle">q: no hubo recargo</text>
+<text x="560" y="58" class="t t-s t-b k-tra" text-anchor="middle">¬q: hubo recargo</text>
+<text x="100" y="120" class="t t-s t-b k-red" text-anchor="middle">p:</text>
+<text x="100" y="136" class="t t-s t-b k-red" text-anchor="middle">pagaste a tiempo</text>
+<text x="100" y="240" class="t t-s t-b k-red" text-anchor="middle">¬p:</text>
+<text x="100" y="256" class="t t-s t-b k-red" text-anchor="middle">pagaste tarde</text>
+<rect x="200" y="70" width="230" height="110" rx="12" class="c-enl"/>
+<text x="315" y="106" class="t t-b k-enl" text-anchor="middle" style="font-size:16px">p → q: V</text>
+<text x="315" y="132" class="t t-s" text-anchor="middle">la empresa cumplió</text>
+<text x="315" y="162" class="t t-s t-m t-mono" text-anchor="middle">x = 3: 3 &gt; 2 y 9 &gt; 4</text>
+<rect x="440" y="70" width="230" height="110" rx="12" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:2.5"/>
+<text x="555" y="106" class="t t-b k-warm" text-anchor="middle" style="font-size:16px">p → q: F</text>
+<text x="555" y="132" class="t t-s" text-anchor="middle">promesa rota: reclamas</text>
+<text x="555" y="162" class="t t-s t-m t-mono" text-anchor="middle">ningún x cae aquí</text>
+<rect x="200" y="190" width="230" height="110" rx="12" class="c-enl"/>
+<text x="315" y="226" class="t t-b k-enl" text-anchor="middle" style="font-size:16px">p → q: V</text>
+<text x="315" y="252" class="t t-s" text-anchor="middle">no aplicaba (fue generosa)</text>
+<text x="315" y="282" class="t t-s t-m t-mono" text-anchor="middle">x = −3: −3 ≤ 2 y 9 &gt; 4</text>
+<rect x="440" y="190" width="230" height="110" rx="12" class="c-enl"/>
+<text x="555" y="226" class="t t-b k-enl" text-anchor="middle" style="font-size:16px">p → q: V</text>
+<text x="555" y="252" class="t t-s" text-anchor="middle">no aplicaba</text>
+<text x="555" y="282" class="t t-s t-m t-mono" text-anchor="middle">x = 1: 1 ≤ 2 y 1 ≤ 4</text>
+<text x="390" y="330" class="t t-s t-m" text-anchor="middle">Abajo de cada casilla, un x para «si x &gt; 2, entonces x² &gt; 4». La casilla naranja queda vacía.</text>
+</svg></div><figcaption><b>La implicación en cuatro casillas, con el contrato.</b> Las filas dicen si pagaste antes del día 5 (<span class="math">p</span>) y las columnas, si no hubo recargo (<span class="math">q</span>). Tres casillas son verdes: la empresa cumplió, o la cláusula no aplicaba. Solo la casilla «pagaste a tiempo y hubo recargo» es naranja, la promesa rota. Debajo de cada casilla, un valor de <span class="math">x</span> que cae en ella para «si <span class="math">x &gt; 2</span>, entonces <span class="math">x^2 &gt; 4</span>»; la casilla naranja no tiene ningún <span class="math">x</span>, y por eso el enunciado es verdadero.</figcaption></figure><div class="lab" id="01-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La implicación en cuatro casillas: enciende y apaga <span class="math">p</span> y <span class="math">q</span></h3></div><p class="hint">Elige un ejemplo y enciende o apaga <span class="math">p</span> y <span class="math">q</span> con los interruptores. La casilla del caso actual se marca en la cuadrícula y la lectura explica por qué la implicación vale lo que vale. Recorre las cuatro casillas: solo una deja la implicación en falso. Prueba también el ejemplo de <span class="math">x &gt; 2</span> y mueve <span class="math">x</span> para ver en qué casilla cae cada número.</p><style>
+[id="01-lab-4"] .c1l4-frase{font:600 1rem var(--f-body);background:var(--paper);border-radius:8px;padding:8px 12px}
+[id="01-lab-4"] .c1l4-frase b.p{color:var(--accent)} [id="01-lab-4"] .c1l4-frase b.q{color:var(--c-tra)}
+[id="01-lab-4"] .c1l4-grid{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:6px;align-items:stretch;max-width:560px;margin:0 auto;width:100%}
+[id="01-lab-4"] .c1l4-grid .cab{font:700 .78rem var(--f-display);color:var(--muted);text-align:center;align-self:end;padding:2px}
+[id="01-lab-4"] .c1l4-grid .lat{font:700 .78rem var(--f-display);color:var(--muted);writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;padding:2px}
+[id="01-lab-4"] .c1l4-c{border:2px solid var(--line);border-radius:10px;padding:8px;min-height:92px;display:grid;gap:4px;align-content:start;font-size:.86rem;cursor:pointer;background:var(--card);color:var(--ink);text-align:left;font-family:var(--f-body);font-weight:400}
+[id="01-lab-4"] .c1l4-c .val{font:800 1.05rem var(--f-mono)}
+[id="01-lab-4"] .c1l4-c.v{background:var(--good-soft);border-color:var(--good)} [id="01-lab-4"] .c1l4-c.v .val{color:var(--good)}
+[id="01-lab-4"] .c1l4-c.f{background:var(--warm-soft);border-color:var(--warm)} [id="01-lab-4"] .c1l4-c.f .val{color:var(--warm)}
+[id="01-lab-4"] .c1l4-c.oculta{background:var(--paper);border-style:dashed}
+[id="01-lab-4"] .c1l4-c.act{outline:3px solid var(--accent);outline-offset:2px}
+[id="01-lab-4"] .c1l4-c small{color:var(--muted);font-family:var(--f-mono);font-size:.78rem}
+</style>
+<div class="opciones"><label>Ejemplo<select id="c1l4-ej">
+  <option value="contrato">El contrato: pago y recargo</option>
+  <option value="lluvia">Si llueve, la calle se moja</option>
+  <option value="x">Si x &gt; 2, entonces x² &gt; 4</option>
+  <option value="abs">Abstracto: p → q</option>
+</select></label></div>
+<div class="c1l4-frase" id="c1l4-frase"></div>
+<div class="btns" id="c1l4-bt">
+  <button type="button" id="c1l4-p" aria-pressed="true">p: V</button>
+  <button type="button" id="c1l4-q" aria-pressed="true">q: V</button>
+  <button type="button" id="c1l4-rev">Revelar las cuatro</button>
+</div>
+<div class="ctls" id="c1l4-xc" hidden><label class="ctl">El número x <output id="c1l4-x-o"></output>
+  <input id="c1l4-x" type="range" min="-40" max="40" step="1" value="30"></label></div>
+<div class="c1l4-grid" id="c1l4-g"></div>
+<div class="readout texto" id="c1l4-out" aria-live="polite"></div></div><div class="prose"><p>La implicación de la lógica, la <b>implicación material</b> (<i>material conditional</i>), no afirma ninguna relación de causa. «Si <span class="math">2 + 2 = 5</span>, la Luna es de queso» es verdadera, porque el antecedente es falso. Suena raro porque en el habla diaria nadie une dos frases sin relación, pero en matemática esa libertad es justo lo que se necesita: la implicación solo controla que nunca se pase de algo verdadero a algo falso.</p><p>La misma implicación se dice de muchas maneras. Todas estas frases significan <span class="math">p \to q</span>:</p><ul><li>«si <span class="math">p</span>, entonces <span class="math">q</span>»; «<span class="math">q</span> si <span class="math">p</span>»; «<span class="math">q</span> cuando <span class="math">p</span>»;</li><li>«<span class="math">p</span> implica <span class="math">q</span>»;</li><li>«<span class="math">p</span> solo si <span class="math">q</span>» (¡cuidado con el orden!);</li><li>«<span class="math">p</span> es suficiente para <span class="math">q</span>»; «<span class="math">q</span> es necesaria para <span class="math">p</span>».</li></ul><p>La que más confunde es «solo si». «Apruebas solo si presentas el examen» dice que aprobar exige presentar: si apruebas, presentaste. Es <span class="math">\text{apruebas} \to \text{presentas}</span>, no al revés: presentar no garantiza aprobar.</p><p>La implicación se puede escribir con los conectivos anteriores, y esa traducción se usa todo el tiempo.</p></div><div class="enunciado enunciado-proposicion" id="c01-impl-disy"><p class="enunciado-t"><b>Proposición 1.5</b> <span class="nombre">(la implicación como disyunción)</span></p><p>Para todas las proposiciones <span class="math">p</span> y <span class="math">q</span>, <span class="math">p \to q</span> tiene el mismo valor de verdad que <span class="math">\neg p \vee q</span>.</p></div><div class="prose"><p>La idea es que <span class="math">\neg p \vee q</span> solo es falsa cuando <span class="math">\neg p</span> y <span class="math">q</span> son falsas, es decir, cuando <span class="math">p</span> es V y <span class="math">q</span> es F, que es la única fila donde falla la implicación.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c01-impl-disy">Proposición 1.5</a></summary><p>Comparamos las dos columnas fila por fila:</p><div class="tbl"><table><thead><tr><th><span class="math">p</span></th><th><span class="math">q</span></th><th><span class="math">\neg p</span></th><th><span class="math">\neg p \vee q</span></th><th><span class="math">p \to q</span></th></tr></thead><tbody><tr><td>V</td><td>V</td><td>F</td><td>V</td><td>V</td></tr><tr><td>V</td><td>F</td><td>F</td><td>F</td><td>F</td></tr><tr><td>F</td><td>V</td><td>V</td><td>V</td><td>V</td></tr><tr><td>F</td><td>F</td><td>V</td><td>V</td><td>V</td></tr></tbody></table></div><p>Las dos últimas columnas coinciden en las cuatro filas, que son todas las combinaciones posibles. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details></section>
+<section><h2>Condición necesaria, condición suficiente y doble implicación</h2><div class="prose"><p>En un curso que califica de 0 a 20, se aprueba con 10 o más. Entonces «sacar 20» garantiza «aprobar»: es una <b>condición suficiente</b>. Al revés, «aprobar» no garantiza «sacar 20», pero sin aprobar es imposible sacar 20: aprobar es una <b>condición necesaria</b> para sacar 20. Las dos frases dicen lo mismo: <span class="math">\text{sacar 20} \to \text{aprobar}</span>.</p></div><div class="enunciado enunciado-definicion" id="c01-nec-suf"><p class="enunciado-t"><b>Definición 1.6</b> <span class="nombre">(condición necesaria y condición suficiente)</span></p><p>Cuando <span class="math">p \to q</span> es verdadera, se dice que <span class="math">p</span> es <b>condición suficiente</b> (<i>sufficient condition</i>) para <span class="math">q</span> y que <span class="math">q</span> es <b>condición necesaria</b> (<i>necessary condition</i>) para <span class="math">p</span>.</p></div><div class="prose"><p>Ejemplo: «<span class="math">n</span> es múltiplo de 4» es suficiente para «<span class="math">n</span> es par», porque <span class="math">n = 4k = 2(2k)</span>. «<span class="math">n</span> es par» es necesaria para «<span class="math">n</span> es múltiplo de 4». Contraejemplo de la confusión típica: «<span class="math">n</span> es par» <b>no</b> es suficiente para «<span class="math">n</span> es múltiplo de 4», como muestra <span class="math">n = 6</span>.</p><p>La mejor manera de verlo es pensar en las situaciones donde cada frase es verdadera. Si cada situación en la que <span class="math">p</span> es verdadera es también una situación en la que <span class="math">q</span> es verdadera, entonces <span class="math">p \to q</span> nunca falla. Dicho con conjuntos, que son el tema del <a href="04-conjuntos-y-operaciones.html">capítulo 4</a>: el conjunto de casos de <span class="math">p</span> está <b>dentro</b> del conjunto de casos de <span class="math">q</span>. Lo suficiente es lo de adentro; lo necesario, lo de afuera.</p></div><figure class="fig fig-esquema" id="01-diagrama-5"><div class="lienzo"><svg viewBox="0 0 780 330" style="min-width:620px" role="img" aria-label="Diagrama de regiones: dentro de todas las notas, la región aprobar contiene a la región sacar 20, así que sacar 20 es suficiente para aprobar y aprobar es necesario para sacar 20; a la derecha, dos regiones que coinciden representan la doble implicación">
+<rect x="20" y="40" width="440" height="250" rx="14" class="caja"/>
+<text x="34" y="62" class="t t-xs t-b t-m" text-anchor="start">TODAS LAS NOTAS (0 A 20)</text>
+<ellipse cx="250" cy="175" rx="190" ry="100" class="c-tra"/>
+<text x="250" y="100" class="t t-b k-tra" text-anchor="middle">aprobar: de 10 a 20</text>
+<ellipse cx="310" cy="190" rx="70" ry="42" class="c-red"/>
+<text x="310" y="188" class="t t-b k-red" text-anchor="middle">sacar 20</text>
+<text x="310" y="206" class="t t-s t-m" text-anchor="middle">(adentro)</text>
+<circle cx="150" cy="180" r="5" style="fill:var(--ink)"/>
+<text x="150" y="202" class="t t-s" text-anchor="middle">un 14</text>
+<circle cx="44" cy="270" r="5" style="fill:var(--ink)"/>
+<text x="56" y="274" class="t t-s" text-anchor="start">un 6</text>
+<text x="240" y="316" class="t t-s t-b" text-anchor="middle">sacar 20 → aprobar: lo suficiente adentro, lo necesario afuera</text>
+<rect x="490" y="40" width="270" height="250" rx="14" class="caja"/>
+<text x="504" y="62" class="t t-xs t-b t-m" text-anchor="start">DOBLE IMPLICACIÓN</text>
+<ellipse cx="625" cy="165" rx="105" ry="70" class="c-tra"/>
+<ellipse cx="625" cy="165" rx="105" ry="70" style="fill:none;stroke:var(--c-red);stroke-width:2.5;stroke-dasharray:7 5"/>
+<text x="625" y="158" class="t t-b k-red" text-anchor="middle">sacar 20</text>
+<text x="625" y="178" class="t t-b k-tra" text-anchor="middle">sacar la nota máxima</text>
+<text x="625" y="262" class="t t-s" text-anchor="middle">las dos regiones coinciden: p ↔ q</text>
+<text x="625" y="316" class="t t-s t-b" text-anchor="middle">cada una es suficiente y necesaria</text>
+</svg></div><figcaption><b>Suficiente adentro, necesario afuera.</b> El rectángulo son todas las notas posibles, de 0 a 20. La región «aprobar» son las notas de 10 a 20, y adentro está la región más pequeña «sacar 20». Estar adentro garantiza estar afuera: sacar 20 es suficiente para aprobar. Estar afuera no garantiza estar adentro (un 14 aprueba sin ser 20), pero sin estar afuera no se puede estar adentro: aprobar es necesario. A la derecha, la doble implicación: dos regiones que coinciden, como «sacar 20» y «sacar la nota máxima».</figcaption></figure><div class="lab" id="01-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Necesaria o suficiente: arrastra frases a los dos lados de la flecha</h3></div><p class="hint">Arrastra una frase al lado izquierdo de la flecha y otra al derecho (o toca la frase y después el lado). La franja muestra las notas posibles, de «no presentó» a 20, con los casos de cada frase marcados, y el diagrama dibuja las dos regiones. Si la región de la izquierda queda dentro de la de la derecha, la implicación vale: la izquierda es suficiente y la derecha es necesaria. Si no, aparece en naranja la nota que la rompe.</p><style>
+[id="01-lab-5"] .c1l5-fichas{display:flex;flex-wrap:wrap;gap:6px}
+[id="01-lab-5"] .c1l5-fichas button{cursor:grab;font-family:var(--f-body);font-weight:600}
+[id="01-lab-5"] .c1l5-fl{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center}
+[id="01-lab-5"] .c1l5-lado{border:2px dashed var(--line);border-radius:10px;min-height:58px;padding:8px;display:grid;place-items:center;text-align:center;font:600 .95rem var(--f-body);cursor:pointer;background:var(--card);color:var(--ink)}
+[id="01-lab-5"] .c1l5-lado.izq{border-color:var(--accent);color:var(--accent)}
+[id="01-lab-5"] .c1l5-lado.der{border-color:var(--c-tra);color:var(--c-tra)}
+[id="01-lab-5"] .c1l5-lado.sobre{background:var(--accent-soft)}
+[id="01-lab-5"] .c1l5-lado small{display:block;font:600 .7rem var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+[id="01-lab-5"] .c1l5-flecha{font:800 1.6rem var(--f-mono);color:var(--ink)}
+[id="01-lab-5"] svg{width:100%;height:auto;display:block}
+</style>
+<p class="hint">Arrastra una frase a cada lado de la flecha, o toca una frase y después el lado donde va.</p>
+<div class="c1l5-fichas" id="c1l5-fichas"></div>
+<div class="c1l5-fl">
+  <button type="button" class="c1l5-lado izq" id="c1l5-izq" data-lado="izq"></button>
+  <span class="c1l5-flecha" aria-hidden="true">→</span>
+  <button type="button" class="c1l5-lado der" id="c1l5-der" data-lado="der"></button>
+</div>
+<div class="btns"><button type="button" id="c1l5-swap">Intercambiar los lados</button></div>
+<div style="overflow-x:auto"><svg id="c1l5-s" viewBox="0 0 640 300" style="min-width:580px" role="img" aria-label="Franja de notas y diagrama de las dos regiones"></svg></div>
+<div class="readout texto" id="c1l5-out" aria-live="polite"></div></div><div class="prose"><p>Cuando cada una es suficiente para la otra, son equivalentes para todo efecto práctico.</p></div><div class="enunciado enunciado-definicion" id="c01-bicondicional"><p class="enunciado-t"><b>Definición 1.7</b> <span class="nombre">(doble implicación)</span></p><p>La <b>doble implicación</b> o bicondicional (<i>biconditional</i>) <span class="math">p \leftrightarrow q</span>, «<span class="math">p</span> si y solo si <span class="math">q</span>», es verdadera cuando <span class="math">p</span> y <span class="math">q</span> tienen el mismo valor de verdad, y falsa cuando tienen valores distintos.</p></div><div class="prose"><p>«<span class="math">n</span> es par si y solo si <span class="math">n^2</span> es par» es una doble implicación verdadera para todo entero <span class="math">n</span>. «<span class="math">n</span> es par si y solo si <span class="math">n</span> es múltiplo de 4» es falsa para <span class="math">n = 6</span>. «Si y solo si» se abrevia «sii» en español y <i>iff</i> (<i>if and only if</i>) en inglés.</p></div><div class="enunciado enunciado-proposicion" id="c01-bicond-dos"><p class="enunciado-t"><b>Proposición 1.8</b> <span class="nombre">(la doble implicación son dos implicaciones)</span></p><p>Para todas las proposiciones <span class="math">p</span> y <span class="math">q</span>, <span class="math">p \leftrightarrow q</span> tiene el mismo valor de verdad que <span class="math">(p \to q) \wedge (q \to p)</span>.</p></div><div class="prose"><p>La idea: <span class="math">(p \to q) \wedge (q \to p)</span> falla si falla alguna de las dos flechas, es decir, si una es V y la otra F, en cualquier orden.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c01-bicond-dos">Proposición 1.8</a></summary><p>Si <span class="math">p</span> y <span class="math">q</span> tienen el mismo valor, ninguna de las dos implicaciones tiene antecedente V y consecuente F, así que las dos son V y su conjunción es V, como <span class="math">p \leftrightarrow q</span>. Si <span class="math">p</span> es V y <span class="math">q</span> es F, la implicación <span class="math">p \to q</span> es F; si <span class="math">p</span> es F y <span class="math">q</span> es V, lo es <span class="math">q \to p</span>. En los dos casos la conjunción es F, como <span class="math">p \leftrightarrow q</span>. Las cuatro filas coinciden. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>De aquí sale la forma de demostrar un «si y solo si»: se demuestran por separado las dos implicaciones, la <b>ida</b> (<span class="math">\Rightarrow</span>) y la <b>vuelta</b> (<span class="math">\Leftarrow</span>). En el texto de las demostraciones el curso usa <span class="math">\Rightarrow</span> y <span class="math">\Leftrightarrow</span> como abreviaturas de «implica» y «si y solo si» al razonar, y reserva <span class="math">\to</span> y <span class="math">\leftrightarrow</span> para los conectivos dentro de las fórmulas.</p><p>Una advertencia de lectura: en las <b>definiciones</b> matemáticas, «si» significa «si y solo si». Cuando un libro escribe «un entero <span class="math">n</span> es par si <span class="math">n = 2k</span> para algún entero <span class="math">k</span>», está definiendo: los pares son exactamente esos. Es una convención de estilo universal, y el curso la sigue.</p></div></section>
+<section><h2>Tautologías, contradicciones y equivalencia lógica</h2><div class="prose"><p>Algunas fórmulas son verdaderas sin importar los valores de sus letras. «Llueve o no llueve», <span class="math">p \vee \neg p</span>, no informa nada sobre el clima, y justo por eso no puede fallar.</p></div><div class="enunciado enunciado-definicion" id="c01-tautologia"><p class="enunciado-t"><b>Definición 1.9</b> <span class="nombre">(tautología, contradicción y contingencia)</span></p><p>Una fórmula es una <b>tautología</b> (<i>tautology</i>) si es verdadera en todas las filas de su tabla de verdad; una <b>contradicción</b> (<i>contradiction</i>) si es falsa en todas, y una <b>contingencia</b> (<i>contingency</i>) si es verdadera en unas filas y falsa en otras. Una fórmula que es verdadera en al menos una fila es <b>satisfacible</b> (<i>satisfiable</i>).</p></div><div class="prose"><p>Ejemplos: <span class="math">p \vee \neg p</span> (el <b>tercero excluido</b>, <i>law of excluded middle</i>) es una tautología; <span class="math">p \wedge \neg p</span> es una contradicción; <span class="math">p \to q</span> es una contingencia. Contraejemplo de una confusión frecuente: <span class="math">(p \to q) \to (q \to p)</span> parece una regla lógica y no es una tautología; falla en la fila <span class="math">p = \mathrm{F}</span>, <span class="math">q = \mathrm{V}</span>.</p><p>Las filas de la tabla son todas las maneras de asignar V o F a las letras. Con una letra hay 2 filas; cada letra nueva duplica las filas, porque cada fila anterior se parte en una con la letra en V y otra con la letra en F. Con <span class="math">n</span> letras hay <span class="math">2^n</span> filas: 8 con tres letras, 1.024 con diez y más de un millón con veinte. Revisar una tabla es un método seguro, pero se vuelve imposible muy rápido; el problema de decidir si una fórmula es satisfacible sin recorrer todas las filas es el problema SAT (<i>Boolean satisfiability problem</i>, problema de satisfacibilidad booleana), que se estudia en <a href="https://aaramirez.github.io/logica-simbolica/09-sat.html" target="_blank" rel="noopener">Lógica simbólica</a>.</p></div><div class="lab" id="01-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Constructor de tablas de verdad: escribe una fórmula y mira su tabla, su árbol y si es tautología</h3></div><p class="hint">Escribe una fórmula con las letras <span class="math">p</span>, <span class="math">q</span>, <span class="math">r</span>, <span class="math">s</span> y los conectivos (puedes usar los botones o escribir <code>~</code>, <code>&amp;</code>, <code>|</code>, <code>-&gt;</code> y <code>&lt;-&gt;</code>). El laboratorio dibuja la tabla de verdad completa, el árbol sintáctico y dice si la fórmula es tautología, contradicción o contingencia. Toca una fila de la tabla para ver ese cálculo en el árbol, nodo por nodo.</p><style>
+[id="01-lab-1"] .c1l1-in{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+[id="01-lab-1"] .c1l1-in input{flex:1 1 220px;min-width:0;font:600 1.05rem var(--f-mono);padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+[id="01-lab-1"] .c1l1-teclas button{font-family:var(--f-mono);min-width:38px}
+[id="01-lab-1"] .c1l1-dos{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:700px){[id="01-lab-1"] .c1l1-dos{grid-template-columns:minmax(0,1fr)}}
+[id="01-lab-1"] .c1l1-rot{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin:0 0 6px}
+[id="01-lab-1"] .c1l1-caja{overflow-x:auto;max-height:430px;overflow-y:auto;border:1px solid var(--line);border-radius:8px}
+[id="01-lab-1"] table{width:auto;min-width:100%;font:600 .86rem var(--f-mono)}
+[id="01-lab-1"] th,[id="01-lab-1"] td{padding:4px 8px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+[id="01-lab-1"] th{font:700 .8rem var(--f-mono);color:var(--muted);position:sticky;top:0;background:var(--card)}
+[id="01-lab-1"] th.prin{color:var(--accent)}
+[id="01-lab-1"] td.v{color:var(--good)} [id="01-lab-1"] td.f{color:var(--warm)}
+[id="01-lab-1"] td.prin{font-weight:800;background:var(--accent-soft)}
+[id="01-lab-1"] td.sep,[id="01-lab-1"] th.sep{border-right:2px solid var(--line)}
+[id="01-lab-1"] tbody tr{cursor:pointer}
+[id="01-lab-1"] tbody tr:hover{background:var(--paper)}
+[id="01-lab-1"] tbody tr.sel{outline:2px solid var(--accent);outline-offset:-2px}
+[id="01-lab-1"] svg{width:100%;height:auto;display:block}
+</style>
+<div class="opciones"><label>Fórmulas de ejemplo<select id="c1l1-ej">
+  <option value="~(p & q) | r">¬(p ∧ q) ∨ r</option>
+  <option value="p | ~p">Tercero excluido: p ∨ ¬p</option>
+  <option value="p & ~p">Contradicción: p ∧ ¬p</option>
+  <option value="((p -> q) & p) -> q">Modus ponens</option>
+  <option value="((p -> q) & q) -> p">Afirmar el consecuente (falacia)</option>
+  <option value="(p -> q) <-> (~q -> ~p)">Contrarrecíproca</option>
+  <option value="((p -> q) & (q -> r)) -> (p -> r)">Silogismo hipotético</option>
+  <option value="p & (q | r) <-> (p & q) | (p & r)">Distributiva</option>
+</select></label></div>
+<div class="c1l1-in">
+  <input id="c1l1-f" type="text" spellcheck="false" autocomplete="off" aria-label="Fórmula" value="~(p & q) | r">
+</div>
+<div class="btns c1l1-teclas" aria-label="Insertar símbolos">
+  <button type="button" data-s="¬">¬</button><button type="button" data-s=" ∧ ">∧</button><button type="button" data-s=" ∨ ">∨</button><button type="button" data-s=" → ">→</button><button type="button" data-s=" ↔ ">↔</button><button type="button" data-s="(">(</button><button type="button" data-s=")">)</button><button type="button" data-s="p">p</button><button type="button" data-s="q">q</button><button type="button" data-s="r">r</button><button type="button" data-s="s">s</button><button type="button" data-b="1">⌫</button>
+</div>
+<p class="hint">Letras: p, q, r, s, t. También puedes escribir ~ (no), &amp; (y), | (o), -&gt; (implica) y &lt;-&gt; (si y solo si).</p>
+<div class="c1l1-dos">
+  <div><span class="c1l1-rot">Tabla de verdad (toca una fila)</span><div class="c1l1-caja"><table id="c1l1-t"></table></div></div>
+  <div><span class="c1l1-rot">Árbol sintáctico en la fila elegida</span><svg id="c1l1-a" viewBox="0 0 320 200" role="img" aria-label="Árbol sintáctico de la fórmula con el valor de cada nodo"></svg></div>
+</div>
+<div class="readout texto" id="c1l1-out" aria-live="polite"></div></div><div class="prose"><p>Lo más útil de las tautologías es comparar fórmulas. Dos fórmulas pueden verse muy distintas y decir exactamente lo mismo.</p></div><div class="enunciado enunciado-definicion" id="c01-equivalencia"><p class="enunciado-t"><b>Definición 1.10</b> <span class="nombre">(equivalencia lógica)</span></p><p>Dos fórmulas <span class="math">\varphi</span> y <span class="math">\psi</span> son <b>lógicamente equivalentes</b> (<i>logically equivalent</i>), y se escribe <span class="math">\varphi \equiv \psi</span>, si tienen el mismo valor de verdad en todas las filas, es decir, en todas las asignaciones de valores a sus letras.</p></div><div class="prose"><p>Ejemplo: por la <a class="ref" href="#c01-impl-disy">Proposición 1.5</a>, <span class="math">p \to q \equiv \neg p \vee q</span>. Contraejemplo: <span class="math">p \to q \not\equiv q \to p</span>, porque difieren en la fila <span class="math">p = \mathrm{V}</span>, <span class="math">q = \mathrm{F}</span>. Para mostrar que dos fórmulas <b>no</b> son equivalentes basta <b>una</b> fila donde difieran; para mostrar que sí lo son hay que revisar todas o razonar sobre todas a la vez.</p><p>El símbolo <span class="math">\equiv</span> no es un conectivo: no forma una fórmula nueva, sino que afirma algo <b>sobre</b> dos fórmulas. La relación con el conectivo <span class="math">\leftrightarrow</span> es exacta.</p></div><div class="enunciado enunciado-teorema" id="c01-equiv-taut"><p class="enunciado-t"><b>Teorema 1.11</b> <span class="nombre">(equivalencia y tautología)</span></p><p><span class="math">\varphi \equiv \psi</span> si y solo si la fórmula <span class="math">\varphi \leftrightarrow \psi</span> es una tautología.</p></div><div class="prose"><p>La idea: <span class="math">\varphi \leftrightarrow \psi</span> es V en una fila exactamente cuando <span class="math">\varphi</span> y <span class="math">\psi</span> tienen ahí el mismo valor.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c01-equiv-taut">Teorema 1.11</a></summary><p>(<span class="math">\Rightarrow</span>) Si <span class="math">\varphi \equiv \psi</span>, en cada fila <span class="math">\varphi</span> y <span class="math">\psi</span> tienen el mismo valor, y por la definición de <span class="math">\leftrightarrow</span> la fórmula <span class="math">\varphi \leftrightarrow \psi</span> es V en esa fila. Como pasa en todas, es una tautología. (<span class="math">\Leftarrow</span>) Si <span class="math">\varphi \leftrightarrow \psi</span> es V en todas las filas, por la misma definición <span class="math">\varphi</span> y <span class="math">\psi</span> tienen el mismo valor en cada fila, que es la definición de <span class="math">\varphi \equiv \psi</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Hay una propiedad que hace útil a la equivalencia: si en una fórmula reemplazas una parte por otra equivalente, el resultado es equivalente a la fórmula original, porque el valor de cada nodo del árbol depende solo de los valores de sus hijos. Gracias a eso se puede <b>calcular</b> con equivalencias, como se calcula con igualdades en álgebra. La demostración formal de esa regla de reemplazo está en <a href="https://aaramirez.github.io/logica-simbolica/02-tablas-y-formas-normales.html" target="_blank" rel="noopener">Lógica simbólica</a>.</p></div><div class="lab" id="01-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>¿Equivalentes? Escribe dos fórmulas y el laboratorio busca una fila donde difieran</h3></div><p class="hint">Escribe una fórmula en cada campo, o elige un par de la lista. El laboratorio pone sus columnas lado a lado, marca en naranja las filas donde difieren y, si no hay ninguna, declara que son equivalentes. Antes de mirar, predice: ¿cuántas filas distintas tendrá cada par?</p><style>
+[id="01-lab-2"] .c1l2-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+@media (max-width:640px){[id="01-lab-2"] .c1l2-in{grid-template-columns:minmax(0,1fr)}}
+[id="01-lab-2"] .c1l2-in label{display:grid;gap:4px;font:600 .82rem var(--f-display);color:var(--muted)}
+[id="01-lab-2"] .c1l2-in input{min-width:0;font:600 1rem var(--f-mono);padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+[id="01-lab-2"] .c1l2-in label.a input{border-left:5px solid var(--accent)}
+[id="01-lab-2"] .c1l2-in label.b input{border-left:5px solid var(--c-tra)}
+[id="01-lab-2"] .c1l2-caja{overflow-x:auto;border:1px solid var(--line);border-radius:8px;max-height:420px;overflow-y:auto}
+[id="01-lab-2"] table{width:auto;min-width:100%;font:600 .88rem var(--f-mono)}
+[id="01-lab-2"] th,[id="01-lab-2"] td{padding:4px 10px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+[id="01-lab-2"] th{font:700 .8rem var(--f-mono);color:var(--muted);position:sticky;top:0;background:var(--card)}
+[id="01-lab-2"] th.a{color:var(--accent)} [id="01-lab-2"] th.b{color:var(--c-tra)}
+[id="01-lab-2"] td.v{color:var(--good)} [id="01-lab-2"] td.f{color:var(--warm)}
+[id="01-lab-2"] tr.difiere td{background:var(--warm-soft)}
+[id="01-lab-2"] tr.difiere td.marca{color:var(--warm);font-weight:800}
+[id="01-lab-2"] td.marca{color:var(--good)}
+[id="01-lab-2"] td.sep,[id="01-lab-2"] th.sep{border-right:2px solid var(--line)}
+[id="01-lab-2"] .c1l2-barra{display:flex;height:16px;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+[id="01-lab-2"] .c1l2-barra i{flex:1;border-right:1px solid var(--card)}
+</style>
+<div class="opciones"><label>Pares de ejemplo<select id="c1l2-ej">
+  <option value="~(p & q);;~p | ~q">De Morgan: ¬(p ∧ q) y ¬p ∨ ¬q</option>
+  <option value="~(p & q);;~p & ~q">Error típico: ¬(p ∧ q) y ¬p ∧ ¬q</option>
+  <option value="p -> q;;~q -> ~p">Contrarrecíproca</option>
+  <option value="p -> q;;q -> p">Recíproca</option>
+  <option value="p -> q;;~p | q">Implicación como disyunción</option>
+  <option value="~(p -> q);;p & ~q">Negar una implicación</option>
+  <option value="~(p -> q);;~p -> ~q">Negación mal hecha</option>
+  <option value="p & (q | r);;(p & q) | (p & r)">Distributiva</option>
+  <option value="p | (q & r);;(p | q) & r">Paréntesis movidos</option>
+  <option value="(p -> q) -> r;;p -> (q -> r)">¿La flecha es asociativa?</option>
+  <option value="p -> (q -> r);;(p & q) -> r">Exportación</option>
+</select></label></div>
+<div class="c1l2-in">
+  <label class="a">Fórmula A<input id="c1l2-a" type="text" spellcheck="false" autocomplete="off" value="~(p & q)"></label>
+  <label class="b">Fórmula B<input id="c1l2-b" type="text" spellcheck="false" autocomplete="off" value="~p | ~q"></label>
+</div>
+<p class="hint">Símbolos: ~ o ¬ (no), &amp; o ∧ (y), | o ∨ (o), -&gt; o → (implica), &lt;-&gt; o ↔ (si y solo si). Letras de p a t.</p>
+<div class="c1l2-barra" id="c1l2-barra" aria-hidden="true"></div>
+<div class="c1l2-caja"><table id="c1l2-t"></table></div>
+<div class="readout texto" id="c1l2-out" aria-live="polite"></div></div><div class="prose"><p>Algunas tautologías tienen nombre propio porque son las reglas con que se razona en todas las demostraciones. En cada una, si las hipótesis son verdaderas, la conclusión también lo es:</p><div class="tbl"><table><thead><tr><th>Nombre</th><th>Tautología</th><th>Cómo se usa</th></tr></thead><tbody><tr><td><i>Modus ponens</i></td><td><span class="math">\big((p \to q) \wedge p\big) \to q</span></td><td>Si <span class="math">p</span> implica <span class="math">q</span> y vale <span class="math">p</span>, vale <span class="math">q</span></td></tr><tr><td><i>Modus tollens</i></td><td><span class="math">\big((p \to q) \wedge \neg q\big) \to \neg p</span></td><td>Si <span class="math">p</span> implica <span class="math">q</span> y <span class="math">q</span> falla, <span class="math">p</span> falla</td></tr><tr><td><b>Silogismo hipotético</b> (<i>hypothetical syllogism</i>)</td><td><span class="math">\big((p \to q) \wedge (q \to r)\big) \to (p \to r)</span></td><td>Las implicaciones se encadenan</td></tr><tr><td>Silogismo disyuntivo</td><td><span class="math">\big((p \vee q) \wedge \neg p\big) \to q</span></td><td>Descartar una opción deja la otra</td></tr><tr><td>Por casos</td><td><span class="math">\big((p \to r) \wedge (q \to r)\big) \to \big((p \vee q) \to r\big)</span></td><td>Si cada caso lleva a <span class="math">r</span>, la disyunción también</td></tr></tbody></table></div><p>Y dos errores con forma de regla, que <b>no</b> son tautologías: la <b>falacia de afirmar el consecuente</b> (<i>affirming the consequent</i>), <span class="math">\big((p \to q) \wedge q\big) \to p</span> («si llueve, la calle se moja; la calle está mojada; luego llovió», y quizás pasó un camión cisterna), y la <b>falacia de negar el antecedente</b> (<i>denying the antecedent</i>), <span class="math">\big((p \to q) \wedge \neg p\big) \to \neg q</span>. Las dos fallan en la fila <span class="math">p = \mathrm{F}</span>, <span class="math">q = \mathrm{V}</span>.</p></div></section>
+<section><h2>Las leyes de De Morgan y la contrarrecíproca</h2><div class="prose"><p>¿Qué significa que <b>no</b> sea cierto que «el cliente pagó y el servicio está activo»? Que alguna de las dos cosas falló: no pagó, o el servicio no está activo, o ambas. Negar una conjunción produce una disyunción de negaciones. Es la regla más usada de este capítulo.</p></div><div class="enunciado enunciado-teorema" id="c01-de-morgan"><p class="enunciado-t"><b>Teorema 1.12</b> <span class="nombre">(leyes de De Morgan)</span></p><p>Para todas las proposiciones <span class="math">p</span> y <span class="math">q</span>,</p><div class="math-display" id="eq:c01-de-morgan">\neg(p \wedge q) \equiv \neg p \vee \neg q \qquad\text{y}\qquad \neg(p \vee q) \equiv \neg p \wedge \neg q.\tag{1.1}</div></div><div class="prose"><p>La idea: <span class="math">p \wedge q</span> es falsa exactamente cuando falla al menos una de las dos, que es lo que dice <span class="math">\neg p \vee \neg q</span>; y <span class="math">p \vee q</span> es falsa exactamente cuando fallan las dos.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c01-de-morgan">Teorema 1.12</a></summary><p>Primera ley, por tabla:</p><div class="tbl"><table><thead><tr><th><span class="math">p</span></th><th><span class="math">q</span></th><th><span class="math">p \wedge q</span></th><th><span class="math">\neg(p \wedge q)</span></th><th><span class="math">\neg p</span></th><th><span class="math">\neg q</span></th><th><span class="math">\neg p \vee \neg q</span></th></tr></thead><tbody><tr><td>V</td><td>V</td><td>V</td><td>F</td><td>F</td><td>F</td><td>F</td></tr><tr><td>V</td><td>F</td><td>F</td><td>V</td><td>F</td><td>V</td><td>V</td></tr><tr><td>F</td><td>V</td><td>F</td><td>V</td><td>V</td><td>F</td><td>V</td></tr><tr><td>F</td><td>F</td><td>F</td><td>V</td><td>V</td><td>V</td><td>V</td></tr></tbody></table></div><p>La cuarta y la última columna coinciden. Para la segunda ley, aplicamos la primera a <span class="math">\neg p</span> y <span class="math">\neg q</span>: <span class="math">\neg(\neg p \wedge \neg q) \equiv \neg\neg p \vee \neg\neg q \equiv p \vee q</span>, usando la doble negación <span class="math">\neg\neg p \equiv p</span>, que es inmediata de la tabla de <span class="math">\neg</span>. Negando los dos lados, <span class="math">\neg p \wedge \neg q \equiv \neg(p \vee q)</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Las leyes llevan el nombre de Augustus De Morgan, que las enunció en su libro <i>Formal Logic</i> de 1847, aunque su contenido ya aparece en lógicos medievales como Guillermo de Ockham. Siete años después, George Boole publicó <i>An Investigation of the Laws of Thought</i> (1854), donde trató la lógica como un álgebra con sus propias leyes. Las principales son estas:</p><div class="tbl"><table><thead><tr><th>Ley</th><th>Con <span class="math">\wedge</span></th><th>Con <span class="math">\vee</span></th></tr></thead><tbody><tr><td>Conmutativa</td><td><span class="math">p \wedge q \equiv q \wedge p</span></td><td><span class="math">p \vee q \equiv q \vee p</span></td></tr><tr><td>Asociativa</td><td><span class="math">(p \wedge q) \wedge r \equiv p \wedge (q \wedge r)</span></td><td><span class="math">(p \vee q) \vee r \equiv p \vee (q \vee r)</span></td></tr><tr><td>Distributiva</td><td><span class="math">p \wedge (q \vee r) \equiv (p \wedge q) \vee (p \wedge r)</span></td><td><span class="math">p \vee (q \wedge r) \equiv (p \vee q) \wedge (p \vee r)</span></td></tr><tr><td>Idempotencia</td><td><span class="math">p \wedge p \equiv p</span></td><td><span class="math">p \vee p \equiv p</span></td></tr><tr><td>Absorción</td><td><span class="math">p \wedge (p \vee q) \equiv p</span></td><td><span class="math">p \vee (p \wedge q) \equiv p</span></td></tr><tr><td>Identidad</td><td><span class="math">p \wedge \mathrm{V} \equiv p</span></td><td><span class="math">p \vee \mathrm{F} \equiv p</span></td></tr><tr><td>Dominación</td><td><span class="math">p \wedge \mathrm{F} \equiv \mathrm{F}</span></td><td><span class="math">p \vee \mathrm{V} \equiv \mathrm{V}</span></td></tr><tr><td>Complemento</td><td><span class="math">p \wedge \neg p \equiv \mathrm{F}</span></td><td><span class="math">p \vee \neg p \equiv \mathrm{V}</span></td></tr><tr><td>De Morgan</td><td><span class="math">\neg(p \wedge q) \equiv \neg p \vee \neg q</span></td><td><span class="math">\neg(p \vee q) \equiv \neg p \wedge \neg q</span></td></tr></tbody></table></div><p>Aquí <span class="math">\mathrm{V}</span> y <span class="math">\mathrm{F}</span> dentro de una fórmula representan una tautología y una contradicción cualesquiera. Se suma la doble negación, <span class="math">\neg\neg p \equiv p</span>. Cada ley se demuestra con una tabla de verdad, como De Morgan. Fíjate en la simetría: cada ley de la columna de <span class="math">\wedge</span> tiene su gemela en la de <span class="math">\vee</span>, cambiando <span class="math">\wedge</span> por <span class="math">\vee</span>. En el <a href="04-conjuntos-y-operaciones.html">capítulo 4</a> verás las mismas leyes con <span class="math">\cap</span> y <span class="math">\cup</span>, y en el <a href="08-ordenes.html">capítulo 8</a> sabrás por qué: las dos son un álgebra de Boole.</p></div><figure class="fig fig-esquema" id="01-diagrama-7"><div class="lienzo"><svg viewBox="0 0 780 422" style="min-width:620px" role="img" aria-label="Cuatro circuitos: interruptores en serie hacen la conjunción y en paralelo la disyunción; abajo, una serie seguida de un inversor hace no p y q, y dos contactos inversos en paralelo hacen no p o no q, que se encienden en las mismas posiciones">
+<rect x="20" y="20" width="360" height="172" rx="12" class="caja"/><text x="34" y="42" class="t t-xs t-b k-tra" text-anchor="start">EN SERIE: p ∧ q</text><text x="200" y="182" class="t t-s t-m" text-anchor="middle">se enciende si p y q están cerrados</text>
+<line x1="50" y1="115" x2="70" y2="115" style="stroke:var(--ink);stroke-width:3"/><line x1="54" y1="122" x2="66" y2="122" style="stroke:var(--ink);stroke-width:3"/><line x1="60" y1="115" x2="60" y2="80" class="ln" style="stroke-width:2"/><line x1="60" y1="80" x2="100" y2="80" class="ln" style="stroke-width:2"/><circle cx="100" cy="80" r="4" class="caja" style="stroke:var(--ink);stroke-width:2"/><circle cx="140" cy="80" r="4" class="caja" style="stroke:var(--ink);stroke-width:2"/><line x1="100" y1="80" x2="138" y2="80" style="stroke:var(--ink);stroke-width:3;stroke-linecap:round"/><text x="120" y="100" class="t t-s t-b t-mono" text-anchor="middle">p</text><line x1="140" y1="80" x2="180" y2="80" class="ln" style="stroke-width:2"/><circle cx="180" cy="80" r="4" class="caja" style="stroke:var(--ink);stroke-width:2"/><circle cx="220" cy="80" r="4" class="caja" style="stroke:var(--ink);stroke-width:2"/><line x1="180" y1="80" x2="218" y2="80" style="stroke:var(--ink);stroke-width:3;stroke-linecap:round"/><text x="200" y="100" class="t t-s t-b t-mono" text-anchor="middle">q</text><line x1="220" y1="80" x2="320" y2="80" class="ln" style="stroke-width:2"/><line x1="320" y1="80" x2="320" y2="105" class="ln" style="stroke-width:2"/><circle cx="320" cy="118" r="13" style="fill:var(--mark);stroke:var(--warm);stroke-width:2"/><line x1="320" y1="131" x2="320" y2="152" class="ln" style="stroke-width:2"/><line x1="320" y1="152" x2="60" y2="152" class="ln" style="stroke-width:2"/><line x1="60" y1="152" x2="60" y2="122" class="ln" style="stroke-width:2"/>
+<rect x="400" y="20" width="360" height="172" rx="12" class="caja"/><text x="414" y="42" class="t t-xs t-b k-tra" text-anchor="start">EN PARALELO: p ∨ q</text><text x="580" y="182" class="t t-s t-m" text-anchor="middle">basta que uno de los dos esté cerrado</text>
+<line x1="430" y1="115" x2="450" y2="115" style="stroke:var(--ink);stroke-width:3"/><line x1="434" y1="122" x2="446" y2="122" style="stroke:var(--ink);stroke-width:3"/><line x1="440" y1="115" x2="440" y2="72" class="ln" style="stroke-width:2"/><line x1="440" y1="72" x2="500" y2="72" class="ln" style="stroke-width:2"/><line x1="470" y1="72" x2="470" y2="118" class="ln" style="stroke-width:2"/><line x1="470" y1="118" x2="500" y2="118" class="ln" style="stroke-width:2"/><circle cx="500" cy="72" r="4" class="caja" style="stroke:var(--ink);stroke-width:2"/><circle cx="540" cy="72" r="4" class="caja" style="stroke:var(--ink);stroke-width:2"/><line x1="500" y1="72" x2="538" y2="72" style="stroke:var(--ink);stroke-width:3;stroke-linecap:round"/><text x="520" y="92" class="t t-s t-b t-mono" text-anchor="middle">p</text><circle cx="500" cy="118" r="4" class="caja" style="stroke:var(--ink);stroke-width:2"/><circle cx="540" cy="118" r="4" class="caja" style="stroke:var(--ink);stroke-width:2"/><line x1="500" y1="118" x2="532" y2="98" style="stroke:var(--ink);stroke-width:3;stroke-linecap:round"/><text x="520" y="138" class="t t-s t-b t-mono" text-anchor="middle">q</text><line x1="540" y1="72" x2="600" y2="72" class="ln" style="stroke-width:2"/><line x1="600" y1="72" x2="600" y2="118" class="ln" style="stroke-width:2"/><line x1="600" y1="118" x2="540" y2="118" class="ln" style="stroke-width:2"/><line x1="600" y1="90" x2="700" y2="90" class="ln" style="stroke-width:2"/><line x1="700" y1="90" x2="700" y2="105" class="ln" style="stroke-width:2"/><circle cx="700" cy="118" r="13" style="fill:var(--mark);stroke:var(--warm);stroke-width:2"/><line x1="700" y1="131" x2="700" y2="152" class="ln" style="stroke-width:2"/><line x1="700" y1="152" x2="440" y2="152" class="ln" style="stroke-width:2"/><line x1="440" y1="152" x2="440" y2="122" class="ln" style="stroke-width:2"/>
+<rect x="20" y="214" width="360" height="172" rx="12" class="caja"/><text x="34" y="236" class="t t-xs t-b k-tra" text-anchor="start">¬(p ∧ q): SERIE E INVERSOR</text><text x="200" y="376" class="t t-s t-m" text-anchor="middle">se enciende salvo si p y q están cerrados</text>
+<line x1="50" y1="309" x2="70" y2="309" style="stroke:var(--ink);stroke-width:3"/><line x1="54" y1="316" x2="66" y2="316" style="stroke:var(--ink);stroke-width:3"/><line x1="60" y1="309" x2="60" y2="274" class="ln" style="stroke-width:2"/><line x1="60" y1="274" x2="90" y2="274" class="ln" style="stroke-width:2"/><circle cx="90" cy="274" r="4" class="caja" style="stroke:var(--ink);stroke-width:2"/><circle cx="130" cy="274" r="4" class="caja" style="stroke:var(--ink);stroke-width:2"/><line x1="90" y1="274" x2="122" y2="254" style="stroke:var(--ink);stroke-width:3;stroke-linecap:round"/><text x="110" y="294" class="t t-s t-b t-mono" text-anchor="middle">p</text><line x1="130" y1="274" x2="150" y2="274" class="ln" style="stroke-width:2"/><circle cx="150" cy="274" r="4" class="caja" style="stroke:var(--ink);stroke-width:2"/><circle cx="190" cy="274" r="4" class="caja" style="stroke:var(--ink);stroke-width:2"/><line x1="150" y1="274" x2="188" y2="274" style="stroke:var(--ink);stroke-width:3;stroke-linecap:round"/><text x="170" y="294" class="t t-s t-b t-mono" text-anchor="middle">q</text><line x1="190" y1="274" x2="220" y2="274" class="ln" style="stroke-width:2"/>
+<rect x="220" y="258" width="50" height="32" rx="6" class="c-tra"/><text x="245" y="279" class="t t-b k-tra" text-anchor="middle">NO</text>
+<line x1="270" y1="274" x2="320" y2="274" class="ln" style="stroke-width:2"/><line x1="320" y1="274" x2="320" y2="299" class="ln" style="stroke-width:2"/><circle cx="320" cy="312" r="13" style="fill:var(--mark);stroke:var(--warm);stroke-width:2"/><line x1="320" y1="325" x2="320" y2="346" class="ln" style="stroke-width:2"/><line x1="320" y1="346" x2="60" y2="346" class="ln" style="stroke-width:2"/><line x1="60" y1="346" x2="60" y2="316" class="ln" style="stroke-width:2"/>
+<rect x="400" y="214" width="360" height="172" rx="12" class="caja"/><text x="414" y="236" class="t t-xs t-b k-tra" text-anchor="start">¬p ∨ ¬q: INVERSOS EN PARALELO</text><text x="580" y="376" class="t t-s t-m" text-anchor="middle">cada contacto se abre cuando su letra es V</text>
+<line x1="430" y1="309" x2="450" y2="309" style="stroke:var(--ink);stroke-width:3"/><line x1="434" y1="316" x2="446" y2="316" style="stroke:var(--ink);stroke-width:3"/><line x1="440" y1="309" x2="440" y2="266" class="ln" style="stroke-width:2"/><line x1="440" y1="266" x2="500" y2="266" class="ln" style="stroke-width:2"/><line x1="470" y1="266" x2="470" y2="312" class="ln" style="stroke-width:2"/><line x1="470" y1="312" x2="500" y2="312" class="ln" style="stroke-width:2"/><circle cx="500" cy="266" r="4" class="caja" style="stroke:var(--ink);stroke-width:2"/><circle cx="540" cy="266" r="4" class="caja" style="stroke:var(--ink);stroke-width:2"/><line x1="500" y1="266" x2="538" y2="266" style="stroke:var(--ink);stroke-width:3;stroke-linecap:round"/><text x="520" y="286" class="t t-s t-b t-mono" text-anchor="middle">¬p</text><circle cx="500" cy="312" r="4" class="caja" style="stroke:var(--ink);stroke-width:2"/><circle cx="540" cy="312" r="4" class="caja" style="stroke:var(--ink);stroke-width:2"/><line x1="500" y1="312" x2="532" y2="292" style="stroke:var(--ink);stroke-width:3;stroke-linecap:round"/><text x="520" y="332" class="t t-s t-b t-mono" text-anchor="middle">¬q</text><line x1="540" y1="266" x2="600" y2="266" class="ln" style="stroke-width:2"/><line x1="600" y1="266" x2="600" y2="312" class="ln" style="stroke-width:2"/><line x1="600" y1="312" x2="540" y2="312" class="ln" style="stroke-width:2"/><line x1="600" y1="284" x2="700" y2="284" class="ln" style="stroke-width:2"/><line x1="700" y1="284" x2="700" y2="299" class="ln" style="stroke-width:2"/><circle cx="700" cy="312" r="13" style="fill:var(--mark);stroke:var(--warm);stroke-width:2"/><line x1="700" y1="325" x2="700" y2="346" class="ln" style="stroke-width:2"/><line x1="700" y1="346" x2="440" y2="346" class="ln" style="stroke-width:2"/><line x1="440" y1="346" x2="440" y2="316" class="ln" style="stroke-width:2"/>
+<text x="390" y="410" class="t t-s t-b" text-anchor="middle">Abajo, con p = F y q = V, las dos bombillas encendidas. En las cuatro posiciones coinciden: ¬(p ∧ q) ≡ ¬p ∨ ¬q.</text>
+</svg></div><figcaption><b>De Morgan con interruptores.</b> Arriba, dos interruptores en serie encienden la bombilla solo si los dos están cerrados: es <span class="math">p \wedge q</span>. Al lado, en paralelo, basta uno: es <span class="math">p \vee q</span>. Abajo, las dos caras de la primera ley de De Morgan. A la izquierda, un circuito en serie seguido de un inversor (la bombilla se enciende cuando <b>no</b> llega corriente por la serie): <span class="math">\neg(p \wedge q)</span>. A la derecha, dos interruptores «al revés», que se abren al presionarlos, puestos en paralelo: <span class="math">\neg p \vee \neg q</span>. Las dos bombillas se encienden en las mismas tres posiciones de cuatro.</figcaption></figure><div class="lab" id="01-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Interruptores en serie y en paralelo: ¬(p ∧ q) y ¬p ∨ ¬q como circuitos</h3></div><p class="hint">Toca los interruptores <span class="math">p</span> y <span class="math">q</span> (o usa los botones) y mira por dónde pasa la corriente en los dos circuitos. Las dos bombillas se encienden siempre igual. La tabla de abajo marca las posiciones que ya probaste; cuando completes las cuatro, habrás hecho a mano la demostración de De Morgan. Cambia el segundo circuito por el «error típico» <span class="math">\neg p \wedge \neg q</span> y busca la posición donde las bombillas no coinciden.</p><style>
+[id="01-lab-3"] .c1l3-dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
+[id="01-lab-3"] .c1l3-dos figure{margin:0;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--card)}
+[id="01-lab-3"] .c1l3-dos figcaption{font:700 .95rem var(--f-mono);color:var(--ink);text-align:center;margin-bottom:4px}
+[id="01-lab-3"] svg{width:100%;height:auto;display:block}
+[id="01-lab-3"] svg .sw{cursor:pointer}
+[id="01-lab-3"] svg .sw:focus{outline:none}
+[id="01-lab-3"] svg .sw:focus rect.foco{stroke:var(--accent);stroke-width:2}
+[id="01-lab-3"] table{width:auto;font:600 .88rem var(--f-mono);margin:0 auto}
+[id="01-lab-3"] th,[id="01-lab-3"] td{text-align:center;padding:4px 12px;border-bottom:1px solid var(--line)}
+[id="01-lab-3"] tr.act td{background:var(--accent-soft)}
+[id="01-lab-3"] tr.mal td{color:var(--warm)}
+[id="01-lab-3"] td.no-visto{color:var(--muted)}
+</style>
+<div class="btns">
+  <button type="button" id="c1l3-p" aria-pressed="false">p: F (abierto)</button>
+  <button type="button" id="c1l3-q" aria-pressed="false">q: F (abierto)</button>
+</div>
+<div class="opciones"><label>Segundo circuito<select id="c1l3-modo">
+  <option value="bien">¬p ∨ ¬q: contactos inversos en paralelo</option>
+  <option value="mal">Error típico ¬p ∧ ¬q: contactos inversos en serie</option>
+</select></label></div>
+<div class="c1l3-dos">
+  <figure><figcaption>¬(p ∧ q)</figcaption><svg id="c1l3-a" viewBox="0 0 300 200" role="img" aria-label="Circuito de ¬(p ∧ q): interruptores p y q en serie, seguidos de un inversor y una bombilla"></svg></figure>
+  <figure><figcaption id="c1l3-tb">¬p ∨ ¬q</figcaption><svg id="c1l3-b" viewBox="0 0 300 200" role="img" aria-label="Circuito del segundo lado de De Morgan"></svg></figure>
+</div>
+<table id="c1l3-t"></table>
+<div class="readout texto" id="c1l3-out" aria-live="polite"></div></div><div class="enunciado enunciado-ejemplo" id="c01-ej-negar-impl"><p class="enunciado-t"><b>Ejemplo 1.13</b> <span class="nombre">(negar una implicación)</span></p><p>¿Cuál es la negación de <span class="math">p \to q</span>? Calculamos con equivalencias:</p><div class="math-display">\neg(p \to q) \equiv \neg(\neg p \vee q) \equiv \neg\neg p \wedge \neg q \equiv p \wedge \neg q.</div><p>La primera equivalencia es la <a class="ref" href="#c01-impl-disy">Proposición 1.5</a>; la segunda, De Morgan; la tercera, la doble negación. Negar «si pagas a tiempo, no hay recargo» es «pagaste a tiempo <b>y</b> hubo recargo»: la casilla naranja. Un error muy común es creer que la negación de <span class="math">p \to q</span> es <span class="math">p \to \neg q</span> o <span class="math">\neg p \to \neg q</span>. Ninguna sirve: una proposición y su negación nunca son verdaderas a la vez, y <span class="math">p \to \neg q</span> es verdadera cuando <span class="math">p</span> es falsa, igual que <span class="math">p \to q</span>, mientras que <span class="math">\neg p \to \neg q</span> es verdadera en la fila <span class="math">p = q = \mathrm{V}</span>, donde <span class="math">p \to q</span> también lo es.</p></div><div class="prose"><p>A partir de una implicación <span class="math">p \to q</span> se forman otras tres, que tienen nombre:</p><ul><li>la <b>recíproca</b> (<i>converse</i>): <span class="math">q \to p</span>;</li><li>la <b>contraria</b> o inversa (<i>inverse</i>): <span class="math">\neg p \to \neg q</span>;</li><li>la <b>contrarrecíproca</b> (<i>contrapositive</i>): <span class="math">\neg q \to \neg p</span>.</li></ul></div><div class="enunciado enunciado-teorema" id="c01-contrarreciproca"><p class="enunciado-t"><b>Teorema 1.14</b> <span class="nombre">(la contrarrecíproca)</span></p><p>Toda implicación es equivalente a su contrarrecíproca: <span class="math">p \to q \equiv \neg q \to \neg p</span>. En cambio, una implicación no es equivalente, en general, a su recíproca ni a su contraria, aunque la recíproca y la contraria son equivalentes entre sí.</p></div><div class="prose"><p>La idea: <span class="math">p \to q</span> prohíbe una sola combinación, «<span class="math">p</span> verdadera y <span class="math">q</span> falsa», y <span class="math">\neg q \to \neg p</span> prohíbe «<span class="math">\neg q</span> verdadera y <span class="math">\neg p</span> falsa», que es exactamente la misma combinación dicha al revés.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c01-contrarreciproca">Teorema 1.14</a></summary><p>Por la <a class="ref" href="#c01-impl-disy">Proposición 1.5</a> aplicada dos veces y la conmutativa,</p><div class="math-display">\neg q \to \neg p \equiv \neg\neg q \vee \neg p \equiv q \vee \neg p \equiv \neg p \vee q \equiv p \to q.</div><p>Para ver que la recíproca no es equivalente basta una fila: con <span class="math">p = \mathrm{F}</span> y <span class="math">q = \mathrm{V}</span>, <span class="math">p \to q</span> es V y <span class="math">q \to p</span> es F. La contraria <span class="math">\neg p \to \neg q</span> es la contrarrecíproca de <span class="math">q \to p</span>, así que, por la primera parte aplicada a <span class="math">q \to p</span>, es equivalente a la recíproca. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="01-diagrama-6"><div class="lienzo"><svg viewBox="0 0 780 370" style="min-width:620px" role="img" aria-label="Cuadrado de las cuatro implicaciones con el ejemplo de los múltiplos de 4: la original y la contrarrecíproca, verdaderas, unidas por una diagonal verde; la recíproca y la contraria, falsas con n igual a 6, unidas por la otra diagonal">
+<defs><marker id="c01d6-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="40" y="50" width="260" height="100" rx="12" class="c-enl"/>
+<text x="54" y="72" class="t t-xs t-b t-m" text-anchor="start">ORIGINAL</text>
+<text x="170" y="100" class="t t-b t-mono" text-anchor="middle" style="font-size:17px">p → q</text>
+<text x="170" y="122" class="t t-s" text-anchor="middle">Si n es múltiplo de 4, es par</text>
+<text x="170" y="141" class="t t-s t-b k-enl" text-anchor="middle">verdadera</text>
+<rect x="480" y="50" width="260" height="100" rx="12" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="494" y="72" class="t t-xs t-b t-m" text-anchor="start">RECÍPROCA</text>
+<text x="610" y="100" class="t t-b t-mono" text-anchor="middle" style="font-size:17px">q → p</text>
+<text x="610" y="122" class="t t-s" text-anchor="middle">Si n es par, es múltiplo de 4</text>
+<text x="610" y="141" class="t t-s t-b k-warm" text-anchor="middle">falsa: n = 6</text>
+<rect x="40" y="250" width="260" height="100" rx="12" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="54" y="272" class="t t-xs t-b t-m" text-anchor="start">CONTRARIA</text>
+<text x="170" y="300" class="t t-b t-mono" text-anchor="middle" style="font-size:17px">¬p → ¬q</text>
+<text x="170" y="322" class="t t-s" text-anchor="middle">Si n no es múltiplo de 4, no es par</text>
+<text x="170" y="341" class="t t-s t-b k-warm" text-anchor="middle">falsa: n = 6</text>
+<rect x="480" y="250" width="260" height="100" rx="12" class="c-enl"/>
+<text x="494" y="272" class="t t-xs t-b t-m" text-anchor="start">CONTRARRECÍPROCA</text>
+<text x="610" y="300" class="t t-b t-mono" text-anchor="middle" style="font-size:17px">¬q → ¬p</text>
+<text x="610" y="322" class="t t-s" text-anchor="middle">Si n no es par, no es múltiplo de 4</text>
+<text x="610" y="341" class="t t-s t-b k-enl" text-anchor="middle">verdadera</text>
+<line x1="306" y1="100" x2="474" y2="100" class="ln" marker-start="url(#c01d6-m)" marker-end="url(#c01d6-m)"/>
+<text x="390" y="92" class="t t-s t-m" text-anchor="middle">intercambiar</text>
+<line x1="306" y1="300" x2="474" y2="300" class="ln" marker-start="url(#c01d6-m)" marker-end="url(#c01d6-m)"/>
+<text x="390" y="292" class="t t-s t-m" text-anchor="middle">intercambiar</text>
+<line x1="120" y1="156" x2="120" y2="244" class="ln" marker-start="url(#c01d6-m)" marker-end="url(#c01d6-m)"/>
+<text x="110" y="204" class="t t-s t-m" text-anchor="end">negar</text>
+<line x1="660" y1="156" x2="660" y2="244" class="ln" marker-start="url(#c01d6-m)" marker-end="url(#c01d6-m)"/>
+<text x="670" y="204" class="t t-s t-m" text-anchor="start">negar</text>
+<line x1="290" y1="152" x2="490" y2="248" class="s-enl" style="stroke-width:3"/>
+<line x1="490" y1="152" x2="290" y2="248" style="stroke:var(--warm);stroke-width:3;stroke-dasharray:6 4"/>
+<rect x="320" y="183" width="140" height="34" rx="8" class="caja"/>
+<text x="390" y="205" class="t t-s t-b" text-anchor="middle">≡ en las diagonales</text>
+</svg></div><figcaption><b>El cuadrado de las cuatro implicaciones.</b> En las esquinas, la implicación <span class="math">p \to q</span>, su recíproca <span class="math">q \to p</span>, su contraria <span class="math">\neg p \to \neg q</span> y su contrarrecíproca <span class="math">\neg q \to \neg p</span>, con el ejemplo «si <span class="math">n</span> es múltiplo de 4, <span class="math">n</span> es par». Los lados horizontales intercambian antecedente y consecuente; los verticales niegan los dos. Las diagonales unen formas equivalentes (en verde): la original con la contrarrecíproca, verdaderas las dos, y la recíproca con la contraria, falsas las dos con <span class="math">n = 6</span>.</figcaption></figure><div class="prose"><p>La contrarrecíproca es una herramienta de demostración. Para demostrar «si <span class="math">n^2</span> es par, <span class="math">n</span> es par» directamente habría que sacar información de <span class="math">n</span> a partir de <span class="math">n^2</span>, que es incómodo. Su contrarrecíproca, «si <span class="math">n</span> es impar, <span class="math">n^2</span> es impar», es fácil: si <span class="math">n = 2k+1</span>, entonces <span class="math">n^2 = 4k^2 + 4k + 1 = 2(2k^2 + 2k) + 1</span>, que es impar. Como las dos son equivalentes, quedó demostrada la original. El <a href="03-metodos-de-demostracion.html">capítulo 3</a> hace de esto un método.</p></div><div class="lab" id="01-lab-6"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Recíproca, contraria y contrarrecíproca: predice y luego revela</h3></div><p class="hint">Elige una implicación. Para cada una de las otras tres formas, predice si coincide con la original en todas las filas. Después pulsa «Revelar»: aparecen las cuatro tablas en columnas paralelas, con las filas donde una forma difiere de la original en naranja, y tu puntaje. En los ejemplos con números, la lectura muestra un caso concreto donde la recíproca falla.</p><style>
+[id="01-lab-6"] .c1l6-cartas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:10px}
+[id="01-lab-6"] .c1l6-carta{border:1.5px solid var(--line);border-radius:10px;padding:10px;display:grid;gap:6px;background:var(--card)}
+[id="01-lab-6"] .c1l6-carta.orig{border-color:var(--accent);background:var(--accent-soft)}
+[id="01-lab-6"] .c1l6-carta h4{margin:0;font:700 .72rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+[id="01-lab-6"] .c1l6-carta .f{font:700 1.05rem var(--f-mono);color:var(--ink)}
+[id="01-lab-6"] .c1l6-carta .es{font:400 .88rem var(--f-body);color:var(--ink)}
+[id="01-lab-6"] .c1l6-carta.ok{border-color:var(--good)} [id="01-lab-6"] .c1l6-carta.mal{border-color:var(--warm)}
+[id="01-lab-6"] .c1l6-carta .res{font:700 .82rem var(--f-display)}
+[id="01-lab-6"] .c1l6-caja{overflow-x:auto}
+[id="01-lab-6"] table{width:auto;min-width:100%;font:600 .88rem var(--f-mono)}
+[id="01-lab-6"] th,[id="01-lab-6"] td{text-align:center;padding:4px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+[id="01-lab-6"] td.v{color:var(--good)} [id="01-lab-6"] td.f{color:var(--warm)}
+[id="01-lab-6"] td.dif{background:var(--warm-soft);outline:2px solid var(--warm);outline-offset:-2px}
+[id="01-lab-6"] th.orig,[id="01-lab-6"] td.orig{background:var(--accent-soft)}
+</style>
+<div class="opciones"><label>Implicación<select id="c1l6-ej">
+  <option value="mult">Si n es múltiplo de 4, n es par</option>
+  <option value="x">Si x &gt; 2, entonces x² &gt; 4</option>
+  <option value="lluvia">Si llueve, la calle se moja</option>
+  <option value="cuad">Si un cuadrilátero es un cuadrado, tiene cuatro ángulos rectos</option>
+  <option value="abs">Abstracta: p → q</option>
+</select></label></div>
+<div class="c1l6-cartas" id="c1l6-c"></div>
+<div class="btns"><button type="button" class="primary" id="c1l6-rev">Revelar</button><button type="button" id="c1l6-otra">Volver a predecir</button></div>
+<div class="c1l6-caja" id="c1l6-t" hidden></div>
+<div class="readout texto" id="c1l6-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>La contrarrecíproca con SymPy: comparar fórmulas sin hacer la tabla a mano</h3></div><p>Vas a crear la carpeta del curso, <code>logica</code>, con un entorno virtual de Python y la biblioteca de álgebra simbólica <b>SymPy</b>, que trae un módulo de lógica proposicional. Necesitas Python 3.10 o más reciente. Las prácticas de los capítulos siguientes usan la misma carpeta.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>mkdir $HOME\logica</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd $HOME\logica</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install sympy</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>mkdir -p ~/logica</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd ~/logica</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install sympy</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>contrarreciproca.py</code> dentro de <code>logica</code>. En SymPy, <code>&gt;&gt;</code> es la implicación, <code>~</code> la negación, <code>&amp;</code> la conjunción y <code>|</code> la disyunción; <code>satisfiable(f)</code> busca una fila donde <code>f</code> sea verdadera y devuelve <code>False</code> si no hay ninguna.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""La implicación, su recíproca y su contrarrecíproca, comparadas con SymPy.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python contrarreciproca.py</span>
+<span class="ln">"""</span>
+<span class="ln">from itertools import product</span>
+<span class="ln">from sympy import symbols, Equivalent</span>
+<span class="ln">from sympy.logic.inference import satisfiable</span>
+<span class="ln"></span>
+<span class="ln">p, q = symbols("p q")</span>
+<span class="ln">formas = {</span>
+<span class="ln">    "p -&gt; q": p &gt;&gt; q,              # la original</span>
+<span class="ln">    "q -&gt; p": q &gt;&gt; p,              # la recíproca</span>
+<span class="ln">    "~p -&gt; ~q": ~p &gt;&gt; ~q,          # la contraria</span>
+<span class="ln">    "~q -&gt; ~p": ~q &gt;&gt; ~p,          # la contrarrecíproca</span>
+<span class="ln">}</span>
+<span class="ln">original = formas["p -&gt; q"]</span>
+<span class="ln"></span>
+<span class="ln"># 1. La tabla de verdad, fila por fila, con itertools.product</span>
+<span class="ln">print("p  q  | " + "  ".join(f"{n:&gt;8}" for n in formas))</span>
+<span class="ln">for vp, vq in product([True, False], repeat=2):</span>
+<span class="ln">    fila = {p: vp, q: vq}</span>
+<span class="ln">    vf = lambda v: "V" if v else "F"</span>
+<span class="ln">    print(f"{vf(vp)}  {vf(vq)}  | " + "  ".join(f"{vf(f.subs(fila)):&gt;8}" for f in formas.values()))</span>
+<span class="ln"></span>
+<span class="ln"># 2. ¿Hay alguna fila donde difieran? Se pregunta si ~(A &lt;-&gt; B) es satisfacible</span>
+<span class="ln">for nombre, otra in list(formas.items())[1:]:</span>
+<span class="ln">    fila = satisfiable(~Equivalent(original, otra))</span>
+<span class="ln">    if fila:</span>
+<span class="ln">        print(f"p -&gt; q y {nombre} difieren en la fila {fila}")</span>
+<span class="ln">    else:</span>
+<span class="ln">        print(f"p -&gt; q y {nombre} nunca difieren: son equivalentes")</span>
+<span class="ln"></span>
+<span class="ln"># 3. Una implicación es falsa en una sola fila</span>
+<span class="ln">print("Filas donde p -&gt; q es falsa:", list(satisfiable(~original, all_models=True)))</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 34 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python contrarreciproca.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 contrarreciproca.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">p  q  |   p -&gt; q    q -&gt; p  ~p -&gt; ~q  ~q -&gt; ~p</span>
+<span class="ln">V  V  |        V         V         V         V</span>
+<span class="ln">V  F  |        F         V         V         F</span>
+<span class="ln">F  V  |        V         F         F         V</span>
+<span class="ln">F  F  |        V         V         V         V</span>
+<span class="ln">p -&gt; q y q -&gt; p difieren en la fila {p: True, q: False}</span>
+<span class="ln">p -&gt; q y ~p -&gt; ~q difieren en la fila {p: True, q: False}</span>
+<span class="ln">p -&gt; q y ~q -&gt; ~p nunca difieren: son equivalentes</span>
+<span class="ln">Filas donde p -&gt; q es falsa: [{p: True, q: False}]</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> la columna de la contrarrecíproca es idéntica a la de la original, y la recíproca coincide con la contraria. <code>satisfiable</code> no encuentra ninguna fila donde <span class="math">p \to q</span> y <span class="math">\neg q \to \neg p</span> difieran: es el <a class="ref" href="#c01-equiv-taut">Teorema 1.11</a> hecho por la máquina, que busca una fila donde <span class="math">\neg(\varphi \leftrightarrow \psi)</span> sea verdadera. Para la recíproca, en cambio, devuelve una de las dos filas donde difieren (<span class="math">p = \mathrm{V}</span>, <span class="math">q = \mathrm{F}</span> o <span class="math">p = \mathrm{F}</span>, <span class="math">q = \mathrm{V}</span>); cuál, puede cambiar de una corrida a otra. La última línea confirma que la implicación tiene una sola fila falsa. El orden en que SymPy escribe las letras dentro de cada fila puede cambiar de una corrida a otra.</p></div></section>
+<section><h2>La lógica como sistema formal (deducción, completitud) está en Lógica simbólica</h2><div class="prose"><p>Este capítulo usó la lógica como herramienta: un lenguaje preciso y un método, la tabla de verdad, para saber cuándo una fórmula es verdadera. Eso basta para leer y escribir demostraciones, que es el objetivo de este curso. Pero la lógica también es un objeto de estudio en sí misma.</p></div><figure class="fig fig-mapa" id="01-diagrama-8"><div class="lienzo"><svg viewBox="0 0 790 336" style="min-width:620px" role="img" aria-label="Línea de tiempo de la lógica: Aristóteles en el siglo cuarto antes de Cristo, De Morgan en 1847, Boole en 1854, Frege en 1879, Shannon en 1938 y los asistentes de demostración actuales; abajo, qué curso estudia cada tramo">
+<line x1="30" y1="120" x2="760" y2="120" class="ln" style="stroke-width:3"/>
+<circle cx="70" cy="120" r="8" class="c-red"/>
+<line x1="70" y1="112" x2="70" y2="86" class="ln ln-d"/>
+<text x="70" y="40" class="t t-s t-b k-red" text-anchor="middle">s. IV a. C.</text>
+<text x="70" y="58" class="t t-b" text-anchor="middle">Aristóteles</text>
+<text x="70" y="76" class="t t-s t-m" text-anchor="middle">silogismos</text>
+<circle cx="190" cy="120" r="8" class="c-red"/>
+<line x1="190" y1="128" x2="190" y2="150" class="ln ln-d"/>
+<text x="190" y="168" class="t t-s t-b k-red" text-anchor="middle">1847</text>
+<text x="190" y="186" class="t t-b" text-anchor="middle">De Morgan</text>
+<text x="190" y="204" class="t t-s t-m" text-anchor="middle">Formal Logic</text>
+<circle cx="310" cy="120" r="8" class="c-red"/>
+<line x1="310" y1="112" x2="310" y2="86" class="ln ln-d"/>
+<text x="310" y="40" class="t t-s t-b k-red" text-anchor="middle">1854</text>
+<text x="310" y="58" class="t t-b" text-anchor="middle">Boole</text>
+<text x="310" y="76" class="t t-s t-m" text-anchor="middle">Laws of Thought</text>
+<circle cx="430" cy="120" r="8" class="c-red"/>
+<line x1="430" y1="128" x2="430" y2="150" class="ln ln-d"/>
+<text x="430" y="168" class="t t-s t-b k-red" text-anchor="middle">1879</text>
+<text x="430" y="186" class="t t-b" text-anchor="middle">Frege</text>
+<text x="430" y="204" class="t t-s t-m" text-anchor="middle">Begriffsschrift</text>
+<circle cx="550" cy="120" r="8" class="c-red"/>
+<line x1="550" y1="112" x2="550" y2="86" class="ln ln-d"/>
+<text x="550" y="40" class="t t-s t-b k-red" text-anchor="middle">1938</text>
+<text x="550" y="58" class="t t-b" text-anchor="middle">Shannon</text>
+<text x="550" y="76" class="t t-s t-m" text-anchor="middle">circuitos de relés</text>
+<circle cx="680" cy="120" r="8" class="c-red"/>
+<line x1="680" y1="128" x2="680" y2="150" class="ln ln-d"/>
+<text x="680" y="168" class="t t-s t-b k-red" text-anchor="middle">hoy</text>
+<text x="680" y="186" class="t t-b" text-anchor="middle">Lean, Rocq, Isabelle</text>
+<text x="680" y="204" class="t t-s t-m" text-anchor="middle">verificadores</text>
+<rect x="30" y="236" width="360" height="40" rx="8" class="c-enl"/>
+<text x="210" y="261" class="t t-s t-b" text-anchor="middle">Este curso: proposiciones, tablas, cuantificadores</text>
+<rect x="400" y="236" width="360" height="40" rx="8" class="c-tra"/>
+<text x="580" y="261" class="t t-s t-b" text-anchor="middle">Lógica simbólica: sistemas formales, deducción, SAT</text>
+<rect x="400" y="286" width="360" height="36" rx="8" class="caja"/>
+<text x="580" y="309" class="t t-s t-b" text-anchor="middle">Lógica matemática avanzada: Gödel, modelos</text>
+</svg></div><figcaption><b>De Aristóteles a los verificadores de demostraciones.</b> Una línea de tiempo con los hitos de este capítulo: los silogismos de Aristóteles (siglo IV a. C.), las leyes de De Morgan (<i>Formal Logic</i>, 1847), el álgebra de Boole (<i>Laws of Thought</i>, 1854), la lógica con cuantificadores de Frege (<i>Begriffsschrift</i>, 1879), los circuitos de Shannon (1938) y los asistentes de demostración actuales, como Lean, Rocq (antes Coq) e Isabelle. Abajo, qué curso de la biblioteca estudia cada tramo.</figcaption></figure><div class="prose"><p>Eso lo estudia el curso <a href="https://aaramirez.github.io/logica-simbolica/temario.html" target="_blank" rel="noopener">Lógica simbólica</a>: el lenguaje formal y la lectura única de las fórmulas en su <a href="https://aaramirez.github.io/logica-simbolica/01-lenguaje-formal.html" target="_blank" rel="noopener">capítulo 1</a>, las formas normales y la completitud funcional en el <a href="https://aaramirez.github.io/logica-simbolica/02-tablas-y-formas-normales.html" target="_blank" rel="noopener">capítulo 2</a>, la deducción natural (demostrar tautologías con reglas fijas, sin tablas) en el <a href="https://aaramirez.github.io/logica-simbolica/03-deduccion-natural.html" target="_blank" rel="noopener">capítulo 3</a> y el teorema de completitud (todo lo que es verdadero en todos los casos se puede deducir) en el <a href="https://aaramirez.github.io/logica-simbolica/06-correccion-y-completitud.html" target="_blank" rel="noopener">capítulo 6</a>. Los resultados más profundos, como los teoremas de incompletitud de Gödel, están en <a href="https://aaramirez.github.io/mate-logica-matematica-avanzada/temario.html" target="_blank" rel="noopener">Lógica matemática avanzada</a>.</p></div><div class="ml"><b>En la práctica</b><p><b>La lógica de tres valores de SQL.</b> En una base de datos, un dato puede faltar: el campo vale <code>NULL</code>. SQL no lo trata como V ni como F, sino como un tercer valor, «desconocido», y extiende las tablas de verdad: <code>desconocido AND F</code> es F (basta una parte falsa), pero <code>desconocido AND V</code> sigue desconocido. La cláusula <code>WHERE</code> se queda solo con las filas donde la condición es <b>verdadera</b>. Por eso <code>WHERE NOT (saldo &gt; 0)</code> no devuelve los clientes con saldo <code>NULL</code>, aunque tampoco los devuelve <code>WHERE saldo &gt; 0</code>: con datos faltantes, «<span class="math">p</span> o no <span class="math">p</span>» deja de ser una tautología. Las leyes de De Morgan, en cambio, siguen valiendo en esa lógica de tres valores, y los optimizadores de consultas las usan para reescribir condiciones.</p></div><div class="caso"><b>Un caso real</b><p><b>Verificar que dos circuitos son el mismo.</b> Cuando un equipo diseña un chip, el circuito pasa por muchas transformaciones automáticas para hacerlo más pequeño o más rápido. Después de cada una hay que asegurarse de que el circuito nuevo calcula exactamente lo mismo que el anterior. Las herramientas de <b>verificación de equivalencia</b> (<i>equivalence checking</i>) hacen justo lo del segundo laboratorio a escala industrial: arman la fórmula <span class="math">\neg(\varphi \leftrightarrow \psi)</span> con los dos circuitos y le piden a un resolvedor SAT una fila que la haga verdadera. Si no existe, los circuitos son equivalentes por el <a class="ref" href="#c01-equiv-taut">Teorema 1.11</a>; si existe, esa fila es una entrada concreta que muestra el error.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c01-ejr-1"><p class="enunciado-t"><b>Ejercicio 1.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Di cuáles de estas frases son proposiciones y, de las que lo son, cuál es su valor de verdad: (a) «<span class="math">17</span> es primo»; (b) «<span class="math">x^2 = 4</span>»; (c) «¿Cuánto cuesta el plan?»; (d) «<span class="math">\sqrt 2</span> es racional»; (e) «Todo número par mayor que 2 es suma de dos primos».</p></div><details class="pista"><summary>Pista</summary><p>Para (b), pregúntate si está fijado de qué número habla. Para (e), recuerda que una proposición puede tener un valor desconocido.</p></details><details class="solucion"><summary>Solución</summary><p>(a) Proposición verdadera. (b) No es una proposición: es un predicado, su valor depende de <span class="math">x</span>. (c) No: es una pregunta. (d) Proposición falsa: <span class="math">\sqrt 2</span> es irracional, como se demuestra por reducción al absurdo, uno de los métodos del capítulo 3. (e) Es una proposición (la conjetura de Goldbach); su valor no se conoce hoy, pero es V o F.</p></details><div class="ejercicio" id="c01-ejr-2"><p class="enunciado-t"><b>Ejercicio 1.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Con <span class="math">p</span>: «el cliente pagó» y <span class="math">q</span>: «el servicio está activo», escribe en símbolos: (a) «el cliente pagó pero el servicio no está activo»; (b) «el servicio está activo solo si el cliente pagó»; (c) «ni pagó ni tiene el servicio activo»; (d) «pagar es suficiente para tener el servicio activo».</p></div><details class="pista"><summary>Pista</summary><p>«Pero» es un «y». «<span class="math">a</span> solo si <span class="math">b</span>» es <span class="math">a \to b</span>. «Ni… ni…» niega las dos.</p></details><details class="solucion"><summary>Solución</summary><p>(a) <span class="math">p \wedge \neg q</span>. (b) <span class="math">q \to p</span>. (c) <span class="math">\neg p \wedge \neg q</span>, que por De Morgan es <span class="math">\neg(p \vee q)</span>. (d) <span class="math">p \to q</span>.</p></details><div class="ejercicio" id="c01-ejr-3"><p class="enunciado-t"><b>Ejercicio 1.3</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Haz la tabla de verdad de <span class="math">(p \to q) \wedge (q \to r) \to (p \to r)</span> y di si es una tautología.</p></div><details class="pista"><summary>Pista</summary><p>Son 8 filas. La fórmula solo puede ser falsa donde <span class="math">p \to r</span> es falsa: empieza por esas filas.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">p \to r</span> es falsa solo en las filas con <span class="math">p = \mathrm{V}</span>, <span class="math">r = \mathrm{F}</span>. Si además <span class="math">q = \mathrm{V}</span>, entonces <span class="math">q \to r</span> es F; si <span class="math">q = \mathrm{F}</span>, entonces <span class="math">p \to q</span> es F. En los dos casos el antecedente <span class="math">(p \to q) \wedge (q \to r)</span> es F, así que la implicación completa es V. En las otras seis filas el consecuente <span class="math">p \to r</span> es V y la implicación es V. Es una tautología: el silogismo hipotético.</p></details><div class="ejercicio" id="c01-ejr-4"><p class="enunciado-t"><b>Ejercicio 1.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Usando solo las leyes de la tabla (sin tablas de verdad), demuestra que <span class="math">\neg(p \vee (\neg p \wedge q)) \equiv \neg p \wedge \neg q</span>.</p></div><details class="pista"><summary>Pista</summary><p>Primero De Morgan sobre la disyunción grande, luego De Morgan sobre <span class="math">\neg(\neg p \wedge q)</span>, y después la distributiva.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\neg(p \vee (\neg p \wedge q)) \equiv \neg p \wedge \neg(\neg p \wedge q) \equiv \neg p \wedge (\neg\neg p \vee \neg q) \equiv \neg p \wedge (p \vee \neg q) \equiv (\neg p \wedge p) \vee (\neg p \wedge \neg q)</span>. Como <span class="math">\neg p \wedge p</span> es una contradicción, la disyunción con ella no cambia nada (es la ley de identidad: <span class="math">\mathrm{F} \vee s \equiv s</span>), y queda <span class="math">\neg p \wedge \neg q</span>.</p></details><div class="ejercicio" id="c01-ejr-5"><p class="enunciado-t"><b>Ejercicio 1.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Escribe la recíproca, la contraria y la contrarrecíproca de «si un entero es múltiplo de 6, es múltiplo de 3». Di cuáles son verdaderas y justifica cada respuesta con una demostración o un contraejemplo.</p></div><details class="pista"><summary>Pista</summary><p>Usa el <a class="ref" href="#c01-contrarreciproca">Teorema 1.14</a>: basta decidir la original y la recíproca.</p></details><details class="solucion"><summary>Solución</summary><p>Original: verdadera, porque <span class="math">6k = 3(2k)</span>. Contrarrecíproca, «si no es múltiplo de 3, no es múltiplo de 6»: verdadera, por ser equivalente a la original. Recíproca, «si es múltiplo de 3, es múltiplo de 6»: falsa, <span class="math">n = 3</span>. Contraria, «si no es múltiplo de 6, no es múltiplo de 3»: falsa, con el mismo <span class="math">n = 3</span>, que no es múltiplo de 6 pero sí de 3.</p></details><div class="ejercicio" id="c01-ejr-6"><p class="enunciado-t"><b>Ejercicio 1.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Un conjunto de conectivos es <b>suficiente</b> si con ellos se puede escribir una fórmula equivalente a cualquier otra. Sabiendo que <span class="math">\{\neg, \wedge, \vee\}</span> lo es, demuestra que <span class="math">\{\neg, \wedge\}</span> también lo es, y escribe <span class="math">p \to q</span> y <span class="math">p \leftrightarrow q</span> usando solo <span class="math">\neg</span> y <span class="math">\wedge</span>.</p></div><details class="pista"><summary>Pista</summary><p>Basta escribir <span class="math">p \vee q</span> con <span class="math">\neg</span> y <span class="math">\wedge</span>: usa De Morgan y la doble negación.</p></details><details class="solucion"><summary>Solución</summary><p>Por De Morgan y la doble negación, <span class="math">p \vee q \equiv \neg\neg(p \vee q) \equiv \neg(\neg p \wedge \neg q)</span>. Reemplazando cada <span class="math">\vee</span> de una fórmula por esa expresión (lo que se puede hacer por la regla de reemplazo), toda fórmula con <span class="math">\neg, \wedge, \vee</span> queda equivalente a una con solo <span class="math">\neg, \wedge</span>. En particular, <span class="math">p \to q \equiv \neg p \vee q \equiv \neg(p \wedge \neg q)</span>, y <span class="math">p \leftrightarrow q \equiv (p \to q) \wedge (q \to p) \equiv \neg(p \wedge \neg q) \wedge \neg(q \wedge \neg p)</span>.</p><p>Los conjuntos suficientes de conectivos y las formas normales se estudian a fondo en el <a href="https://aaramirez.github.io/logica-simbolica/02-tablas-y-formas-normales.html" target="_blank" rel="noopener">capítulo 2 de Lógica simbólica</a>.</p></details><div class="ejercicio" id="c01-ejr-7"><p class="enunciado-t"><b>Ejercicio 1.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>La <b>barra de Sheffer</b> (<i>Sheffer stroke</i>) o NAND (<i>not and</i>, «no y») se define por <span class="math">p \uparrow q \equiv \neg(p \wedge q)</span>. Demuestra que <span class="math">\{\uparrow\}</span> es, él solo, un conjunto suficiente de conectivos, escribiendo <span class="math">\neg p</span>, <span class="math">p \wedge q</span> y <span class="math">p \vee q</span> solo con <span class="math">\uparrow</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">p \uparrow p</span> vale lo mismo que <span class="math">\neg p</span>. Después, <span class="math">p \wedge q</span> es la negación de <span class="math">p \uparrow q</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\neg p \equiv \neg(p \wedge p) \equiv p \uparrow p</span>, por idempotencia. <span class="math">p \wedge q \equiv \neg\neg(p \wedge q) \equiv \neg(p \uparrow q) \equiv (p \uparrow q) \uparrow (p \uparrow q)</span>. <span class="math">p \vee q \equiv \neg(\neg p \wedge \neg q) \equiv \neg p \uparrow \neg q \equiv (p \uparrow p) \uparrow (q \uparrow q)</span>. Como <span class="math">\{\neg, \wedge, \vee\}</span> es suficiente y cada uno se escribe con <span class="math">\uparrow</span>, también lo es <span class="math">\{\uparrow\}</span>. Por eso un chip se puede fabricar con compuertas NAND solamente. Más sobre la completitud funcional en el <a href="https://aaramirez.github.io/logica-simbolica/02-tablas-y-formas-normales.html" target="_blank" rel="noopener">capítulo 2 de Lógica simbólica</a>.</p></details><div class="ejercicio" id="c01-ejr-8"><p class="enunciado-t"><b>Ejercicio 1.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>¿Cuántas tablas de verdad distintas hay para un conectivo de dos letras, es decir, cuántas columnas posibles hay de 4 filas con V o F? ¿Y con <span class="math">n</span> letras? Explica por qué hay más fórmulas que tablas, y qué significa eso para la equivalencia.</p></div><details class="pista"><summary>Pista</summary><p>Una columna asigna V o F a cada una de las filas. Con <span class="math">n</span> letras hay <span class="math">2^n</span> filas.</p></details><details class="solucion"><summary>Solución</summary><p>Con dos letras hay 4 filas y cada una puede ser V o F: <span class="math">2^4 = 16</span> columnas, es decir, 16 conectivos binarios posibles (<span class="math">\wedge</span>, <span class="math">\vee</span>, <span class="math">\to</span>, <span class="math">\leftrightarrow</span>, <span class="math">\oplus</span>, NAND y otros diez). Con <span class="math">n</span> letras hay <span class="math">2^n</span> filas y <span class="math">2^{2^n}</span> columnas. En cambio hay infinitas fórmulas con esas <span class="math">n</span> letras (<span class="math">p</span>, <span class="math">p \wedge p</span>, <span class="math">p \wedge p \wedge p</span>, …), así que infinitas fórmulas comparten la misma columna. La equivalencia lógica agrupa las fórmulas por su columna: hay exactamente <span class="math">2^{2^n}</span> grupos, y cada grupo es una «manera distinta de decir» una misma condición sobre <span class="math">n</span> letras. Este conteo y sus consecuencias están en el <a href="https://aaramirez.github.io/logica-simbolica/02-tablas-y-formas-normales.html" target="_blank" rel="noopener">capítulo 2 de Lógica simbólica</a>.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Traducir frases del contrato</h3></div><div class="code-copia"><pre><code>Te voy a dar cinco cláusulas de contratos de servicios, una por una. Para cada una, pídeme que la escriba con letras proposicionales ($p$, $q$, $r$) y conectivos ($\neg$, $\wedge$, $\vee$, $\to$, $\leftrightarrow$), y que diga en qué caso concreto la empresa incumpliría. Después corrígeme, con especial atención a «solo si», «a menos que» y «ni… ni…». No me des la traducción antes de que yo responda.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisa mi cálculo con equivalencias</h3></div><div class="code-copia"><pre><code>Voy a simplificar una fórmula proposicional usando leyes lógicas (De Morgan, distributiva, absorción, doble negación, implicación como disyunción). Revisa cada paso y dime qué ley se usó o si el paso no es válido. Si hay un error, muéstrame una fila de la tabla de verdad donde el paso falla, pero no me corrijas el resto del cálculo hasta que yo lo intente de nuevo.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Una proposición es una frase con un único valor de verdad, y los conectivos la combinan de modo que el valor del todo depende solo del valor de las partes. La negación invierte, la conjunción exige las dos, la disyunción se conforma con una y la implicación prohíbe una sola combinación: hipótesis verdadera y conclusión falsa. Por eso una implicación con hipótesis falsa es verdadera, «suficiente» es el antecedente, «necesaria» es el consecuente y <span class="math">p \to q</span> es equivalente a su contrarrecíproca <span class="math">\neg q \to \neg p</span>, pero no a su recíproca. Dos fórmulas son equivalentes si coinciden en todas las filas, y para refutarlo basta una. Una implicación solo es falsa cuando la hipótesis es verdadera y la conclusión falsa.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Es «<span class="math">x + 1 &gt; x</span>» una proposición?</summary><p>Tal como está escrita, no: su valor depende de <span class="math">x</span>. Se vuelve una proposición, verdadera, al decir «para todo número real <span class="math">x</span>, <span class="math">x + 1 &gt; x</span>».</p></details><details><summary>¿Cuál es el valor de «si <span class="math">5</span> es par, entonces <span class="math">5</span> es primo»?</summary><p>Verdadero, por vacuidad: el antecedente es falso.</p></details><details><summary>Niega «el plan incluye llamadas y mensajes» sin usar «no es cierto que».</summary><p>«El plan no incluye llamadas o no incluye mensajes» (De Morgan).</p></details><details><summary>¿Cuál es la negación de «si estudias, apruebas»?</summary><p>«Estudias y no apruebas». No es «si estudias, no apruebas» ni «si no estudias, no apruebas».</p></details><details><summary>En «aprobar es necesario para graduarse», ¿cuál es el antecedente?</summary><p>«Graduarse»: la frase es «si te gradúas, aprobaste». Lo necesario va en el consecuente.</p></details><details><summary>¿Cuántas filas tiene la tabla de una fórmula con 5 letras?</summary><p><span class="math">2^5 = 32</span>.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la lógica de tres valores de Kleene y en qué se diferencia de la de Łukasiewicz?<small>Pista: busca «Kleene three-valued logic» y compara la tabla de la implicación.</small></li><li>¿Qué son las paradojas de la implicación material y qué propuso la lógica relevante para evitarlas?<small>Pista: busca «relevance logic» en la Stanford Encyclopedia of Philosophy.</small></li><li>¿Qué es un mapa de Karnaugh y cómo se usa para simplificar circuitos?<small>Pista: busca «mapa de Karnaugh simplificación».</small></li><li>¿Qué es la evaluación en cortocircuito (<i>short-circuit evaluation</i>) de <code>and</code> y <code>or</code> en Python y por qué importa cuando la segunda parte tiene efectos?<small>Pista: busca «Python boolean operations short-circuit».</small></li><li>¿Qué relación hay entre los silogismos de Aristóteles y la lógica de proposiciones de los estoicos?<small>Pista: busca «lógica estoica Crisipo».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://plato.stanford.edu/entries/logic-propositional/" target="_blank" rel="noopener">Propositional Logic <small>la entrada de la Stanford Encyclopedia of Philosophy sobre lógica proposicional, en inglés</small></a><a class="vid" href="https://forallx.openlogicproject.org/" target="_blank" rel="noopener">forall x: an introduction to formal logic <small>libro abierto de P. D. Magnus y otros, con tablas de verdad y traducción del lenguaje natural, en inglés</small></a><a class="vid" href="https://richardhammack.github.io/BookOfProof/" target="_blank" rel="noopener">Book of Proof <small>el libro gratuito de Richard Hammack, con un capítulo de lógica pensado para quien empieza a demostrar, en inglés</small></a><a class="vid" href="https://docs.sympy.org/latest/modules/logic.html" target="_blank" rel="noopener">Logic en SymPy <small>la documentación del módulo de lógica que usa la práctica, en inglés</small></a><a class="vid" href="https://mathshistory.st-andrews.ac.uk/Biographies/Boole/" target="_blank" rel="noopener">George Boole en MacTutor <small>su vida y <i>The Laws of Thought</i> (1854), en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="01-lab-4"]');const q=s=>raiz.querySelector(s);
+  const EJ={
+    contrato:{p:'pagas antes del día 5',q:'no se cobra recargo',frase:'Si <b class="p">pagas antes del día 5</b>, <b class="q">no se cobra recargo</b>.',
+      txt:{VV:'Pagaste a tiempo y no hubo recargo: la empresa cumplió.',VF:'Pagaste a tiempo y te cobraron recargo: la empresa incumplió. Es la promesa rota.',FV:'Pagaste tarde y no hubo recargo: la empresa fue generosa, pero no incumplió nada.',FF:'Pagaste tarde y hubo recargo: la cláusula no hablaba de este caso; nadie incumplió.'}},
+    lluvia:{p:'llueve',q:'la calle se moja',frase:'Si <b class="p">llueve</b>, <b class="q">la calle se moja</b>.',
+      txt:{VV:'Llueve y la calle se moja: lo esperado.',VF:'Llueve y la calle sigue seca: la regla falla. Es el único día que la refuta.',FV:'No llueve y la calle está mojada (pasó un camión cisterna): la regla no dice nada de los días secos.',FF:'No llueve y la calle está seca: la regla tampoco se contradice.'}},
+    x:{p:'x > 2',q:'x² > 4',frase:'Para cada número x: si <b class="p">x &gt; 2</b>, entonces <b class="q">x² &gt; 4</b>.',
+      txt:{VV:'x es mayor que 2 y su cuadrado es mayor que 4: la fila V → V.',VF:'x > 2 con x² ≤ 4: ningún número cae aquí, y por eso la frase es verdadera para todo x.',FV:'x no es mayor que 2, pero x² > 4 (es menor que −2): fila F → V, la implicación vale.',FF:'x está entre −2 y 2: la hipótesis falla y la conclusión también; fila F → F, la implicación vale.'}},
+    abs:{p:'p',q:'q',frase:'<b class="p">p</b> → <b class="q">q</b>',
+      txt:{VV:'p y q verdaderas: la implicación es verdadera.',VF:'p verdadera y q falsa: la única fila donde la implicación es falsa.',FV:'p falsa: la implicación es verdadera por vacuidad, sea q lo que sea.',FF:'p falsa: la implicación es verdadera por vacuidad, sea q lo que sea.'}}
+  };
+  let ej='contrato',p=true,qq=true,todo=false;const visto=new Set();
+  const VF=b=>b?'V':'F';
+  const xval=()=>+q('#c1l4-x').value/10;
+  function pintar(){
+    const E=EJ[ej],esX=ej==='x';
+    if(esX){const x=xval();p=x>2;qq=x*x>4;q('#c1l4-x-o').textContent=x.toFixed(1).replace('.',',')+'  (x² = '+(x*x).toFixed(2).replace('.',',')+')';}
+    q('#c1l4-xc').hidden=!esX;['#c1l4-p','#c1l4-q'].forEach(s=>q(s).disabled=esX);
+    q('#c1l4-frase').innerHTML=E.frase;
+    q('#c1l4-p').setAttribute('aria-pressed',p?'true':'false');q('#c1l4-p').textContent='p: '+VF(p);
+    q('#c1l4-q').setAttribute('aria-pressed',qq?'true':'false');q('#c1l4-q').textContent='q: '+VF(qq);
+    const k=VF(p)+VF(qq);visto.add(k);
+    let h='<span></span><span class="cab">q verdadera<br>('+E.q+')</span><span class="cab">q falsa<br>(no: '+E.q+')</span>';
+    [true,false].forEach(a=>{h+=`<span class="lat">p ${a?'verdadera':'falsa'}</span>`;
+      [true,false].forEach(b=>{const kk=VF(a)+VF(b),val=!a||b,ver=todo||visto.has(kk);
+        h+=`<button type="button" class="c1l4-c ${ver?(val?'v':'f'):'oculta'}${kk===k?' act':''}" data-k="${kk}" ${esX?'disabled':''} aria-label="Casilla p ${VF(a)}, q ${VF(b)}: ${ver?'p → q vale '+VF(val):'sin descubrir'}">`+
+          `<small>p = ${VF(a)}, q = ${VF(b)}</small><span class="val">${ver?'p → q: '+VF(val):'?'}</span>${ver&&esX?'<small>'+(kk==='VV'?'ej. x = 3':kk==='VF'?'ningún x':kk==='FV'?'ej. x = −3':'ej. x = 1')+'</small>':''}</button>`;});});
+    q('#c1l4-g').innerHTML=h;
+    q('#c1l4-g').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{p=b.dataset.k[0]==='V';qq=b.dataset.k[1]==='V';pintar();}));
+    const val=!p||qq;
+    let r=`<div><b>${E.p}</b> es ${VF(p)} y <b>${E.q}</b> es ${VF(qq)}: la implicación es <span class="${val?'ok':'warn'}">${val?'verdadera':'falsa'}</span>. ${E.txt[k]}</div>`;
+    r+=`<div>Comprobación: ¬p ∨ q = ${VF(!p)} ∨ ${VF(qq)} = ${VF(val)}, el mismo valor.</div>`;
+    const n=todo?4:visto.size;
+    r+=n<4?`<div>Descubriste ${n} de 4 casillas.</div>`:'<div>Las cuatro casillas a la vista: tres verdes y una sola naranja, «p verdadera y q falsa».</div>';
+    q('#c1l4-out').innerHTML=r;}
+  q('#c1l4-p').addEventListener('click',()=>{p=!p;pintar();});
+  q('#c1l4-q').addEventListener('click',()=>{qq=!qq;pintar();});
+  q('#c1l4-rev').addEventListener('click',()=>{todo=true;pintar();});
+  q('#c1l4-x').addEventListener('input',pintar);
+  q('#c1l4-ej').addEventListener('change',e=>{ej=e.target.value;visto.clear();todo=false;if(ej!=='x'){p=true;qq=true;}pintar();});
+  pintar();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="01-lab-5"]');const q=s=>raiz.querySelector(s);
+  // el universo: NP (no presentó) y las notas de 0 a 20; se aprueba con 10 o más
+  const U=['NP'].concat(Array.from({length:21},(_,i)=>String(i)));
+  const nota=u=>u==='NP'?-1:+u;
+  const F={
+    s20:{t:'sacar 20',f:u=>nota(u)===20},
+    apr:{t:'aprobar (10 o más)',f:u=>nota(u)>=10},
+    m15:{t:'sacar más de 15',f:u=>nota(u)>15},
+    pre:{t:'presentar el examen',f:u=>nota(u)>=0},
+    rep:{t:'reprobar',f:u=>nota(u)<10},
+    a5:{t:'sacar al menos 5',f:u=>nota(u)>=5},
+    par:{t:'sacar una nota par',f:u=>nota(u)>=0&&nota(u)%2===0},
+    max:{t:'sacar la nota máxima',f:u=>nota(u)===20}
+  };
+  let izq='s20',der='apr',elegida=null;
+  const fichas=q('#c1l5-fichas');
+  Object.entries(F).forEach(([k,v])=>{const b=document.createElement('button');b.type='button';b.textContent=v.t;b.draggable=true;b.dataset.k=k;b.setAttribute('aria-pressed','false');
+    b.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',k);e.dataTransfer.effectAllowed='copy';});
+    b.addEventListener('click',()=>{elegida=elegida===k?null:k;fichas.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===elegida?'true':'false'));});
+    fichas.appendChild(b);});
+  ['#c1l5-izq','#c1l5-der'].forEach(s=>{const z=q(s);
+    z.addEventListener('dragover',e=>{e.preventDefault();z.classList.add('sobre');});
+    z.addEventListener('dragleave',()=>z.classList.remove('sobre'));
+    z.addEventListener('drop',e=>{e.preventDefault();z.classList.remove('sobre');const k=e.dataTransfer.getData('text/plain');if(F[k]){if(z.dataset.lado==='izq')izq=k;else der=k;pintar();}});
+    z.addEventListener('click',()=>{if(!elegida)return;if(z.dataset.lado==='izq')izq=elegida;else der=elegida;elegida=null;fichas.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));pintar();});});
+  q('#c1l5-swap').addEventListener('click',()=>{[izq,der]=[der,izq];pintar();});
+  function pintar(){
+    const A=F[izq],B=F[der];
+    q('#c1l5-izq').innerHTML=`<span><small>Antecedente (izquierda)</small>${A.t}</span>`;
+    q('#c1l5-der').innerHTML=`<span><small>Consecuente (derecha)</small>${B.t}</span>`;
+    const SA=U.filter(A.f),SB=U.filter(B.f),malos=SA.filter(u=>!B.f(u)),vuelta=SB.filter(u=>!A.f(u));
+    const ida=malos.length===0,vuel=vuelta.length===0;
+    // franja de 22 casillas
+    const x0=20,w=27.2,y0=40;let h=`<text x="${x0}" y="22" style="fill:var(--muted);font:700 11px var(--f-display);letter-spacing:.08em">LAS NOTAS POSIBLES</text>`;
+    U.forEach((u,i)=>{const a=A.f(u),b=B.f(u),x=x0+i*w,mal=a&&!b;
+      h+=`<rect x="${x}" y="${y0}" width="${w-2}" height="30" rx="4" style="fill:${mal?'var(--warm-soft)':'var(--paper)'};stroke:${mal?'var(--warm)':'var(--line)'};stroke-width:${mal?2:1}"/>`;
+      h+=`<text x="${x+(w-2)/2}" y="${y0+20}" text-anchor="middle" style="fill:${mal?'var(--warm)':'var(--ink)'};font:700 ${u==='NP'?10:12}px var(--f-mono)">${u}</text>`;
+      if(a)h+=`<rect x="${x}" y="${y0-9}" width="${w-2}" height="6" rx="2" style="fill:var(--accent)"/>`;
+      if(b)h+=`<rect x="${x}" y="${y0+33}" width="${w-2}" height="6" rx="2" style="fill:var(--c-tra)"/>`;});
+    h+=`<text x="${x0}" y="${y0+56}" style="fill:var(--accent);font:600 11px var(--f-display)">barra de arriba: ${A.t}</text><text x="620" y="${y0+56}" text-anchor="end" style="fill:var(--c-tra);font:600 11px var(--f-display)">barra de abajo: ${B.t}</text>`;
+    // diagrama de Euler
+    const cy=200,nA=SA.length,nB=SB.length,rA=18+Math.sqrt(nA)*11,rB=18+Math.sqrt(nB)*11;
+    const inter=SA.filter(u=>B.f(u)).length;let cxA,cxB;
+    if(ida&&vuel){cxA=cxB=320;}
+    else if(ida){cxB=320;cxA=320+Math.max(0,rB-rA-14)*0.5;}
+    else if(vuel){cxA=320;cxB=320+Math.max(0,rA-rB-14)*0.5;}
+    else if(inter===0){cxA=320-rA-20;cxB=320+rB+20;}
+    else{const d=(rA+rB)*0.62;cxA=320-d/2;cxB=320+d/2;}
+    h+=`<rect x="20" y="${cy-90}" width="600" height="182" rx="12" style="fill:none;stroke:var(--line)"/><text x="30" y="${cy-72}" style="fill:var(--muted);font:600 11px var(--f-display)">todas las notas</text>`;
+    const circ=(cx,r,col)=>`<circle cx="${cx}" cy="${cy}" r="${r}" style="fill:${col};fill-opacity:.14;stroke:${col};stroke-width:2.5"/>`;
+    if(nB)h+=circ(cxB,rB,'var(--c-tra)');if(nA)h+=circ(cxA,rA,'var(--accent)');
+    const et=(x,y,t,col,anc)=>`<text x="${x}" y="${y}" text-anchor="${anc||'middle'}" style="fill:${col};font:700 12px var(--f-display)">${t}</text>`;
+    if(ida&&vuel)h+=et(320,cy+4,'las dos frases: la misma región','var(--ink)');
+    else if(ida){h+=et(cxA,cy+4,A.t,'var(--accent)');h+=et(cxB,cy-rB-6>cy-86?cy-rB-6:cy-76,B.t,'var(--c-tra)');}
+    else if(vuel){h+=et(cxB,cy+4,B.t,'var(--c-tra)');h+=et(cxA,cy-rA-6>cy-86?cy-rA-6:cy-76,A.t,'var(--accent)');}
+    else{const yA=cy+rA+16<cy+88?cy+rA+16:cy+84,yB=cy+rB+16<cy+88?cy+rB+16:cy+84;
+      if(inter===0){h+=et(cxA,yA,A.t,'var(--accent)');h+=et(cxB,yB,B.t,'var(--c-tra)');}
+      else{h+=et(cxA-6,yA,A.t,'var(--accent)','end');h+=et(cxB+6,yB,B.t,'var(--c-tra)','start');}
+      if(malos.length)h+=et(inter===0?cxA:cxA-rA*0.45,cy+4,'nota '+malos[malos.length-1],'var(--warm)');}
+    const svg=q('#c1l5-s');svg.innerHTML=h;
+    svg.setAttribute('aria-label',`Franja de notas: ${A.t} marca ${nA} casillas y ${B.t} marca ${nB}. ${ida?'La primera región está dentro de la segunda.':'La primera región no está dentro de la segunda.'}`);
+    let r=`<div>«Si ${A.t}, entonces ${B.t}» es <span class="${ida?'ok':'warn'}">${ida?'verdadera':'falsa'}</span>.</div>`;
+    if(ida)r+=`<div>La región de «${A.t}» está dentro de la de «${B.t}»: <b>${A.t}</b> es suficiente para <b>${B.t}</b>, y <b>${B.t}</b> es necesaria para <b>${A.t}</b>.</div>`;
+    else r+=`<div>La rompe la nota ${malos[0]}${malos.length>1?' (y '+(malos.length-1)+' más, en naranja)':''}: cumple «${A.t}» pero no «${B.t}». No es suficiente.</div>`;
+    if(ida&&vuel)r+='<div>La vuelta también vale: las dos regiones coinciden y la flecha es doble, «si y solo si».</div>';
+    else if(vuel)r+=`<div>La flecha al revés sí vale: «${B.t}» es suficiente para «${A.t}». Prueba «Intercambiar los lados».</div>`;
+    else if(ida)r+=`<div>La flecha al revés no vale: la nota ${vuelta[0]} cumple «${B.t}» y no «${A.t}».</div>`;
+    q('#c1l5-out').innerHTML=r;}
+  pintar();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="01-lab-1"]');const q=s=>raiz.querySelector(s);
+  const SYM={not:'¬',and:'∧',or:'∨',imp:'→',iff:'↔',xor:'⊕'};
+  function parse(src){
+    const s=src.replace(/\s+/g,''),toks=[];let i=0,m;
+    while(i<s.length){const r=s.slice(i);
+      if(m=r.match(/^(<->|<=>|↔)/))toks.push('iff');else if(m=r.match(/^(->|=>|→)/))toks.push('imp');
+      else if(m=r.match(/^(¬|~|!)/))toks.push('not');else if(m=r.match(/^(∧|&&|&|\^)/))toks.push('and');
+      else if(m=r.match(/^(∨|\|\||\|)/))toks.push('or');else if(m=r.match(/^⊕/))toks.push('xor');
+      else if(m=r.match(/^[()]/))toks.push(m[0]);else if(m=r.match(/^[p-t]/))toks.push({v:m[0]});
+      else if(m=r.match(/^[VF]/))toks.push({c:m[0]==='V'});
+      else throw new Error('No entiendo el símbolo «'+r[0]+'» (posición '+(i+1)+').');
+      i+=m[0].length;}
+    if(!toks.length)throw new Error('Escribe una fórmula.');
+    let k=0;const pk=()=>toks[k],nom=t=>typeof t==='string'?(SYM[t]||t):(t.v||(t.c?'V':'F'));
+    const iff=()=>{let a=imp();while(pk()==='iff'){k++;a={t:'iff',a,b:imp()};}return a;};
+    const imp=()=>{const a=xor();if(pk()==='imp'){k++;return {t:'imp',a,b:imp()};}return a;};
+    const xor=()=>{let a=or();while(pk()==='xor'){k++;a={t:'xor',a,b:or()};}return a;};
+    const or=()=>{let a=and();while(pk()==='or'){k++;a={t:'or',a,b:and()};}return a;};
+    const and=()=>{let a=un();while(pk()==='and'){k++;a={t:'and',a,b:un()};}return a;};
+    const un=()=>{const t=pk();
+      if(t==='not'){k++;return {t:'not',a:un()};}
+      if(t==='('){k++;const a=iff();if(pk()!==')')throw new Error('Falta cerrar un paréntesis.');k++;return a;}
+      if(t&&t.v){k++;return {t:'var',n:t.v};}
+      if(t&&t.c!==undefined){k++;return {t:'const',v:t.c};}
+      throw new Error(t===undefined?'La fórmula termina antes de tiempo: falta una letra o un paréntesis.':'Falta una letra antes de «'+nom(t)+'».');};
+    const a=iff();if(k<toks.length)throw new Error('Sobra «'+nom(toks[k])+'»: revisa los paréntesis.');return a;}
+  const ev=(n,e)=>{switch(n.t){case'var':return e[n.n];case'const':return n.v;case'not':return !ev(n.a,e);
+    case'and':return ev(n.a,e)&&ev(n.b,e);case'or':return ev(n.a,e)||ev(n.b,e);case'imp':return !ev(n.a,e)||ev(n.b,e);
+    case'iff':return ev(n.a,e)===ev(n.b,e);case'xor':return ev(n.a,e)!==ev(n.b,e);}};
+  const bin=n=>n.b!==undefined;
+  const str=n=>{if(n.t==='var')return n.n;if(n.t==='const')return n.v?'V':'F';
+    if(n.t==='not')return '¬'+(bin(n.a)?'('+str(n.a)+')':str(n.a));
+    const lado=c=>bin(c)&&!(c.t===n.t&&(n.t==='and'||n.t==='or'))?'('+str(c)+')':str(c);
+    return lado(n.a)+' '+SYM[n.t]+' '+lado(n.b);};
+  const letras=(n,s)=>{if(n.t==='var')s.add(n.n);if(n.a)letras(n.a,s);if(n.b)letras(n.b,s);return s;};
+  const subs=(n,l)=>{if(n.a)subs(n.a,l);if(n.b)subs(n.b,l);if(n.t!=='var'&&n.t!=='const'){const t=str(n);if(!l.includes(t))l.push(t);}return l;};
+  let arbol=null,vars=[],fila=0;
+  const env=i=>{const e={};vars.forEach((v,j)=>e[v]=!((i>>(vars.length-1-j))&1));return e;};
+  const VF=b=>b?'V':'F';
+  function dibujarArbol(){
+    const svg=q('#c1l1-a');if(!arbol){svg.innerHTML='';return;}
+    const e=env(fila);let hoja=0,prof=0;const nodos=[];
+    const lay=(n,d)=>{prof=Math.max(prof,d);let x;
+      if(n.t==='var'||n.t==='const'){x=hoja++;}
+      else if(n.t==='not'){x=lay(n.a,d+1);}
+      else{const xa=lay(n.a,d+1),xb=lay(n.b,d+1);x=(xa+xb)/2;}
+      nodos.push({n,x,d});n._x=x;n._d=d;return x;};
+    lay(arbol,0);
+    const W=Math.max(300,hoja*52+20),H=(prof+1)*62+16,X=x=>W/2+(x-(hoja-1)/2)*52,Y=d=>26+d*62;
+    let h='';
+    nodos.forEach(({n})=>{[n.a,n.b].forEach(c=>{if(c)h+=`<line x1="${X(n._x)}" y1="${Y(n._d)}" x2="${X(c._x)}" y2="${Y(c._d)}" style="stroke:var(--line);stroke-width:2"/>`;});});
+    nodos.forEach(({n})=>{const v=ev(n,e),hojaN=n.t==='var'||n.t==='const',x=X(n._x),y=Y(n._d),raizN=n===arbol;
+      h+=`<circle cx="${x}" cy="${y}" r="16" style="fill:${hojaN?'var(--paper)':'var(--card)'};stroke:${raizN?'var(--accent)':'var(--ink)'};stroke-width:${raizN?3:1.5}"/>`;
+      h+=`<text x="${x}" y="${y+5}" text-anchor="middle" style="fill:var(--ink);font:700 15px var(--f-mono)">${hojaN?str(n):SYM[n.t]}</text>`;
+      h+=`<rect x="${x+11}" y="${y+6}" width="18" height="17" rx="4" style="fill:${v?'var(--good-soft)':'var(--warm-soft)'};stroke:${v?'var(--good)':'var(--warm)'}"/>`;
+      h+=`<text x="${x+20}" y="${y+19}" text-anchor="middle" style="fill:${v?'var(--good)':'var(--warm)'};font:800 12px var(--f-mono)">${VF(v)}</text>`;});
+    svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=h;
+    svg.setAttribute('aria-label','Árbol sintáctico de '+str(arbol)+' en la fila '+(fila+1)+': la raíz vale '+VF(ev(arbol,e)));}
+  function marcarFila(){q('#c1l1-t').querySelectorAll('tbody tr').forEach((tr,i)=>tr.classList.toggle('sel',i===fila));dibujarArbol();leer();}
+  let resumen='';
+  function leer(){const out=q('#c1l1-out');if(!arbol){return;}
+    const e=env(fila);out.innerHTML=resumen+`<div>Fila ${fila+1}: ${vars.map(v=>v+' = '+VF(e[v])).join(', ')}. En el árbol, cada nodo calcula su valor con los de sus hijos y la raíz da <b>${VF(ev(arbol,e))}</b>.</div>`;}
+  function calcular(){
+    const out=q('#c1l1-out');
+    try{arbol=parse(q('#c1l1-f').value);}catch(err){arbol=null;q('#c1l1-t').innerHTML='';q('#c1l1-a').innerHTML='';out.innerHTML='<div class="warn">'+err.message+'</div>';return;}
+    vars=[...letras(arbol,new Set())].sort();
+    if(vars.length>5){out.innerHTML='<div class="warn">Usa a lo sumo 5 letras: con más, la tabla pasa de 32 filas.</div>';arbol=null;return;}
+    const cols=subs(arbol,[]),N=1<<vars.length,nodoDe={};
+    const reg=n=>{if(n.a)reg(n.a);if(n.b)reg(n.b);nodoDe[str(n)]=n;};reg(arbol);
+    let h='<thead><tr>'+vars.map((v,j)=>`<th class="${j===vars.length-1?'sep':''}">${v}</th>`).join('')+cols.map(c=>`<th class="${c===str(arbol)?'prin':''}">${c}</th>`).join('')+'</tr></thead><tbody>';
+    let nv=0;
+    for(let i=0;i<N;i++){const e=env(i);
+      h+=`<tr tabindex="0" data-i="${i}">`+vars.map((v,j)=>`<td class="${e[v]?'v':'f'}${j===vars.length-1?' sep':''}">${VF(e[v])}</td>`).join('');
+      cols.forEach(c=>{const val=ev(nodoDe[c],e);h+=`<td class="${val?'v':'f'}${c===str(arbol)?' prin':''}">${VF(val)}</td>`;});
+      if(ev(arbol,e))nv++;h+='</tr>';}
+    q('#c1l1-t').innerHTML=h+'</tbody>';
+    q('#c1l1-t').querySelectorAll('tbody tr').forEach(tr=>{const ir=()=>{fila=+tr.dataset.i;marcarFila();};tr.addEventListener('click',ir);tr.addEventListener('keydown',ev2=>{if(ev2.key==='Enter'||ev2.key===' '){ev2.preventDefault();ir();}});});
+    const tipo=nv===N?'<span class="ok">una tautología</span>: verdadera en todas las filas':nv===0?'<span class="warn">una contradicción</span>: falsa en todas las filas':'<b>una contingencia</b>: verdadera en unas filas y falsa en otras';
+    resumen=`<div><b>${str(arbol)}</b> tiene ${vars.length} ${vars.length===1?'letra':'letras'} y ${N} filas. Es verdadera en ${nv} de ${N}: es ${tipo}.</div>`;
+    if(fila>=N)fila=0;marcarFila();}
+  const inp=q('#c1l1-f');
+  inp.addEventListener('input',calcular);
+  q('#c1l1-ej').addEventListener('change',e=>{inp.value=e.target.value;fila=0;calcular();});
+  raiz.querySelectorAll('.c1l1-teclas button').forEach(b=>b.addEventListener('click',()=>{
+    const a=inp.selectionStart??inp.value.length,z=inp.selectionEnd??a;
+    if(b.dataset.b){if(a===z&&a>0)inp.value=inp.value.slice(0,a-1)+inp.value.slice(z);else inp.value=inp.value.slice(0,a)+inp.value.slice(z);inp.focus();const p=Math.max(0,a===z?a-1:a);inp.setSelectionRange(p,p);}
+    else{const t=b.dataset.s;inp.value=inp.value.slice(0,a)+t+inp.value.slice(z);inp.focus();inp.setSelectionRange(a+t.length,a+t.length);}
+    calcular();}));
+  calcular();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="01-lab-2"]');const q=s=>raiz.querySelector(s);
+  const SYM={not:'¬',and:'∧',or:'∨',imp:'→',iff:'↔',xor:'⊕'};
+  function parse(src){
+    const s=src.replace(/\s+/g,''),toks=[];let i=0,m;
+    while(i<s.length){const r=s.slice(i);
+      if(m=r.match(/^(<->|<=>|↔)/))toks.push('iff');else if(m=r.match(/^(->|=>|→)/))toks.push('imp');
+      else if(m=r.match(/^(¬|~|!)/))toks.push('not');else if(m=r.match(/^(∧|&&|&|\^)/))toks.push('and');
+      else if(m=r.match(/^(∨|\|\||\|)/))toks.push('or');else if(m=r.match(/^⊕/))toks.push('xor');
+      else if(m=r.match(/^[()]/))toks.push(m[0]);else if(m=r.match(/^[p-t]/))toks.push({v:m[0]});
+      else if(m=r.match(/^[VF]/))toks.push({c:m[0]==='V'});
+      else throw new Error('No entiendo el símbolo «'+r[0]+'» (posición '+(i+1)+').');
+      i+=m[0].length;}
+    if(!toks.length)throw new Error('Escribe una fórmula.');
+    let k=0;const pk=()=>toks[k],nom=t=>typeof t==='string'?(SYM[t]||t):(t.v||(t.c?'V':'F'));
+    const iff=()=>{let a=imp();while(pk()==='iff'){k++;a={t:'iff',a,b:imp()};}return a;};
+    const imp=()=>{const a=xor();if(pk()==='imp'){k++;return {t:'imp',a,b:imp()};}return a;};
+    const xor=()=>{let a=or();while(pk()==='xor'){k++;a={t:'xor',a,b:or()};}return a;};
+    const or=()=>{let a=and();while(pk()==='or'){k++;a={t:'or',a,b:and()};}return a;};
+    const and=()=>{let a=un();while(pk()==='and'){k++;a={t:'and',a,b:un()};}return a;};
+    const un=()=>{const t=pk();
+      if(t==='not'){k++;return {t:'not',a:un()};}
+      if(t==='('){k++;const a=iff();if(pk()!==')')throw new Error('Falta cerrar un paréntesis.');k++;return a;}
+      if(t&&t.v){k++;return {t:'var',n:t.v};}
+      if(t&&t.c!==undefined){k++;return {t:'const',v:t.c};}
+      throw new Error(t===undefined?'La fórmula termina antes de tiempo.':'Falta una letra antes de «'+nom(t)+'».');};
+    const a=iff();if(k<toks.length)throw new Error('Sobra «'+nom(toks[k])+'».');return a;}
+  const ev=(n,e)=>{switch(n.t){case'var':return e[n.n];case'const':return n.v;case'not':return !ev(n.a,e);
+    case'and':return ev(n.a,e)&&ev(n.b,e);case'or':return ev(n.a,e)||ev(n.b,e);case'imp':return !ev(n.a,e)||ev(n.b,e);
+    case'iff':return ev(n.a,e)===ev(n.b,e);case'xor':return ev(n.a,e)!==ev(n.b,e);}};
+  const bin=n=>n.b!==undefined;
+  const str=n=>{if(n.t==='var')return n.n;if(n.t==='const')return n.v?'V':'F';
+    if(n.t==='not')return '¬'+(bin(n.a)?'('+str(n.a)+')':str(n.a));
+    const lado=c=>bin(c)&&!(c.t===n.t&&(n.t==='and'||n.t==='or'))?'('+str(c)+')':str(c);
+    return lado(n.a)+' '+SYM[n.t]+' '+lado(n.b);};
+  const letras=(n,s)=>{if(n.t==='var')s.add(n.n);if(n.a)letras(n.a,s);if(n.b)letras(n.b,s);return s;};
+  const VF=b=>b?'V':'F';
+  function calcular(){
+    const out=q('#c1l2-out');let A,B;
+    try{A=parse(q('#c1l2-a').value);}catch(e){out.innerHTML='<div class="warn">Fórmula A: '+e.message+'</div>';q('#c1l2-t').innerHTML='';q('#c1l2-barra').innerHTML='';return;}
+    try{B=parse(q('#c1l2-b').value);}catch(e){out.innerHTML='<div class="warn">Fórmula B: '+e.message+'</div>';q('#c1l2-t').innerHTML='';q('#c1l2-barra').innerHTML='';return;}
+    const vars=[...letras(B,letras(A,new Set()))].sort();
+    if(vars.length>5){out.innerHTML='<div class="warn">Usa a lo sumo 5 letras entre las dos fórmulas.</div>';return;}
+    const N=1<<vars.length;let h='<thead><tr>'+vars.map((v,j)=>`<th class="${j===vars.length-1?'sep':''}">${v}</th>`).join('')+`<th class="a">A: ${str(A)}</th><th class="b">B: ${str(B)}</th><th>¿Igual?</th></tr></thead><tbody>`;
+    const dif=[];let barra='';
+    for(let i=0;i<N;i++){const e={};vars.forEach((v,j)=>e[v]=!((i>>(vars.length-1-j))&1));
+      const a=ev(A,e),b=ev(B,e),d=a!==b;if(d)dif.push(e);
+      h+=`<tr class="${d?'difiere':''}">`+vars.map((v,j)=>`<td class="${e[v]?'v':'f'}${j===vars.length-1?' sep':''}">${VF(e[v])}</td>`).join('')+`<td class="${a?'v':'f'}">${VF(a)}</td><td class="${b?'v':'f'}">${VF(b)}</td><td class="marca">${d?'✗ difieren':'✓'}</td></tr>`;
+      barra+=`<i style="background:${d?'var(--warm)':'var(--good)'}"></i>`;}
+    q('#c1l2-t').innerHTML=h+'</tbody>';q('#c1l2-barra').innerHTML=barra;
+    const fila=e=>vars.map(v=>v+' = '+VF(e[v])).join(', ');
+    if(!dif.length)out.innerHTML=`<div><span class="ok">Son equivalentes</span>: coinciden en las ${N} filas, así que A ≡ B y la fórmula A ↔ B es una tautología.</div>`;
+    else out.innerHTML=`<div><span class="warn">No son equivalentes</span>: difieren en ${dif.length} de ${N} filas.</div><div>Basta una para refutar la equivalencia: con ${fila(dif[0])}, A vale ${VF(ev(A,dif[0]))} y B vale ${VF(ev(B,dif[0]))}.</div>`;}
+  ['#c1l2-a','#c1l2-b'].forEach(s=>q(s).addEventListener('input',calcular));
+  q('#c1l2-ej').addEventListener('change',e=>{const [a,b]=e.target.value.split(';;');q('#c1l2-a').value=a;q('#c1l2-b').value=b;calcular();});
+  calcular();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="01-lab-3"]');const q=s=>raiz.querySelector(s);
+  let p=false,qq=false;const visto=new Set();
+  const ON='var(--accent)',OFF='var(--line)';
+  const W=(x1,y1,x2,y2,on)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:${on?ON:OFF};stroke-width:${on?4:2.5};stroke-linecap:round"/>`;
+  // interruptor entre (x,y) y (x+50,y); cerrado = conduce. inverso: se abre al presionarlo
+  function sw(x,y,nombre,cerrado,on,inverso){
+    const ang=cerrado?0:-32,len=50,ex=x+len*Math.cos(ang*Math.PI/180),ey=y+len*Math.sin(ang*Math.PI/180);
+    return `<g class="sw" data-v="${nombre}" tabindex="0" role="button" aria-label="Interruptor ${inverso?'inverso ':''}${nombre}, ${cerrado?'cerrado':'abierto'}">`+
+      `<rect class="foco" x="${x-8}" y="${y-36}" width="66" height="62" rx="8" style="fill:transparent;stroke:transparent"/>`+
+      `<line x1="${x}" y1="${y}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" style="stroke:${cerrado&&on?ON:'var(--ink)'};stroke-width:4;stroke-linecap:round"/>`+
+      `<circle cx="${x}" cy="${y}" r="4.5" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/><circle cx="${x+len}" cy="${y}" r="4.5" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>`+
+      `<text x="${x+25}" y="${y+22}" text-anchor="middle" style="fill:var(--ink);font:700 13px var(--f-mono)">${inverso?'¬':''}${nombre}</text></g>`;}
+  function bombilla(x,y,luz){
+    let h='';if(luz)for(let k=0;k<8;k++){const a=k*Math.PI/4;h+=`<line x1="${(x+20*Math.cos(a)).toFixed(1)}" y1="${(y+20*Math.sin(a)).toFixed(1)}" x2="${(x+28*Math.cos(a)).toFixed(1)}" y2="${(y+28*Math.sin(a)).toFixed(1)}" style="stroke:var(--warm);stroke-width:2.5;stroke-linecap:round"/>`;}
+    return h+`<circle cx="${x}" cy="${y}" r="15" style="fill:${luz?'var(--mark)':'var(--paper)'};stroke:${luz?'var(--warm)':'var(--muted)'};stroke-width:2.5"/><text x="${x}" y="${y+4}" text-anchor="middle" style="fill:var(--ink);font:700 11px var(--f-display)">${luz?'ON':'OFF'}</text>`;}
+  function pila(x,y1,y2){return `<line x1="${x-12}" y1="${y1}" x2="${x+12}" y2="${y1}" style="stroke:var(--ink);stroke-width:3"/><line x1="${x-7}" y1="${y1+8}" x2="${x+7}" y2="${y1+8}" style="stroke:var(--ink);stroke-width:3"/>`;}
+  function circuitoA(){
+    const serie=p&&qq,luz=!serie;let h='';
+    h+=pila(30,92,0);
+    h+=W(30,92,30,40,true)+W(30,40,60,40,true);
+    h+=sw(60,40,'p',p,true,false);
+    h+=W(110,40,130,40,p)+sw(130,40,'q',qq,p,false);
+    h+=W(180,40,206,40,serie);
+    h+=`<rect x="206" y="24" width="50" height="34" rx="6" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:2"/><text x="231" y="46" text-anchor="middle" style="fill:var(--c-tra);font:800 13px var(--f-mono)">NO</text>`;
+    h+=`<text x="231" y="74" text-anchor="middle" style="fill:var(--muted);font:600 11px var(--f-display)">le llega: ${serie?'sí':'no'}</text>`;
+    h+=W(256,41,276,41,luz)+W(276,41,276,120,luz)+bombilla(276,140,luz)+W(276,160,276,180,luz)+W(276,180,30,180,true)+W(30,180,30,100,true);
+    h+=`<text x="120" y="130" text-anchor="middle" style="fill:var(--muted);font:600 11px var(--f-display)">en serie: pasa si p y q</text>`;
+    return {h,luz};}
+  function circuitoB(mal){
+    const np=!p,nq=!qq;let h='',luz;
+    h+=pila(30,92,0);h+=W(30,92,30,40,true);
+    if(!mal){luz=np||nq;
+      h+=W(30,40,60,40,true)+W(60,40,60,110,true);
+      h+=W(60,40,90,40,true)+sw(90,40,'p',np,true,true)+W(140,40,200,40,np);
+      h+=W(60,110,90,110,true)+sw(90,110,'q',nq,true,true)+W(140,110,200,110,nq);
+      h+=W(200,40,200,110,np||nq)+W(200,75,276,75,luz)+W(276,75,276,120,luz);
+      h+=`<text x="130" y="150" text-anchor="middle" style="fill:var(--muted);font:600 11px var(--f-display)">en paralelo: pasa si ¬p o ¬q</text>`;}
+    else{luz=np&&nq;
+      h+=W(30,40,60,40,true)+sw(60,40,'p',np,true,true)+W(110,40,130,40,np)+sw(130,40,'q',nq,np,true)+W(180,40,276,40,luz)+W(276,40,276,120,luz);
+      h+=`<text x="130" y="130" text-anchor="middle" style="fill:var(--muted);font:600 11px var(--f-display)">en serie: pasa si ¬p y ¬q</text>`;}
+    h+=bombilla(276,140,luz)+W(276,160,276,180,luz)+W(276,180,30,180,true)+W(30,180,30,100,true);
+    h+=`<text x="150" y="196" text-anchor="middle" style="fill:var(--muted);font:600 10px var(--f-display)">contacto inverso: se abre cuando su letra es V</text>`;
+    return {h,luz};}
+  const VF=b=>b?'V':'F';
+  function pintar(){
+    const mal=q('#c1l3-modo').value==='mal';
+    const A=circuitoA(),B=circuitoB(mal);
+    q('#c1l3-a').innerHTML=A.h;q('#c1l3-b').innerHTML=B.h;
+    q('#c1l3-tb').textContent=mal?'¬p ∧ ¬q':'¬p ∨ ¬q';
+    q('#c1l3-b').setAttribute('aria-label',(mal?'Circuito de ¬p ∧ ¬q: dos contactos inversos en serie':'Circuito de ¬p ∨ ¬q: dos contactos inversos en paralelo')+'; bombilla '+(B.luz?'encendida':'apagada'));
+    q('#c1l3-a').setAttribute('aria-label','Circuito de ¬(p ∧ q): p y q en serie, inversor y bombilla '+(A.luz?'encendida':'apagada'));
+    [['#c1l3-p','p',p],['#c1l3-q','q',qq]].forEach(([id,n,v])=>{const b=q(id);b.setAttribute('aria-pressed',v?'true':'false');b.textContent=n+': '+VF(v)+(v?' (cerrado)':' (abierto)');});
+    visto.add(VF(p)+VF(qq));
+    let t='<thead><tr><th>p</th><th>q</th><th>¬(p ∧ q)</th><th>'+(mal?'¬p ∧ ¬q':'¬p ∨ ¬q')+'</th><th>¿Iguales?</th></tr></thead><tbody>';
+    let hayMal=false;
+    [[true,true],[true,false],[false,true],[false,false]].forEach(([a,b])=>{const k=VF(a)+VF(b),v=visto.has(k);
+      const x=!(a&&b),y=mal?(!a&&!b):(!a||!b);if(v&&x!==y)hayMal=true;
+      t+=`<tr class="${a===p&&b===qq?'act':''}${v&&x!==y?' mal':''}"><td>${VF(a)}</td><td>${VF(b)}</td>`+(v?`<td>${x?'luz':'—'}</td><td>${y?'luz':'—'}</td><td>${x===y?'✓':'✗'}</td>`:'<td class="no-visto">?</td><td class="no-visto">?</td><td class="no-visto">sin probar</td>')+'</tr>';});
+    q('#c1l3-t').innerHTML=t+'</tbody>';
+    let r=`<div>p = ${VF(p)}, q = ${VF(qq)}. `;
+    r+=p&&qq?'En el primer circuito la corriente cruza la serie y el inversor <b>apaga</b> la bombilla. ':'En el primer circuito la serie está cortada, al inversor no le llega corriente y la bombilla se <b>enciende</b>. ';
+    if(!mal)r+=(!p||!qq)?`En el segundo, la rama ${!p?'¬p':'¬q'} está cerrada y la bombilla se <b>enciende</b>.`:'En el segundo, las dos ramas se abrieron y la bombilla se <b>apaga</b>.';
+    else r+=(!p&&!qq)?'En el segundo, los dos contactos inversos están cerrados y la bombilla se <b>enciende</b>.':'En el segundo, basta un contacto inverso abierto para cortar la serie: la bombilla se <b>apaga</b>.';
+    r+='</div>';
+    if(A.luz!==B.luz)r+='<div class="warn">Las bombillas no coinciden: esta posición es la fila que refuta ¬(p ∧ q) ≡ ¬p ∧ ¬q.</div>';
+    else if(visto.size===4&&!hayMal)r+='<div class="ok">Probaste las cuatro posiciones y las bombillas siempre coinciden: es la tabla de verdad de la ley de De Morgan, hecha con las manos.</div>';
+    else r+=`<div>Llevas ${visto.size} de 4 posiciones probadas.</div>`;
+    q('#c1l3-out').innerHTML=r;
+    raiz.querySelectorAll('svg .sw').forEach(g=>{const f=()=>{if(g.dataset.v==='p')p=!p;else qq=!qq;pintar();const n=raiz.querySelector(`svg#${g.closest('svg').id} .sw[data-v="${g.dataset.v}"]`);if(n)n.focus();};
+      g.addEventListener('click',f);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f();}});});}
+  q('#c1l3-p').addEventListener('click',()=>{p=!p;pintar();});
+  q('#c1l3-q').addEventListener('click',()=>{qq=!qq;pintar();});
+  q('#c1l3-modo').addEventListener('change',()=>{visto.clear();pintar();});
+  pintar();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="01-lab-6"]');const q=s=>raiz.querySelector(s);
+  const EJ={
+    mult:{p:'n es múltiplo de 4',q:'n es par',np:'n no es múltiplo de 4',nq:'n no es par',orig:true,cx:'Con n = 6: es par y no es múltiplo de 4. La recíproca («si n es par, es múltiplo de 4») y la contraria («si no es múltiplo de 4, no es par») fallan las dos con ese mismo n.'},
+    x:{p:'x > 2',q:'x² > 4',np:'x ≤ 2',nq:'x² ≤ 4',orig:true,cx:'Con x = −3: x² = 9 > 4 pero x no es mayor que 2. La recíproca y la contraria fallan las dos con ese x.'},
+    lluvia:{p:'llueve',q:'la calle se moja',np:'no llueve',nq:'la calle no se moja',orig:true,cx:'Un día seco en que pasa un camión cisterna: la calle se moja sin lluvia. Ese día refuta la recíproca y la contraria.'},
+    cuad:{p:'es un cuadrado',q:'tiene cuatro ángulos rectos',np:'no es un cuadrado',nq:'no tiene cuatro ángulos rectos',orig:true,cx:'Un rectángulo de 2 × 5 tiene cuatro ángulos rectos y no es un cuadrado: refuta la recíproca y la contraria.'},
+    abs:{p:'p',q:'q',np:'¬p',nq:'¬q',orig:null,cx:'La fila p = F, q = V separa a la original y la contrarrecíproca (verdaderas) de la recíproca y la contraria (falsas).'}
+  };
+  const FORMAS=[
+    {k:'orig',n:'Original',f:'p → q',ev:(p,q)=>!p||q,es:E=>`Si ${E.p}, ${E.q}.`},
+    {k:'rec',n:'Recíproca',f:'q → p',ev:(p,q)=>!q||p,es:E=>`Si ${E.q}, ${E.p}.`,eq:false},
+    {k:'con',n:'Contraria',f:'¬p → ¬q',ev:(p,q)=>p||!q,es:E=>`Si ${E.np}, ${E.nq}.`,eq:false},
+    {k:'ctr',n:'Contrarrecíproca',f:'¬q → ¬p',ev:(p,q)=>q||!p,es:E=>`Si ${E.nq}, ${E.np}.`,eq:true}];
+  let pred={},rev=false;
+  const VF=b=>b?'V':'F';
+  function pintar(){
+    const E=EJ[q('#c1l6-ej').value];let h='';
+    FORMAS.forEach(F=>{
+      if(F.k==='orig'){h+=`<div class="c1l6-carta orig"><h4>${F.n}</h4><div class="f">${F.f}</div><div class="es">${F.es(E)}</div></div>`;return;}
+      const pr=pred[F.k],cls=rev&&pr!==undefined?(pr===F.eq?'ok':'mal'):'';
+      h+=`<div class="c1l6-carta ${cls}"><h4>${F.n}</h4><div class="f">${F.f}</div><div class="es">${F.es(E)}</div>`+
+        `<div class="btns"><button type="button" data-k="${F.k}" data-v="1" aria-pressed="${pr===true}">Coincide</button><button type="button" data-k="${F.k}" data-v="0" aria-pressed="${pr===false}">No coincide</button></div>`+
+        (rev?`<div class="res" style="color:${F.eq?'var(--good)':'var(--warm)'}">${F.eq?'Es equivalente a la original':'No es equivalente: difiere en 2 filas'}</div>`:'')+'</div>';});
+    q('#c1l6-c').innerHTML=h;
+    q('#c1l6-c').querySelectorAll('button[data-k]').forEach(b=>b.addEventListener('click',()=>{pred[b.dataset.k]=b.dataset.v==='1';pintar();}));
+    const t=q('#c1l6-t');t.hidden=!rev;
+    if(rev){let tb='<table><thead><tr><th>p</th><th>q</th>'+FORMAS.map(F=>`<th class="${F.k==='orig'?'orig':''}">${F.f}</th>`).join('')+'</tr></thead><tbody>';
+      [[true,true],[true,false],[false,true],[false,false]].forEach(([a,b])=>{const o=FORMAS[0].ev(a,b);
+        tb+=`<tr><td>${VF(a)}</td><td>${VF(b)}</td>`+FORMAS.map(F=>{const v=F.ev(a,b);return `<td class="${v?'v':'f'}${F.k==='orig'?' orig':''}${v!==o?' dif':''}">${VF(v)}</td>`;}).join('')+'</tr>';});
+      t.innerHTML=tb+'</tbody></table>';}
+    const n=Object.keys(pred).length;let r='';
+    if(!rev)r=`<div>Predijiste ${n} de 3. Cuando quieras, pulsa «Revelar».</div>`;
+    else{const bien=FORMAS.slice(1).filter(F=>pred[F.k]===F.eq).length;
+      r=`<div>Acertaste <b>${bien} de 3</b>. Solo la contrarrecíproca tiene la misma columna que la original; la recíproca y la contraria tienen la misma columna entre sí, y difieren de la original en las filas marcadas.</div><div>${E.cx}</div>`;}
+    q('#c1l6-out').innerHTML=r;}
+  q('#c1l6-rev').addEventListener('click',()=>{rev=true;pintar();});
+  q('#c1l6-otra').addEventListener('click',()=>{rev=false;pred={};pintar();});
+  q('#c1l6-ej').addEventListener('change',()=>{rev=false;pred={};pintar();});
+  pintar();
+})();
+</script>
+</body>
+</html>

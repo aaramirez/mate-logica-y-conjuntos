@@ -1,0 +1,966 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Métodos de demostración · Lógica y conjuntos · Lógica y conjuntos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="El lenguaje en que se escribe toda la matemática: proposiciones y cuantificadores, métodos de demostración, conjuntos, relaciones, funciones, órdenes, cardinalidad e infinito, y los axiomas de Zermelo-Fraenkel con el axioma de elección.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="metodos-de-demostracion">
+<header class="topbar"><a class="brand" href="index.html">Lógica y <b>conjuntos</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 03 DE 12</span><h1>Métodos de demostración</h1><p class="lede">Cinco puntos en un círculo dan 16 regiones y seis dan 31, no 32: un patrón que se cumple cinco veces seguidas puede fallar en la sexta. Una demostración es lo que convierte una sospecha en una certeza para todos los casos. Este capítulo enseña sus formas (directa, por contrarrecíproco, por el absurdo, por casos y de existencia) y las trampas de cada una.</p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>Qué es una demostración y qué no lo es: un ejemplo no demuestra</h2><div class="prose"><p>Marca dos puntos en una circunferencia y únelos: el círculo queda partido en 2 regiones. Con tres puntos, uniendo todos con todos, salen 4. Con cuatro, 8. Con cinco, 16. ¿Cuántas salen con seis? Casi todo el mundo responde 32, y el patrón parece claro: cada punto nuevo duplica las regiones. Pero si cuentas con cuidado, con los puntos en <b>posición general</b> (<i>general position</i>: sin tres cuerdas que pasen por un mismo punto), salen <b>31</b>.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en un auditor que revisa cinco facturas de un proveedor y las cinco están bien. ¿Puede firmar que todas las facturas de ese proveedor están bien? No: puede firmar que esas cinco lo están. Para firmar «todas» necesita un argumento que valga para cualquier factura, por ejemplo, que el sistema que las emite no permite errores. Una demostración es ese argumento: no mira casos, mira la razón.</p></div><figure class="fig fig-comparacion" id="03-diagrama-1"><div class="lienzo"><svg viewBox="0 0 780 260" style="min-width:640px" role="img" aria-label="Seis círculos con 1 a 6 puntos unidos todos con todos; las regiones son 1, 2, 4, 8, 16 y 31, y la potencia 2 a la n menos 1 da 1, 2, 4, 8, 16 y 32: falla en el sexto">
+<text x="8.0" y="216.0" class="t t-s t-b t-m" text-anchor="start">2ⁿ⁻¹</text>
+<text x="8.0" y="176.0" class="t t-s t-b" text-anchor="start">regiones</text>
+<circle cx="66" cy="92" r="48" class="caja"/>
+<circle cx="101.6" cy="124.2" r="3.6" class="c-red"/>
+<text x="66.0" y="26.0" class="t t-xs t-b t-m" text-anchor="middle">1 punto</text>
+<text x="66.0" y="172.0" class="t t-b" text-anchor="middle">1</text>
+<text x="66.0" y="212.0" class="t t-b t-m" text-anchor="middle">1</text>
+<circle cx="194" cy="92" r="48" class="caja"/>
+<line x1="237.9" y1="72.5" x2="147.7" y2="79.5" class="ln" style="stroke-width:1.1"/>
+<circle cx="237.9" cy="72.5" r="3.6" class="c-red"/>
+<circle cx="147.7" cy="79.5" r="3.6" class="c-red"/>
+<text x="194.0" y="26.0" class="t t-xs t-b t-m" text-anchor="middle">2 puntos</text>
+<text x="194.0" y="172.0" class="t t-b" text-anchor="middle">2</text>
+<text x="194.0" y="212.0" class="t t-b t-m" text-anchor="middle">2</text>
+<circle cx="322" cy="92" r="48" class="caja"/>
+<line x1="355.4" y1="57.5" x2="313.6" y2="139.3" class="ln" style="stroke-width:1.1"/>
+<line x1="355.4" y1="57.5" x2="274.1" y2="89.4" class="ln" style="stroke-width:1.1"/>
+<line x1="313.6" y1="139.3" x2="274.1" y2="89.4" class="ln" style="stroke-width:1.1"/>
+<circle cx="355.4" cy="57.5" r="3.6" class="c-red"/>
+<circle cx="313.6" cy="139.3" r="3.6" class="c-red"/>
+<circle cx="274.1" cy="89.4" r="3.6" class="c-red"/>
+<text x="322.0" y="26.0" class="t t-xs t-b t-m" text-anchor="middle">3 puntos</text>
+<text x="322.0" y="172.0" class="t t-b" text-anchor="middle">4</text>
+<text x="322.0" y="212.0" class="t t-b t-m" text-anchor="middle">4</text>
+<circle cx="450" cy="92" r="48" class="caja"/>
+<line x1="476.2" y1="51.8" x2="479.2" y2="130.1" class="ln" style="stroke-width:1.1"/>
+<line x1="476.2" y1="51.8" x2="429.8" y2="135.6" class="ln" style="stroke-width:1.1"/>
+<line x1="476.2" y1="51.8" x2="418.0" y2="56.2" class="ln" style="stroke-width:1.1"/>
+<line x1="479.2" y1="130.1" x2="429.8" y2="135.6" class="ln" style="stroke-width:1.1"/>
+<line x1="479.2" y1="130.1" x2="418.0" y2="56.2" class="ln" style="stroke-width:1.1"/>
+<line x1="429.8" y1="135.6" x2="418.0" y2="56.2" class="ln" style="stroke-width:1.1"/>
+<circle cx="476.2" cy="51.8" r="3.6" class="c-red"/>
+<circle cx="479.2" cy="130.1" r="3.6" class="c-red"/>
+<circle cx="429.8" cy="135.6" r="3.6" class="c-red"/>
+<circle cx="418.0" cy="56.2" r="3.6" class="c-red"/>
+<text x="450.0" y="26.0" class="t t-xs t-b t-m" text-anchor="middle">4 puntos</text>
+<text x="450.0" y="172.0" class="t t-b" text-anchor="middle">8</text>
+<text x="450.0" y="212.0" class="t t-b t-m" text-anchor="middle">8</text>
+<circle cx="578" cy="92" r="48" class="caja"/>
+<line x1="599.4" y1="49.0" x2="621.8" y2="111.6" class="ln" style="stroke-width:1.1"/>
+<line x1="599.4" y1="49.0" x2="591.3" y2="138.1" class="ln" style="stroke-width:1.1"/>
+<line x1="599.4" y1="49.0" x2="531.7" y2="104.8" class="ln" style="stroke-width:1.1"/>
+<line x1="599.4" y1="49.0" x2="542.6" y2="59.6" class="ln" style="stroke-width:1.1"/>
+<line x1="621.8" y1="111.6" x2="591.3" y2="138.1" class="ln" style="stroke-width:1.1"/>
+<line x1="621.8" y1="111.6" x2="531.7" y2="104.8" class="ln" style="stroke-width:1.1"/>
+<line x1="621.8" y1="111.6" x2="542.6" y2="59.6" class="ln" style="stroke-width:1.1"/>
+<line x1="591.3" y1="138.1" x2="531.7" y2="104.8" class="ln" style="stroke-width:1.1"/>
+<line x1="591.3" y1="138.1" x2="542.6" y2="59.6" class="ln" style="stroke-width:1.1"/>
+<line x1="531.7" y1="104.8" x2="542.6" y2="59.6" class="ln" style="stroke-width:1.1"/>
+<circle cx="599.4" cy="49.0" r="3.6" class="c-red"/>
+<circle cx="621.8" cy="111.6" r="3.6" class="c-red"/>
+<circle cx="591.3" cy="138.1" r="3.6" class="c-red"/>
+<circle cx="531.7" cy="104.8" r="3.6" class="c-red"/>
+<circle cx="542.6" cy="59.6" r="3.6" class="c-red"/>
+<text x="578.0" y="26.0" class="t t-xs t-b t-m" text-anchor="middle">5 puntos</text>
+<text x="578.0" y="172.0" class="t t-b" text-anchor="middle">16</text>
+<text x="578.0" y="212.0" class="t t-b t-m" text-anchor="middle">16</text>
+<circle cx="706" cy="92" r="48" class="caja"/>
+<line x1="724.0" y1="47.5" x2="753.8" y2="96.2" class="ln" style="stroke-width:1.1"/>
+<line x1="724.0" y1="47.5" x2="739.0" y2="126.9" class="ln" style="stroke-width:1.1"/>
+<line x1="724.0" y1="47.5" x2="680.5" y2="132.7" class="ln" style="stroke-width:1.1"/>
+<line x1="724.0" y1="47.5" x2="658.7" y2="100.1" class="ln" style="stroke-width:1.1"/>
+<line x1="724.0" y1="47.5" x2="688.7" y2="47.2" class="ln" style="stroke-width:1.1"/>
+<line x1="753.8" y1="96.2" x2="739.0" y2="126.9" class="ln" style="stroke-width:1.1"/>
+<line x1="753.8" y1="96.2" x2="680.5" y2="132.7" class="ln" style="stroke-width:1.1"/>
+<line x1="753.8" y1="96.2" x2="658.7" y2="100.1" class="ln" style="stroke-width:1.1"/>
+<line x1="753.8" y1="96.2" x2="688.7" y2="47.2" class="ln" style="stroke-width:1.1"/>
+<line x1="739.0" y1="126.9" x2="680.5" y2="132.7" class="ln" style="stroke-width:1.1"/>
+<line x1="739.0" y1="126.9" x2="658.7" y2="100.1" class="ln" style="stroke-width:1.1"/>
+<line x1="739.0" y1="126.9" x2="688.7" y2="47.2" class="ln" style="stroke-width:1.1"/>
+<line x1="680.5" y1="132.7" x2="658.7" y2="100.1" class="ln" style="stroke-width:1.1"/>
+<line x1="680.5" y1="132.7" x2="688.7" y2="47.2" class="ln" style="stroke-width:1.1"/>
+<line x1="658.7" y1="100.1" x2="688.7" y2="47.2" class="ln" style="stroke-width:1.1"/>
+<circle cx="724.0" cy="47.5" r="3.6" class="c-red"/>
+<circle cx="753.8" cy="96.2" r="3.6" class="c-red"/>
+<circle cx="739.0" cy="126.9" r="3.6" class="c-red"/>
+<circle cx="680.5" cy="132.7" r="3.6" class="c-red"/>
+<circle cx="658.7" cy="100.1" r="3.6" class="c-red"/>
+<circle cx="688.7" cy="47.2" r="3.6" class="c-red"/>
+<text x="706.0" y="26.0" class="t t-xs t-b t-m" text-anchor="middle">6 puntos</text>
+<text x="706.0" y="172.0" class="t t-b" text-anchor="middle">31</text>
+<text x="706.0" y="212.0" class="t t-b k-warm" text-anchor="middle">32</text>
+<rect x="676" y="194" width="60" height="26" rx="6" class="ln s-warm" style="stroke-width:1.6"/>
+<text x="390.0" y="246.0" class="t t-s" text-anchor="middle">fórmula correcta: C(n, 4) + C(n, 2) + 1  ·  con 6 puntos: 15 + 15 + 1 = 31</text>
+</svg></div><figcaption><b>Las regiones del círculo: un patrón que engaña.</b> Arriba, los círculos con 1 a 6 puntos en posición general, unidos todos con todos. Debajo de cada uno, el número de regiones: 1, 2, 4, 8, 16 y 31. En la fila de abajo, la potencia <span class="math">2^{n-1}</span> que el patrón sugería: coincide cinco veces y falla en la sexta (en ámbar). La fórmula correcta, que se demuestra contando cruces, es <span class="math">\binom{n}{4}+\binom{n}{2}+1</span>.</figcaption></figure><div class="prose"><p>El fenómeno es conocido como el <b>problema del círculo de Moser</b> (<i>Moser's circle problem</i>). El número correcto de regiones con <span class="math">n</span> puntos es <span class="math">\binom{n}{4} + \binom{n}{2} + 1</span>, una fórmula que se demuestra contando cuántas cuerdas y cuántos cruces hay, y que no tiene nada que ver con duplicar. Los cinco primeros valores coinciden con <span class="math">2^{n-1}</span> por casualidad. Ninguna cantidad de ejemplos habría demostrado el patrón, porque el patrón es falso.</p></div><div class="lab" id="03-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Las regiones del círculo: agrega puntos en la circunferencia, únelos todos y predice cuántas regiones salen</h3></div><p class="hint">Mueve el número de puntos y escribe tu predicción antes de mirar. El laboratorio dibuja todas las cuerdas, cuenta las regiones a partir de los cruces y las compara con <span class="math">2^{n-1}</span>. Cambia a «polígono regular» con 6 puntos: tres diagonales pasan por el centro y se pierde una región más.</p><style>
+[id="03-lab-3"] canvas{max-width:460px;margin:0 auto}
+[id="03-lab-3"] .c3l3-pred{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:500 .9rem var(--f-display)}
+[id="03-lab-3"] .c3l3-pred input{width:6.5em;font:500 .95rem var(--f-mono);padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+</style>
+<div class="opciones">
+  <label>Posición de los puntos
+    <select id="c3l3-pos">
+      <option value="gen" selected>general</option>
+      <option value="reg">polígono regular</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Puntos en la circunferencia <output id="c3l3-n-o"></output>
+    <input id="c3l3-n" type="range" min="1" max="10" step="1" value="5"></label>
+</div>
+<div class="c3l3-pred">
+  <label for="c3l3-p">Tu predicción de regiones:</label>
+  <input id="c3l3-p" type="number" min="0" max="999" inputmode="numeric">
+  <div class="btns"><button type="button" class="primary" id="c3l3-go">Contar</button><button type="button" id="c3l3-mov">Mover los puntos al azar</button></div>
+</div>
+<canvas id="c3l3-c" role="img" aria-label="Un círculo con n puntos en la circunferencia unidos todos con todos; los cruces de cuerdas se marcan con un punto, en otro color si por ahí pasan tres o más cuerdas"></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>punto de la circunferencia</span><span><i style="background:var(--good)"></i>cruce de dos cuerdas</span><span><i style="background:var(--warm)"></i>cruce de tres o más cuerdas</span></div>
+<div class="readout texto" id="c3l3-out" aria-live="polite"></div></div><div class="prose"><p>¿Qué es, entonces, una demostración? En matemática se parte de unas afirmaciones aceptadas (los <b>axiomas</b>, <i>axioms</i>, y las <b>definiciones</b>, <i>definitions</i>) y de resultados ya demostrados. Un <b>teorema</b> (<i>theorem</i>) es una afirmación que se demuestra; un <b>lema</b> (<i>lemma</i>) es un teorema auxiliar que sirve para demostrar otro, y un <b>corolario</b> (<i>corollary</i>) es una consecuencia inmediata de un teorema. La mayoría de los teoremas tiene la forma «si <span class="math">H</span>, entonces <span class="math">C</span>»: <span class="math">H</span> es la <b>hipótesis</b> (<i>hypothesis</i>) y <span class="math">C</span>, la <b>conclusión</b> (<i>conclusion</i>).</p></div><div class="enunciado enunciado-definicion" id="c03-def-demostracion"><p class="enunciado-t"><b>Definición 3.1</b> <span class="nombre">(demostración)</span></p><p>Una <b>demostración</b> (<i>proof</i>) de una afirmación es una sucesión finita de afirmaciones que termina en ella, en la que cada paso es una hipótesis, un axioma, una definición, un resultado ya demostrado o se obtiene de pasos anteriores con una regla lógica válida, como el <i>modus ponens</i>: de <span class="math">p</span> y de <span class="math">p \to q</span> se sigue <span class="math">q</span>.</p></div><div class="prose"><p><b>Ejemplo.</b> «<span class="math">4 + 6</span> es par, porque <span class="math">4 + 6 = 10 = 2 \cdot 5</span>» es una demostración: usa la definición de par (que veremos enseguida) y una cuenta. <b>Contraejemplo.</b> «Todo número de la forma <span class="math">2^{2^k}+1</span> es primo, porque lo es para <span class="math">k = 0, 1, 2, 3, 4</span> (3, 5, 17, 257 y 65.537)» no es una demostración: es una lista de casos. Pierre de Fermat conjeturó esa afirmación en el siglo XVII, y Leonhard Euler la refutó en 1732 al encontrar que <span class="math">2^{32}+1 = 641 \cdot 6.700.417</span>.</p></div><figure class="fig fig-esquema" id="03-diagrama-2"><div class="lienzo"><svg viewBox="0 0 780 264" style="min-width:640px" role="img" aria-label="La anatomía de una demostración: de la hipótesis H a la conclusión C por pasos numerados, cada flecha con su justificación (definición, álgebra o axioma, teorema anterior, regla lógica); abajo, tachado, lo que no cuenta como paso: se ve en el dibujo, lo comprobé en cinco casos, es obvio">
+<defs><marker id="c3d2-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<rect x="14" y="40" width="108" height="56" rx="10" class="c-red"/>
+<text x="68.0" y="64.0" class="t t-xs t-b k-red" text-anchor="middle">hipótesis</text>
+<text x="68.0" y="84.0" class="t t-b" text-anchor="middle">H</text>
+<path d="M124 68L148 68" class="ln" marker-end="url(#c3d2-m)"/>
+<rect x="150" y="46" width="100" height="44" rx="8" class="caja"/>
+<text x="200.0" y="73.0" class="t t-b" text-anchor="middle">paso ①</text>
+<text x="136.0" y="108.0" class="t t-s k-tra" text-anchor="middle">definición</text>
+<text x="136.0" y="122.0" class="t t-s k-tra" text-anchor="middle">de impar</text>
+<path d="M252 68L298 68" class="ln" marker-end="url(#c3d2-m)"/>
+<rect x="300" y="46" width="100" height="44" rx="8" class="caja"/>
+<text x="350.0" y="73.0" class="t t-b" text-anchor="middle">paso ②</text>
+<text x="275.0" y="108.0" class="t t-s k-tra" text-anchor="middle">álgebra</text>
+<text x="275.0" y="122.0" class="t t-s k-tra" text-anchor="middle">o axioma</text>
+<path d="M402 68L448 68" class="ln" marker-end="url(#c3d2-m)"/>
+<rect x="450" y="46" width="100" height="44" rx="8" class="caja"/>
+<text x="500.0" y="73.0" class="t t-b" text-anchor="middle">paso ③</text>
+<text x="425.0" y="108.0" class="t t-s k-tra" text-anchor="middle">teorema</text>
+<text x="425.0" y="122.0" class="t t-s k-tra" text-anchor="middle">anterior</text>
+<path d="M552 68L598 68" class="ln" marker-end="url(#c3d2-m)"/>
+<text x="575.0" y="108.0" class="t t-s k-tra" text-anchor="middle">regla</text>
+<text x="575.0" y="122.0" class="t t-s k-tra" text-anchor="middle">lógica</text>
+<rect x="600" y="40" width="108" height="56" rx="10" class="c-enl"/>
+<text x="654.0" y="64.0" class="t t-xs t-b k-enl" text-anchor="middle">conclusión</text>
+<text x="654.0" y="84.0" class="t t-b" text-anchor="middle">C</text>
+<text x="14.0" y="160.0" class="t t-xs t-b k-tra" text-anchor="start">CADA FLECHA LLEVA SU JUSTIFICACIÓN</text>
+<rect x="14" y="176" width="752" height="74" rx="12" class="caja"/>
+<text x="30.0" y="198.0" class="t t-xs t-b k-warm" text-anchor="start">LO QUE NO CUENTA COMO PASO</text>
+<text x="130.0" y="230.0" class="t" text-anchor="middle">«se ve en el dibujo»</text>
+<path d="M50 225L210 225" class="ln s-warm" style="stroke-width:1.8"/>
+<text x="380.0" y="230.0" class="t" text-anchor="middle">«lo comprobé en cinco casos»</text>
+<path d="M300 225L460 225" class="ln s-warm" style="stroke-width:1.8"/>
+<text x="630.0" y="230.0" class="t" text-anchor="middle">«es obvio»</text>
+<path d="M550 225L710 225" class="ln s-warm" style="stroke-width:1.8"/>
+</svg></div><figcaption><b>La anatomía de una demostración.</b> A la izquierda, la hipótesis <span class="math">H</span>; a la derecha, la conclusión <span class="math">C</span>. Entre ellas, una cadena de pasos ①, ②, ③…, cada uno con una flecha y una etiqueta que dice qué lo justifica: una definición, un axioma, un teorema anterior o una regla lógica. Abajo, lo que no cuenta como paso: «se ve en el dibujo», «lo comprobé en cinco casos» o «es obvio». Si un paso no tiene etiqueta, la cadena está rota.</figcaption></figure><div class="prose"><p>Una demostración no tiene que estar escrita en un lenguaje formal: casi todas están en español con fórmulas. Lo que se exige es que un lector atento pueda justificar cada paso. Las reglas de la deducción formal, y la pregunta de si toda verdad lógica se puede demostrar con ellas, son el tema de <a href="https://aaramirez.github.io/logica-simbolica/temario.html" target="_blank" rel="noopener">Lógica simbólica</a>. Aquí nos ocupan las <b>formas</b> de demostrar que se usan todos los días.</p><p>El ejemplo, en cambio, sí sirve para <b>refutar</b>. Para demostrar que una afirmación universal «para todo <span class="math">x</span>, <span class="math">P(x)</span>» es falsa basta un <b>contraejemplo</b> (<i>counterexample</i>): un <span class="math">x</span> concreto con <span class="math">P(x)</span> falso, como el 6 de los puntos o el 641 de Euler. Como vimos en el <a href="02-cuantificadores.html">capítulo 2</a>, negar «para todo» es exhibir uno que no cumple.</p></div></section>
+<section><h2>Demostración directa</h2><div class="prose"><p>Las demostraciones de este capítulo usan los enteros <span class="math">\mathbb{Z}</span> y unas pocas definiciones. Son pocas, pero hay que tomarlas al pie de la letra: una demostración solo puede usar lo que la definición dice.</p></div><div class="enunciado enunciado-definicion" id="c03-def-par"><p class="enunciado-t"><b>Definición 3.2</b> <span class="nombre">(par e impar)</span></p><p>Un entero <span class="math">n</span> es <b>par</b> (<i>even</i>) si existe un entero <span class="math">k</span> con <span class="math">n = 2k</span>, e <b>impar</b> (<i>odd</i>) si existe un entero <span class="math">k</span> con <span class="math">n = 2k + 1</span>.</p></div><div class="prose"><p><b>Ejemplo.</b> <span class="math">-6</span> es par (<span class="math">k = -3</span>) y <span class="math">7</span> es impar (<span class="math">k = 3</span>). <b>Contraejemplo.</b> <span class="math">3{,}5</span> no es par aunque <span class="math">3{,}5 = 2 \cdot 1{,}75</span>: el <span class="math">k</span> de la definición debe ser entero.</p></div><div class="enunciado enunciado-definicion" id="c03-def-divide"><p class="enunciado-t"><b>Definición 3.3</b> <span class="nombre">(divisibilidad)</span></p><p>Sean <span class="math">a, b</span> enteros. Decimos que <span class="math">a</span> <b>divide</b> a <span class="math">b</span> (<i>a divides b</i>), y escribimos <span class="math">a \mid b</span>, si existe un entero <span class="math">k</span> con <span class="math">b = ak</span>.</p></div><div class="prose"><p><b>Ejemplo.</b> <span class="math">3 \mid 12</span> porque <span class="math">12 = 3 \cdot 4</span>, y <span class="math">5 \mid 0</span> porque <span class="math">0 = 5 \cdot 0</span>. <b>Contraejemplo.</b> <span class="math">4 \nmid 10</span>: ningún entero <span class="math">k</span> cumple <span class="math">10 = 4k</span>. Ojo: <span class="math">a \mid b</span> es una afirmación (verdadera o falsa), no un número; no es lo mismo que <span class="math">a/b</span>.</p><p>Que todo entero es par o impar, y no las dos cosas, lo usaremos muchas veces. La parte de «o» sale de la división con resto, cuya demostración está en <a href="https://aaramirez.github.io/mate-numeros/temario.html" target="_blank" rel="noopener">Sistemas numéricos</a>.</p></div><div class="enunciado enunciado-lema" id="c03-par-o-impar"><p class="enunciado-t"><b>Lema 3.4</b> <span class="nombre">(par o impar)</span></p><p>Todo entero es par o impar, y ninguno es las dos cosas.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c03-par-o-impar">Lema 3.4</a></summary><p>Al dividir <span class="math">n</span> entre 2 queda un resto <span class="math">r \in \{0, 1\}</span>: <span class="math">n = 2k + r</span>. Si <span class="math">r = 0</span>, <span class="math">n</span> es par; si <span class="math">r = 1</span>, es impar. Si <span class="math">n</span> fuera las dos cosas, habría enteros <span class="math">k, m</span> con <span class="math">2k = 2m + 1</span>, es decir, <span class="math">1 = 2(k - m)</span>. Pero <span class="math">2(k-m)</span> vale 0 si <span class="math">k = m</span> y tiene valor absoluto al menos 2 si <span class="math">k \ne m</span>; nunca vale 1. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La <b>demostración directa</b> (<i>direct proof</i>) de «si <span class="math">H</span>, entonces <span class="math">C</span>» supone <span class="math">H</span> y avanza, paso a paso, hasta <span class="math">C</span>. La receta práctica tiene tres movimientos: escribir la hipótesis con su definición, hacer álgebra, y reconocer la definición de la conclusión en el resultado.</p></div><div class="enunciado enunciado-proposicion" id="c03-impar-mas-impar"><p class="enunciado-t"><b>Proposición 3.5</b> <span class="nombre">(impar más impar)</span></p><p>La suma de dos enteros impares es par.</p></div><div class="prose"><p>La idea: cada impar es «un par más uno»; al sumar dos, los dos «unos» forman otro par.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c03-impar-mas-impar">Proposición 3.5</a></summary><p>Sean <span class="math">a</span> y <span class="math">b</span> impares. Por definición existen enteros <span class="math">k, m</span> con <span class="math">a = 2k + 1</span> y <span class="math">b = 2m + 1</span>. Entonces</p><div class="math-display">a + b = 2k + 2m + 2 = 2(k + m + 1).</div><p>Como <span class="math">k + m + 1</span> es entero, <span class="math">a + b</span> es par. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Fíjate en dos detalles. Primero, se usan dos letras distintas, <span class="math">k</span> y <span class="math">m</span>: si se escribiera <span class="math">a = 2k + 1</span> y <span class="math">b = 2k + 1</span> se estaría suponiendo, sin querer, que <span class="math">a = b</span>. Segundo, la última línea dice explícitamente por qué el resultado cumple la definición: «<span class="math">k + m + 1</span> es entero».</p></div><div class="enunciado enunciado-proposicion" id="c03-divide-transitiva"><p class="enunciado-t"><b>Proposición 3.6</b> <span class="nombre">(la divisibilidad es transitiva)</span></p><p>Si <span class="math">a \mid b</span> y <span class="math">b \mid c</span>, entonces <span class="math">a \mid c</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c03-divide-transitiva">Proposición 3.6</a></summary><p>Por hipótesis hay enteros <span class="math">k, m</span> con <span class="math">b = ak</span> y <span class="math">c = bm</span>. Sustituyendo, <span class="math">c = (ak)m = a(km)</span>, y <span class="math">km</span> es entero. Luego <span class="math">a \mid c</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="03-diagrama-3"><div class="lienzo"><svg viewBox="0 0 780 266" style="min-width:640px" role="img" aria-label="Tres columnas: la demostración directa supone p y llega a q; la contrarrecíproca supone no q y llega a no p; la reducción al absurdo supone p y no q y llega a una contradicción r y no r; las tres demuestran si p entonces q">
+<defs><marker id="c3d3-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<text x="135.0" y="26.0" class="t t-xs t-b k-red" text-anchor="middle">DIRECTA</text>
+<rect x="20" y="40" width="230" height="46" rx="10" class="c-red"/>
+<text x="135.0" y="68.0" class="t t-b" text-anchor="middle">supones p</text>
+<path d="M135 90L135 146" class="ln ln-d" style="stroke-width:1.6" marker-end="url(#c3d3-m)"/>
+<text x="148.0" y="122.0" class="t t-s t-m" text-anchor="start">pasos justificados</text>
+<rect x="20" y="150" width="230" height="46" rx="10" class="caja"/>
+<text x="135.0" y="178.0" class="t t-b" text-anchor="middle">llegas a q</text>
+<text x="135.0" y="224.0" class="t t-s t-m" text-anchor="middle">p → q</text>
+<text x="387.0" y="26.0" class="t t-xs t-b k-tra" text-anchor="middle">CONTRARRECÍPROCA</text>
+<rect x="272" y="40" width="230" height="46" rx="10" class="c-tra"/>
+<text x="387.0" y="68.0" class="t t-b" text-anchor="middle">supones ¬q</text>
+<path d="M387 90L387 146" class="ln ln-d" style="stroke-width:1.6" marker-end="url(#c3d3-m)"/>
+<text x="400.0" y="122.0" class="t t-s t-m" text-anchor="start">pasos justificados</text>
+<rect x="272" y="150" width="230" height="46" rx="10" class="caja"/>
+<text x="387.0" y="178.0" class="t t-b" text-anchor="middle">llegas a ¬p</text>
+<text x="387.0" y="224.0" class="t t-s t-m" text-anchor="middle">¬q → ¬p  ≡  p → q</text>
+<text x="639.0" y="26.0" class="t t-xs t-b k-apl" text-anchor="middle">POR EL ABSURDO</text>
+<rect x="524" y="40" width="230" height="46" rx="10" class="c-apl"/>
+<text x="639.0" y="68.0" class="t t-b" text-anchor="middle">supones p ∧ ¬q</text>
+<path d="M639 90L639 146" class="ln ln-d" style="stroke-width:1.6" marker-end="url(#c3d3-m)"/>
+<text x="652.0" y="122.0" class="t t-s t-m" text-anchor="start">pasos justificados</text>
+<rect x="524" y="150" width="230" height="46" rx="10" class="caja"/>
+<text x="639.0" y="178.0" class="t t-b" text-anchor="middle">llegas a r ∧ ¬r</text>
+<text x="639.0" y="224.0" class="t t-s t-m" text-anchor="middle">(p ∧ ¬q) → (r ∧ ¬r)  ≡  p → q</text>
+<text x="390.0" y="252.0" class="t t-s" text-anchor="middle">Las tres demuestran el mismo enunciado «si p, entonces q»; cambia el punto de partida y la meta.</text>
+</svg></div><figcaption><b>Tres formas para «si <span class="math">p</span>, entonces <span class="math">q</span>».</b> Tres columnas con la misma estructura: qué se supone (arriba) y a qué hay que llegar (abajo). Directa: se supone <span class="math">p</span> y se llega a <span class="math">q</span>. Contrarrecíproca: se supone <span class="math">\neg q</span> y se llega a <span class="math">\neg p</span>, lo que demuestra <span class="math">\neg q \to \neg p</span>, equivalente a <span class="math">p \to q</span>. Por el absurdo: se suponen a la vez <span class="math">p</span> y <span class="math">\neg q</span> y se llega a una contradicción <span class="math">r \wedge \neg r</span>, que es imposible. En gris, debajo de cada columna, la equivalencia lógica que la justifica.</figcaption></figure></section>
+<section><h2>Por contrarrecíproco</h2><div class="prose"><p>Ahora intenta demostrar de forma directa: «si <span class="math">n^2</span> es par, entonces <span class="math">n</span> es par». Escribes <span class="math">n^2 = 2k</span> y… te quedas atascado: ¿cómo se saca <span class="math">n</span> de ahí? Una raíz cuadrada no ayuda, porque <span class="math">\sqrt{2k}</span> no tiene por qué ser entero. La hipótesis habla de <span class="math">n^2</span> y la conclusión de <span class="math">n</span>; el camino natural va al revés.</p></div><div class="analogia"><b>Imagínalo así</b><p>«Si el paquete llegó, el cartero pasó por la casa». Si quieres convencer a alguien, puede ser más fácil decir: «el cartero no pasó (la cámara de la puerta no lo muestra en todo el día), así que el paquete no llegó». Es la misma afirmación vista desde el otro lado.</p></div><div class="prose"><p>En el <a href="01-proposiciones-y-conectivos.html">capítulo 1</a> vimos que <span class="math">p \to q</span> y su <b>contrarrecíproca</b> (<i>contrapositive</i>) <span class="math">\neg q \to \neg p</span> tienen la misma tabla de verdad. Por eso, demostrar una es demostrar la otra. La <b>demostración por contrarrecíproco</b> supone <span class="math">\neg q</span> y llega a <span class="math">\neg p</span>.</p></div><div class="enunciado enunciado-proposicion" id="c03-cuadrado-par"><p class="enunciado-t"><b>Proposición 3.7</b> <span class="nombre">(cuadrado par, número par)</span></p><p>Sea <span class="math">n</span> un entero. Si <span class="math">n^2</span> es par, entonces <span class="math">n</span> es par.</p></div><div class="prose"><p>La idea: la contrarrecíproca, «si <span class="math">n</span> es impar, <span class="math">n^2</span> es impar», es una cuenta directa.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c03-cuadrado-par">Proposición 3.7</a></summary><p>Demostramos la contrarrecíproca. Por el <a class="ref" href="#c03-par-o-impar">Lema 3.4</a>, «<span class="math">n</span> no es par» equivale a «<span class="math">n</span> es impar», y lo mismo para <span class="math">n^2</span>. Sea <span class="math">n</span> impar, <span class="math">n = 2k + 1</span> con <span class="math">k</span> entero. Entonces</p><div class="math-display">n^2 = 4k^2 + 4k + 1 = 2(2k^2 + 2k) + 1,</div><p>que es impar porque <span class="math">2k^2 + 2k</span> es entero. Hemos demostrado «si <span class="math">n</span> es impar, <span class="math">n^2</span> es impar», que es la contrarrecíproca del enunciado. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p><b>El error más común</b> es demostrar la <b>recíproca</b> (<i>converse</i>), <span class="math">q \to p</span>, en lugar de la contrarrecíproca. «Sea <span class="math">n</span> par, <span class="math">n = 2k</span>; entonces <span class="math">n^2 = 4k^2 = 2(2k^2)</span> es par» es una demostración correcta… de «si <span class="math">n</span> es par, <span class="math">n^2</span> es par», que es otra afirmación. La recíproca puede ser verdadera o falsa, y en ningún caso demuestra la original.</p><p>El contrarrecíproco conviene cuando la negación de la conclusión da algo concreto con qué trabajar («<span class="math">n</span> es impar» da una fórmula) y la hipótesis no («<span class="math">n^2</span> es par» no da una fórmula para <span class="math">n</span>). Otro ejemplo: «si <span class="math">x + y \ge 2</span>, entonces <span class="math">x \ge 1</span> o <span class="math">y \ge 1</span>». La contrarrecíproca, por De Morgan, es «si <span class="math">x &lt; 1</span> y <span class="math">y &lt; 1</span>, entonces <span class="math">x + y &lt; 2</span>», y se demuestra sumando las dos desigualdades.</p></div></section>
+<section><h2>Por reducción al absurdo</h2><div class="prose"><p>La <b>reducción al absurdo</b> (<i>proof by contradiction</i>, del latín <i>reductio ad absurdum</i>) supone que la afirmación es falsa y deduce una <b>contradicción</b> (<i>contradiction</i>): una afirmación de la forma <span class="math">r \wedge \neg r</span>, que no puede ser verdadera. Como de una suposición verdadera no se deduce nada falso, la suposición era falsa. Para un enunciado <span class="math">p \to q</span>, se supone <span class="math">p \wedge \neg q</span>; para un enunciado sin hipótesis, como «<span class="math">\sqrt 2</span> es irracional», se supone su negación.</p></div><div class="analogia"><b>Imagínalo así</b><p>Un detective sospecha de alguien y supone que fue el culpable. Si de esa suposición se sigue que el sospechoso estuvo a la misma hora en dos ciudades, la suposición se cae: tiene una coartada. El absurdo no dice quién fue; dice que no fue él.</p></div><div class="enunciado enunciado-definicion" id="c03-def-racional"><p class="enunciado-t"><b>Definición 3.8</b> <span class="nombre">(número racional)</span></p><p>Un número real <span class="math">x</span> es <b>racional</b> (<i>rational</i>) si existen enteros <span class="math">p, q</span> con <span class="math">q \ne 0</span> y <span class="math">x = p/q</span>. Si no lo es, es <b>irracional</b> (<i>irrational</i>).</p></div><div class="prose"><p><b>Ejemplo.</b> <span class="math">0{,}75 = 3/4</span> y <span class="math">-5 = -5/1</span> son racionales. <b>Contraejemplo.</b> <span class="math">\pi = \pi/1</span> es un cociente, pero no de enteros: <span class="math">\pi</span> no es entero; que no hay ningún cociente de enteros igual a <span class="math">\pi</span> lo demostró Johann Heinrich Lambert en 1761, con una demostración más difícil que la siguiente.</p><p>Todo racional positivo se puede escribir <b>en términos mínimos</b> (<i>lowest terms</i>), <span class="math">p/q</span> con <span class="math">p</span> y <span class="math">q</span> sin factores comunes mayores que 1: basta dividir por su máximo común divisor. Ese hecho, de <a href="https://aaramirez.github.io/mate-numeros/temario.html" target="_blank" rel="noopener">Sistemas numéricos</a>, es la pieza clave.</p></div><div class="enunciado enunciado-teorema" id="c03-raiz-dos"><p class="enunciado-t"><b>Teorema 3.9</b> <span class="nombre">(√2 es irracional)</span></p><p>No existe ningún racional <span class="math">x</span> con <span class="math">x^2 = 2</span>.</p></div><div class="prose"><p>La idea: si <span class="math">\sqrt 2 = p/q</span> en términos mínimos, la ecuación <span class="math">p^2 = 2q^2</span> obliga a que <span class="math">p</span> y <span class="math">q</span> sean pares, y entonces la fracción no estaba en términos mínimos.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c03-raiz-dos">Teorema 3.9</a></summary><p>Supongamos, por el absurdo, que existe un racional <span class="math">x</span> con <span class="math">x^2 = 2</span>. Cambiando <span class="math">x</span> por <span class="math">-x</span> si hace falta, <span class="math">x &gt; 0</span>, y podemos escribir <span class="math">x = p/q</span> con <span class="math">p, q</span> enteros positivos sin factores comunes mayores que 1. Entonces <span class="math">p^2 = 2q^2</span>, así que <span class="math">p^2</span> es par y, por la <a class="ref" href="#c03-cuadrado-par">Proposición 3.7</a>, <span class="math">p</span> es par: <span class="math">p = 2k</span>. Sustituyendo, <span class="math">4k^2 = 2q^2</span>, es decir, <span class="math">q^2 = 2k^2</span>, y <span class="math">q</span> también es par. Entonces 2 divide a <span class="math">p</span> y a <span class="math">q</span>, lo que contradice que no tienen factores comunes. La suposición era falsa. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Una de las demostraciones más antiguas que se conservan completas está en los <i>Elementos</i> de Euclides (libro IX, proposición 20), escritos hacia el 300 a. C. (aquí, en su versión por el absurdo).</p></div><div class="enunciado enunciado-teorema" id="c03-euclides"><p class="enunciado-t"><b>Teorema 3.10</b> <span class="nombre">(Euclides: hay infinitos primos)</span></p><p>Existen infinitos números primos.</p></div><div class="prose"><p>La idea: si la lista de primos fuera finita, el producto de todos más uno no sería divisible por ninguno de ellos, y sin embargo tiene que tener algún factor primo.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c03-euclides">Teorema 3.10</a></summary><p>Supongamos que hay una cantidad finita de primos, <span class="math">p_1, p_2, \dots, p_k</span>, y sea <span class="math">N = p_1 p_2 \cdots p_k + 1</span>. Como <span class="math">N \ge 2</span>, tiene al menos un divisor primo <span class="math">p</span> (el menor de sus divisores mayores que 1 es primo). Ese <span class="math">p</span> está en la lista, así que <span class="math">p \mid p_1 \cdots p_k</span>. Como también <span class="math">p \mid N</span>, divide a la diferencia: <span class="math">p \mid N - p_1 \cdots p_k = 1</span>. Pero ningún primo divide a 1. Contradicción. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="03-diagrama-4"><div class="lienzo"><svg viewBox="0 0 780 276" style="min-width:640px" role="img" aria-label="La demostración de Euclides con números: con la lista 2, 3, 5, 7, 11 y 13, N es 30.031, que deja resto 1 al dividir entre cada primo de la lista; N es 59 por 509, primos que no están en la lista">
+<defs><marker id="c3d4-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<text x="20.0" y="24.0" class="t t-xs t-b k-tra" text-anchor="start">1. SUPONEMOS QUE LA LISTA DE PRIMOS ES COMPLETA</text>
+<rect x="20" y="36" width="52" height="36" rx="8" class="c-red"/>
+<text x="46.0" y="59.0" class="t t-b" text-anchor="middle">2</text>
+<rect x="82" y="36" width="52" height="36" rx="8" class="c-red"/>
+<text x="108.0" y="59.0" class="t t-b" text-anchor="middle">3</text>
+<rect x="144" y="36" width="52" height="36" rx="8" class="c-red"/>
+<text x="170.0" y="59.0" class="t t-b" text-anchor="middle">5</text>
+<rect x="206" y="36" width="52" height="36" rx="8" class="c-red"/>
+<text x="232.0" y="59.0" class="t t-b" text-anchor="middle">7</text>
+<rect x="268" y="36" width="52" height="36" rx="8" class="c-red"/>
+<text x="294.0" y="59.0" class="t t-b" text-anchor="middle">11</text>
+<rect x="330" y="36" width="52" height="36" rx="8" class="c-red"/>
+<text x="356.0" y="59.0" class="t t-b" text-anchor="middle">13</text>
+<text x="400.0" y="59.0" class="t t-m" text-anchor="start">… y nada más</text>
+<text x="20.0" y="108.0" class="t t-xs t-b k-tra" text-anchor="start">2. FORMAMOS N = 2 · 3 · 5 · 7 · 11 · 13 + 1 = 30.031</text>
+<text x="20.0" y="134.0" class="t t-s t-m" text-anchor="start">dividido entre</text>
+<text x="20.0" y="158.0" class="t t-s t-m" text-anchor="start">deja resto</text>
+<text x="150.0" y="134.0" class="t t-mono" text-anchor="middle">2</text>
+<text x="150.0" y="158.0" class="t t-b t-mono k-enl" text-anchor="middle">1</text>
+<text x="212.0" y="134.0" class="t t-mono" text-anchor="middle">3</text>
+<text x="212.0" y="158.0" class="t t-b t-mono k-enl" text-anchor="middle">1</text>
+<text x="274.0" y="134.0" class="t t-mono" text-anchor="middle">5</text>
+<text x="274.0" y="158.0" class="t t-b t-mono k-enl" text-anchor="middle">1</text>
+<text x="336.0" y="134.0" class="t t-mono" text-anchor="middle">7</text>
+<text x="336.0" y="158.0" class="t t-b t-mono k-enl" text-anchor="middle">1</text>
+<text x="398.0" y="134.0" class="t t-mono" text-anchor="middle">11</text>
+<text x="398.0" y="158.0" class="t t-b t-mono k-enl" text-anchor="middle">1</text>
+<text x="460.0" y="134.0" class="t t-mono" text-anchor="middle">13</text>
+<text x="460.0" y="158.0" class="t t-b t-mono k-enl" text-anchor="middle">1</text>
+<text x="540.0" y="146.0" class="t t-s" text-anchor="start">ningún primo de la lista divide a N</text>
+<text x="20.0" y="200.0" class="t t-xs t-b k-tra" text-anchor="start">3. PERO N TIENE FACTORES PRIMOS</text>
+<rect x="20" y="214" width="260" height="46" rx="10" class="caja"/>
+<text x="150.0" y="243.0" class="t t-b t-mono" text-anchor="middle">30.031 = 59 · 509</text>
+<path d="M284 237L330 237" class="ln" marker-end="url(#c3d4-m)"/>
+<rect x="334" y="214" width="420" height="46" rx="10" class="ln s-warm" style="stroke-width:1.6;fill:none"/>
+<text x="544.0" y="236.0" class="t t-b k-warm" text-anchor="middle">59 y 509 no están en la lista: contradicción.</text>
+<text x="544.0" y="252.0" class="t t-s t-m" text-anchor="middle">(N no es primo; sus factores son primos nuevos)</text>
+</svg></div><figcaption><b>La demostración de Euclides con números.</b> Arriba, una lista «completa» de primos supuesta: 2, 3, 5, 7, 11, 13. En el centro, <span class="math">N = 2 \cdot 3 \cdot 5 \cdot 7 \cdot 11 \cdot 13 + 1 = 30.031</span>, y la división de <span class="math">N</span> entre cada primo de la lista: el resto es siempre 1. Abajo, la factorización <span class="math">30.031 = 59 \cdot 509</span>: <span class="math">N</span> no es primo, pero sus factores primos 59 y 509 no están en la lista. Esa es la contradicción.</figcaption></figure><div class="prose"><p>Ojo: <span class="math">N</span> no tiene por qué ser primo (<span class="math">30.031 = 59 \cdot 509</span>); lo que se asegura es que sus factores primos no están en la lista.</p></div><div class="enunciado enunciado-observacion" id="c03-obs-absurdo"><p class="enunciado-t"><b>Observación 3.11</b> <span class="nombre">(absurdo frente a contrarrecíproco)</span></p><p>Una demostración por el absurdo de <span class="math">p \to q</span> que supone <span class="math">p</span> y <span class="math">\neg q</span>, y termina en <span class="math">\neg p</span> sin usar <span class="math">p</span> en el camino, es en realidad una demostración por contrarrecíproco disfrazada. Conviene escribirla como contrarrecíproca: es más corta y deja claro qué se demostró.</p></div><div class="lab" id="03-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Un enunciado, tres demostraciones: la misma afirmación probada en directa, por contrarrecíproco y por el absurdo</h3></div><p class="hint">Elige un enunciado y mueve el paso. Las tres columnas muestran las tres demostraciones; los pasos que hacen el mismo trabajo (escribir la hipótesis con su definición, hacer el álgebra, reconocer la conclusión) se iluminan a la vez. La lectura dice qué se supone en cada columna y a qué hay que llegar.</p><style>
+[id="03-lab-4"] .c3l4-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+[id="03-lab-4"] .c3l4-col{border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--card);display:grid;gap:6px;align-content:start}
+[id="03-lab-4"] .c3l4-col h4{margin:0;font:700 .85rem var(--f-display);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+[id="03-lab-4"] .c3l4-paso{padding:6px 8px;border-radius:6px;font-size:.92rem;border-left:4px solid var(--line);cursor:pointer;background:transparent;color:var(--ink);text-align:left;font-family:var(--f-body);border-top:0;border-right:0;border-bottom:0}
+[id="03-lab-4"] .c3l4-paso.on{background:var(--accent-soft);border-left-color:var(--accent)}
+[id="03-lab-4"] .c3l4-paso b{display:block;font:700 .72rem var(--f-display);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+</style>
+<div class="opciones">
+  <label>Enunciado
+    <select id="c3l4-e">
+      <option value="tres" selected>Si 3n + 2 es impar, entonces n es impar</option>
+      <option value="cuad">Si n² es impar, entonces n es impar</option>
+      <option value="suma">Si x + y ≥ 2, entonces x ≥ 1 o y ≥ 1</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Paso <output id="c3l4-k-o"></output>
+    <input id="c3l4-k" type="range" min="1" max="4" step="1" value="1"></label>
+</div>
+<div class="c3l4-cols" id="c3l4-cols"></div>
+<div class="readout texto" id="c3l4-out" aria-live="polite"></div></div></section>
+<section><h2>Por casos y por agotamiento</h2><div class="prose"><p>Hay afirmaciones que no se dejan demostrar de un solo golpe, pero sí por partes. «<span class="math">n^2 + n</span> es par para todo entero <span class="math">n</span>»: si <span class="math">n</span> es par, <span class="math">n^2</span> y <span class="math">n</span> son pares y su suma también; si <span class="math">n</span> es impar, <span class="math">n^2</span> es impar y <span class="math">n</span> también, y la suma de dos impares es par por la <a class="ref" href="#c03-impar-mas-impar">Proposición 3.5</a>. Como todo entero es par o impar (<a class="ref" href="#c03-par-o-impar">Lema 3.4</a>), no hay más casos.</p><p>Eso es una <b>demostración por casos</b> (<i>proof by cases</i>): se parte la hipótesis en varias posibilidades <span class="math">H_1, H_2, \dots, H_m</span> que <b>cubren todo</b> (toda situación cae en alguna) y se demuestra la conclusión en cada una. Su justificación lógica es la tautología</p><div class="math-display">\big((p_1 \vee p_2) \wedge (p_1 \to q) \wedge (p_2 \to q)\big) \to q.</div><p>El riesgo está en la palabra «cubren»: un caso olvidado deja un hueco por donde se cuela un contraejemplo.</p></div><div class="enunciado enunciado-proposicion" id="c03-cubo-menos-n"><p class="enunciado-t"><b>Proposición 3.12</b> <span class="nombre">(n³ − n es múltiplo de 6)</span></p><p>Para todo entero <span class="math">n</span>, <span class="math">6 \mid n^3 - n</span>.</p></div><div class="prose"><p>La idea: <span class="math">n^3 - n = (n - 1)\,n\,(n + 1)</span> es el producto de tres enteros consecutivos, y entre tres consecutivos siempre hay un múltiplo de 2 y uno de 3. Los casos son los restos al dividir entre 2 y entre 3.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c03-cubo-menos-n">Proposición 3.12</a></summary><p>Factorizamos: <span class="math">n^3 - n = (n-1)n(n+1)</span>.</p><p><i>Divisibilidad por 2.</i> Si <span class="math">n</span> es par, <span class="math">2 \mid n</span>. Si <span class="math">n</span> es impar, <span class="math">n - 1</span> es par. En los dos casos, uno de los factores es par y <span class="math">2 \mid n^3 - n</span>.</p><p><i>Divisibilidad por 3.</i> Al dividir <span class="math">n</span> entre 3 queda resto 0, 1 o 2. Si el resto es 0, <span class="math">3 \mid n</span>. Si es 1, <span class="math">n = 3k + 1</span> y <span class="math">n - 1 = 3k</span>. Si es 2, <span class="math">n = 3k + 2</span> y <span class="math">n + 1 = 3(k + 1)</span>. En los tres casos, uno de los factores es múltiplo de 3.</p><p>Falta juntar las dos partes. Como <span class="math">3 \mid n^3 - n</span>, escribimos <span class="math">n^3 - n = 3c</span>. Como 2 divide a <span class="math">3c</span> y a <span class="math">2c</span>, divide a su diferencia, <span class="math">3c - 2c = c</span>: <span class="math">c = 2d</span> y <span class="math">n^3 - n = 6d</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-comparacion" id="03-diagrama-5"><div class="lienzo"><svg viewBox="0 0 780 324" style="min-width:640px" role="img" aria-label="Tabla con los seis restos de n al dividir entre 6; en cada fila, entre n menos 1, n y n más 1 hay un factor par, marcado en azul, y un múltiplo de 3, marcado en verde; abajo, los enteros de menos 6 a 11 coloreados por su resto: los seis casos cubren todos">
+<text x="20.0" y="24.0" class="t t-xs t-b k-tra" text-anchor="start">n = 6t + r</text>
+<text x="40.0" y="50.0" class="t t-s t-b" text-anchor="middle">resto r</text>
+<text x="140.0" y="50.0" class="t t-s t-b" text-anchor="middle">n − 1</text>
+<text x="220.0" y="50.0" class="t t-s t-b" text-anchor="middle">n</text>
+<text x="300.0" y="50.0" class="t t-s t-b" text-anchor="middle">n + 1</text>
+<text x="400.0" y="50.0" class="t t-s t-b" text-anchor="middle">¿par?</text>
+<text x="520.0" y="50.0" class="t t-s t-b" text-anchor="middle">¿múltiplo de 3?</text>
+<path d="M14 58L600 58" class="ln"/>
+<text x="40.0" y="80.0" class="t t-mono t-b" text-anchor="middle">0</text>
+<text x="140.0" y="80.0" class="t t-mono" text-anchor="middle">5</text>
+<rect x="204" y="65" width="32" height="20" rx="5" class="c-red"/>
+<rect x="208" y="68" width="24" height="14" rx="4" class="c-enl" style="fill-opacity:.9"/>
+<text x="220.0" y="80.0" class="t t-mono" text-anchor="middle">0</text>
+<text x="300.0" y="80.0" class="t t-mono" text-anchor="middle">1</text>
+<text x="400.0" y="80.0" class="t t-s" text-anchor="middle">sí: n</text>
+<text x="520.0" y="80.0" class="t t-s" text-anchor="middle">sí: n</text>
+<text x="40.0" y="106.0" class="t t-mono t-b" text-anchor="middle">1</text>
+<rect x="124" y="91" width="32" height="20" rx="5" class="c-red"/>
+<rect x="128" y="94" width="24" height="14" rx="4" class="c-enl" style="fill-opacity:.9"/>
+<text x="140.0" y="106.0" class="t t-mono" text-anchor="middle">0</text>
+<text x="220.0" y="106.0" class="t t-mono" text-anchor="middle">1</text>
+<text x="300.0" y="106.0" class="t t-mono" text-anchor="middle">2</text>
+<text x="400.0" y="106.0" class="t t-s" text-anchor="middle">sí: n − 1</text>
+<text x="520.0" y="106.0" class="t t-s" text-anchor="middle">sí: n − 1</text>
+<text x="40.0" y="132.0" class="t t-mono t-b" text-anchor="middle">2</text>
+<text x="140.0" y="132.0" class="t t-mono" text-anchor="middle">1</text>
+<rect x="204" y="117" width="32" height="20" rx="5" class="c-red"/>
+<text x="220.0" y="132.0" class="t t-mono" text-anchor="middle">2</text>
+<rect x="284" y="117" width="32" height="20" rx="5" class="c-enl"/>
+<text x="300.0" y="132.0" class="t t-mono" text-anchor="middle">3</text>
+<text x="400.0" y="132.0" class="t t-s" text-anchor="middle">sí: n</text>
+<text x="520.0" y="132.0" class="t t-s" text-anchor="middle">sí: n + 1</text>
+<text x="40.0" y="158.0" class="t t-mono t-b" text-anchor="middle">3</text>
+<rect x="124" y="143" width="32" height="20" rx="5" class="c-red"/>
+<text x="140.0" y="158.0" class="t t-mono" text-anchor="middle">2</text>
+<rect x="204" y="143" width="32" height="20" rx="5" class="c-enl"/>
+<text x="220.0" y="158.0" class="t t-mono" text-anchor="middle">3</text>
+<text x="300.0" y="158.0" class="t t-mono" text-anchor="middle">4</text>
+<text x="400.0" y="158.0" class="t t-s" text-anchor="middle">sí: n − 1</text>
+<text x="520.0" y="158.0" class="t t-s" text-anchor="middle">sí: n</text>
+<text x="40.0" y="184.0" class="t t-mono t-b" text-anchor="middle">4</text>
+<rect x="124" y="169" width="32" height="20" rx="5" class="c-enl"/>
+<text x="140.0" y="184.0" class="t t-mono" text-anchor="middle">3</text>
+<rect x="204" y="169" width="32" height="20" rx="5" class="c-red"/>
+<text x="220.0" y="184.0" class="t t-mono" text-anchor="middle">4</text>
+<text x="300.0" y="184.0" class="t t-mono" text-anchor="middle">5</text>
+<text x="400.0" y="184.0" class="t t-s" text-anchor="middle">sí: n</text>
+<text x="520.0" y="184.0" class="t t-s" text-anchor="middle">sí: n − 1</text>
+<text x="40.0" y="210.0" class="t t-mono t-b" text-anchor="middle">5</text>
+<rect x="124" y="195" width="32" height="20" rx="5" class="c-red"/>
+<text x="140.0" y="210.0" class="t t-mono" text-anchor="middle">4</text>
+<text x="220.0" y="210.0" class="t t-mono" text-anchor="middle">5</text>
+<rect x="284" y="195" width="32" height="20" rx="5" class="c-enl"/>
+<text x="300.0" y="210.0" class="t t-mono" text-anchor="middle">0</text>
+<text x="400.0" y="210.0" class="t t-s" text-anchor="middle">sí: n − 1</text>
+<text x="520.0" y="210.0" class="t t-s" text-anchor="middle">sí: n + 1</text>
+<text x="640.0" y="90.0" class="t t-s k-red" text-anchor="start">azul: el factor par</text>
+<text x="640.0" y="110.0" class="t t-s k-enl" text-anchor="start">verde: el múltiplo de 3</text>
+<text x="640.0" y="140.0" class="t t-s t-m" text-anchor="start">(valores módulo 6)</text>
+<text x="20.0" y="252.0" class="t t-xs t-b k-tra" text-anchor="start">LOS SEIS CASOS CUBREN TODOS LOS ENTEROS</text>
+<rect x="20" y="262" width="36" height="30" rx="6" class="c-red"/>
+<text x="38.0" y="282.0" class="t t-s t-mono" text-anchor="middle">−6</text>
+<rect x="61" y="262" width="36" height="30" rx="6" class="c-tra"/>
+<text x="79.0" y="282.0" class="t t-s t-mono" text-anchor="middle">−5</text>
+<rect x="102" y="262" width="36" height="30" rx="6" class="c-enl"/>
+<text x="120.0" y="282.0" class="t t-s t-mono" text-anchor="middle">−4</text>
+<rect x="143" y="262" width="36" height="30" rx="6" class="c-apl"/>
+<text x="161.0" y="282.0" class="t t-s t-mono" text-anchor="middle">−3</text>
+<rect x="184" y="262" width="36" height="30" rx="6" class="c-fis"/>
+<text x="202.0" y="282.0" class="t t-s t-mono" text-anchor="middle">−2</text>
+<rect x="225" y="262" width="36" height="30" rx="6" class="d-sis"/>
+<text x="243.0" y="282.0" class="t t-s t-mono" text-anchor="middle">−1</text>
+<rect x="266" y="262" width="36" height="30" rx="6" class="c-red"/>
+<text x="284.0" y="282.0" class="t t-s t-mono" text-anchor="middle">0</text>
+<rect x="307" y="262" width="36" height="30" rx="6" class="c-tra"/>
+<text x="325.0" y="282.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="348" y="262" width="36" height="30" rx="6" class="c-enl"/>
+<text x="366.0" y="282.0" class="t t-s t-mono" text-anchor="middle">2</text>
+<rect x="389" y="262" width="36" height="30" rx="6" class="c-apl"/>
+<text x="407.0" y="282.0" class="t t-s t-mono" text-anchor="middle">3</text>
+<rect x="430" y="262" width="36" height="30" rx="6" class="c-fis"/>
+<text x="448.0" y="282.0" class="t t-s t-mono" text-anchor="middle">4</text>
+<rect x="471" y="262" width="36" height="30" rx="6" class="d-sis"/>
+<text x="489.0" y="282.0" class="t t-s t-mono" text-anchor="middle">5</text>
+<rect x="512" y="262" width="36" height="30" rx="6" class="c-red"/>
+<text x="530.0" y="282.0" class="t t-s t-mono" text-anchor="middle">6</text>
+<rect x="553" y="262" width="36" height="30" rx="6" class="c-tra"/>
+<text x="571.0" y="282.0" class="t t-s t-mono" text-anchor="middle">7</text>
+<rect x="594" y="262" width="36" height="30" rx="6" class="c-enl"/>
+<text x="612.0" y="282.0" class="t t-s t-mono" text-anchor="middle">8</text>
+<rect x="635" y="262" width="36" height="30" rx="6" class="c-apl"/>
+<text x="653.0" y="282.0" class="t t-s t-mono" text-anchor="middle">9</text>
+<rect x="676" y="262" width="36" height="30" rx="6" class="c-fis"/>
+<text x="694.0" y="282.0" class="t t-s t-mono" text-anchor="middle">10</text>
+<rect x="717" y="262" width="36" height="30" rx="6" class="d-sis"/>
+<text x="735.0" y="282.0" class="t t-s t-mono" text-anchor="middle">11</text>
+<text x="390.0" y="312.0" class="t t-s t-m" text-anchor="middle">cada color es un resto r de 0 a 5: todo entero cae en exactamente uno</text>
+</svg></div><figcaption><b>Los seis casos de <span class="math">n^3 - n</span>.</b> Una tabla con una fila por cada resto de <span class="math">n</span> al dividir entre 6 (0 a 5). Las columnas son <span class="math">n - 1</span>, <span class="math">n</span> y <span class="math">n + 1</span> módulo 6, y en cada fila se marca en azul el factor par y en verde el múltiplo de 3. En todas las filas hay al menos una marca de cada color. Abajo, los enteros de <span class="math">-6</span> a <span class="math">11</span> pintados con los seis colores de las clases: los casos cubren todos los enteros sin dejar ninguno.</figcaption></figure><div class="lab" id="03-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Por casos sin olvidar ninguno: elige una afirmación sobre enteros y mira cómo se reparten los enteros por casos y cuáles ya cubriste</h3></div><p class="hint">Elige la afirmación y en cuántas clases partes los enteros (por su resto al dividir entre <span class="math">m</span>). Toca cada clase para demostrarla: el laboratorio escribe <span class="math">n = mt + r</span>, desarrolla la expresión y dice si el caso queda demostrado, si hay que partirlo más o si esconde un contraejemplo. La recta de enteros se pinta a medida que cubres los casos.</p><style>
+[id="03-lab-5"] canvas{cursor:pointer}
+[id="03-lab-5"] .c3l5-clases{display:flex;flex-wrap:wrap;gap:6px}
+[id="03-lab-5"] .c3l5-clases button{font:600 .85rem var(--f-mono);padding:5px 9px;border-radius:6px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+[id="03-lab-5"] .c3l5-clases button.ok{border-color:var(--good)}
+[id="03-lab-5"] .c3l5-clases button.mal{border-color:var(--warm)}
+[id="03-lab-5"] .c3l5-clases button.medio{border-style:dashed;border-color:var(--accent)}
+[id="03-lab-5"] .c3l5-clases button[aria-pressed="true"]{background:var(--accent-soft)}
+</style>
+<div class="opciones">
+  <label>Afirmación
+    <select id="c3l5-a">
+      <option value="0" selected>n³ − n es múltiplo de 6</option>
+      <option value="1">n² + n es par</option>
+      <option value="2">n² deja resto 0 o 1 al dividir entre 4</option>
+      <option value="3">n⁵ − n es múltiplo de 5</option>
+      <option value="4">n² − 1 es múltiplo de 8 (¡cuidado!)</option>
+    </select></label>
+  <label>Partir los enteros según el resto al dividir entre m
+    <select id="c3l5-m"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option selected>6</option><option>8</option></select></label>
+</div>
+<p class="hint">Toca una clase (o un número de la recta) para demostrar ese caso.</p>
+<div class="c3l5-clases" id="c3l5-cl"></div>
+<canvas id="c3l5-c" role="img" aria-label="Los enteros de −12 a 35 en una cuadrícula, coloreados según su clase; las clases ya demostradas se pintan llenas y las que esconden contraejemplos se marcan con una cruz"></canvas>
+<div class="legend"><span><i style="background:var(--good)"></i>caso demostrado</span><span><i style="background:var(--accent)"></i>verdadero, pero hay que partirlo más</span><span><i style="background:var(--warm)"></i>el caso esconde contraejemplos</span><span><i style="background:var(--line)"></i>sin revisar</span></div>
+<div class="readout texto" id="c3l5-out" aria-live="polite"></div></div><div class="prose"><p>Cuando los casos son finitos y pocos, se pueden revisar todos: es la <b>demostración por agotamiento</b> (<i>proof by exhaustion</i>). «Ningún cuadrado perfecto termina en 2, 3, 7 u 8» se demuestra mirando el último dígito de <span class="math">0^2, 1^2, \dots, 9^2</span> (0, 1, 4, 9, 6, 5, 6, 9, 4, 1), porque el último dígito de <span class="math">n^2</span> solo depende del último dígito de <span class="math">n</span>. Se reduce el problema a diez casos y se revisan los diez.</p><p>Con computadoras, el agotamiento escaló. El <b>teorema de los cuatro colores</b> (<i>four color theorem</i>), que dice que todo mapa plano se puede colorear con cuatro colores sin que dos países vecinos compartan color, lo demostraron Kenneth Appel y Wolfgang Haken en 1976 reduciendo el problema a muchísimas configuraciones que revisó un programa. La comunidad tardó en aceptarlo: nadie podía revisar a mano todos los casos. En 2005, Georges Gonthier y Benjamin Werner terminaron una demostración verificada por completo en el asistente Coq, y la duda se disipó.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Casos, agotamiento y un patrón que engaña, con SymPy</h3></div><p>Vas a usar la biblioteca de álgebra simbólica <b>SymPy</b> para hacer el álgebra de los seis casos de <span class="math">n^3 - n</span>, revisar por agotamiento muchos enteros y comparar las regiones del círculo con <span class="math">2^{n-1}</span>. Entra a la carpeta <code>logica</code> del capítulo 1 y activa su entorno, que ya tiene SymPy. Si no la tienes, créala como en el <a href="01-proposiciones-y-conectivos.html">capítulo 1</a>.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\logica</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/logica</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>casos.py</code> dentro de <code>logica</code>:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Demostrar por casos, revisar por agotamiento y desconfiar de los patrones.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python casos.py</span>
+<span class="ln">"""</span>
+<span class="ln">from math import comb</span>
+<span class="ln">from sympy import symbols, factor, expand, Poly</span>
+<span class="ln"></span>
+<span class="ln">n, t = symbols("n t", integer=True)</span>
+<span class="ln">f = n**3 - n</span>
+<span class="ln">print("n^3 - n =", factor(f))</span>
+<span class="ln"></span>
+<span class="ln"># 1. Los seis casos: n = 6t + r. Si todos los coeficientes son múltiplos de 6, el caso queda demostrado</span>
+<span class="ln">for r in range(6):</span>
+<span class="ln">    caso = expand(f.subs(n, 6 * t + r))</span>
+<span class="ln">    coefs = Poly(caso, t).all_coeffs()</span>
+<span class="ln">    print(f"r = {r}: {caso}   todos múltiplos de 6: {all(c % 6 == 0 for c in coefs)}")</span>
+<span class="ln"></span>
+<span class="ln"># 2. Agotamiento en un rango finito: comprueba, pero no demuestra para todos los enteros</span>
+<span class="ln">print("Fallas entre -10^5 y 10^5:", sum(1 for k in range(-10**5, 10**5 + 1) if (k**3 - k) % 6))</span>
+<span class="ln"></span>
+<span class="ln"># 3. Las regiones del círculo frente a 2^(n-1)</span>
+<span class="ln">for p in range(1, 11):</span>
+<span class="ln">    regiones = comb(p, 4) + comb(p, 2) + 1</span>
+<span class="ln">    print(f"{p:&gt;2} puntos: {regiones:&gt;3} regiones, 2^(n-1) = {2**(p - 1):&gt;3}", "" if regiones == 2**(p - 1) else "&lt;- difieren")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 24 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python casos.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 casos.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">n^3 - n = n*(n - 1)*(n + 1)</span>
+<span class="ln">r = 0: 216*t**3 - 6*t   todos múltiplos de 6: True</span>
+<span class="ln">r = 1: 216*t**3 + 108*t**2 + 12*t   todos múltiplos de 6: True</span>
+<span class="ln">r = 2: 216*t**3 + 216*t**2 + 66*t + 6   todos múltiplos de 6: True</span>
+<span class="ln">r = 3: 216*t**3 + 324*t**2 + 156*t + 24   todos múltiplos de 6: True</span>
+<span class="ln">r = 4: 216*t**3 + 432*t**2 + 282*t + 60   todos múltiplos de 6: True</span>
+<span class="ln">r = 5: 216*t**3 + 540*t**2 + 444*t + 120   todos múltiplos de 6: True</span>
+<span class="ln">Fallas entre -10^5 y 10^5: 0</span>
+<span class="ln"> 1 puntos:   1 regiones, 2^(n-1) =   1</span>
+<span class="ln"> 2 puntos:   2 regiones, 2^(n-1) =   2</span>
+<span class="ln"> 3 puntos:   4 regiones, 2^(n-1) =   4</span>
+<span class="ln"> 4 puntos:   8 regiones, 2^(n-1) =   8</span>
+<span class="ln"> 5 puntos:  16 regiones, 2^(n-1) =  16</span>
+<span class="ln"> 6 puntos:  31 regiones, 2^(n-1) =  32 &lt;- difieren</span>
+<span class="ln"> 7 puntos:  57 regiones, 2^(n-1) =  64 &lt;- difieren</span>
+<span class="ln"> 8 puntos:  99 regiones, 2^(n-1) = 128 &lt;- difieren</span>
+<span class="ln"> 9 puntos: 163 regiones, 2^(n-1) = 256 &lt;- difieren</span>
+<span class="ln">10 puntos: 256 regiones, 2^(n-1) = 512 &lt;- difieren</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> <code>factor</code> devuelve <code>n*(n - 1)*(n + 1)</code>, los tres consecutivos de la demostración. En cada uno de los seis casos, SymPy desarrolla <span class="math">(6t + r)^3 - (6t + r)</span> y todos los coeficientes resultan múltiplos de 6: el último es <span class="math">r^3 - r</span> (0, 0, 6, 24, 60, 120), y esa línea es la demostración del caso para todo <span class="math">t</span>. La revisión de 200.001 enteros da 0 fallas, pero solo habla de esos enteros. En las regiones, la columna coincide con <span class="math">2^{n-1}</span> hasta 5 puntos y difiere desde 6 (31 frente a 32).</p></div></section>
+<section><h2>Demostraciones de existencia: constructivas y no constructivas</h2><div class="prose"><p>Una afirmación de la forma «existe <span class="math">x</span> tal que <span class="math">P(x)</span>» se demuestra, en principio, mostrando un <span class="math">x</span>. Esa es una <b>demostración constructiva</b> (<i>constructive proof</i>): da el objeto, o un procedimiento para obtenerlo.</p></div><div class="enunciado enunciado-proposicion" id="c03-compuestos-seguidos"><p class="enunciado-t"><b>Proposición 3.13</b> <span class="nombre">(rachas de compuestos)</span></p><p>Para todo entero <span class="math">m \ge 1</span> existen <span class="math">m</span> enteros consecutivos, ninguno de ellos primo.</p></div><div class="prose"><p>La idea: el factorial <span class="math">(m+1)!</span> es múltiplo de <span class="math">2, 3, \dots, m+1</span>; si le sumas cada uno de esos números, el resultado sigue siendo múltiplo de él.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c03-compuestos-seguidos">Proposición 3.13</a></summary><p>Sea <span class="math">M = (m+1)!</span> y considera los <span class="math">m</span> números <span class="math">M + 2, M + 3, \dots, M + (m+1)</span>. Para cada <span class="math">j</span> con <span class="math">2 \le j \le m + 1</span>, <span class="math">j \mid M</span> y <span class="math">j \mid j</span>, así que <span class="math">j \mid M + j</span>. Como <span class="math">M + j &gt; j \ge 2</span>, el número <span class="math">M + j</span> tiene un divisor <span class="math">j</span> distinto de 1 y de sí mismo: no es primo. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con <span class="math">m = 3</span>: <span class="math">4! = 24</span> y los números 26, 27 y 28 son compuestos (divisibles por 2, 3 y 4). La construcción no da la racha más corta (8, 9 y 10 ya sirven), pero da una para cada <span class="math">m</span>, y eso es lo que se pedía.</p><p>A veces se puede demostrar que algo existe <b>sin decir cuál es</b>. Es una <b>demostración no constructiva</b> (<i>non-constructive proof</i>). El ejemplo clásico es corto y desconcertante.</p></div><div class="enunciado enunciado-teorema" id="c03-irracionales"><p class="enunciado-t"><b>Teorema 3.14</b> <span class="nombre">(irracional elevado a irracional)</span></p><p>Existen números irracionales <span class="math">a</span> y <span class="math">b</span> tales que <span class="math">a^b</span> es racional.</p></div><div class="prose"><p>La idea: el número <span class="math">\sqrt 2^{\sqrt 2}</span> es racional o no lo es. En los dos casos se arma el ejemplo, aunque no sepamos en cuál estamos.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c03-irracionales">Teorema 3.14</a></summary><p>Por el <a class="ref" href="#c03-raiz-dos">Teorema 3.9</a>, <span class="math">\sqrt 2</span> es irracional. Consideramos <span class="math">x = \sqrt 2^{\sqrt 2}</span>.</p><p><i>Caso 1: <span class="math">x</span> es racional.</i> Entonces <span class="math">a = b = \sqrt 2</span> sirven.</p><p><i>Caso 2: <span class="math">x</span> es irracional.</i> Tomamos <span class="math">a = x</span> y <span class="math">b = \sqrt 2</span>, los dos irracionales. Entonces</p><div class="math-display">a^b = \left(\sqrt 2^{\sqrt 2}\right)^{\sqrt 2} = \sqrt 2^{\sqrt 2 \cdot \sqrt 2} = \sqrt 2^{\,2} = 2,</div><p>que es racional.</p><p>En cualquiera de los dos casos existen <span class="math">a</span> y <span class="math">b</span> como se pedía. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="03-diagrama-6"><div class="lienzo"><svg viewBox="0 0 780 300" style="min-width:640px" role="img" aria-label="Árbol de la demostración no constructiva: si raíz de dos elevado a raíz de dos es racional, sirven a y b iguales a raíz de dos; si no, sirven a igual a ese número y b igual a raíz de dos, con a elevado a b igual a 2; Gelfond-Schneider dice que la segunda rama es la verdadera; al lado, el ejemplo constructivo a raíz de dos, b logaritmo en base 2 de 9, que da 3">
+<defs><marker id="c3d6-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<rect x="150" y="20" width="240" height="44" rx="10" class="c-red"/>
+<text x="270.0" y="47.0" class="t t-b" text-anchor="middle">¿√2^√2 es racional?</text>
+<path d="M230 66L120 120" class="ln" marker-end="url(#c3d6-m)"/>
+<path d="M310 66L420 120" class="ln" marker-end="url(#c3d6-m)"/>
+<text x="160.0" y="92.0" class="t t-s t-b t-m" text-anchor="middle">sí</text>
+<text x="380.0" y="92.0" class="t t-s t-b t-m" text-anchor="middle">no</text>
+<rect x="20" y="124" width="200" height="84" rx="10" class="c-enl"/>
+<text x="120.0" y="148.0" class="t t-b" text-anchor="middle">a = √2</text>
+<text x="120.0" y="168.0" class="t t-b" text-anchor="middle">b = √2</text>
+<text x="120.0" y="192.0" class="t t-s" text-anchor="middle">aᵇ = √2^√2, racional</text>
+<rect x="320" y="124" width="200" height="84" rx="10" class="c-enl"/>
+<text x="420.0" y="148.0" class="t t-b" text-anchor="middle">a = √2^√2</text>
+<text x="420.0" y="168.0" class="t t-b" text-anchor="middle">b = √2</text>
+<text x="420.0" y="192.0" class="t t-s" text-anchor="middle">aᵇ = √2^(√2·√2) = 2</text>
+<text x="270.0" y="232.0" class="t t-s" text-anchor="middle">en las dos ramas hay un ejemplo: no hace falta saber cuál</text>
+<rect x="320" y="246" width="200" height="40" rx="8" class="ln s-warm" style="fill:none;stroke-width:1.5"/>
+<text x="420.0" y="263.0" class="t t-s k-warm" text-anchor="middle">Gelfond-Schneider (1934):</text>
+<text x="420.0" y="278.0" class="t t-s k-warm" text-anchor="middle">esta es la rama verdadera</text>
+<rect x="560" y="64" width="200" height="144" rx="12" class="c-tra"/>
+<text x="660.0" y="88.0" class="t t-xs t-b k-tra" text-anchor="middle">CONSTRUCTIVO</text>
+<text x="660.0" y="116.0" class="t t-b" text-anchor="middle">a = √2</text>
+<text x="660.0" y="138.0" class="t t-b" text-anchor="middle">b = log₂ 9</text>
+<text x="660.0" y="166.0" class="t t-s" text-anchor="middle">aᵇ = 2^(½·log₂ 9)</text>
+<text x="660.0" y="186.0" class="t t-s" text-anchor="middle">= 2^(log₂ 3) = 3</text>
+</svg></div><figcaption><b>Existencia sin construcción, como árbol.</b> En la raíz, la pregunta «¿√2^√2 es racional?». La rama «sí» lleva al par <span class="math">a = b =</span> √2; la rama «no» lleva al par <span class="math">a =</span> √2^√2, <span class="math">b =</span> √2, con <span class="math">a^b = 2</span>. Las dos hojas tienen un ejemplo válido. Debajo, en otro color, la respuesta que llegó después: el teorema de Gelfond-Schneider (1934) dice que √2^√2 es irracional (de hecho, trascendente), así que el ejemplo bueno es el de la rama «no». Al lado, un ejemplo constructivo: <span class="math">a =</span> √2, <span class="math">b = \log_2 9</span>, con <span class="math">a^b = 3</span>.</figcaption></figure><div class="prose"><p>La demostración usa el principio del <b>tercero excluido</b> (<i>law of excluded middle</i>): toda proposición es verdadera o falsa. Hoy sabemos más: por el teorema de Gelfond y Schneider, de 1934, <span class="math">\sqrt 2^{\sqrt 2}</span> es irracional, así que la rama buena es la segunda. Pero la demostración no lo necesita. También hay un ejemplo constructivo: <span class="math">a = \sqrt 2</span> y <span class="math">b = \log_2 9</span> dan <span class="math">a^b = 2^{\frac12 \log_2 9} = 2^{\log_2 3} = 3</span>; falta ver que <span class="math">\log_2 9</span> es irracional, que es el <a class="ref" href="#c03-ejr-7">Ejercicio 3.7</a>.</p></div><div class="lab" id="03-lab-6"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Existencia sin construcción: recorre las dos ramas de la prueba de que hay irracionales a y b con aᵇ racional</h3></div><p class="hint">Elige una rama: supón que <span class="math">\sqrt 2^{\sqrt 2}</span> es racional, o que es irracional. El árbol ilumina el camino y la lectura calcula <span class="math">a^b</span> con la precisión que elijas. Mueve los dígitos: los decimales de <span class="math">\sqrt 2^{\sqrt 2}</span> no dicen si es racional, pero la demostración funciona igual. La tercera opción muestra el ejemplo constructivo.</p><div class="opciones">
+  <label>Camino
+    <select id="c3l6-r">
+      <option value="1">Rama 1: supón que √2^√2 es racional</option>
+      <option value="2" selected>Rama 2: supón que √2^√2 es irracional</option>
+      <option value="3">Ejemplo constructivo: a = √2, b = log₂ 9</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Dígitos que se muestran <output id="c3l6-d-o"></output>
+    <input id="c3l6-d" type="range" min="3" max="15" step="1" value="8"></label>
+</div>
+<div class="btns"><button type="button" id="c3l6-ver" aria-pressed="false">¿Cuál rama es la verdadera?</button></div>
+<canvas id="c3l6-c" role="img" aria-label="Un árbol con la pregunta de si raíz de dos elevado a raíz de dos es racional; la rama elegida se ilumina y cada hoja muestra el par a, b que sirve"></canvas>
+<div class="readout" id="c3l6-out" aria-live="polite"></div></div><div class="prose"><p>Algunos matemáticos, siguiendo a L. E. J. Brouwer a comienzos del siglo XX, no aceptan las demostraciones no constructivas: para ellos «existe» significa «sé construirlo». Esa escuela es el <b>intuicionismo</b> (<i>intuitionism</i>), y la lógica que la formaliza, la <b>lógica intuicionista</b>, rechaza el tercero excluido como principio general. Lean y Rocq, dos de los asistentes de demostración actuales, tienen una lógica de base constructiva; el razonamiento clásico entra con axiomas adicionales (en Lean, el axioma de elección, del que se deduce el tercero excluido). La lógica intuicionista se estudia en <a href="https://aaramirez.github.io/logica-simbolica/03-deduccion-natural.html" target="_blank" rel="noopener">Lógica simbólica</a>.</p><p>Por último, una existencia con <b>unicidad</b>, <span class="math">\exists!\,x\,P(x)</span>, se demuestra en dos partes, como vimos en el <a href="02-cuantificadores.html">capítulo 2</a>: existe un <span class="math">x</span> con <span class="math">P(x)</span>, y si <span class="math">x</span> e <span class="math">y</span> cumplen <span class="math">P</span>, entonces <span class="math">x = y</span>.</p></div></section>
+<section><h2>Cómo se escribe una demostración legible</h2><div class="prose"><p>Una demostración correcta que nadie entiende no convence a nadie. La redacción importa tanto como la lógica, y tiene reglas que se aprenden.</p></div><div class="analogia"><b>Imagínalo así</b><p>Una demostración es como una receta escrita para otra persona: dice qué ingredientes hay (las hipótesis), qué se va a obtener (la conclusión) y cada paso en orden. Si un paso dice «y luego se hace lo obvio», la persona que cocina se queda mirando la olla.</p></div><figure class="fig fig-comparacion" id="03-diagrama-7"><div class="lienzo"><svg viewBox="0 0 780 300" style="min-width:660px" role="img" aria-label="La misma demostración en dos versiones: a la izquierda, ilegible, con símbolos sueltos, una letra sin presentar y la palabra obvio; a la derecha, legible, con cinco marcas: anuncia el método, presenta las letras, escribe la hipótesis con su definición, justifica el paso clave y cierra diciendo qué se demostró">
+<rect x="14" y="30" width="250" height="230" rx="12" class="caja"/>
+<text x="30.0" y="22.0" class="t t-xs t-b k-warm" text-anchor="start">ILEGIBLE</text>
+<text x="34.0" y="66.0" class="t t-mono" text-anchor="start">n impar → n² impar</text>
+<text x="34.0" y="100.0" class="t t-mono" text-anchor="start">n=2k+1</text>
+<text x="34.0" y="134.0" class="t t-mono" text-anchor="start">n²=4k²+4k+1</text>
+<text x="34.0" y="168.0" class="t t-mono" text-anchor="start">obvio ∎</text>
+<text x="34.0" y="220.0" class="t t-s k-warm" text-anchor="start">¿qué es k? ¿por qué impar?</text>
+<text x="34.0" y="240.0" class="t t-s k-warm" text-anchor="start">¿qué se demostró?</text>
+<rect x="284" y="30" width="482" height="230" rx="12" class="c-enl" style="fill-opacity:.35"/>
+<text x="300.0" y="22.0" class="t t-xs t-b k-enl" text-anchor="start">LEGIBLE</text>
+<text x="304.0" y="62.0" class="t t-b k-enl" text-anchor="middle">①</text>
+<text x="322.0" y="62.0" class="t" text-anchor="start">Demostración directa.</text>
+<text x="304.0" y="90.0" class="t t-b k-enl" text-anchor="middle">②</text>
+<text x="322.0" y="90.0" class="t" text-anchor="start">Sea n un entero impar: existe un entero k con n = 2k + 1.</text>
+<text x="304.0" y="118.0" class="t t-b k-enl" text-anchor="middle">③</text>
+<text x="322.0" y="118.0" class="t" text-anchor="start">Entonces n² = 4k² + 4k + 1 = 2(2k² + 2k) + 1.</text>
+<text x="304.0" y="146.0" class="t t-b k-enl" text-anchor="middle">④</text>
+<text x="322.0" y="146.0" class="t" text-anchor="start">Como 2k² + 2k es entero, n² es impar</text>
+<text x="322.0" y="174.0" class="t" text-anchor="start">por la definición de impar.</text>
+<text x="304.0" y="202.0" class="t t-b k-enl" text-anchor="middle">⑤</text>
+<text x="322.0" y="202.0" class="t" text-anchor="start">Queda demostrado que el cuadrado de un impar</text>
+<text x="322.0" y="230.0" class="t" text-anchor="start">es impar. ∎</text>
+<text x="390.0" y="286.0" class="t t-s t-m" text-anchor="middle">① método   ② letras presentadas   ③ hipótesis con su definición   ④ justificación   ⑤ cierre</text>
+</svg></div><figcaption><b>La misma demostración, ilegible y legible.</b> A la izquierda, la versión ilegible de «el cuadrado de un impar es impar»: símbolos sueltos, una letra sin presentar y un «obvio» al final. A la derecha, la versión legible, con cinco marcas al margen: ① anuncia el método, ② presenta cada letra con su tipo, ③ escribe la hipótesis con su definición, ④ justifica el paso clave y ⑤ dice que terminó y qué se demostró.</figcaption></figure><div class="prose"><p>Reglas prácticas:</p><ol class="steps"><li><span><b>Anuncia el método</b> al empezar: «Demostramos la contrarrecíproca», «Supongamos, por el absurdo, que…», «Separamos en dos casos».</span></li><li><span><b>Presenta cada letra</b> antes de usarla y di qué es: «sea <span class="math">n</span> un entero impar», «existe un entero <span class="math">k</span> con…». Una letra que aparece sin presentar es un hueco.</span></li><li><span><b>Escribe en oraciones completas.</b> Los símbolos <span class="math">\to</span> y <span class="math">\leftrightarrow</span> unen proposiciones, no reemplazan «por lo tanto» ni «entonces» entre pasos de texto.</span></li><li><span><b>Justifica los pasos que no son álgebra de rutina</b>: «por la definición de divisibilidad», «por el <a class="ref" href="#c03-par-o-impar">Lema 3.4</a>», «porque 3 es primo».</span></li><li><span><b>Cierra</b> diciendo qué se demostró, y marca el final con <span class="math">\blacksquare</span> o con «como se quería demostrar» (en latín, <i>q. e. d.</i>).</span></li><li><span><b>No escribas «es obvio»</b> si no puedes justificarlo en una línea. Muchos errores se esconden detrás de esa palabra.</span></li></ol></div><figure class="fig fig-flujo" id="03-diagrama-8"><div class="lienzo"><svg viewBox="0 0 780 346" style="min-width:660px" role="img" aria-label="Árbol de decisión para elegir el método: si el enunciado es para todo y sospechas que es falso, busca un contraejemplo; si es existe, constrúyelo o razona por casos o por el absurdo; si es si p entonces q, elige directa si p da una fórmula, contrarrecíproca si la da no q, absurdo si solo no q es concreto, y por casos si p se parte sola">
+<defs><marker id="c3d8-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<rect x="310" y="12" width="160" height="36" rx="9" class="c-red"/>
+<text x="390.0" y="34.0" class="t t-s t-b" text-anchor="middle">el enunciado</text>
+<rect x="20" y="90" width="220" height="46" rx="9" class="caja"/>
+<text x="130.0" y="110.0" class="t t-s t-b" text-anchor="middle">«para todo x, P(x)»</text>
+<text x="130.0" y="126.0" class="t t-s" text-anchor="middle">¿sospechas que es falso?</text>
+<rect x="280" y="90" width="220" height="46" rx="9" class="caja"/>
+<text x="390.0" y="117.0" class="t t-s t-b" text-anchor="middle">«existe x con P(x)»</text>
+<rect x="540" y="90" width="220" height="46" rx="9" class="caja"/>
+<text x="650.0" y="117.0" class="t t-s t-b" text-anchor="middle">«si p, entonces q»</text>
+<path d="M360 50L130 88" class="ln" marker-end="url(#c3d8-m)"/>
+<path d="M390 50L390 88" class="ln" marker-end="url(#c3d8-m)"/>
+<path d="M420 50L650 88" class="ln" marker-end="url(#c3d8-m)"/>
+<rect x="20" y="176" width="220" height="46" rx="9" class="c-apl"/>
+<text x="130.0" y="196.0" class="t t-s t-b" text-anchor="middle">busca un contraejemplo</text>
+<text x="130.0" y="212.0" class="t t-s" text-anchor="middle">(un solo x basta)</text>
+<path d="M130 138L130 174" class="ln" marker-end="url(#c3d8-m)"/>
+<text x="145.0" y="160.0" class="t t-xs t-b t-m" text-anchor="middle">sí</text>
+<rect x="280" y="176" width="220" height="46" rx="9" class="c-enl"/>
+<text x="390.0" y="196.0" class="t t-s t-b" text-anchor="middle">constrúyelo</text>
+<text x="390.0" y="212.0" class="t t-s" text-anchor="middle">(demostración constructiva)</text>
+<rect x="280" y="248" width="220" height="46" rx="9" class="c-tra"/>
+<text x="390.0" y="268.0" class="t t-s t-b" text-anchor="middle">si no sabes construirlo:</text>
+<text x="390.0" y="284.0" class="t t-s" text-anchor="middle">por casos o por el absurdo</text>
+<path d="M390 138L390 174" class="ln" marker-end="url(#c3d8-m)"/>
+<path d="M390 224L390 246" class="ln" marker-end="url(#c3d8-m)"/>
+<rect x="540" y="168" width="220" height="34" rx="9" class="c-enl"/>
+<text x="650.0" y="189.0" class="t t-s t-b" text-anchor="middle">¿p da una fórmula?  → directa</text>
+<rect x="540" y="212" width="220" height="34" rx="9" class="c-enl"/>
+<text x="650.0" y="233.0" class="t t-s t-b" text-anchor="middle">¿¬q da una fórmula?  → contrarrecíproca</text>
+<rect x="540" y="256" width="220" height="34" rx="9" class="c-enl"/>
+<text x="650.0" y="277.0" class="t t-s t-b" text-anchor="middle">¿solo ¬q es concreto?  → absurdo</text>
+<rect x="540" y="300" width="220" height="34" rx="9" class="c-enl"/>
+<text x="650.0" y="321.0" class="t t-s t-b" text-anchor="middle">¿p se parte sola?  → por casos</text>
+<path d="M650 138L650 166" class="ln" marker-end="url(#c3d8-m)"/>
+<path d="M530 185L522 185L522 317L536 317" class="ln ln-d"/>
+<text x="130.0" y="250.0" class="t t-xs t-m" text-anchor="middle">(si es verdadero: directa,</text>
+<text x="130.0" y="266.0" class="t t-xs t-m" text-anchor="middle">por casos o por el absurdo)</text>
+</svg></div><figcaption><b>Qué método elegir: un árbol de decisión.</b> Arriba, el enunciado. Primera pregunta: ¿es «para todo» y sospechas que es falso? Entonces busca un contraejemplo. ¿Es «existe»? Construye el objeto o, si no puedes, razona por casos o por el absurdo. ¿Es «si <span class="math">p</span>, entonces <span class="math">q</span>»? Si <span class="math">p</span> da una fórmula con qué trabajar, prueba la directa; si la da <span class="math">\neg q</span>, la contrarrecíproca; si la negación de la conclusión es lo único concreto, el absurdo. Y si la hipótesis se parte naturalmente (par o impar, positivo o negativo), por casos.</figcaption></figure><div class="lab" id="03-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El esqueleto de una demostración: elige hipótesis y método y el laboratorio arma la estructura que falta completar</h3></div><p class="hint">Elige un enunciado y un método. El laboratorio escribe el esqueleto: la primera línea (qué se supone), la última (a qué hay que llegar) y los huecos del medio, marcados para completar. El dibujo muestra el punto de partida y la meta de cada método; la lectura advierte cuando el método elegido no conviene.</p><style>
+[id="03-lab-1"] .c3l1-esq{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+[id="03-lab-1"] .c3l1-esq li{padding:8px 12px;border-radius:8px;border-left:4px solid var(--line);background:var(--card);font-size:.95rem}
+[id="03-lab-1"] .c3l1-esq li.ini{border-left-color:var(--accent)}
+[id="03-lab-1"] .c3l1-esq li.fin{border-left-color:var(--good)}
+[id="03-lab-1"] .c3l1-esq li.hueco{border-left-color:var(--warm);border-style:dashed;border-width:1px 1px 1px 4px;color:var(--muted);font-style:italic}
+</style>
+<div class="opciones">
+  <label>Enunciado
+    <select id="c3l1-e">
+      <option value="imp" selected>Si n es impar, n² es impar</option>
+      <option value="cua">Si n² es par, n es par</option>
+      <option value="raiz">Si x es real y x² = 2, x es irracional</option>
+      <option value="pn">Para todo entero n, n² + n es par</option>
+      <option value="div">Si a | b y b | c, entonces a | c</option>
+      <option value="ex">Existen irracionales a, b con aᵇ racional</option>
+    </select></label>
+  <label>Método
+    <select id="c3l1-m">
+      <option value="dir" selected>Directa</option>
+      <option value="con">Por contrarrecíproco</option>
+      <option value="abs">Por el absurdo</option>
+      <option value="cas">Por casos</option>
+    </select></label>
+</div>
+<canvas id="c3l1-c" role="img" aria-label="Dos cajas: a la izquierda lo que se supone y a la derecha la meta, unidas por un camino punteado que hay que completar"></canvas>
+<ol class="c3l1-esq" id="c3l1-esq" aria-label="Esqueleto de la demostración"></ol>
+<div class="readout texto" id="c3l1-out" aria-live="polite"></div></div><div class="prose"><p>Saber leer una demostración ajena es parte del oficio: buscar en cada paso si está justificado. Las «demostraciones» falsas famosas son un buen entrenamiento, porque el error está escondido a propósito.</p></div><div class="enunciado enunciado-ejemplo" id="c03-ej-dos-igual-uno"><p class="enunciado-t"><b>Ejemplo 3.15</b> <span class="nombre">(2 = 1)</span></p><p>Sean <span class="math">a = b</span> números reales no nulos. Entonces <span class="math">a^2 = ab</span>, así que <span class="math">a^2 - b^2 = ab - b^2</span>, es decir, <span class="math">(a + b)(a - b) = b(a - b)</span>. Dividiendo entre <span class="math">a - b</span> queda <span class="math">a + b = b</span>, y como <span class="math">a = b</span>, <span class="math">2b = b</span>; dividiendo entre <span class="math">b</span>, <span class="math">2 = 1</span>. El error está en «dividiendo entre <span class="math">a - b</span>»: como <span class="math">a = b</span>, se dividió entre 0. La igualdad <span class="math">(a + b) \cdot 0 = b \cdot 0</span> es verdadera, pero no permite cancelar.</p></div><div class="lab" id="03-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>¿Dónde está el error? Demostraciones falsas famosas con un paso marcado que se puede inspeccionar</h3></div><p class="hint">Elige una demostración falsa y toca el paso que crees que falla. El laboratorio prueba cada paso con valores concretos y lo pinta en verde si es verdadero con esos valores de prueba y en ámbar si no. La lectura dice qué regla se rompió.</p><style>
+[id="03-lab-2"] .c3l2-pasos{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+[id="03-lab-2"] .c3l2-pasos button{width:100%;text-align:left;display:grid;grid-template-columns:2em 1fr;gap:8px;align-items:start;padding:8px 10px;border:1px solid var(--line);border-left:5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:500 .95rem var(--f-body);cursor:pointer}
+[id="03-lab-2"] .c3l2-pasos button[aria-pressed="true"]{outline:2px solid var(--accent);outline-offset:1px}
+[id="03-lab-2"] .c3l2-pasos button.v{border-left-color:var(--good)}
+[id="03-lab-2"] .c3l2-pasos button.f{border-left-color:var(--warm)}
+[id="03-lab-2"] .c3l2-pasos .n{font:700 .9rem var(--f-mono);color:var(--muted)}
+[id="03-lab-2"] .c3l2-pasos small{display:block;font:500 .8rem var(--f-mono);color:var(--muted);margin-top:3px}
+</style>
+<div class="opciones">
+  <label>Demostración falsa
+    <select id="c3l2-d">
+      <option value="cero" selected>2 = 1</option>
+      <option value="raiz">1 = −1</option>
+      <option value="perder">La única solución de x² = x es 1</option>
+      <option value="neg">Si a &lt; b, entonces a² &lt; b²</option>
+      <option value="rec">Si n² es par, n es par (por la recíproca)</option>
+      <option value="patron">Las regiones del círculo son 2ⁿ⁻¹</option>
+    </select></label>
+</div>
+<p class="hint" id="c3l2-enun"></p>
+<ol class="c3l2-pasos" id="c3l2-pasos"></ol>
+<div class="btns"><button type="button" class="primary" id="c3l2-probar">Probar con valores concretos</button><button type="button" id="c3l2-reset">Empezar de nuevo</button></div>
+<canvas id="c3l2-c" role="img" aria-label="Una cadena de círculos numerados, uno por paso: cada uno en verde si el paso es verdadero con los valores de prueba y en ámbar si no"></canvas>
+<div class="readout texto" id="c3l2-out" aria-live="polite"></div></div><div class="prose"><p>Hoy las demostraciones también se escriben para que las revise una computadora. En un <b>asistente de demostración</b> (<i>proof assistant</i>) como Lean, Rocq (antes Coq) o Isabelle, cada paso es una instrucción que el programa comprueba contra las reglas de la lógica; si falta una justificación, el asistente se niega a aceptar el teorema. La biblioteca <b>Mathlib</b> de Lean reúne, hechas así, buena parte de las definiciones y los teoremas de una carrera de matemática.</p></div></section>
+<section><h2>La inducción y su fundamento en el buen orden están en Sistemas numéricos</h2><div class="prose"><p>Hay un método que falta en este capítulo y que se usa todo el tiempo: la <b>inducción</b> (<i>mathematical induction</i>), para demostrar que algo vale para todos los naturales a partir de un primer caso y de que cada caso arrastra al siguiente. Su justificación, el <b>principio del buen orden</b> (<i>well-ordering principle</i>), dice que todo conjunto no vacío de naturales tiene un elemento mínimo, y es una forma del absurdo: si hubiera contraejemplos, el menor de ellos tendría un caso anterior verdadero que lo arrastraría.</p><p>La construcción de los naturales y la demostración del principio de inducción son de <a href="https://aaramirez.github.io/mate-numeros/temario.html" target="_blank" rel="noopener">Sistemas numéricos</a>. Las técnicas para usarla (inducción fuerte, inducción estructural, sus errores clásicos) están en el capítulo <a href="https://aaramirez.github.io/matematicas-discretas/01-induccion-y-recursion.html" target="_blank" rel="noopener">Inducción y recursión</a> de Matemáticas discretas. En este curso la usaremos cuando haga falta, como en el capítulo 4 para contar los subconjuntos de un conjunto finito.</p></div><div class="ml"><b>En la práctica</b><p><b>Comprobar, refutar y demostrar en la industria del software.</b> Las pruebas automáticas de un programa comprueban casos. Las pruebas basadas en propiedades, como Hypothesis en Python o QuickCheck en Haskell, generan cientos de casos al azar buscando un contraejemplo: refutan muy bien y no demuestran nada. Cuando un error sería demasiado caro se pasa a la verificación formal: el núcleo de sistema operativo seL4 se verificó en Isabelle en 2009, el compilador de C CompCert está demostrado en Rocq, y servicios en la nube usan razonadores automáticos para demostrar que una política de acceso nunca deja pasar a quien no debe. Todos usan los métodos de este capítulo: casos, contrarrecíproco y absurdo, escritos para una máquina.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c03-ejr-1"><p class="enunciado-t"><b>Ejercicio 3.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Demuestra de forma directa que el producto de dos enteros impares es impar.</p></div><details class="pista"><summary>Pista</summary><p>Escribe <span class="math">a = 2k + 1</span> y <span class="math">b = 2m + 1</span> con letras distintas y desarrolla <span class="math">ab</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Sean <span class="math">a = 2k + 1</span> y <span class="math">b = 2m + 1</span> con <span class="math">k, m</span> enteros. Entonces <span class="math">ab = 4km + 2k + 2m + 1 = 2(2km + k + m) + 1</span>. Como <span class="math">2km + k + m</span> es entero, <span class="math">ab</span> es impar. <span class="math">\blacksquare</span></p></details><div class="ejercicio" id="c03-ejr-2"><p class="enunciado-t"><b>Ejercicio 3.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Encuentra un contraejemplo para cada afirmación: (a) «si <span class="math">a \mid bc</span>, entonces <span class="math">a \mid b</span> o <span class="math">a \mid c</span>»; (b) «para todo real <span class="math">x</span>, <span class="math">x^2 &gt; x</span>»; (c) «<span class="math">n^2 - n + 11</span> es primo para todo natural <span class="math">n</span>».</p></div><details class="pista"><summary>Pista</summary><p>En (a) prueba con <span class="math">a = 6</span>. En (c) prueba valores de <span class="math">n</span> que hagan aparecer el 11 como factor.</p></details><details class="solucion"><summary>Solución</summary><p>(a) <span class="math">a = 6</span>, <span class="math">b = 2</span>, <span class="math">c = 3</span>: <span class="math">6 \mid 6</span>, pero <span class="math">6 \nmid 2</span> y <span class="math">6 \nmid 3</span>. (b) <span class="math">x = 1/2</span>: <span class="math">1/4 &lt; 1/2</span> (también <span class="math">x = 0</span> o <span class="math">x = 1</span>, donde hay igualdad). (c) <span class="math">n = 11</span>: <span class="math">121 - 11 + 11 = 121 = 11^2</span>. Antes de 11 los valores son primos (11, 11, 13, 17, 23, 31, 41, 53, 67, 83, 101), otro patrón que engaña.</p></details><div class="ejercicio" id="c03-ejr-3"><p class="enunciado-t"><b>Ejercicio 3.3</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Demuestra por contrarrecíproco: si <span class="math">n</span> es un entero y <span class="math">5n + 3</span> es par, entonces <span class="math">n</span> es impar.</p></div><details class="pista"><summary>Pista</summary><p>La contrarrecíproca empieza con «si <span class="math">n</span> es par…».</p></details><details class="solucion"><summary>Solución</summary><p>Demostramos la contrarrecíproca: si <span class="math">n</span> es par, <span class="math">5n + 3</span> es impar. Sea <span class="math">n = 2k</span>. Entonces <span class="math">5n + 3 = 10k + 3 = 2(5k + 1) + 1</span>, impar. Por el <a class="ref" href="#c03-par-o-impar">Lema 3.4</a>, «no es par» equivale a «es impar», así que esa es la contrarrecíproca del enunciado. <span class="math">\blacksquare</span></p></details><div class="ejercicio" id="c03-ejr-4"><p class="enunciado-t"><b>Ejercicio 3.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que <span class="math">\sqrt 3</span> es irracional. ¿Dónde falla la misma demostración si intentas aplicarla a <span class="math">\sqrt 4</span>?</p></div><details class="pista"><summary>Pista</summary><p>Primero demuestra que si <span class="math">3 \mid n^2</span> entonces <span class="math">3 \mid n</span>, por contrarrecíproco y con los restos 1 y 2.</p></details><details class="solucion"><summary>Solución</summary><p><i>Lema:</i> si <span class="math">3 \nmid n</span>, entonces <span class="math">n = 3k + 1</span> o <span class="math">n = 3k + 2</span>, y <span class="math">n^2 = 3(3k^2 + 2k) + 1</span> o <span class="math">n^2 = 3(3k^2 + 4k + 1) + 1</span>; en los dos casos <span class="math">3 \nmid n^2</span>. Por contrarrecíproco, <span class="math">3 \mid n^2</span> implica <span class="math">3 \mid n</span>. <i>Teorema:</i> si <span class="math">\sqrt 3 = p/q</span> en términos mínimos, <span class="math">p^2 = 3q^2</span>, así que <span class="math">3 \mid p^2</span> y <span class="math">3 \mid p</span>; con <span class="math">p = 3k</span>, <span class="math">9k^2 = 3q^2</span>, <span class="math">q^2 = 3k^2</span> y <span class="math">3 \mid q</span>. Contradicción con los términos mínimos. <span class="math">\blacksquare</span> Con <span class="math">\sqrt 4</span>, la ecuación <span class="math">p^2 = 4q^2</span> da <span class="math">2 \mid p</span>, <span class="math">p = 2k</span> y <span class="math">k^2 = q^2</span>, que no obliga a que <span class="math">q</span> sea par (<span class="math">p = 2</span>, <span class="math">q = 1</span>). El lema análogo, «si <span class="math">4 \mid n^2</span> entonces <span class="math">4 \mid n</span>», es falso: <span class="math">n = 2</span>.</p></details><div class="ejercicio" id="c03-ejr-5"><p class="enunciado-t"><b>Ejercicio 3.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra por casos que para todo real <span class="math">x</span> y <span class="math">y</span>, <span class="math">|x + y| \le |x| + |y|</span> (la <b>desigualdad triangular</b>).</p></div><details class="pista"><summary>Pista</summary><p>Usa que <span class="math">-|x| \le x \le |x|</span> y separa según el signo de <span class="math">x + y</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Para todo real, <span class="math">x \le |x|</span> y <span class="math">-x \le |x|</span>. <i>Caso <span class="math">x + y \ge 0</span>:</i> <span class="math">|x + y| = x + y \le |x| + |y|</span>. <i>Caso <span class="math">x + y &lt; 0</span>:</i> <span class="math">|x + y| = -(x + y) = (-x) + (-y) \le |x| + |y|</span>. Los dos casos cubren todos los reales. <span class="math">\blacksquare</span></p></details><div class="ejercicio" id="c03-ejr-6"><p class="enunciado-t"><b>Ejercicio 3.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que el cuadrado de todo entero, al dividirlo entre 4, deja resto 0 o 1. Deduce que ningún entero de la forma <span class="math">4k + 3</span> es suma de dos cuadrados.</p></div><details class="pista"><summary>Pista</summary><p>Dos casos: <span class="math">n</span> par y <span class="math">n</span> impar. Para la segunda parte, suma los restos posibles.</p></details><details class="solucion"><summary>Solución</summary><p>Si <span class="math">n = 2k</span>, <span class="math">n^2 = 4k^2</span>, resto 0. Si <span class="math">n = 2k + 1</span>, <span class="math">n^2 = 4(k^2 + k) + 1</span>, resto 1. Una suma de dos cuadrados <span class="math">a^2 + b^2</span> deja entonces resto <span class="math">0 + 0</span>, <span class="math">0 + 1</span> o <span class="math">1 + 1</span>, es decir, 0, 1 o 2, nunca 3. <span class="math">\blacksquare</span></p></details><div class="ejercicio" id="c03-ejr-7"><p class="enunciado-t"><b>Ejercicio 3.7</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que <span class="math">\log_2 9</span> es irracional y concluye que <span class="math">a = \sqrt 2</span>, <span class="math">b = \log_2 9</span> es un ejemplo constructivo del <a class="ref" href="#c03-irracionales">Teorema 3.14</a>.</p></div><details class="pista"><summary>Pista</summary><p>Si <span class="math">\log_2 9 = p/q</span> con <span class="math">p, q</span> enteros positivos, entonces <span class="math">2^{p} = 9^{q}</span>. Mira la paridad de cada lado.</p></details><details class="solucion"><summary>Solución</summary><p>Como <span class="math">9 &gt; 1</span>, <span class="math">\log_2 9 &gt; 0</span>; si fuera racional sería <span class="math">p/q</span> con <span class="math">p, q \ge 1</span>. Entonces <span class="math">2^{p/q} = 9</span> y, elevando a <span class="math">q</span>, <span class="math">2^p = 9^q</span>. El lado izquierdo es par (porque <span class="math">p \ge 1</span>) y el derecho es impar (producto de impares, <a class="ref" href="#c03-ejr-1">Ejercicio 3.1</a>). Contradicción. Además <span class="math">\sqrt 2^{\log_2 9} = 2^{\frac12\log_2 9} = 2^{\log_2 3} = 3</span>, racional, con <span class="math">a</span> y <span class="math">b</span> irracionales y conocidos. <span class="math">\blacksquare</span></p></details><div class="ejercicio" id="c03-ejr-8"><p class="enunciado-t"><b>Ejercicio 3.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que hay infinitos primos de la forma <span class="math">4k + 3</span>.</p></div><details class="pista"><summary>Pista</summary><p>Imita a Euclides con <span class="math">N = 4p_1 p_2 \cdots p_k - 1</span>, donde los <span class="math">p_i</span> son los primos de la forma <span class="math">4k+3</span> de la lista. Un producto de números de la forma <span class="math">4k+1</span> es de la forma <span class="math">4k+1</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Supongamos que <span class="math">p_1, \dots, p_k</span> son todos los primos de la forma <span class="math">4k + 3</span> y sea <span class="math">N = 4p_1 \cdots p_k - 1</span>, que es de la forma <span class="math">4k + 3</span> e impar. Si todos los factores primos de <span class="math">N</span> fueran de la forma <span class="math">4k + 1</span>, su producto <span class="math">N</span> también lo sería, porque <span class="math">(4a + 1)(4b + 1) = 4(4ab + a + b) + 1</span>. Luego <span class="math">N</span> tiene un factor primo <span class="math">p</span> de la forma <span class="math">4k + 3</span> (no puede ser 2, porque <span class="math">N</span> es impar). Ese <span class="math">p</span> está en la lista, así que <span class="math">p \mid 4p_1 \cdots p_k</span>; como <span class="math">p \mid N</span>, <span class="math">p \mid 4p_1 \cdots p_k - N = 1</span>. Contradicción. <span class="math">\blacksquare</span></p></details><div class="ejercicio" id="c03-ejr-9"><p class="enunciado-t"><b>Ejercicio 3.9</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Encuentra el error: «Teorema: todo entero positivo es interesante. Demostración: si no, el conjunto de los enteros positivos no interesantes tiene un mínimo <span class="math">m</span> (buen orden). Pero “ser el menor entero no interesante” es una propiedad interesante, así que <span class="math">m</span> es interesante. Contradicción.» ¿Qué paso no está justificado?</p></div><details class="pista"><summary>Pista</summary><p>La lógica del absurdo es correcta. Mira la palabra «interesante»: ¿es un predicado como «par»?</p></details><details class="solucion"><summary>Solución</summary><p>El esquema (buen orden más absurdo) es válido; el problema es que «interesante» no es un predicado bien definido: su verdad depende de la opinión y además cambia según lo que se haya dicho antes. Una demostración solo puede usar predicados con un significado fijo; con uno vago, el paso «ser el menor no interesante es interesante» no se puede justificar ni refutar. Es una paradoja, emparentada con la de Berry, no un teorema.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisar mi demostración</h3></div><div class="code-copia"><pre><code>Te paso mi demostración de que si $n^2$ es múltiplo de 3 entonces $n$ es múltiplo de 3. Dime qué método usé (directa, contrarrecíproco o absurdo), si presenté todas las letras, si cubrí todos los casos y si algún paso usa algo que no demostré. No la reescribas: señala solo los problemas.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Demostraciones falsas para entrenar</h3></div><div class="code-copia"><pre><code>Escríbeme tres «demostraciones» cortas de afirmaciones falsas sobre enteros o reales, cada una con un único paso inválido de distinto tipo (dividir entre cero, demostrar la recíproca, olvidar un caso). No me digas dónde está el error hasta que yo responda.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Un ejemplo ilustra pero no demuestra: los círculos dan 1, 2, 4, 8 y 16 regiones, y el sexto da 31. Una demostración es una cadena finita de pasos, cada uno justificado. Para un enunciado «si <span class="math">p</span>, entonces <span class="math">q</span>» hay tres caminos: directo, de <span class="math">p</span> a <span class="math">q</span>; por contrarrecíproco, de <span class="math">\neg q</span> a <span class="math">\neg p</span>; y por el absurdo, de <span class="math">p \wedge \neg q</span> a una contradicción. Los casos funcionan si cubren todo, y la existencia se demuestra construyendo el objeto o, a veces, sin saber cuál es. Antes de demostrar, decide la forma: directa, contrarrecíproca o por el absurdo.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué comprobar 1.000 casos no demuestra una afirmación sobre todos los enteros?</summary><p>Porque deja infinitos casos sin revisar; el patrón de las regiones del círculo se cumple cinco veces y falla en la sexta.</p></details><details><summary>¿Cuál es la contrarrecíproca de «si <span class="math">n^2</span> es par, <span class="math">n</span> es par», y cuál su recíproca?</summary><p>Contrarrecíproca: si <span class="math">n</span> es impar, <span class="math">n^2</span> es impar (equivalente). Recíproca: si <span class="math">n</span> es par, <span class="math">n^2</span> es par (otra afirmación).</p></details><details><summary>En la demostración de Euclides, ¿es primo <span class="math">N = p_1 \cdots p_k + 1</span>?</summary><p>No necesariamente (<span class="math">30.031 = 59 \cdot 509</span>); lo que se sabe es que sus factores primos no están en la lista.</p></details><details><summary>¿Qué condición deben cumplir los casos de una demostración por casos?</summary><p>Cubrir todas las posibilidades: cada situación de la hipótesis debe caer en algún caso.</p></details><details><summary>¿Qué hace no constructiva la demostración de que existen irracionales <span class="math">a, b</span> con <span class="math">a^b</span> racional?</summary><p>Demuestra que uno de dos pares sirve sin decir cuál, usando que <span class="math">\sqrt 2^{\sqrt 2}</span> es racional o no lo es.</p></details><details><summary>¿Dónde está el error de la demostración de <span class="math">2 = 1</span>?</summary><p>Al cancelar <span class="math">a - b</span>, que vale 0 porque <span class="math">a = b</span>: se dividió entre cero.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Quién era Leo Moser y qué otros problemas de geometría combinatoria dejó planteados?<small>Pista: busca «Leo Moser problems in discrete geometry».</small></li><li>¿Qué afirma el teorema de Gelfond-Schneider y qué problema de la lista de Hilbert resolvió?<small>Pista: busca «séptimo problema de Hilbert».</small></li><li>¿Qué es un número trascendente y por qué todo trascendente es irracional?<small>Pista: busca «números algebraicos y trascendentes Liouville».</small></li><li>¿Qué es la paradoja de Berry y qué tiene que ver con definir números con palabras?<small>Pista: busca «paradoja de Berry».</small></li><li>¿Qué es la conjetura de Kepler y cómo se verificó su demostración con computadoras en el proyecto Flyspeck?<small>Pista: busca «Flyspeck Hales 2014».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://richardhammack.github.io/BookOfProof/" target="_blank" rel="noopener">Book of Proof <small>el libro gratuito de Richard Hammack, con un capítulo por cada método de este capítulo, en inglés</small></a><a class="vid" href="https://mathcs.clarku.edu/~djoyce/java/elements/bookIX/propIX20.html" target="_blank" rel="noopener">Elementos de Euclides, libro IX, proposición 20 <small>la demostración original de que hay infinitos primos, en la edición de David Joyce, en inglés</small></a><a class="vid" href="https://github.com/rocq-community/fourcolor" target="_blank" rel="noopener">El teorema de los cuatro colores en Rocq <small>el código de la demostración formal de Gonthier y Werner, que cualquiera puede descargar y verificar, en inglés</small></a><a class="vid" href="https://plato.stanford.edu/entries/intuitionism/" target="_blank" rel="noopener">Intuitionism in the Philosophy of Mathematics <small>la entrada de la Stanford Encyclopedia of Philosophy sobre Brouwer y la matemática constructiva, en inglés</small></a><a class="vid" href="https://oeis.org/A000127" target="_blank" rel="noopener">Sucesión A000127 en la OEIS <small>las regiones del círculo: 1, 2, 4, 8, 16, 31, 57…, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  let semilla=7,revelado=false;
+  const azar=()=>{semilla=(semilla*16807)%2147483647;return semilla/2147483647;};
+  const comb=(n,k)=>{if(k<0||k>n)return 0;let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r);};
+  let angGen=[];
+  function nuevosAngulos(){angGen=[];for(let i=0;i<10;i++)angGen.push(azar());}
+  nuevosAngulos();
+  function angulos(n){
+    if($('#c3l3-pos').value==='reg')return Array.from({length:n},(_,i)=>-Math.PI/2+2*Math.PI*i/n);
+    // posición general: cada punto en su sector, con un corrimiento al azar
+    return Array.from({length:n},(_,i)=>-Math.PI/2+2*Math.PI*(i+.15+.7*angGen[i])/n);
+  }
+  function geometria(n){
+    const a=angulos(n),P=a.map(t=>[Math.cos(t),Math.sin(t)]),cuerdas=[];
+    for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)cuerdas.push([i,j]);
+    const cruces=[];
+    for(let u=0;u<cuerdas.length;u++)for(let v=u+1;v<cuerdas.length;v++){
+      const [a1,b1]=cuerdas[u],[a2,b2]=cuerdas[v];
+      if(a1===a2||a1===b2||b1===a2||b1===b2)continue;
+      const p=P[a1],r=[P[b1][0]-p[0],P[b1][1]-p[1]],q=P[a2],s=[P[b2][0]-q[0],P[b2][1]-q[1]];
+      const den=r[0]*s[1]-r[1]*s[0];if(Math.abs(den)<1e-12)continue;
+      const t=((q[0]-p[0])*s[1]-(q[1]-p[1])*s[0])/den,w=((q[0]-p[0])*r[1]-(q[1]-p[1])*r[0])/den;
+      if(t>1e-9&&t<1-1e-9&&w>1e-9&&w<1-1e-9){
+        const x=p[0]+t*r[0],y=p[1]+t*r[1];
+        let c=cruces.find(c=>Math.hypot(c.x-x,c.y-y)<1e-7);
+        if(!c){c={x,y,ch:new Set()};cruces.push(c);}
+        c.ch.add(u);c.ch.add(v);
+      }
+    }
+    const regiones=1+cuerdas.length+cruces.reduce((s,c)=>s+c.ch.size-1,0);
+    return {P,cuerdas,cruces,regiones};
+  }
+  const dibujar=canvasWidget($('#c3l3-c'),w=>Math.min(1,380/w),(ctx,w,h)=>{
+    const n=+$('#c3l3-n').value,g=geometria(n),R=Math.min(w,h)/2-22,cx=w/2,cy=h/2;
+    ctx.clearRect(0,0,w,h);
+    ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.fillStyle=tok('--paper');ctx.fill();ctx.strokeStyle=tok('--ink');ctx.lineWidth=1.6;ctx.stroke();
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.1;
+    g.cuerdas.forEach(([i,j])=>{ctx.beginPath();ctx.moveTo(cx+R*g.P[i][0],cy+R*g.P[i][1]);ctx.lineTo(cx+R*g.P[j][0],cy+R*g.P[j][1]);ctx.stroke();});
+    g.cruces.forEach(c=>{const m=c.ch.size>2;ctx.beginPath();ctx.arc(cx+R*c.x,cy+R*c.y,m?5:2.6,0,7);ctx.fillStyle=m?tok('--warm'):tok('--good');ctx.fill();});
+    ctx.font='600 12px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='middle';
+    g.P.forEach((p,i)=>{ctx.beginPath();ctx.arc(cx+R*p[0],cy+R*p[1],5.5,0,7);ctx.fillStyle=tok('--accent');ctx.fill();
+      ctx.fillStyle=tok('--ink');ctx.fillText(String(i+1),cx+(R+14)*p[0],cy+(R+14)*p[1]);});
+  });
+  function leer(){
+    const n=+$('#c3l3-n').value,g=geometria(n),pot=Math.pow(2,n-1),form=comb(n,4)+comb(n,2)+1;
+    $('#c3l3-n-o').textContent=n;
+    const multi=g.cruces.filter(c=>c.ch.size>2).length;
+    let r='<span>'+n+' puntos, '+g.cuerdas.length+' cuerdas y '+g.cruces.length+' cruces dentro del círculo'+(multi?' ('+multi+' con tres o más cuerdas)':'')+'.</span>';
+    if(!revelado){r+='<span>Escribe cuántas regiones crees que hay y pulsa «Contar».</span>';}
+    else{
+      const p=$('#c3l3-p').value.trim();
+      r+='<span class="big">Regiones: '+g.regiones+'</span>';
+      if(p!=='')r+=(+p===g.regiones?'<span class="ok">Tu predicción, '+p+', es correcta.</span>':'<span class="warn">Predijiste '+p+'; hay '+g.regiones+'.</span>');
+      r+='<span>El patrón de duplicar daría 2<sup>n−1</sup> = '+pot+(pot===g.regiones?': coincide.':': no coincide.')+'</span>';
+      r+='<span>Cuenta: 1 + cuerdas + Σ (cuerdas que pasan por cada cruce − 1) = 1 + '+g.cuerdas.length+' + '+(g.regiones-1-g.cuerdas.length)+' = '+g.regiones+'.</span>';
+      if($('#c3l3-pos').value==='gen')r+='<span>En posición general cada cruce es de dos cuerdas y la fórmula es C(n,4) + C(n,2) + 1 = '+form+'.</span>';
+      else if(g.regiones<form)r+='<span class="warn">El polígono regular pierde '+(form-g.regiones)+' región(es) respecto de la posición general ('+form+'): donde se juntan tres cuerdas, un triángulo pequeño desaparece.</span>';
+    }
+    $('#c3l3-out').innerHTML=r;dibujar();
+  }
+  $('#c3l3-n').addEventListener('input',()=>{revelado=false;$('#c3l3-p').value='';leer();});
+  $('#c3l3-pos').addEventListener('change',leer);
+  $('#c3l3-go').addEventListener('click',()=>{revelado=true;leer();});
+  $('#c3l3-p').addEventListener('keydown',e=>{if(e.key==='Enter'){revelado=true;leer();}});
+  $('#c3l3-mov').addEventListener('click',()=>{nuevosAngulos();$('#c3l3-pos').value='gen';leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const FASES=['Qué se supone','La definición','El álgebra','A dónde se llega'];
+  const E={
+    tres:{p:'3n + 2 es impar',q:'n es impar',
+      dir:['Supongamos que 3n + 2 es impar.','3n + 2 = 2k + 1 para algún entero k.','n = (3n + 2) − 2n − 2 = 2k + 1 − 2n − 2 = 2(k − n − 1) + 1.','Como k − n − 1 es entero, n es impar. ∎'],
+      con:['Supongamos que n es par (no impar).','n = 2m para algún entero m.','3n + 2 = 6m + 2 = 2(3m + 1).','3n + 2 es par: no es impar. ∎'],
+      abs:['Supongamos que 3n + 2 es impar y que n es par.','n = 2m para algún entero m.','3n + 2 = 6m + 2 = 2(3m + 1).','3n + 2 es par e impar a la vez: contradicción. ∎']},
+    cuad:{p:'n² es impar',q:'n es impar',
+      dir:['Supongamos que n² es impar.','n(n − 1) es par: uno de dos consecutivos es par.','n = n² − n(n − 1) es un impar menos un par.','Un impar menos un par es impar: n es impar. ∎'],
+      con:['Supongamos que n es par (no impar).','n = 2m para algún entero m.','n² = 4m² = 2(2m²).','n² es par: no es impar. ∎'],
+      abs:['Supongamos que n² es impar y que n es par.','n = 2m para algún entero m.','n² = 4m² = 2(2m²).','n² es par e impar a la vez: contradicción. ∎']},
+    suma:{p:'x + y ≥ 2',q:'x ≥ 1 o y ≥ 1',
+      dir:['Supongamos que x + y ≥ 2.','Si x ≥ 1, ya está; si no, x < 1.','y ≥ 2 − x > 2 − 1 = 1.','En los dos casos, x ≥ 1 o y ≥ 1. ∎'],
+      con:['Supongamos que x < 1 y y < 1 (De Morgan de la conclusión).','Las dos desigualdades estrictas, juntas.','Sumándolas: x + y < 1 + 1 = 2.','x + y < 2: no se cumple la hipótesis. ∎'],
+      abs:['Supongamos que x + y ≥ 2, x < 1 y y < 1.','Las tres desigualdades a la vez.','Sumando las dos últimas: x + y < 2.','x + y ≥ 2 y x + y < 2: contradicción. ∎']}
+  };
+  const COL=[['dir','Directa'],['con','Contrarrecíproca'],['abs','Por el absurdo']];
+  const NOTAS=['Cada columna empieza con algo distinto: la directa supone solo la hipótesis, la contrarrecíproca solo la negación de la conclusión y el absurdo las dos cosas.','Las tres traducen la suposición a una fórmula con la definición. En la contrarrecíproca y el absurdo la fórmula sale de negar la conclusión, que suele ser más fácil de usar.','El álgebra de la contrarrecíproca y la del absurdo es la misma: por eso un absurdo que no usa la hipótesis es una contrarrecíproca disfrazada.','La directa llega a la conclusión, la contrarrecíproca a la negación de la hipótesis y el absurdo a una contradicción. Las tres demuestran el mismo enunciado.'];
+  function pintar(){
+    const e=E[$('#c3l4-e').value],k=+$('#c3l4-k').value;
+    $('#c3l4-k-o').textContent=k+' de 4: '+FASES[k-1].toLowerCase();
+    $('#c3l4-cols').innerHTML=COL.map(([m,t])=>'<div class="c3l4-col"><h4>'+t+'</h4>'+e[m].map((s,i)=>'<button type="button" class="c3l4-paso'+(i===k-1?' on':'')+'" data-k="'+(i+1)+'"><b>'+FASES[i]+'</b>'+s+'</button>').join('')+'</div>').join('');
+    $('#c3l4-cols').querySelectorAll('.c3l4-paso').forEach(b=>b.addEventListener('click',()=>{$('#c3l4-k').value=b.dataset.k;pintar();}));
+    const meta={dir:e.q,con:'que la hipótesis falla',abs:'una contradicción'};
+    $('#c3l4-out').innerHTML='<span><b>Paso '+k+'.</b> '+NOTAS[k-1]+'</span><span>Directa: de «'+e.p+'» a «'+e.q+'». Contrarrecíproca: de «no '+e.q+'» a '+meta.con+'. Absurdo: de las dos a '+meta.abs+'.</span>';
+  }
+  $('#c3l4-e').addEventListener('change',pintar);
+  $('#c3l4-k').addEventListener('input',pintar);
+  pintar();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  // f: coeficientes en n (índice = grado), d: divisor, S: restos permitidos
+  const AF=[
+    {f:[0,-1,0,1],d:6,S:[0],txt:'n³ − n'},
+    {f:[0,1,1],d:2,S:[0],txt:'n² + n'},
+    {f:[0,0,1],d:4,S:[0,1],txt:'n²'},
+    {f:[0,-1,0,0,0,1],d:5,S:[0],txt:'n⁵ − n'},
+    {f:[-1,0,1],d:8,S:[0],txt:'n² − 1'}
+  ];
+  const N0=-12,N1=35;
+  let hechos=new Set(),sel=-1;
+  const mod=(a,b)=>((a%b)+b)%b;
+  const comb=(n,k)=>{let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r);};
+  const evalf=(f,n)=>f.reduce((s,c,k)=>s+c*Math.pow(n,k),0);
+  function sustituir(f,m,r){ // coeficientes en t de f(m t + r)
+    const g=new Array(f.length).fill(0);
+    f.forEach((a,k)=>{for(let j=0;j<=k;j++)g[j]+=a*comb(k,j)*Math.pow(m,j)*Math.pow(r,k-j);});
+    return g;
+  }
+  const SUP='⁰¹²³⁴⁵';
+  function poli(g){
+    let s='';for(let j=g.length-1;j>=0;j--){const c=g[j];if(!c)continue;const ab=Math.abs(c);
+      const t=j===0?String(ab):(ab===1?'':ab)+'t'+(j>1?SUP[j]:'');
+      s+=(s?(c<0?' − ':' + '):(c<0?'−':''))+t;}
+    return s||'0';
+  }
+  function analizar(a,m,r){
+    const g=sustituir(a.f,m,r),resto=g.slice(1).every(c=>mod(c,a.d)===0);
+    const vals=[];for(let u=0;u<a.d;u++){const n=m*u+r;vals.push([n,mod(evalf(a.f,n),a.d)]);}
+    const malos=vals.filter(v=>!a.S.includes(v[1]));
+    if(resto){
+      const c0=mod(g[0],a.d);
+      return {g,estado:a.S.includes(c0)?'ok':'mal',c0,malos};
+    }
+    return {g,estado:malos.length?'mal':'medio',malos};
+  }
+  const A=()=>AF[+$('#c3l5-a').value],M=()=>+$('#c3l5-m').value;
+  function botones(){
+    const a=A(),m=M();
+    $('#c3l5-cl').innerHTML=Array.from({length:m},(_,r)=>{const st=hechos.has(r)?analizar(a,m,r).estado:'';
+      return '<button type="button" data-r="'+r+'" class="'+st+'" aria-pressed="'+(r===sel)+'">n = '+(m===1?'t':m+'t'+(r?' + '+r:''))+'</button>';}).join('');
+    $('#c3l5-cl').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>elegir(+b.dataset.r)));
+  }
+  function elegir(r){sel=r;hechos.add(r);leer();}
+  let geo=null;
+  const dibujar=canvasWidget($('#c3l5-c'),w=>{const col=w<520?8:12;return (Math.ceil((N1-N0+1)/col)*(w/col))/w;},(ctx,w,h)=>{
+    const a=A(),m=M(),col=w<520?8:12,cel=w/col;geo={col,cel};
+    ctx.clearRect(0,0,w,h);ctx.textAlign='center';ctx.textBaseline='middle';
+    for(let n=N0;n<=N1;n++){
+      const i=n-N0,x=(i%col)*cel,y=Math.floor(i/col)*cel,r=mod(n,m);
+      let fondo=tok('--paper'),borde=tok('--line');
+      if(hechos.has(r)){const st=analizar(a,m,r).estado;fondo=tok(st==='ok'?'--good-soft':st==='mal'?'--warm-soft':'--accent-soft');borde=tok(st==='ok'?'--good':st==='mal'?'--warm':'--accent');}
+      ctx.fillStyle=fondo;ctx.fillRect(x+2,y+2,cel-4,cel-4);
+      ctx.strokeStyle=borde;ctx.lineWidth=r===sel?3:1.2;ctx.strokeRect(x+2,y+2,cel-4,cel-4);
+      ctx.fillStyle=tok('--ink');ctx.font='600 '+Math.min(14,cel*.32)+'px '+tok('--f-mono');ctx.fillText(String(n),x+cel/2,y+cel*.42);
+      const ok=a.S.includes(mod(evalf(a.f,n),a.d));
+      if(hechos.has(r)){ctx.font='600 '+Math.min(11,cel*.24)+'px '+tok('--f-mono');ctx.fillStyle=ok?tok('--good'):tok('--warm');ctx.fillText(ok?'✓':'✗',x+cel/2,y+cel*.75);}
+    }
+  });
+  function leer(){
+    const a=A(),m=M();botones();dibujar();
+    let r='<span>Afirmación: '+a.txt+' deja resto '+a.S.join(' o ')+' al dividir entre '+a.d+'. Casos: n = '+m+'t + r, con r = 0, …, '+(m-1)+'.</span>';
+    if(sel>=0&&sel<m){
+      const x=analizar(a,m,sel);
+      r+='<span>Caso r = '+sel+': '+a.txt.replace(/n/g,'('+(m===1?'t':m+'t'+(sel?' + '+sel:''))+')')+' = <b>'+poli(x.g)+'</b>.</span>';
+      if(x.estado==='ok')r+='<span class="ok">Todos los términos con t son múltiplos de '+a.d+' y el término libre deja resto '+x.c0+': el caso queda demostrado para todo t.</span>';
+      else if(x.estado==='mal')r+='<span class="warn">Este caso esconde contraejemplos: con n = '+x.malos[0][0]+' el resto es '+x.malos[0][1]+'. La afirmación es falsa'+(x.malos.length<a.d?' para algunos n de esta clase.':' en toda esta clase.')+'</span>';
+      else r+='<span>Los valores de esta clase cumplen la afirmación, pero en el desarrollo hay términos con t que no son múltiplos de '+a.d+': el álgebra no lo muestra. Parte este caso: elige un m mayor (por ejemplo, '+a.d+').</span>';
+    }
+    const ok=[...hechos].filter(x=>x<m&&analizar(a,m,x).estado==='ok').length,mal=[...hechos].filter(x=>x<m&&analizar(a,m,x).estado==='mal').length;
+    const falta=m-[...hechos].filter(x=>x<m).length;
+    r+='<span>Demostrados: '+ok+' de '+m+'. '+(falta?'Sin revisar: '+falta+'.':(ok===m?'<span class="ok">Los casos cubren todos los enteros: la afirmación está demostrada.</span>':(mal?'<span class="warn">Hay casos con contraejemplos: la afirmación es falsa tal como está.</span>':'Hay casos que piden partirse más.')))+'</span>';
+    $('#c3l5-out').innerHTML=r;
+  }
+  $('#c3l5-c').addEventListener('click',ev=>{if(!geo)return;const rc=ev.currentTarget.getBoundingClientRect(),i=Math.floor((ev.clientY-rc.top)/geo.cel)*geo.col+Math.floor((ev.clientX-rc.left)/geo.cel),n=N0+i;if(n<=N1)elegir(mod(n,M()));});
+  ['#c3l5-a','#c3l5-m'].forEach(s=>$(s).addEventListener('change',()=>{hechos=new Set();sel=-1;leer();}));
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const r2=Math.SQRT2,x=Math.pow(r2,r2);
+  let revelar=false;
+  const dec=(v,d)=>v.toFixed(d).replace('.',',');
+  function caja(ctx,cx,cy,w,h,txt,color,on){
+    ctx.beginPath();ctx.roundRect?ctx.roundRect(cx-w/2,cy-h/2,w,h,9):ctx.rect(cx-w/2,cy-h/2,w,h);
+    ctx.fillStyle=on?tok('--paper'):tok('--card');ctx.fill();ctx.lineWidth=on?3:1.2;ctx.strokeStyle=on?tok(color):tok('--line');ctx.stroke();
+    ctx.fillStyle=on?tok('--ink'):tok('--muted');ctx.font=(on?'600 ':'500 ')+'12px '+tok('--f-body');ctx.textAlign='center';ctx.textBaseline='middle';
+    txt.forEach((t,i)=>ctx.fillText(t,cx,cy+(i-(txt.length-1)/2)*16));
+  }
+  function linea(ctx,x0,y0,x1,y1,on,color){ctx.strokeStyle=on?tok(color):tok('--line');ctx.lineWidth=on?3:1.5;ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.stroke();}
+  const dibujar=canvasWidget($('#c3l6-c'),w=>w<520?1.05:.5,(ctx,w,h)=>{
+    const r=$('#c3l6-r').value,an=w<520;ctx.clearRect(0,0,w,h);
+    const T=an?w:w*.62,cx=T/2,cy0=an?h*.1:h*.14,yl=an?h*.48:h*.62,bw=T*.44;
+    const xs=[T*.25,T*.75];
+    linea(ctx,cx,cy0,xs[0],yl,r==='1','--good');linea(ctx,cx,cy0,xs[1],yl,r==='2','--good');
+    ctx.font='600 12px '+tok('--f-display');ctx.fillStyle=tok('--muted');ctx.textAlign='center';
+    ctx.fillText('sí',(cx+xs[0])/2-12,(cy0+yl)/2);ctx.fillText('no',(cx+xs[1])/2+12,(cy0+yl)/2);
+    caja(ctx,cx,cy0,Math.min(T*.7,230),40,['¿√2^√2 es racional?'],'--accent',r!=='3');
+    caja(ctx,xs[0],yl,bw,64,['a = √2','b = √2','aᵇ = √2^√2'],'--good',r==='1');
+    caja(ctx,xs[1],yl,bw,64,['a = √2^√2','b = √2','aᵇ = 2'],'--good',r==='2');
+    if(revelar){ctx.font='600 12px '+tok('--f-body');ctx.textAlign='center';ctx.fillStyle=tok('--warm');ctx.fillText('Gelfond-Schneider',xs[1],yl+48);ctx.fillText('(1934): la verdadera',xs[1],yl+64);
+      ctx.fillStyle=tok('--muted');ctx.fillText('(no ocurre)',xs[0],yl+48);}
+    const c3x=an?w/2:w*.81,c3y=an?h*.86:h*.42;
+    caja(ctx,c3x,c3y,an?Math.min(w*.8,240):w*.34,72,['Constructivo:','a = √2, b = log₂ 9','aᵇ = √2^(log₂ 9) = 3'],'--c-tra',r==='3');
+  });
+  function leer(){
+    const r=$('#c3l6-r').value,d=+$('#c3l6-d').value;
+    $('#c3l6-d-o').textContent=d;
+    let s='<span>√2^√2 ≈ '+dec(x,d)+'…</span>';
+    if(r==='1')s+='<span>Si fuera racional, a = b = √2 ya sirve: los dos son irracionales y aᵇ = √2^√2 sería racional por suposición.</span><span>Mirar los decimales no decide nada: un racional puede tener un período larguísimo.</span>';
+    if(r==='2')s+='<span>a = √2^√2 (irracional, por suposición), b = √2.</span><span class="big">aᵇ = (√2^√2)^√2 = √2^(√2·√2) = √2² = 2</span><span>Con '+d+' dígitos, la computadora da '+dec(Math.pow(x,r2),d)+'.</span>';
+    if(r==='3'){const b=Math.log2(9);s+='<span>b = log₂ 9 ≈ '+dec(b,d)+' (irracional: ver el ejercicio 7).</span><span class="big">aᵇ = √2^(log₂ 9) ≈ '+dec(Math.pow(r2,b),d)+' = 3</span><span>Aquí se conoce el par: la demostración es constructiva.</span>';}
+    if(r!=='3')s+='<span>'+(revelar?'<span class="ok">Hoy se sabe que √2^√2 es irracional (trascendente): la rama 2 es la buena. La demostración del capítulo no lo necesita.</span>':'La demostración no dice cuál de las dos ramas es la verdadera: las dos dan un ejemplo.')+'</span>';
+    $('#c3l6-out').innerHTML=s;dibujar();
+  }
+  $('#c3l6-r').addEventListener('change',leer);
+  $('#c3l6-d').addEventListener('input',leer);
+  $('#c3l6-ver').addEventListener('click',e=>{revelar=!revelar;e.currentTarget.setAttribute('aria-pressed',String(revelar));leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  // p: hipótesis, q: conclusión, np / nq: sus negaciones, casos: partición natural, nota[m]: consejo (bueno|malo|na)
+  const E={
+    imp:{p:'n es impar',q:'n² es impar',np:'n es par',nq:'n² es par',def:'n = 2k + 1 con k entero',casos:['n = 4k + 1','n = 4k + 3'],
+      nota:{dir:['bueno','La hipótesis da una fórmula para n; elevar al cuadrado es una cuenta.'],con:['malo','La contrarrecíproca parte de «n² es par», que no da una fórmula para n.'],abs:['malo','Funciona, pero termina siendo la directa con un rodeo.'],cas:['malo','Sirve, pero partir los impares en dos clases no aporta nada.']}},
+    cua:{p:'n² es par',q:'n es par',np:'n² es impar',nq:'n es impar',def:'n = 2k + 1 con k entero',casos:['n par','n impar'],
+      nota:{dir:['malo','De n² = 2k no se puede despejar n: la raíz no tiene por qué ser entera.'],con:['bueno','«n es impar» da una fórmula; el cuadrado de 2k + 1 es impar.'],abs:['bueno','También funciona: n impar da n² impar y choca con «n² es par».'],cas:['bueno','Si n es impar, n² es impar y contradice la hipótesis; queda el caso par.']}},
+    raiz:{p:'x es real y x² = 2',q:'x es irracional',np:'x² ≠ 2',nq:'x es racional',def:'x = p/q con p, q enteros sin factores comunes',casos:['x racional','x irracional'],
+      nota:{dir:['malo','«Irracional» es una negación («no es un cociente»): no hay nada que construir.'],con:['bueno','Si x = p/q en términos mínimos, hay que ver que p² ≠ 2q².'],abs:['bueno','Es la demostración clásica: p y q resultan pares, contra los términos mínimos.'],cas:['malo','Los casos «racional» e «irracional» son la propia pregunta.']}},
+    pn:{p:'n es entero',q:'n² + n es par',np:'—',nq:'n² + n es impar',def:'n = 2k o n = 2k + 1',casos:['n par: n = 2k','n impar: n = 2k + 1'],
+      nota:{dir:['malo','Se puede empezar directo, n² + n = n(n + 1), pero ver que uno de los dos factores es par ya es separar casos.'],con:['malo','No hay hipótesis que negar: el enunciado es «para todo n».'],abs:['malo','Suponer n² + n impar no da por dónde seguir sin separar casos.'],cas:['bueno','Todo entero es par o impar: dos casos y dos cuentas.']}},
+    div:{p:'a | b y b | c',q:'a | c',np:'a ∤ b o b ∤ c',nq:'a ∤ c',def:'b = ak y c = bm con k, m enteros',casos:['—'],
+      nota:{dir:['bueno','Las dos hipótesis dan fórmulas; se sustituye una en la otra.'],con:['malo','«a ∤ c» dice que no hay ningún entero: no da una fórmula.'],abs:['malo','Funciona, pero la contradicción es la directa con un rodeo.'],cas:['malo','No hay una partición natural en casos.']}},
+    ex:{p:'—',q:'existen a, b irracionales con aᵇ racional',np:'—',nq:'para todos a, b irracionales, aᵇ es irracional',def:'√2 es irracional (teorema anterior)',casos:['√2^√2 racional','√2^√2 irracional'],
+      nota:{dir:['bueno','Directa = constructiva: a = √2, b = log₂ 9 dan aᵇ = 3; falta ver que b es irracional.'],con:['malo','No es una implicación: no hay contrarrecíproca.'],abs:['bueno','Si todo aᵇ fuera irracional, √2^√2 lo sería y (√2^√2)^√2 = 2 también: absurdo.'],cas:['bueno','La prueba no constructiva: en cada caso sale un par, sin saber cuál.']}}
+  };
+  const M={dir:'Directa',con:'Contrarrecíproca',abs:'Por el absurdo',cas:'Por casos'};
+  function esqueleto(e,m){
+    const H=t=>({t,c:'hueco'});
+    if(m==='dir'){
+      if(e.p==='—')return [{t:'Construimos el objeto: proponemos valores concretos.',c:'ini'},H('[elige los valores y comprueba cada condición]'),{t:'Por lo tanto, '+e.q+'. ∎',c:'fin'}];
+      return [{t:'Supongamos que '+e.p+'.',c:'ini'},{t:'Por definición, '+e.def+'.',c:''},H('[álgebra: transforma la expresión hasta ver la forma de la conclusión]'),H('[di por qué el resultado cumple la definición]'),{t:'Por lo tanto, '+e.q+'. ∎',c:'fin'}];}
+    if(m==='con'){
+      if(e.np==='—')return [{t:'Este enunciado no es una implicación con hipótesis: no tiene contrarrecíproca.',c:'hueco'}];
+      return [{t:'Demostramos la contrarrecíproca: si '+e.nq+', entonces '+e.np+'.',c:'ini'},{t:'Supongamos que '+e.nq+'.',c:''},H('[escribe esa negación con su definición]'),H('[álgebra hasta llegar a la negación de la hipótesis]'),{t:'Luego '+e.np+', que es lo que pedía la contrarrecíproca. ∎',c:'fin'}];}
+    if(m==='abs'){
+      const sup=e.p==='—'?'Supongamos, por el absurdo, que '+e.nq+'.':'Supongamos, por el absurdo, que '+e.p+' y que '+e.nq+'.';
+      return [{t:sup,c:'ini'},H('[usa las dos suposiciones a la vez]'),H('[llega a una afirmación y a su negación: r y no r]'),{t:'Contradicción. Luego la suposición es falsa y '+e.q+'. ∎',c:'fin'}];}
+    if(e.casos[0]==='—')return [{t:'Separamos en casos que cubran todo…',c:'ini'},{t:'No hay una partición natural: los casos no ayudan aquí.',c:'hueco'}];
+    const r=[{t:'Separamos en casos que cubren todas las posibilidades: '+e.casos.join(' o ')+'.',c:'ini'}];
+    e.casos.forEach((c,i)=>{r.push({t:'Caso '+(i+1)+': '+c+'.',c:''});r.push(H('[demuestra la conclusión en este caso]'));});
+    r.push({t:'En todos los casos, '+e.q+'. ∎',c:'fin'});return r;
+  }
+  function partes(e,m){
+    if(m==='dir')return [e.p==='—'?'nada (se construye)':e.p,e.q];
+    if(m==='con')return [e.np==='—'?'—':e.nq,e.np==='—'?'—':e.np];
+    if(m==='abs')return [(e.p==='—'?'':e.p+'  y  ')+e.nq,'una contradicción: r y ¬r'];
+    return [e.casos.join('  |  '),e.q+' (en cada caso)'];
+  }
+  const dibujar=canvasWidget($('#c3l1-c'),w=>w<520?.62:.3,(ctx,w,h)=>{
+    const e=E[$('#c3l1-e').value],m=$('#c3l1-m').value,[a,b]=partes(e,m),nota=e.nota[m][0];
+    ctx.clearRect(0,0,w,h);
+    const vertical=w<520,pad=10;
+    const cajas=vertical?[[pad,pad,w-2*pad,h*.3],[pad,h*.62,w-2*pad,h*.3]]:[[pad,h*.22,w*.36,h*.56],[w*.64-pad,h*.22,w*.36,h*.56]];
+    const rot=['SUPONES','META'],col=['--accent','--good'],txt=[a,b];
+    cajas.forEach(([x,y,cw,ch],i)=>{ctx.fillStyle=tok('--paper');ctx.strokeStyle=tok(col[i]);ctx.lineWidth=2;ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,cw,ch,10):ctx.rect(x,y,cw,ch);ctx.fill();ctx.stroke();
+      ctx.fillStyle=tok(col[i]);ctx.font='700 11px '+tok('--f-display');ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText(rot[i],x+10,y+8);
+      ctx.fillStyle=tok('--ink');ctx.font='500 13px '+tok('--f-body');
+      // texto en varias líneas
+      const pal=txt[i].split(' ');let l='',yy=y+28;const lineas=[];pal.forEach(p=>{const t=l?l+' '+p:p;if(ctx.measureText(t).width>cw-20&&l){lineas.push(l);l=p;}else l=t;});lineas.push(l);
+      lineas.forEach(li=>{ctx.fillText(li,x+10,yy);yy+=17;});});
+    ctx.strokeStyle=tok(nota==='bueno'?'--good':'--warm');ctx.lineWidth=2.5;ctx.setLineDash([6,5]);ctx.beginPath();
+    let x0,y0,x1,y1;
+    if(vertical){x0=x1=w/2;y0=cajas[0][1]+cajas[0][3]+4;y1=cajas[1][1]-6;}else{y0=y1=h/2;x0=cajas[0][0]+cajas[0][2]+4;x1=cajas[1][0]-6;}
+    ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle=tok(nota==='bueno'?'--good':'--warm');ctx.font='700 13px '+tok('--f-display');ctx.textAlign='center';ctx.textBaseline='middle';
+    const mx=(x0+x1)/2,my=(y0+y1)/2;ctx.fillStyle=tok('--card');ctx.fillRect(mx-58,my-11,116,22);ctx.fillStyle=tok(nota==='bueno'?'--good':'--warm');
+    ctx.fillText(nota==='bueno'?'camino viable':'camino difícil',mx,my);
+  });
+  function leer(){
+    const e=E[$('#c3l1-e').value],m=$('#c3l1-m').value,[nota,txt]=e.nota[m];
+    $('#c3l1-esq').innerHTML=esqueleto(e,m).map(l=>'<li class="'+l.c+'">'+l.t+'</li>').join('');
+    const huecos=esqueleto(e,m).filter(l=>l.c==='hueco').length;
+    $('#c3l1-out').innerHTML='<span><b>'+M[m]+'.</b> '+(nota==='bueno'?'<span class="ok">Conviene.</span> ':'<span class="warn">No conviene.</span> ')+txt+'</span><span>Huecos por completar: '+huecos+'. La primera línea anuncia el método y la última dice qué quedó demostrado.</span>';
+    dibujar();
+  }
+  ['#c3l1-e','#c3l1-m'].forEach(s=>$(s).addEventListener('change',leer));
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  // Cada paso: texto, valores de prueba [izquierda, derecha] y si es verdadero con ellos. malo: índice del paso que no se justifica
+  const D={
+    cero:{enun:'Sean a y b reales no nulos con a = b. Valores de prueba: a = b = 1.',malo:4,
+      pasos:[['a = b','1 = 1',1],['a² = ab','1 = 1',1],['a² − b² = ab − b²','0 = 0',1],['(a + b)(a − b) = b(a − b)','2·0 = 1·0',1],['a + b = b   (cancelando a − b)','2 = 1',0],['2b = b','2 = 1',0],['2 = 1   (cancelando b)','2 = 1',0]],
+      por:'Del paso 4 al 5 se cancela a − b, que vale 0. Cancelar un factor solo es válido si no es cero: (a + b)·0 = b·0 es verdadera para cualesquiera a y b.'},
+    raiz:{enun:'Usamos la unidad imaginaria i, con i² = −1 y √−1 = i. Sin variables: cada paso se evalúa tal cual.',malo:2,
+      pasos:[['1 = √1','1 = 1',1],['√1 = √((−1)(−1))','1 = 1',1],['√((−1)(−1)) = √−1 · √−1','1 = i·i = −1',0],['√−1 · √−1 = i · i','−1 = −1',1],['i · i = −1','−1 = −1',1]],
+      por:'La regla √(xy) = √x · √y vale para x, y ≥ 0. Con negativos falla: √((−1)(−1)) = 1, pero √−1 · √−1 = −1.'},
+    perder:{enun:'«Resolvemos» x² = x. Valor de prueba: x = 0, que sí es solución.',malo:1,
+      pasos:[['x² = x','0 = 0',1],['x = 1   (dividiendo entre x)','0 = 1',0],['La única solución es x = 1','0 es solución',0]],
+      por:'Dividir entre x supone x ≠ 0 y pierde ese caso. Bien hecho: x² − x = x(x − 1) = 0, y por casos x = 0 o x = 1.'},
+    neg:{enun:'«Teorema»: si a < b, entonces a² < b². Valores de prueba: a = −3, b = 1.',malo:1,
+      pasos:[['a < b','−3 < 1',1],['a·a < a·b   (multiplicando por a)','9 < −3',0],['a·b < b·b   (multiplicando por b)','−3 < 1',1],['a² < b²','9 < 1',0]],
+      por:'Multiplicar una desigualdad por un número negativo la invierte. El paso 2 solo vale si a > 0. El teorema es verdadero para 0 ≤ a < b, no en general.'},
+    rec:{enun:'«Teorema»: si n² es par, n es par. Valor de prueba: n = 4.',malo:0,
+      pasos:[['Sea n par: n = 2k','4 = 2·2',1],['n² = 4k² = 2(2k²)','16 = 2·8',1],['Luego n² es par ∎','16 es par',1]],
+      por:'Todos los pasos son verdaderos, pero el paso 1 supone la conclusión: se demostró la recíproca, «si n es par, n² es par». Los valores de prueba no detectan este error; solo se ve mirando qué se supuso.'},
+    patron:{enun:'«Teorema»: con n puntos en el círculo hay 2ⁿ⁻¹ regiones. Se comprueba con n = 1 a 5.',malo:5,
+      pasos:[['n = 1: 1 región = 2⁰','1 = 1',1],['n = 2: 2 regiones = 2¹','2 = 2',1],['n = 3: 4 regiones = 2²','4 = 4',1],['n = 4: 8 regiones = 2³','8 = 8',1],['n = 5: 16 regiones = 2⁴','16 = 16',1],['Luego, para todo n, 2ⁿ⁻¹ regiones ∎','n = 6: 31 ≠ 32',0]],
+      por:'Cinco casos no demuestran un «para todo». El último paso generaliza sin argumento, y n = 6 es un contraejemplo.'}
+  };
+  let elegido=-1,probado=false;
+  const d=()=>D[$('#c3l2-d').value];
+  function pintar(){
+    const x=d();
+    $('#c3l2-enun').textContent=x.enun;
+    $('#c3l2-pasos').innerHTML=x.pasos.map((p,i)=>'<li><button type="button" data-i="'+i+'" aria-pressed="'+(i===elegido)+'" class="'+(probado?(p[2]?'v':'f'):'')+'"><span class="n">'+(i+1)+'</span><span>'+p[0]+(probado?'<small>con los valores: '+p[1]+(p[2]?'  ✓':'  ✗')+'</small>':'')+'</span></button></li>').join('');
+    $('#c3l2-pasos').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{elegido=+b.dataset.i;pintar();}));
+    leer();dibujar();
+  }
+  const dibujar=canvasWidget($('#c3l2-c'),w=>Math.min(.2,90/w),(ctx,w,h)=>{
+    const x=d(),n=x.pasos.length,paso=(w-40)/Math.max(1,n-1),y=h/2;
+    ctx.clearRect(0,0,w,h);
+    ctx.strokeStyle=tok('--line');ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(20,y);ctx.lineTo(20+paso*(n-1),y);ctx.stroke();
+    if(probado&&x.malo>0){ctx.strokeStyle=tok('--warm');ctx.lineWidth=3;ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(20+paso*(x.malo-1),y);ctx.lineTo(20+paso*x.malo,y);ctx.stroke();ctx.setLineDash([]);}
+    ctx.font='700 13px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='middle';
+    x.pasos.forEach((p,i)=>{const cx=20+paso*i;ctx.beginPath();ctx.arc(cx,y,14,0,7);
+      ctx.fillStyle=probado?(p[2]?tok('--good'):tok('--warm')):tok('--paper');ctx.fill();
+      ctx.lineWidth=i===elegido?3.5:1.5;ctx.strokeStyle=i===elegido?tok('--accent'):tok('--muted');ctx.stroke();
+      ctx.fillStyle=probado?tok('--card'):tok('--ink');ctx.fillText(String(i+1),cx,y+1);});
+  });
+  function leer(){
+    const x=d();let r='';
+    if(elegido<0)r+='<span>Toca el paso que crees que no se justifica.</span>';
+    else if(elegido===x.malo)r+='<span class="ok">Correcto: el paso '+(elegido+1)+' es el que falla.</span>';
+    else r+='<span class="warn">El paso '+(elegido+1)+' se justifica; el problema está en otro lado.</span>';
+    if(probado){
+      const f=x.pasos.findIndex(p=>!p[2]);
+      r+=f<0?'<span>Con estos valores todos los pasos son verdaderos: el error no es de cuentas.</span>':'<span>Con los valores de prueba, el primer paso falso es el '+(f+1)+'.</span>';
+      r+='<span>'+x.por+'</span>';
+    }else r+='<span>Pulsa «Probar con valores concretos» para evaluar cada paso.</span>';
+    $('#c3l2-out').innerHTML=r;
+  }
+  $('#c3l2-d').addEventListener('change',()=>{elegido=-1;probado=false;pintar();});
+  $('#c3l2-probar').addEventListener('click',()=>{probado=true;pintar();});
+  $('#c3l2-reset').addEventListener('click',()=>{elegido=-1;probado=false;pintar();});
+  pintar();
+})();
+</script>
+</body>
+</html>

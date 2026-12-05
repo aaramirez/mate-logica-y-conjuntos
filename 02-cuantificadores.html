@@ -1,0 +1,820 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cuantificadores · Lógica y conjuntos · Lógica y conjuntos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="El lenguaje en que se escribe toda la matemática: proposiciones y cuantificadores, métodos de demostración, conjuntos, relaciones, funciones, órdenes, cardinalidad e infinito, y los axiomas de Zermelo-Fraenkel con el axioma de elección.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="cuantificadores">
+<header class="topbar"><a class="brand" href="index.html">Lógica y <b>conjuntos</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 02 DE 12</span><h1>Cuantificadores: «para todo» y «existe»</h1><p class="lede">«Todos los estudiantes entregaron la tarea» y «algún estudiante sacó 20» no se pueden escribir con los conectivos del capítulo 1: hablan de muchos casos a la vez. Los cuantificadores «para todo» y «existe» resuelven eso, y con ellos aparece la herramienta más poderosa para refutar: el contraejemplo. También aparece la trampa más común al leer matemática: cambiar el orden de dos cuantificadores cambia lo que la frase dice.</p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>Predicados: frases con una variable</h2><div class="prose"><p>Una profesora revisa la lista de su curso. «Ana entregó la tarea» es una proposición: verdadera o falsa. «Bruno entregó la tarea» es otra. Pero hay una frase que las contiene a todas: «<span class="math">x</span> entregó la tarea». Esa frase no es verdadera ni falsa todavía; es un molde con un hueco. Cuando se pone un nombre en el hueco, sale una proposición.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en una plantilla de mensajes de una tienda: «Hola, <span class="math">x</span>: tu pedido ya salió». La plantilla no le dice nada a nadie; cada mensaje real sale al poner un nombre en el hueco. Un predicado es esa plantilla, y la pregunta del capítulo es qué se puede afirmar de <b>todos</b> los mensajes a la vez sin enviarlos uno por uno.</p></div><div class="enunciado enunciado-definicion" id="c02-predicado"><p class="enunciado-t"><b>Definición 2.1</b> <span class="nombre">(predicado y dominio)</span></p><p>Un <b>predicado</b> (<i>predicate</i>) <span class="math">P(x)</span> sobre un conjunto <span class="math">U</span> es una frase que contiene una variable <span class="math">x</span> y que, para cada elemento <span class="math">a</span> de <span class="math">U</span>, se convierte en una proposición <span class="math">P(a)</span>. El conjunto <span class="math">U</span> es el <b>dominio</b> o universo del discurso (<i>domain of discourse</i>). El <b>conjunto de verdad</b> (<i>truth set</i>) de <span class="math">P</span> es <span class="math">\{x \in U : P(x)\}</span>, el de los elementos <span class="math">a</span> para los que <span class="math">P(a)</span> es verdadera.</p></div><div class="prose"><p>Ejemplo: con <span class="math">U = \{1, 2, \dots, 12\}</span> y <span class="math">P(x)</span>: «<span class="math">x</span> es primo», <span class="math">P(7)</span> es verdadera, <span class="math">P(9)</span> es falsa y el conjunto de verdad es <span class="math">\{2, 3, 5, 7, 11\}</span>. Contraejemplo: «<span class="math">x</span> es grande» no es un predicado sobre los naturales mientras no se diga con qué criterio, porque <span class="math">P(1000)</span> no tiene un valor definido. El dominio también importa: «<span class="math">x^2 = 2</span>» tiene conjunto de verdad vacío si <span class="math">U</span> son los racionales y <span class="math">\{-\sqrt 2, \sqrt 2\}</span> si son los reales.</p><p>En este capítulo los dominios son conjuntos conocidos de la escuela: <span class="math">\mathbb{N} = \{0, 1, 2, \dots\}</span> (el curso incluye el 0 en los naturales, como hacen la teoría de conjuntos y la computación), los enteros <span class="math">\mathbb{Z}</span>, los racionales <span class="math">\mathbb{Q}</span>, los reales <span class="math">\mathbb{R}</span> y conjuntos finitos como <span class="math">\{1, \dots, 30\}</span>. La notación <span class="math">\{x \in U : P(x)\}</span> se usa aquí de manera intuitiva; el <a href="04-conjuntos-y-operaciones.html">capítulo 4</a> la estudia con cuidado, y la construcción rigurosa de los números está en <a href="https://aaramirez.github.io/mate-numeros/temario.html" target="_blank" rel="noopener">Sistemas numéricos</a>.</p><p>Un predicado puede tener varias variables. «<span class="math">x</span> divide a <span class="math">y</span>» es un predicado <span class="math">D(x, y)</span> de dos variables sobre <span class="math">\mathbb{N}</span>: <span class="math">D(3, 12)</span> es verdadera y <span class="math">D(5, 12)</span> es falsa. Los predicados de dos variables son las <b>relaciones</b>, el tema del <a href="05-producto-cartesiano-y-relaciones.html">capítulo 5</a>.</p></div><figure class="fig fig-esquema" id="02-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 280" style="min-width:620px" role="img" aria-label="Un predicado como máquina: el molde x es primo recibe 7, 9 y 11 y produce las proposiciones P(7) verdadera, P(9) falsa y P(11) verdadera; a la derecha, la cuadrícula del 1 al 12 con el conjunto de verdad 2, 3, 5, 7 y 11 en verde">
+<defs><marker id="c02d1-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="20" y="90" width="170" height="70" rx="12" class="c-tra"/>
+<text x="105" y="120" class="t t-b k-tra" text-anchor="middle">P(x):</text>
+<text x="105" y="142" class="t t-b" text-anchor="middle">«x es primo»</text>
+<text x="105" y="80" class="t t-xs t-b t-m" text-anchor="middle">EL MOLDE</text>
+<path d="M190 125 C 215 125, 215 67, 240 67" class="ln" marker-end="url(#c02d1-m)"/>
+<rect x="244" y="50" width="120" height="34" rx="8" class="caja"/>
+<text x="304" y="72" class="t t-b t-mono" text-anchor="middle">P(7)</text>
+<rect x="372" y="52" width="30" height="30" rx="6" class="c-enl"/><text x="387.0" y="72.0" class="t t-b t-mono k-enl" text-anchor="middle">V</text>
+<path d="M190 125 C 215 125, 215 142, 240 142" class="ln" marker-end="url(#c02d1-m)"/>
+<rect x="244" y="125" width="120" height="34" rx="8" class="caja"/>
+<text x="304" y="147" class="t t-b t-mono" text-anchor="middle">P(9)</text>
+<rect x="372" y="127" width="30" height="30" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/><text x="387.0" y="147.0" class="t t-b t-mono k-warm" text-anchor="middle">F</text>
+<path d="M190 125 C 215 125, 215 217, 240 217" class="ln" marker-end="url(#c02d1-m)"/>
+<rect x="244" y="200" width="120" height="34" rx="8" class="caja"/>
+<text x="304" y="222" class="t t-b t-mono" text-anchor="middle">P(11)</text>
+<rect x="372" y="202" width="30" height="30" rx="6" class="c-enl"/><text x="387.0" y="222.0" class="t t-b t-mono k-enl" text-anchor="middle">V</text>
+<text x="320" y="30" class="t t-xs t-b t-m" text-anchor="middle">ENTRA UN VALOR, SALE UNA PROPOSICIÓN</text>
+<text x="450" y="30" class="t t-xs t-b t-m" text-anchor="start">EL CONJUNTO DE VERDAD EN {1, …, 12}</text>
+<rect x="450" y="50" width="58" height="50" rx="8" class="caja"/>
+<text x="479" y="81" class="t t-m" text-anchor="middle" style="font-size:16px">1</text>
+<rect x="520" y="50" width="58" height="50" rx="8" class="c-enl"/>
+<text x="549" y="81" class="t t-b k-enl" text-anchor="middle" style="font-size:16px">2</text>
+<rect x="590" y="50" width="58" height="50" rx="8" class="c-enl"/>
+<text x="619" y="81" class="t t-b k-enl" text-anchor="middle" style="font-size:16px">3</text>
+<rect x="660" y="50" width="58" height="50" rx="8" class="caja"/>
+<text x="689" y="81" class="t t-m" text-anchor="middle" style="font-size:16px">4</text>
+<rect x="450" y="112" width="58" height="50" rx="8" class="c-enl"/>
+<text x="479" y="143" class="t t-b k-enl" text-anchor="middle" style="font-size:16px">5</text>
+<rect x="520" y="112" width="58" height="50" rx="8" class="caja"/>
+<text x="549" y="143" class="t t-m" text-anchor="middle" style="font-size:16px">6</text>
+<rect x="590" y="112" width="58" height="50" rx="8" class="c-enl"/>
+<text x="619" y="143" class="t t-b k-enl" text-anchor="middle" style="font-size:16px">7</text>
+<rect x="660" y="112" width="58" height="50" rx="8" class="caja"/>
+<text x="689" y="143" class="t t-m" text-anchor="middle" style="font-size:16px">8</text>
+<rect x="450" y="174" width="58" height="50" rx="8" class="caja"/>
+<text x="479" y="205" class="t t-m" text-anchor="middle" style="font-size:16px">9</text>
+<rect x="520" y="174" width="58" height="50" rx="8" class="caja"/>
+<text x="549" y="205" class="t t-m" text-anchor="middle" style="font-size:16px">10</text>
+<rect x="590" y="174" width="58" height="50" rx="8" class="c-enl"/>
+<text x="619" y="205" class="t t-b k-enl" text-anchor="middle" style="font-size:16px">11</text>
+<rect x="660" y="174" width="58" height="50" rx="8" class="caja"/>
+<text x="689" y="205" class="t t-m" text-anchor="middle" style="font-size:16px">12</text>
+<text x="584" y="260" class="t t-b t-mono k-enl" text-anchor="middle">{x : P(x)} = {2, 3, 5, 7, 11}</text>
+</svg></div><figcaption><b>Un predicado es una máquina que convierte números en proposiciones.</b> A la izquierda, el molde «<span class="math">x</span> es primo» con el hueco <span class="math">x</span>. En el medio, tres valores entran por el hueco y salen tres proposiciones: <span class="math">P(7)</span> verdadera, <span class="math">P(9)</span> falsa, <span class="math">P(11)</span> verdadera. A la derecha, la cuadrícula del 1 al 12 con el <b>conjunto de verdad</b> encendido en verde: <span class="math">\{2, 3, 5, 7, 11\}</span>. Todo lo que el capítulo dice sobre <span class="math">P</span> se puede leer en esa cuadrícula.</figcaption></figure><div class="lab" id="02-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Predicados sobre una cuadrícula: escribe <span class="math">P(x)</span> y mira qué números del 1 al 30 se encienden</h3></div><p class="hint">Escribe un predicado con la variable <code>x</code> (por ejemplo <code>x % 3 == 0</code>, <code>x*x &gt; 50</code>, <code>primo(x) y x &gt; 10</code>) o elige uno de la lista. Se encienden los números del 1 al 30 que lo cumplen, y la lectura dice al instante si <span class="math">\forall x\, P(x)</span> y <span class="math">\exists x\, P(x)</span> son verdaderas en ese dominio. Cambia el dominio con el deslizador: una frase universal puede volverse falsa al agregar un solo número.</p><style>
+[id="02-lab-3"] .c2l3-in{display:grid;gap:4px;font:600 .82rem var(--f-display);color:var(--muted)}
+[id="02-lab-3"] .c2l3-in input{min-width:0;font:600 1.05rem var(--f-mono);padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+[id="02-lab-3"] .c2l3-g{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;max-width:560px;width:100%;margin:0 auto}
+[id="02-lab-3"] .c2l3-g span{aspect-ratio:1;display:grid;place-items:center;border-radius:8px;border:1px solid var(--line);font:700 .95rem var(--f-mono);background:var(--card);color:var(--ink)}
+[id="02-lab-3"] .c2l3-g span.si{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+[id="02-lab-3"] .c2l3-g span.no{background:var(--card)}
+[id="02-lab-3"] .c2l3-g span.fuera{opacity:.25;border-style:dashed}
+[id="02-lab-3"] .c2l3-g span.cx{box-shadow:0 0 0 3px var(--warm) inset;color:var(--warm)}
+[id="02-lab-3"] .c2l3-g span.tg{box-shadow:0 0 0 3px var(--good) inset}
+[id="02-lab-3"] .c2l3-q{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px}
+[id="02-lab-3"] .c2l3-q div{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:600 .95rem var(--f-mono);background:var(--card)}
+[id="02-lab-3"] .c2l3-q b.v{color:var(--good)} [id="02-lab-3"] .c2l3-q b.f{color:var(--warm)}
+</style>
+<div class="opciones"><label>Predicados de ejemplo<select id="c2l3-ej">
+  <option value="primo(x)">x es primo</option>
+  <option value="x % 3 == 0">x es múltiplo de 3</option>
+  <option value="x * x > 50">x² &gt; 50</option>
+  <option value="x > 0">x &gt; 0</option>
+  <option value="x * x + 1 > 2 * x">x² + 1 &gt; 2x</option>
+  <option value="primo(x) y x > 10">primo y mayor que 10</option>
+  <option value="par(x) o x < 4">par o menor que 4</option>
+  <option value="no cuadrado(x)">x no es un cuadrado perfecto</option>
+  <option value="x * x == 2">x² = 2</option>
+</select></label></div>
+<label class="c2l3-in">P(x) =<input id="c2l3-f" type="text" spellcheck="false" autocomplete="off" value="primo(x)"></label>
+<p class="hint">Usa x, números, + − * / % (resto) ^ (potencia), comparaciones (== != &lt; &lt;= &gt; &gt;=), las palabras y, o, no, y las funciones primo(x), par(x), impar(x), cuadrado(x).</p>
+<div class="ctls"><label class="ctl">Dominio: del 1 al <output id="c2l3-n-o"></output><input id="c2l3-n" type="range" min="1" max="30" step="1" value="30"></label></div>
+<div class="c2l3-g" id="c2l3-g" role="img" aria-label="Números del 1 al 30 con los que cumplen P(x) en verde"></div>
+<div class="c2l3-q" aria-live="polite"><div id="c2l3-a"></div><div id="c2l3-e"></div></div>
+<div class="readout texto" id="c2l3-out" aria-live="polite"></div></div></section>
+<section><h2>El cuantificador universal y el existencial</h2><div class="prose"><p>Hay dos maneras de convertir un predicado en una proposición sin elegir un valor: afirmar que <b>todos</b> los elementos lo cumplen, o que <b>alguno</b> lo cumple.</p></div><div class="enunciado enunciado-definicion" id="c02-cuantificadores"><p class="enunciado-t"><b>Definición 2.2</b> <span class="nombre">(cuantificador universal y existencial)</span></p><p>Sea <span class="math">P(x)</span> un predicado sobre <span class="math">U</span>.</p><ul><li>La <b>cuantificación universal</b> (<i>universal quantification</i>) <span class="math">\forall x \in U,\ P(x)</span>, «para todo <span class="math">x</span> en <span class="math">U</span>, <span class="math">P(x)</span>», es verdadera si <span class="math">P(a)</span> es verdadera para <b>cada</b> <span class="math">a \in U</span>, y falsa si hay al menos un <span class="math">a \in U</span> con <span class="math">P(a)</span> falsa.</li><li>La <b>cuantificación existencial</b> (<i>existential quantification</i>) <span class="math">\exists x \in U,\ P(x)</span>, «existe <span class="math">x</span> en <span class="math">U</span> tal que <span class="math">P(x)</span>», es verdadera si <span class="math">P(a)</span> es verdadera para <b>al menos un</b> <span class="math">a \in U</span>, y falsa si <span class="math">P(a)</span> es falsa para todos.</li></ul></div><div class="prose"><p>Ejemplos: <span class="math">\forall x \in \mathbb{R},\ x^2 \ge 0</span> es verdadera; <span class="math">\exists x \in \mathbb{N},\ x^2 = 49</span> es verdadera (el 7 es un <b>testigo</b>, <i>witness</i>); <span class="math">\exists x \in \mathbb{R},\ x^2 = -1</span> es falsa. Contraejemplo de una lectura apresurada: <span class="math">\forall x \in \mathbb{N},\ x \ge 1</span> es falsa, porque el dominio incluye el 0. Cuando el dominio se sobrentiende, se escribe simplemente <span class="math">\forall x\, P(x)</span> y <span class="math">\exists x\, P(x)</span>.</p><p>La variable cuantificada es <b>muda</b> (<i>bound</i>): <span class="math">\forall x \in \mathbb{R},\ x^2 \ge 0</span> y <span class="math">\forall t \in \mathbb{R},\ t^2 \ge 0</span> dicen lo mismo, como <span class="math">\sum_{i=1}^n i</span> y <span class="math">\sum_{k=1}^n k</span>. Una variable que no está bajo ningún cuantificador es <b>libre</b> (<i>free</i>), y una fórmula con variables libres es un predicado, no una proposición: en <span class="math">\exists y \in \mathbb{N},\ x = 2y</span> la <span class="math">y</span> es muda y la <span class="math">x</span> es libre, así que la fórmula es el predicado «<span class="math">x</span> es par». El tratamiento formal de libres, ligadas y sustitución está en <a href="https://aaramirez.github.io/logica-simbolica/04-predicados-y-cuantificadores.html" target="_blank" rel="noopener">Lógica simbólica</a>.</p><p>En un dominio finito <span class="math">U = \{a_1, \dots, a_n\}</span>, los cuantificadores son conectivos grandes:</p><div class="math-display">\forall x \in U,\ P(x) \;\equiv\; P(a_1) \wedge P(a_2) \wedge \dots \wedge P(a_n),</div><div class="math-display">\exists x \in U,\ P(x) \;\equiv\; P(a_1) \vee P(a_2) \vee \dots \vee P(a_n).</div><p>En un dominio infinito ya no hay conjunción finita que los reemplace, y por eso los cuantificadores son una pieza nueva, no una abreviatura.</p></div><figure class="fig fig-comparacion" id="02-diagrama-2"><div class="lienzo"><svg viewBox="0 0 766 316" style="min-width:640px" role="img" aria-label="El cuantificador universal como una conjunción de P(1) a P(8), falsa porque P(4) es falsa, y el existencial como una disyunción, verdadera porque P(1) es verdadera; abajo, en el dominio vacío el universal es verdadero y el existencial falso">
+<text x="20" y="26" class="t t-xs t-b t-m" text-anchor="start">UN PREDICADO EN {1, …, 8}: P(4) ES FALSA</text>
+<text x="50" y="50" class="t t-s t-b t-mono" text-anchor="middle">P(1)</text>
+<rect x="28" y="58" width="44" height="32" rx="6" class="c-enl"/><text x="50.0" y="79.0" class="t t-b t-mono k-enl" text-anchor="middle">V</text>
+<text x="142" y="50" class="t t-s t-b t-mono" text-anchor="middle">P(2)</text>
+<rect x="120" y="58" width="44" height="32" rx="6" class="c-enl"/><text x="142.0" y="79.0" class="t t-b t-mono k-enl" text-anchor="middle">V</text>
+<text x="234" y="50" class="t t-s t-b t-mono" text-anchor="middle">P(3)</text>
+<rect x="212" y="58" width="44" height="32" rx="6" class="c-enl"/><text x="234.0" y="79.0" class="t t-b t-mono k-enl" text-anchor="middle">V</text>
+<text x="326" y="50" class="t t-s t-b t-mono" text-anchor="middle">P(4)</text>
+<rect x="304" y="58" width="44" height="32" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/><text x="326.0" y="79.0" class="t t-b t-mono k-warm" text-anchor="middle">F</text>
+<text x="418" y="50" class="t t-s t-b t-mono" text-anchor="middle">P(5)</text>
+<rect x="396" y="58" width="44" height="32" rx="6" class="c-enl"/><text x="418.0" y="79.0" class="t t-b t-mono k-enl" text-anchor="middle">V</text>
+<text x="510" y="50" class="t t-s t-b t-mono" text-anchor="middle">P(6)</text>
+<rect x="488" y="58" width="44" height="32" rx="6" class="c-enl"/><text x="510.0" y="79.0" class="t t-b t-mono k-enl" text-anchor="middle">V</text>
+<text x="602" y="50" class="t t-s t-b t-mono" text-anchor="middle">P(7)</text>
+<rect x="580" y="58" width="44" height="32" rx="6" class="c-enl"/><text x="602.0" y="79.0" class="t t-b t-mono k-enl" text-anchor="middle">V</text>
+<text x="694" y="50" class="t t-s t-b t-mono" text-anchor="middle">P(8)</text>
+<rect x="672" y="58" width="44" height="32" rx="6" class="c-enl"/><text x="694.0" y="79.0" class="t t-b t-mono k-enl" text-anchor="middle">V</text>
+<rect x="14" y="110" width="360" height="120" rx="12" class="caja"/>
+<text x="28" y="132" class="t t-s t-b t-mono" text-anchor="start">∀x P(x) = P(1) ∧ P(2) ∧ … ∧ P(8)</text>
+<rect x="28" y="146" width="26" height="26" rx="6" class="c-enl"/><text x="41.0" y="164.0" class="t t-b t-mono k-enl" text-anchor="middle" style="font-size:12px">V</text>
+<text x="62" y="164" class="t t-s t-m" text-anchor="middle">∧</text>
+<rect x="70" y="146" width="26" height="26" rx="6" class="c-enl"/><text x="83.0" y="164.0" class="t t-b t-mono k-enl" text-anchor="middle" style="font-size:12px">V</text>
+<text x="104" y="164" class="t t-s t-m" text-anchor="middle">∧</text>
+<rect x="112" y="146" width="26" height="26" rx="6" class="c-enl"/><text x="125.0" y="164.0" class="t t-b t-mono k-enl" text-anchor="middle" style="font-size:12px">V</text>
+<text x="146" y="164" class="t t-s t-m" text-anchor="middle">∧</text>
+<rect x="154" y="146" width="26" height="26" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/><text x="167.0" y="164.0" class="t t-b t-mono k-warm" text-anchor="middle" style="font-size:12px">F</text>
+<text x="188" y="164" class="t t-s t-m" text-anchor="middle">∧</text>
+<rect x="196" y="146" width="26" height="26" rx="6" class="c-enl"/><text x="209.0" y="164.0" class="t t-b t-mono k-enl" text-anchor="middle" style="font-size:12px">V</text>
+<text x="230" y="164" class="t t-s t-m" text-anchor="middle">∧</text>
+<rect x="238" y="146" width="26" height="26" rx="6" class="c-enl"/><text x="251.0" y="164.0" class="t t-b t-mono k-enl" text-anchor="middle" style="font-size:12px">V</text>
+<text x="272" y="164" class="t t-s t-m" text-anchor="middle">∧</text>
+<rect x="280" y="146" width="26" height="26" rx="6" class="c-enl"/><text x="293.0" y="164.0" class="t t-b t-mono k-enl" text-anchor="middle" style="font-size:12px">V</text>
+<text x="314" y="164" class="t t-s t-m" text-anchor="middle">∧</text>
+<rect x="322" y="146" width="26" height="26" rx="6" class="c-enl"/><text x="335.0" y="164.0" class="t t-b t-mono k-enl" text-anchor="middle" style="font-size:12px">V</text>
+<text x="28" y="198" class="t t-s" text-anchor="start">una casilla F basta: la conjunción es F</text>
+<text x="28" y="218" class="t t-s t-b k-warm" text-anchor="start">P(4) es el contraejemplo</text>
+<rect x="392" y="110" width="360" height="120" rx="12" class="caja"/>
+<text x="406" y="132" class="t t-s t-b t-mono" text-anchor="start">∃x P(x) = P(1) ∨ P(2) ∨ … ∨ P(8)</text>
+<rect x="406" y="146" width="26" height="26" rx="6" class="c-enl"/><text x="419.0" y="164.0" class="t t-b t-mono k-enl" text-anchor="middle" style="font-size:12px">V</text>
+<text x="440" y="164" class="t t-s t-m" text-anchor="middle">∨</text>
+<rect x="448" y="146" width="26" height="26" rx="6" class="c-enl"/><text x="461.0" y="164.0" class="t t-b t-mono k-enl" text-anchor="middle" style="font-size:12px">V</text>
+<text x="482" y="164" class="t t-s t-m" text-anchor="middle">∨</text>
+<rect x="490" y="146" width="26" height="26" rx="6" class="c-enl"/><text x="503.0" y="164.0" class="t t-b t-mono k-enl" text-anchor="middle" style="font-size:12px">V</text>
+<text x="524" y="164" class="t t-s t-m" text-anchor="middle">∨</text>
+<rect x="532" y="146" width="26" height="26" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/><text x="545.0" y="164.0" class="t t-b t-mono k-warm" text-anchor="middle" style="font-size:12px">F</text>
+<text x="566" y="164" class="t t-s t-m" text-anchor="middle">∨</text>
+<rect x="574" y="146" width="26" height="26" rx="6" class="c-enl"/><text x="587.0" y="164.0" class="t t-b t-mono k-enl" text-anchor="middle" style="font-size:12px">V</text>
+<text x="608" y="164" class="t t-s t-m" text-anchor="middle">∨</text>
+<rect x="616" y="146" width="26" height="26" rx="6" class="c-enl"/><text x="629.0" y="164.0" class="t t-b t-mono k-enl" text-anchor="middle" style="font-size:12px">V</text>
+<text x="650" y="164" class="t t-s t-m" text-anchor="middle">∨</text>
+<rect x="658" y="146" width="26" height="26" rx="6" class="c-enl"/><text x="671.0" y="164.0" class="t t-b t-mono k-enl" text-anchor="middle" style="font-size:12px">V</text>
+<text x="692" y="164" class="t t-s t-m" text-anchor="middle">∨</text>
+<rect x="700" y="146" width="26" height="26" rx="6" class="c-enl"/><text x="713.0" y="164.0" class="t t-b t-mono k-enl" text-anchor="middle" style="font-size:12px">V</text>
+<text x="406" y="198" class="t t-s" text-anchor="start">una casilla V basta: la disyunción es V</text>
+<text x="406" y="218" class="t t-s t-b k-enl" text-anchor="start">P(1) es un testigo</text>
+<rect x="14" y="246" width="738" height="56" rx="12" class="caja"/>
+<text x="28" y="268" class="t t-xs t-b t-m" text-anchor="start">DOMINIO VACÍO</text>
+<text x="28" y="290" class="t t-s t-b" text-anchor="start">∀x ∈ ∅, P(x): V (nadie falla)</text>
+<text x="270" y="290" class="t t-s t-b" text-anchor="start">∃x ∈ ∅, P(x): F (no hay testigo)</text>
+<text x="520" y="290" class="t t-s" text-anchor="start">Python: all([]) es True, any([]) es False</text>
+</svg></div><figcaption><b>«Para todo» es un «y» gigante; «existe» es un «o» gigante.</b> Arriba, el dominio <span class="math">\{1, \dots, 8\}</span> con un predicado: cada casilla verde es un <span class="math">P(a)</span> verdadero. A la izquierda, el universal une todas las casillas con <span class="math">\wedge</span>: basta una casilla naranja para que la conjunción sea F, y esa casilla es el contraejemplo. A la derecha, el existencial las une con <span class="math">\vee</span>: basta una casilla verde, el testigo, para que sea V. Abajo, los dos casos extremos: el dominio vacío, donde el universal es V (no hay casilla que falle) y el existencial es F (no hay testigo).</figcaption></figure><div class="prose"><p>Ese último detalle tiene nombre: sobre el dominio vacío, todo universal es verdadero <b>por vacuidad</b>, como la implicación con antecedente falso del capítulo 1. «Todos los unicornios de este salón tienen alas» es verdadera. En Python, <code>all([])</code> devuelve <code>True</code> y <code>any([])</code> devuelve <code>False</code> por la misma razón.</p><p>Casi nunca se cuantifica sobre todo el dominio, sino sobre los elementos que cumplen algo. Las dos formas restringidas se escriben así, y la diferencia entre ellas es la fuente de muchos errores:</p><ul><li>«Todo primo mayor que 2 es impar»: <span class="math">\forall x\, \big(\text{primo}(x) \wedge x &gt; 2 \to \text{impar}(x)\big)</span>. El universal va con <b>implicación</b>.</li><li>«Algún primo es par»: <span class="math">\exists x\, \big(\text{primo}(x) \wedge \text{par}(x)\big)</span>. El existencial va con <b>conjunción</b>.</li></ul><p>Si se cambian, el sentido se pierde. <span class="math">\forall x\, (\text{primo}(x) \wedge \text{impar}(x))</span> diría que todos los números son primos e impares. <span class="math">\exists x\, (\text{primo}(x) \to \text{par}(x))</span> es verdadera con cualquier <span class="math">x</span> que no sea primo, como <span class="math">x = 4</span>, por vacuidad, y no dice nada sobre los primos. Para eso existe la notación <span class="math">\forall x \in A,\ P(x)</span>, que abrevia <span class="math">\forall x\, (x \in A \to P(x))</span>, y <span class="math">\exists x \in A,\ P(x)</span>, que abrevia <span class="math">\exists x\, (x \in A \wedge P(x))</span>.</p></div><figure class="fig fig-esquema" id="02-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 372" style="min-width:620px" role="img" aria-label="Cuadrado de oposición con las cuatro frases todo S es P, ningún S es P, algún S es P y algún S no es P, en símbolos; las diagonales unen cada frase con su negación">
+<rect x="30" y="30" width="260" height="90" rx="12" class="c-red"/>
+<text x="44" y="52" class="t t-xs t-b k-red" text-anchor="start">TODO S ES P</text>
+<text x="160" y="80" class="t t-b t-mono" text-anchor="middle">∀x (S(x) → P(x))</text>
+<text x="160" y="104" class="t t-s t-m" text-anchor="middle">«todos entregaron»</text>
+<rect x="470" y="30" width="260" height="90" rx="12" class="c-red"/>
+<text x="484" y="52" class="t t-xs t-b k-red" text-anchor="start">NINGÚN S ES P</text>
+<text x="600" y="80" class="t t-b t-mono" text-anchor="middle">∀x (S(x) → ¬P(x))</text>
+<text x="600" y="104" class="t t-s t-m" text-anchor="middle">«nadie entregó»</text>
+<rect x="30" y="240" width="260" height="90" rx="12" class="c-red"/>
+<text x="44" y="262" class="t t-xs t-b k-red" text-anchor="start">ALGÚN S ES P</text>
+<text x="160" y="290" class="t t-b t-mono" text-anchor="middle">∃x (S(x) ∧ P(x))</text>
+<text x="160" y="314" class="t t-s t-m" text-anchor="middle">«alguien entregó»</text>
+<rect x="470" y="240" width="260" height="90" rx="12" class="c-red"/>
+<text x="484" y="262" class="t t-xs t-b k-red" text-anchor="start">ALGÚN S NO ES P</text>
+<text x="600" y="290" class="t t-b t-mono" text-anchor="middle">∃x (S(x) ∧ ¬P(x))</text>
+<text x="600" y="314" class="t t-s t-m" text-anchor="middle">«alguien no entregó»</text>
+<line x1="290" y1="120" x2="470" y2="240" style="stroke:var(--warm);stroke-width:3"/>
+<line x1="470" y1="120" x2="290" y2="240" style="stroke:var(--warm);stroke-width:3"/>
+<rect x="300" y="163" width="160" height="34" rx="8" class="caja"/>
+<text x="380" y="185" class="t t-s t-b k-warm" text-anchor="middle">diagonal = negación</text>
+<text x="160" y="182" class="t t-s t-b" text-anchor="middle">∀ va con →</text>
+<text x="160" y="200" class="t t-s t-b" text-anchor="middle">∃ va con ∧</text>
+<text x="380" y="360" class="t t-s t-m" text-anchor="middle">S: estudiante del curso · P: entregó la tarea</text>
+</svg></div><figcaption><b>El cuadrado de oposición (<i>square of opposition</i>): las cuatro frases clásicas.</b> En las esquinas, «todo <span class="math">S</span> es <span class="math">P</span>» (<span class="math">\forall x\,(S(x) \to P(x))</span>), «ningún <span class="math">S</span> es <span class="math">P</span>» (<span class="math">\forall x\,(S(x) \to \neg P(x))</span>), «algún <span class="math">S</span> es <span class="math">P</span>» (<span class="math">\exists x\,(S(x) \wedge P(x))</span>) y «algún <span class="math">S</span> no es <span class="math">P</span>» (<span class="math">\exists x\,(S(x) \wedge \neg P(x))</span>), con el ejemplo «<span class="math">S</span>: estudiante del curso, <span class="math">P</span>: entregó la tarea». Las diagonales, en naranja, unen cada frase con su <b>negación</b>: «todo <span class="math">S</span> es <span class="math">P</span>» con «algún <span class="math">S</span> no es <span class="math">P</span>». Es la regla que la siguiente sección demuestra.</figcaption></figure><div class="prose"><p>En Python, <code>all(p(x) for x in datos)</code> es el universal y <code>any(...)</code> el existencial. En SQL, <code>WHERE EXISTS (SELECT ...)</code> es un existencial sobre las filas de una subconsulta. En un asistente de demostración como Lean, <span class="math">\forall</span> y <span class="math">\exists</span> se escriben igual que en papel, y demostrar un existencial obliga a entregar el testigo.</p></div></section>
+<section><h2>Negar un cuantificador: el contraejemplo</h2><div class="prose"><p>Un estudiante dice: «Todo número primo es impar». Para refutarlo no hace falta una teoría; basta un número: el 2. Eso es negar un universal.</p></div><div class="enunciado enunciado-teorema" id="c02-negacion"><p class="enunciado-t"><b>Teorema 2.3</b> <span class="nombre">(negación de los cuantificadores)</span></p><p>Para todo predicado <span class="math">P(x)</span> sobre un dominio <span class="math">U</span>,</p><div class="math-display" id="eq:c02-negacion">\begin{aligned} \neg\, \forall x \in U,\ P(x) \;&amp;\equiv\; \exists x \in U,\ \neg P(x), \\ \neg\, \exists x \in U,\ P(x) \;&amp;\equiv\; \forall x \in U,\ \neg P(x). \end{aligned}\tag{2.1}</div></div><div class="prose"><p>La idea: «no todos cumplen» es lo mismo que «alguno no cumple»; y «nadie cumple» es lo mismo que «todos no cumplen». En un dominio finito es exactamente De Morgan aplicado a la conjunción o la disyunción gigante.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c02-negacion">Teorema 2.3</a></summary><p>Primera equivalencia. <span class="math">\neg\, \forall x \in U,\ P(x)</span> es verdadera si y solo si <span class="math">\forall x \in U,\ P(x)</span> es falsa. Por la definición del universal, eso ocurre si y solo si hay al menos un <span class="math">a \in U</span> con <span class="math">P(a)</span> falsa, es decir, con <span class="math">\neg P(a)</span> verdadera. Y eso es, por la definición del existencial, que <span class="math">\exists x \in U,\ \neg P(x)</span> sea verdadera. Las dos proposiciones son verdaderas exactamente en las mismas situaciones.</p><p>Segunda equivalencia. Aplicamos la primera al predicado <span class="math">\neg P</span>: <span class="math">\neg\, \forall x,\ \neg P(x) \equiv \exists x,\ \neg\neg P(x) \equiv \exists x,\ P(x)</span>. Negando los dos lados, <span class="math">\forall x,\ \neg P(x) \equiv \neg\, \exists x,\ P(x)</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-definicion" id="c02-contraejemplo"><p class="enunciado-t"><b>Definición 2.4</b> <span class="nombre">(contraejemplo)</span></p><p>Un <b>contraejemplo</b> (<i>counterexample</i>) de una afirmación universal <span class="math">\forall x \in U,\ P(x)</span> es un elemento <span class="math">a \in U</span> con <span class="math">P(a)</span> falsa. Por el <a class="ref" href="#c02-negacion">Teorema 2.3</a>, exhibir un contraejemplo <b>demuestra</b> que la afirmación universal es falsa.</p></div><div class="prose"><p>Ejemplo: «para todo <span class="math">n \in \mathbb{N}</span>, <span class="math">n^2 - n + 11</span> es primo» da primos para <span class="math">n = 0, 1, \dots, 10</span> (11, 11, 13, 17, 23, 31, 41, 53, 67, 83, 101), pero <span class="math">n = 11</span> da <span class="math">121 = 11^2</span>: un contraejemplo y la afirmación es falsa. Contraejemplo de lo que <b>no</b> es un contraejemplo: para refutar «todo primo mayor que 2 es impar», el 9 no sirve; es impar y no es primo, así que no cumple la hipótesis. Un contraejemplo de <span class="math">\forall x\,(S(x) \to P(x))</span> tiene que cumplir <span class="math">S</span> y fallar <span class="math">P</span>: es la casilla naranja de la implicación.</p><p>Hay una asimetría profunda aquí. Un contraejemplo refuta un universal para siempre. En cambio, mil ejemplos a favor no lo demuestran: el polinomio de arriba acierta once veces seguidas antes de fallar. Pierre de Fermat creyó que todos los números <span class="math">2^{2^n} + 1</span> eran primos (lo son para <span class="math">n = 0, 1, 2, 3, 4</span>: 3, 5, 17, 257 y 65.537), y en 1732 Leonhard Euler mostró que para <span class="math">n = 5</span> se obtiene <span class="math">4.294.967.297 = 641 \times 6.700.417</span>. Para demostrar un universal hace falta un argumento que valga para un <span class="math">x</span> <b>cualquiera</b>; los métodos están en el <a href="03-metodos-de-demostracion.html">capítulo 3</a>.</p></div><div class="lab" id="02-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Caza de contraejemplos: el laboratorio propone una afirmación universal y tú buscas el <span class="math">x</span> que la rompe</h3></div><p class="hint">Elige una afirmación y escribe valores de <span class="math">x</span> uno a uno. Cada valor probado queda en la franja, verde si cumple y naranja si rompe la afirmación, y un contador lleva la cuenta. Cuando encuentres el contraejemplo, la lectura explica por qué es uno. Una de las afirmaciones es verdadera: ahí el contador sube sin fin, y ninguna cantidad de casos la demuestra.</p><style>
+[id="02-lab-4"] .c2l4-af{font:600 1.02rem var(--f-body);background:var(--paper);border-radius:8px;padding:8px 12px}
+[id="02-lab-4"] .c2l4-in{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+[id="02-lab-4"] .c2l4-in input{width:150px;font:600 1.05rem var(--f-mono);padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+[id="02-lab-4"] .c2l4-cont{font:700 1.4rem var(--f-display);color:var(--accent)}
+[id="02-lab-4"] .c2l4-cont small{font:500 .85rem var(--f-body);color:var(--muted);display:block}
+[id="02-lab-4"] .c2l4-franja{display:flex;flex-wrap:wrap;gap:5px;min-height:40px;border:1px dashed var(--line);border-radius:8px;padding:6px}
+[id="02-lab-4"] .c2l4-franja span{font:700 .85rem var(--f-mono);padding:5px 8px;border-radius:6px;border:1px solid var(--good);background:var(--good-soft);color:var(--good)}
+[id="02-lab-4"] .c2l4-franja span.mal{border-color:var(--warm);background:var(--warm-soft);color:var(--warm)}
+[id="02-lab-4"] .c2l4-franja span.na{border-color:var(--line);background:var(--paper);color:var(--muted)}
+</style>
+<div class="opciones"><label>Afirmación<select id="c2l4-ej">
+  <option value="primo">Todo número primo es impar</option>
+  <option value="poli">Para todo n natural, n² − n + 11 es primo</option>
+  <option value="pot">Para todo n ≥ 1, 2ⁿ &gt; n²</option>
+  <option value="cuad">Para todo real x, x² ≥ x</option>
+  <option value="tres">Todo entero positivo es suma de tres cuadrados (a² + b² + c², con a, b, c ≥ 0)</option>
+  <option value="fermat">Para todo n natural, 2^(2ⁿ) + 1 es primo</option>
+  <option value="ocho">Para todo n impar, n² − 1 es múltiplo de 8</option>
+</select></label></div>
+<div class="c2l4-af" id="c2l4-af"></div>
+<div class="c2l4-in">
+  <label for="c2l4-x" style="font:600 .9rem var(--f-display)">Prueba con</label>
+  <input id="c2l4-x" type="text" inputmode="decimal" autocomplete="off" value="3">
+  <button type="button" class="primary" id="c2l4-ok">Probar</button>
+  <button type="button" id="c2l4-diez">Probar los siguientes 10</button>
+  <button type="button" id="c2l4-ver">Me rindo</button>
+</div>
+<div class="c2l4-cont" id="c2l4-c"></div>
+<div class="c2l4-franja" id="c2l4-f" aria-label="Valores probados"></div>
+<div class="readout texto" id="c2l4-out" aria-live="polite"></div></div><div class="prose"><p>Para negar frases con varios cuantificadores se aplica el <a class="ref" href="#c02-negacion">Teorema 2.3</a> una y otra vez, de afuera hacia adentro: cada vez que la negación cruza un cuantificador, lo cambia por el otro, y al final niega el predicado del fondo.</p></div><div class="enunciado enunciado-ejemplo" id="c02-ej-negar-tres"><p class="enunciado-t"><b>Ejemplo 2.5</b> <span class="nombre">(negar tres cuantificadores)</span></p><p>Negamos «para todo <span class="math">x</span> existe <span class="math">y</span> tal que para todo <span class="math">z</span>, <span class="math">x + y &gt; z</span>»:</p><div class="math-display">\begin{aligned} \neg\, \forall x\, \exists y\, \forall z,\ x + y &gt; z &amp;\equiv \exists x\, \neg\, \exists y\, \forall z,\ x + y &gt; z \\ &amp;\equiv \exists x\, \forall y\, \neg\, \forall z,\ x + y &gt; z \\ &amp;\equiv \exists x\, \forall y\, \exists z\, \neg(x + y &gt; z) \\ &amp;\equiv \exists x\, \forall y\, \exists z,\ x + y \le z. \end{aligned}</div><p>En los reales, la negación es la verdadera: para cualquier <span class="math">x</span> y cualquier <span class="math">y</span>, el número <span class="math">z = x + y</span> cumple <span class="math">x + y \le z</span>. Fíjate en que el último paso usa que la negación de <span class="math">&gt;</span> es <span class="math">\le</span>, no <span class="math">&lt;</span>.</p></div><figure class="fig fig-flujo" id="02-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 350" style="min-width:620px" role="img" aria-label="La negación de para todo x existe y para todo z, x más y mayor que z, en cinco renglones: el símbolo de negación avanza un cuantificador por paso, cada cuantificador que cruza cambia de para todo a existe o al revés, y al final el predicado se vuelve x más y menor o igual que z">
+<text x="20" y="26" class="t t-xs t-b t-m" text-anchor="start">NEGAR ∀x ∃y ∀z, x + y &gt; z</text>
+<rect x="16" y="44" width="520" height="44" rx="8" class="caja"/>
+<text x="30" y="71" class="t t-b t-m" text-anchor="start"></text>
+<rect x="56" y="52" width="30" height="28" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="71.0" y="72" class="t t-b k-warm" text-anchor="middle" style="font-size:16px">¬</text>
+<text x="111.0" y="72" class="t t-b t-mono" text-anchor="middle">∀x</text>
+<text x="151.0" y="72" class="t t-b t-mono" text-anchor="middle">∃y</text>
+<text x="191.0" y="72" class="t t-b t-mono" text-anchor="middle">∀z</text>
+<text x="271.0" y="72" class="t t-b t-mono" text-anchor="middle">x + y &gt; z</text>
+<text x="556" y="71" class="t t-s t-m" text-anchor="start">la frase, negada</text>
+<rect x="16" y="100" width="520" height="44" rx="8" class="caja"/>
+<text x="30" y="127" class="t t-b t-m" text-anchor="start">≡</text>
+<rect x="56" y="108" width="30" height="28" rx="6" class="c-tra"/>
+<text x="71.0" y="128" class="t t-b t-mono k-tra" text-anchor="middle">∃x</text>
+<rect x="96" y="108" width="30" height="28" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="111.0" y="128" class="t t-b k-warm" text-anchor="middle" style="font-size:16px">¬</text>
+<text x="151.0" y="128" class="t t-b t-mono" text-anchor="middle">∃y</text>
+<text x="191.0" y="128" class="t t-b t-mono" text-anchor="middle">∀z</text>
+<text x="271.0" y="128" class="t t-b t-mono" text-anchor="middle">x + y &gt; z</text>
+<text x="556" y="127" class="t t-s t-b" text-anchor="start">Paso 1: ¬∀x ≡ ∃x ¬</text>
+<rect x="16" y="156" width="520" height="44" rx="8" class="caja"/>
+<text x="30" y="183" class="t t-b t-m" text-anchor="start">≡</text>
+<rect x="56" y="164" width="30" height="28" rx="6" class="c-tra"/>
+<text x="71.0" y="184" class="t t-b t-mono k-tra" text-anchor="middle">∃x</text>
+<rect x="96" y="164" width="30" height="28" rx="6" class="c-tra"/>
+<text x="111.0" y="184" class="t t-b t-mono k-tra" text-anchor="middle">∀y</text>
+<rect x="136" y="164" width="30" height="28" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="151.0" y="184" class="t t-b k-warm" text-anchor="middle" style="font-size:16px">¬</text>
+<text x="191.0" y="184" class="t t-b t-mono" text-anchor="middle">∀z</text>
+<text x="271.0" y="184" class="t t-b t-mono" text-anchor="middle">x + y &gt; z</text>
+<text x="556" y="183" class="t t-s t-b" text-anchor="start">Paso 2: ¬∃y ≡ ∀y ¬</text>
+<rect x="16" y="212" width="520" height="44" rx="8" class="caja"/>
+<text x="30" y="239" class="t t-b t-m" text-anchor="start">≡</text>
+<rect x="56" y="220" width="30" height="28" rx="6" class="c-tra"/>
+<text x="71.0" y="240" class="t t-b t-mono k-tra" text-anchor="middle">∃x</text>
+<rect x="96" y="220" width="30" height="28" rx="6" class="c-tra"/>
+<text x="111.0" y="240" class="t t-b t-mono k-tra" text-anchor="middle">∀y</text>
+<rect x="136" y="220" width="30" height="28" rx="6" class="c-tra"/>
+<text x="151.0" y="240" class="t t-b t-mono k-tra" text-anchor="middle">∃z</text>
+<rect x="176" y="220" width="30" height="28" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="191.0" y="240" class="t t-b k-warm" text-anchor="middle" style="font-size:16px">¬</text>
+<text x="271.0" y="240" class="t t-b t-mono" text-anchor="middle">x + y &gt; z</text>
+<text x="556" y="239" class="t t-s t-b" text-anchor="start">Paso 3: ¬∀z ≡ ∃z ¬</text>
+<rect x="16" y="268" width="520" height="44" rx="8" class="caja"/>
+<text x="30" y="295" class="t t-b t-m" text-anchor="start">≡</text>
+<rect x="56" y="276" width="30" height="28" rx="6" class="c-tra"/>
+<text x="71.0" y="296" class="t t-b t-mono k-tra" text-anchor="middle">∃x</text>
+<rect x="96" y="276" width="30" height="28" rx="6" class="c-tra"/>
+<text x="111.0" y="296" class="t t-b t-mono k-tra" text-anchor="middle">∀y</text>
+<rect x="136" y="276" width="30" height="28" rx="6" class="c-tra"/>
+<text x="151.0" y="296" class="t t-b t-mono k-tra" text-anchor="middle">∃z</text>
+<rect x="176" y="276" width="110" height="28" rx="6" class="c-tra"/>
+<text x="231.0" y="296" class="t t-b t-mono k-tra" text-anchor="middle">x + y ≤ z</text>
+<text x="556" y="295" class="t t-s t-b" text-anchor="start">Paso 4: ¬(a &gt; b) ≡ a ≤ b</text>
+<text x="20" y="336" class="t t-s t-m" text-anchor="start">En naranja, el ¬ que avanza; en morado, lo que ya cambió de forma al cruzarlo.</text>
+</svg></div><figcaption><b>La negación viaja hacia adentro.</b> Cinco renglones: la frase negada y uno por cada paso del ejemplo anterior. En cada paso, el símbolo <span class="math">\neg</span> (en naranja) avanza una posición hacia la derecha, y el cuantificador que acaba de cruzar cambia de color y de forma: <span class="math">\forall</span> se vuelve <span class="math">\exists</span> y <span class="math">\exists</span> se vuelve <span class="math">\forall</span>. En el último renglón el <span class="math">\neg</span> llega al predicado y lo transforma: <span class="math">&gt;</span> se vuelve <span class="math">\le</span>. A la derecha, la regla de cada paso.</figcaption></figure><div class="lab" id="02-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Negador paso a paso: arma una frase con tres cuantificadores y mira moverse la negación</h3></div><p class="hint">Elige los tres cuantificadores y el predicado del fondo, y pulsa «Siguiente paso» para ver la negación avanzar un cuantificador a la vez. El laboratorio también evalúa la frase original y su negación en el dominio <span class="math">\{0, 1, 2, 3\}</span>: siempre una es verdadera y la otra falsa.</p><style>
+[id="02-lab-2"] .c2l2-sel{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+[id="02-lab-2"] .c2l2-sel label{display:grid;gap:4px;font:600 .82rem var(--f-display);color:var(--muted)}
+[id="02-lab-2"] .c2l2-sel select{width:auto}
+[id="02-lab-2"] ol.c2l2-pasos{list-style:none;margin:0;padding:0;display:grid;gap:6px;counter-reset:paso}
+[id="02-lab-2"] ol.c2l2-pasos li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:10px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--card)}
+@media (max-width:640px){[id="02-lab-2"] ol.c2l2-pasos li{grid-template-columns:minmax(0,1fr)}}
+[id="02-lab-2"] ol.c2l2-pasos li.nuevo{border-color:var(--accent);background:var(--accent-soft)}
+[id="02-lab-2"] .c2l2-f{font:600 1.02rem var(--f-mono);overflow-wrap:anywhere}
+[id="02-lab-2"] .c2l2-f .neg{color:var(--warm);font-weight:800}
+[id="02-lab-2"] .c2l2-f .cam{color:var(--c-tra);font-weight:800;text-decoration:underline}
+[id="02-lab-2"] .c2l2-r{font:400 .85rem var(--f-body);color:var(--muted)}
+</style>
+<div class="c2l2-sel">
+  <label>Primer<select id="c2l2-q1"><option value="A">∀x</option><option value="E">∃x</option></select></label>
+  <label>Segundo<select id="c2l2-q2"><option value="E">∃y</option><option value="A">∀y</option></select></label>
+  <label>Tercero<select id="c2l2-q3"><option value="A">∀z</option><option value="E">∃z</option></select></label>
+  <label>Predicado<select id="c2l2-p">
+    <option value="0">x + y &gt; z</option>
+    <option value="1">x · y = z</option>
+    <option value="2">x &lt; y ∧ y &lt; z</option>
+    <option value="3">x = 0 → y = z</option>
+    <option value="4">x + y = z</option>
+  </select></label>
+</div>
+<div class="btns"><button type="button" class="primary" id="c2l2-sig">Siguiente paso</button><button type="button" id="c2l2-todo">Todos los pasos</button><button type="button" id="c2l2-ini">Empezar de nuevo</button></div>
+<ol class="c2l2-pasos" id="c2l2-l" aria-live="polite"></ol>
+<div class="readout texto" id="c2l2-out" aria-live="polite"></div></div></section>
+<section><h2>El orden importa: ∀x ∃y frente a ∃y ∀x</h2><div class="prose"><p>Compara dos frases sobre las personas: «toda persona tiene una madre» y «hay una madre de todas las personas». Usan las mismas palabras, pero la primera es verdadera y la segunda absurda. La diferencia está solo en el orden.</p><p>Con <span class="math">M(x, y)</span>: «<span class="math">y</span> es madre de <span class="math">x</span>»:</p><ul><li><span class="math">\forall x\, \exists y,\ M(x, y)</span>: para cada persona <span class="math">x</span> hay una <span class="math">y</span>, que <b>puede depender de <span class="math">x</span></b>, que es su madre.</li><li><span class="math">\exists y\, \forall x,\ M(x, y)</span>: hay una sola <span class="math">y</span>, <b>la misma para todos</b>, que es madre de cada <span class="math">x</span>.</li></ul><p>En matemática pasa lo mismo. <span class="math">\forall x \in \mathbb{N}\ \exists y \in \mathbb{N},\ y &gt; x</span> («todo natural tiene uno mayor») es verdadera: dado <span class="math">x</span>, sirve <span class="math">y = x + 1</span>. Pero <span class="math">\exists y \in \mathbb{N}\ \forall x \in \mathbb{N},\ y &gt; x</span> («hay un natural mayor que todos») es falsa: ningún <span class="math">y</span> es mayor que sí mismo.</p></div><figure class="fig fig-comparacion" id="02-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 330" style="min-width:620px" role="img" aria-label="Dos cuadrículas de seis por seis con filas x y columnas y: en x más y igual a 7 cada fila tiene un punto pero ninguna columna está llena; en y divide a x la columna del 1 está llena, así que las dos frases son verdaderas">
+<text x="50" y="26" class="t t-b" text-anchor="start">R(x, y): x + y = 7</text><text x="190" y="48" class="t t-s t-m" text-anchor="middle">y →</text><text x="85" y="64" class="t t-s t-b t-m" text-anchor="middle">1</text><text x="125" y="64" class="t t-s t-b t-m" text-anchor="middle">2</text><text x="165" y="64" class="t t-s t-b t-m" text-anchor="middle">3</text><text x="205" y="64" class="t t-s t-b t-m" text-anchor="middle">4</text><text x="245" y="64" class="t t-s t-b t-m" text-anchor="middle">5</text><text x="285" y="64" class="t t-s t-b t-m" text-anchor="middle">6</text><text x="52" y="93" class="t t-s t-b t-m" text-anchor="start">1</text><rect x="70" y="72" width="30" height="30" rx="5" class="caja"/><rect x="110" y="72" width="30" height="30" rx="5" class="caja"/><rect x="150" y="72" width="30" height="30" rx="5" class="caja"/><rect x="190" y="72" width="30" height="30" rx="5" class="caja"/><rect x="230" y="72" width="30" height="30" rx="5" class="caja"/><rect x="270" y="72" width="30" height="30" rx="5" class="caja"/><circle cx="285" cy="87" r="7" class="c-red" style="stroke-width:2"/><text x="52" y="129" class="t t-s t-b t-m" text-anchor="start">2</text><rect x="70" y="108" width="30" height="30" rx="5" class="caja"/><rect x="110" y="108" width="30" height="30" rx="5" class="caja"/><rect x="150" y="108" width="30" height="30" rx="5" class="caja"/><rect x="190" y="108" width="30" height="30" rx="5" class="caja"/><rect x="230" y="108" width="30" height="30" rx="5" class="caja"/><circle cx="245" cy="123" r="7" class="c-red" style="stroke-width:2"/><rect x="270" y="108" width="30" height="30" rx="5" class="caja"/><text x="52" y="165" class="t t-s t-b t-m" text-anchor="start">3</text><rect x="70" y="144" width="30" height="30" rx="5" class="caja"/><rect x="110" y="144" width="30" height="30" rx="5" class="caja"/><rect x="150" y="144" width="30" height="30" rx="5" class="caja"/><rect x="190" y="144" width="30" height="30" rx="5" class="caja"/><circle cx="205" cy="159" r="7" class="c-red" style="stroke-width:2"/><rect x="230" y="144" width="30" height="30" rx="5" class="caja"/><rect x="270" y="144" width="30" height="30" rx="5" class="caja"/><text x="52" y="201" class="t t-s t-b t-m" text-anchor="start">4</text><rect x="70" y="180" width="30" height="30" rx="5" class="caja"/><rect x="110" y="180" width="30" height="30" rx="5" class="caja"/><rect x="150" y="180" width="30" height="30" rx="5" class="caja"/><circle cx="165" cy="195" r="7" class="c-red" style="stroke-width:2"/><rect x="190" y="180" width="30" height="30" rx="5" class="caja"/><rect x="230" y="180" width="30" height="30" rx="5" class="caja"/><rect x="270" y="180" width="30" height="30" rx="5" class="caja"/><text x="52" y="237" class="t t-s t-b t-m" text-anchor="start">5</text><rect x="70" y="216" width="30" height="30" rx="5" class="caja"/><rect x="110" y="216" width="30" height="30" rx="5" class="caja"/><circle cx="125" cy="231" r="7" class="c-red" style="stroke-width:2"/><rect x="150" y="216" width="30" height="30" rx="5" class="caja"/><rect x="190" y="216" width="30" height="30" rx="5" class="caja"/><rect x="230" y="216" width="30" height="30" rx="5" class="caja"/><rect x="270" y="216" width="30" height="30" rx="5" class="caja"/><text x="52" y="273" class="t t-s t-b t-m" text-anchor="start">6</text><rect x="70" y="252" width="30" height="30" rx="5" class="caja"/><circle cx="85" cy="267" r="7" class="c-red" style="stroke-width:2"/><rect x="110" y="252" width="30" height="30" rx="5" class="caja"/><rect x="150" y="252" width="30" height="30" rx="5" class="caja"/><rect x="190" y="252" width="30" height="30" rx="5" class="caja"/><rect x="230" y="252" width="30" height="30" rx="5" class="caja"/><rect x="270" y="252" width="30" height="30" rx="5" class="caja"/><text x="36" y="180" class="t t-s t-m" text-anchor="start">x</text><text x="50" y="296" class="t t-s t-b k-enl" text-anchor="start">∀x ∃y: V, cada fila tiene un punto</text><text x="50" y="316" class="t t-s t-b k-warm" text-anchor="start">∃y ∀x: F, ninguna columna llena</text>
+<text x="430" y="26" class="t t-b" text-anchor="start">R(x, y): y divide a x</text><text x="570" y="48" class="t t-s t-m" text-anchor="middle">y →</text><text x="465" y="64" class="t t-s t-b t-m" text-anchor="middle">1</text><text x="505" y="64" class="t t-s t-b t-m" text-anchor="middle">2</text><text x="545" y="64" class="t t-s t-b t-m" text-anchor="middle">3</text><text x="585" y="64" class="t t-s t-b t-m" text-anchor="middle">4</text><text x="625" y="64" class="t t-s t-b t-m" text-anchor="middle">5</text><text x="665" y="64" class="t t-s t-b t-m" text-anchor="middle">6</text><text x="432" y="93" class="t t-s t-b t-m" text-anchor="start">1</text><rect x="450" y="72" width="30" height="30" rx="5" class="c-enl"/><circle cx="465" cy="87" r="7" class="c-red" style="stroke-width:2"/><rect x="490" y="72" width="30" height="30" rx="5" class="caja"/><rect x="530" y="72" width="30" height="30" rx="5" class="caja"/><rect x="570" y="72" width="30" height="30" rx="5" class="caja"/><rect x="610" y="72" width="30" height="30" rx="5" class="caja"/><rect x="650" y="72" width="30" height="30" rx="5" class="caja"/><text x="432" y="129" class="t t-s t-b t-m" text-anchor="start">2</text><rect x="450" y="108" width="30" height="30" rx="5" class="c-enl"/><circle cx="465" cy="123" r="7" class="c-red" style="stroke-width:2"/><rect x="490" y="108" width="30" height="30" rx="5" class="caja"/><circle cx="505" cy="123" r="7" class="c-red" style="stroke-width:2"/><rect x="530" y="108" width="30" height="30" rx="5" class="caja"/><rect x="570" y="108" width="30" height="30" rx="5" class="caja"/><rect x="610" y="108" width="30" height="30" rx="5" class="caja"/><rect x="650" y="108" width="30" height="30" rx="5" class="caja"/><text x="432" y="165" class="t t-s t-b t-m" text-anchor="start">3</text><rect x="450" y="144" width="30" height="30" rx="5" class="c-enl"/><circle cx="465" cy="159" r="7" class="c-red" style="stroke-width:2"/><rect x="490" y="144" width="30" height="30" rx="5" class="caja"/><rect x="530" y="144" width="30" height="30" rx="5" class="caja"/><circle cx="545" cy="159" r="7" class="c-red" style="stroke-width:2"/><rect x="570" y="144" width="30" height="30" rx="5" class="caja"/><rect x="610" y="144" width="30" height="30" rx="5" class="caja"/><rect x="650" y="144" width="30" height="30" rx="5" class="caja"/><text x="432" y="201" class="t t-s t-b t-m" text-anchor="start">4</text><rect x="450" y="180" width="30" height="30" rx="5" class="c-enl"/><circle cx="465" cy="195" r="7" class="c-red" style="stroke-width:2"/><rect x="490" y="180" width="30" height="30" rx="5" class="caja"/><circle cx="505" cy="195" r="7" class="c-red" style="stroke-width:2"/><rect x="530" y="180" width="30" height="30" rx="5" class="caja"/><rect x="570" y="180" width="30" height="30" rx="5" class="caja"/><circle cx="585" cy="195" r="7" class="c-red" style="stroke-width:2"/><rect x="610" y="180" width="30" height="30" rx="5" class="caja"/><rect x="650" y="180" width="30" height="30" rx="5" class="caja"/><text x="432" y="237" class="t t-s t-b t-m" text-anchor="start">5</text><rect x="450" y="216" width="30" height="30" rx="5" class="c-enl"/><circle cx="465" cy="231" r="7" class="c-red" style="stroke-width:2"/><rect x="490" y="216" width="30" height="30" rx="5" class="caja"/><rect x="530" y="216" width="30" height="30" rx="5" class="caja"/><rect x="570" y="216" width="30" height="30" rx="5" class="caja"/><rect x="610" y="216" width="30" height="30" rx="5" class="caja"/><circle cx="625" cy="231" r="7" class="c-red" style="stroke-width:2"/><rect x="650" y="216" width="30" height="30" rx="5" class="caja"/><text x="432" y="273" class="t t-s t-b t-m" text-anchor="start">6</text><rect x="450" y="252" width="30" height="30" rx="5" class="c-enl"/><circle cx="465" cy="267" r="7" class="c-red" style="stroke-width:2"/><rect x="490" y="252" width="30" height="30" rx="5" class="caja"/><circle cx="505" cy="267" r="7" class="c-red" style="stroke-width:2"/><rect x="530" y="252" width="30" height="30" rx="5" class="caja"/><circle cx="545" cy="267" r="7" class="c-red" style="stroke-width:2"/><rect x="570" y="252" width="30" height="30" rx="5" class="caja"/><rect x="610" y="252" width="30" height="30" rx="5" class="caja"/><rect x="650" y="252" width="30" height="30" rx="5" class="caja"/><circle cx="665" cy="267" r="7" class="c-red" style="stroke-width:2"/><text x="416" y="180" class="t t-s t-m" text-anchor="start">x</text><text x="430" y="296" class="t t-s t-b k-enl" text-anchor="start">∀x ∃y: V, cada fila tiene un punto</text><text x="430" y="316" class="t t-s t-b k-enl" text-anchor="start">∃y ∀x: V, la columna 1 está llena</text>
+</svg></div><figcaption><b>El orden de los cuantificadores en una cuadrícula.</b> La relación <span class="math">R(x, y)</span> se dibuja como una tabla: una fila por cada <span class="math">x</span>, una columna por cada <span class="math">y</span>, y un punto donde <span class="math">R(x, y)</span> es verdadera. A la izquierda, «<span class="math">x + y = 7</span>» en <span class="math">\{1, \dots, 6\}</span>: cada fila tiene un punto, así que <span class="math">\forall x\, \exists y</span> es V; pero ninguna columna está llena, así que <span class="math">\exists y\, \forall x</span> es F. A la derecha, «<span class="math">y</span> divide a <span class="math">x</span>»: la columna del 1 está llena, así que <span class="math">\exists y\, \forall x</span> es V, y entonces también lo es <span class="math">\forall x\, \exists y</span>.</figcaption></figure><div class="prose"><p>Las dos lecturas no son independientes: una implica a la otra, pero no al revés.</p></div><div class="enunciado enunciado-teorema" id="c02-orden"><p class="enunciado-t"><b>Teorema 2.6</b> <span class="nombre">(∃∀ implica ∀∃)</span></p><p>Para toda relación <span class="math">R(x, y)</span> sobre dominios <span class="math">A</span> y <span class="math">B</span>,</p><div class="math-display">\Big(\exists y \in B\ \forall x \in A,\ R(x, y)\Big) \;\Rightarrow\; \Big(\forall x \in A\ \exists y \in B,\ R(x, y)\Big).</div><p>La implicación recíproca es falsa en general.</p></div><div class="prose"><p>La idea: si hay una <span class="math">y</span> que sirve para todos los <span class="math">x</span>, esa misma <span class="math">y</span> sirve como testigo para cada <span class="math">x</span> por separado. Al revés no, porque cada <span class="math">x</span> puede necesitar una <span class="math">y</span> distinta.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c02-orden">Teorema 2.6</a></summary><p>Supongamos que existe <span class="math">y_0 \in B</span> con <span class="math">R(x, y_0)</span> verdadera para todo <span class="math">x \in A</span>. Sea <span class="math">x \in A</span> cualquiera. Entonces <span class="math">R(x, y_0)</span> es verdadera, así que existe un <span class="math">y \in B</span> (a saber, <span class="math">y_0</span>) con <span class="math">R(x, y)</span>. Como <span class="math">x</span> era cualquiera, vale <span class="math">\forall x \in A\ \exists y \in B,\ R(x, y)</span>.</p><p>Para la recíproca basta un contraejemplo: con <span class="math">A = B = \mathbb{N}</span> y <span class="math">R(x, y)</span>: «<span class="math">y &gt; x</span>», ya vimos que <span class="math">\forall x\, \exists y</span> es verdadera y <span class="math">\exists y\, \forall x</span> es falsa. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Cuantificadores del mismo tipo sí se pueden intercambiar: <span class="math">\forall x\, \forall y</span> dice lo mismo que <span class="math">\forall y\, \forall x</span> (todos los pares), y <span class="math">\exists x\, \exists y</span> lo mismo que <span class="math">\exists y\, \exists x</span> (algún par). El problema aparece solo cuando se mezclan.</p></div><div class="lab" id="02-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El juego del ∀∃: tú eliges <span class="math">x</span>, el laboratorio busca <span class="math">y</span> (y al revés), sobre una cuadrícula de puntos</h3></div><p class="hint">Elige una relación sobre <span class="math">\{1, \dots, 8\}</span> o marca tú los puntos tocando la cuadrícula. En el modo «<span class="math">\forall x\, \exists y</span>», toca una fila: el laboratorio busca un <span class="math">y</span> que sirva para ese <span class="math">x</span>. En el modo «<span class="math">\exists y\, \forall x</span>», toca una columna: el laboratorio revisa todos los <span class="math">x</span> y te muestra cuál falla. La lectura dice cuál de las dos frases es verdadera y por qué.</p><style>
+[id="02-lab-1"] .c2l1-dos{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:700px){[id="02-lab-1"] .c2l1-dos{grid-template-columns:minmax(0,1fr)}}
+[id="02-lab-1"] .c2l1-caja{overflow-x:auto}
+[id="02-lab-1"] table{width:auto;border-collapse:collapse;margin:0 auto}
+[id="02-lab-1"] td,[id="02-lab-1"] th{padding:1px;border:0;text-align:center}
+[id="02-lab-1"] th button{width:34px;height:30px;padding:0;font:700 .85rem var(--f-mono);background:var(--card);color:var(--muted)}
+[id="02-lab-1"] th.esq{font:700 .72rem var(--f-mono);color:var(--muted);padding:0 4px}
+[id="02-lab-1"] td button{width:34px;height:34px;padding:0;border-radius:6px;border:1px solid var(--line);background:var(--card);font:800 1rem var(--f-mono);color:transparent}
+[id="02-lab-1"] td button.si{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+[id="02-lab-1"] td button.si::after{content:"●";}
+[id="02-lab-1"] td button.fila{box-shadow:0 0 0 2px var(--c-tra) inset}
+[id="02-lab-1"] td button.col{box-shadow:0 0 0 2px var(--c-tra) inset}
+[id="02-lab-1"] td button.testigo{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+[id="02-lab-1"] td button.falla{background:var(--warm-soft);border-color:var(--warm)}
+[id="02-lab-1"] th button.activo{background:var(--c-tra);color:var(--card);border-color:var(--c-tra)}
+[id="02-lab-1"] .c2l1-ej{font:600 .8rem var(--f-display);color:var(--muted);text-align:center;margin-top:4px}
+[id="02-lab-1"] .c2l1-f{display:grid;gap:8px}
+[id="02-lab-1"] .c2l1-f div{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:600 .95rem var(--f-mono);background:var(--card)}
+[id="02-lab-1"] .c2l1-f b.v{color:var(--good)} [id="02-lab-1"] .c2l1-f b.f{color:var(--warm)}
+</style>
+<div class="opciones">
+  <label>Relación R(x, y) sobre {1, …, 8}<select id="c2l1-rel">
+    <option value="suma">x + y = 9</option>
+    <option value="divx">y divide a x</option>
+    <option value="mayor">y &gt; x</option>
+    <option value="dist">y ≠ x</option>
+    <option value="mult">x divide a y</option>
+    <option value="max">y ≥ x</option>
+    <option value="vacia">Vacía (márcala tú)</option>
+  </select></label>
+</div>
+<div class="btns" role="group" aria-label="Modo">
+  <button type="button" id="c2l1-m1" aria-pressed="true">Modo ∀x ∃y: tocas una fila (x)</button>
+  <button type="button" id="c2l1-m2" aria-pressed="false">Modo ∃y ∀x: tocas una columna (y)</button>
+</div>
+<div class="c2l1-dos">
+  <div class="c2l1-caja"><table id="c2l1-t"></table><div class="c2l1-ej">filas: x · columnas: y · toca una casilla para cambiarla</div></div>
+  <div class="c2l1-f" aria-live="polite">
+    <div id="c2l1-f1"></div><div id="c2l1-f2"></div>
+  </div>
+</div>
+<div class="readout texto" id="c2l1-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>El orden de los cuantificadores con all y any</h3></div><p>Vas a evaluar las dos frases, <span class="math">\forall x\, \exists y</span> y <span class="math">\exists y\, \forall x</span>, sobre tablas finitas con las funciones <code>all</code> y <code>any</code> de Python, que son el universal y el existencial sobre una lista. Entra a la carpeta <code>logica</code> del capítulo 1 y activa su entorno; esta práctica no necesita bibliotecas. Si no la tienes, créala como en el <a href="01-proposiciones-y-conectivos.html">capítulo 1</a>.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\logica</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/logica</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>orden.py</code>:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""El orden de los cuantificadores sobre una tabla finita.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python orden.py</span>
+<span class="ln">"""</span>
+<span class="ln">U = range(1, 7)  # el dominio: los números del 1 al 6</span>
+<span class="ln"></span>
+<span class="ln">relaciones = {</span>
+<span class="ln">    "y es distinto de x": lambda x, y: y != x,</span>
+<span class="ln">    "y divide a x": lambda x, y: x % y == 0,</span>
+<span class="ln">    "x + y = 7": lambda x, y: x + y == 7,</span>
+<span class="ln">    "y es mayor que x": lambda x, y: y &gt; x,</span>
+<span class="ln">}</span>
+<span class="ln"></span>
+<span class="ln">for nombre, R in relaciones.items():</span>
+<span class="ln">    para_todo_existe = all(any(R(x, y) for y in U) for x in U)   # ∀x ∃y R(x, y)</span>
+<span class="ln">    existe_para_todo = any(all(R(x, y) for x in U) for y in U)   # ∃y ∀x R(x, y)</span>
+<span class="ln">    print(f"R(x, y): {nombre}")</span>
+<span class="ln">    for x in U:</span>
+<span class="ln">        print("   x =", x, " ".join("#" if R(x, y) else "." for y in U))</span>
+<span class="ln">    print(f"   para todo x existe y: {para_todo_existe}   existe y para todo x: {existe_para_todo}")</span>
+<span class="ln">    if para_todo_existe:</span>
+<span class="ln">        testigos = {x: next(y for y in U if R(x, y)) for x in U}</span>
+<span class="ln">        print("   un testigo y para cada x:", testigos)</span>
+<span class="ln">    if existe_para_todo:</span>
+<span class="ln">        print("   un y que sirve para todos:", next(y for y in U if all(R(x, y) for x in U)))</span>
+<span class="ln"></span>
+<span class="ln"># Las convenciones del dominio vacío</span>
+<span class="ln">print("all([]) =", all([]), "  any([]) =", any([]))</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 28 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python orden.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 orden.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">R(x, y): y es distinto de x</span>
+<span class="ln">   x = 1 . # # # # #</span>
+<span class="ln">   x = 2 # . # # # #</span>
+<span class="ln">   x = 3 # # . # # #</span>
+<span class="ln">   x = 4 # # # . # #</span>
+<span class="ln">   x = 5 # # # # . #</span>
+<span class="ln">   x = 6 # # # # # .</span>
+<span class="ln">   para todo x existe y: True   existe y para todo x: False</span>
+<span class="ln">   un testigo y para cada x: {1: 2, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1}</span>
+<span class="ln">R(x, y): y divide a x</span>
+<span class="ln">   x = 1 # . . . . .</span>
+<span class="ln">   x = 2 # # . . . .</span>
+<span class="ln">   x = 3 # . # . . .</span>
+<span class="ln">   x = 4 # # . # . .</span>
+<span class="ln">   x = 5 # . . . # .</span>
+<span class="ln">   x = 6 # # # . . #</span>
+<span class="ln">   para todo x existe y: True   existe y para todo x: True</span>
+<span class="ln">   un testigo y para cada x: {1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1}</span>
+<span class="ln">   un y que sirve para todos: 1</span>
+<span class="ln">R(x, y): x + y = 7</span>
+<span class="ln">   x = 1 . . . . . #</span>
+<span class="ln">   x = 2 . . . . # .</span>
+<span class="ln">   x = 3 . . . # . .</span>
+<span class="ln">   x = 4 . . # . . .</span>
+<span class="ln">   x = 5 . # . . . .</span>
+<span class="ln">   x = 6 # . . . . .</span>
+<span class="ln">   para todo x existe y: True   existe y para todo x: False</span>
+<span class="ln">   un testigo y para cada x: {1: 6, 2: 5, 3: 4, 4: 3, 5: 2, 6: 1}</span>
+<span class="ln">R(x, y): y es mayor que x</span>
+<span class="ln">   x = 1 . # # # # #</span>
+<span class="ln">   x = 2 . . # # # #</span>
+<span class="ln">   x = 3 . . . # # #</span>
+<span class="ln">   x = 4 . . . . # #</span>
+<span class="ln">   x = 5 . . . . . #</span>
+<span class="ln">   x = 6 . . . . . .</span>
+<span class="ln">   para todo x existe y: False   existe y para todo x: False</span>
+<span class="ln">all([]) = True   any([]) = False</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 37 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> <code>all(any(...))</code> es <span class="math">\forall x\, \exists y</span> y <code>any(all(...))</code> es <span class="math">\exists y\, \forall x</span>: el orden de las funciones anidadas es el orden de los cuantificadores. En «<span class="math">x + y = 7</span>» cada fila tiene un <code>#</code> pero ninguna columna está llena, así que cambiar el orden cambia la verdad de la frase. En «<span class="math">y</span> divide a <span class="math">x</span>» la columna del 1 está llena y las dos frases son verdaderas, como dice el <a class="ref" href="#c02-orden">Teorema 2.6</a>. En «<span class="math">y</span> es mayor que <span class="math">x</span>» falla hasta <span class="math">\forall x\, \exists y</span>, que era verdadera en <span class="math">\mathbb{N}</span>: en un dominio finito, la fila del 6 se queda sin testigo. La última línea confirma las convenciones del dominio vacío.</p></div></section>
+<section><h2>Cuantificadores anidados: leer la definición de límite como un juego entre dos jugadores</h2><div class="prose"><p>La definición más famosa con cuantificadores anidados es la de límite. Escribir «<span class="math">f(x)</span> se acerca a <span class="math">L</span> cuando <span class="math">x</span> se acerca a <span class="math">a</span>» con exactitud costó siglos: Bernard Bolzano usó la idea en 1817, Augustin-Louis Cauchy escribió sobre límites en su <i>Cours d'analyse</i> de 1821, y fue Karl Weierstrass, en sus clases de 1861, quien la dejó en la forma que se usa hoy.</p></div><div class="enunciado enunciado-definicion" id="c02-limite"><p class="enunciado-t"><b>Definición 2.7</b> <span class="nombre">(límite de una función)</span></p><p>Sea <span class="math">f</span> una función real definida cerca de <span class="math">a</span> (salvo quizás en <span class="math">a</span>). Se dice que <span class="math">\lim_{x \to a} f(x) = L</span> si</p><div class="math-display" id="eq:c02-limite">\forall \varepsilon &gt; 0\ \ \exists \delta &gt; 0\ \ \forall x\ \big(0 &lt; |x - a| &lt; \delta \to |f(x) - L| &lt; \varepsilon\big).\tag{2.2}</div></div><div class="prose"><p>Las letras griegas <span class="math">\varepsilon</span> («épsilon») y <span class="math">\delta</span> («delta») son números positivos, pensados como pequeños. La fórmula tiene tres cuantificadores alternados, y la manera más clara de leerla es como un <b>juego</b> entre dos jugadores, el que quiere refutar el límite (el rival) y el que quiere defenderlo (tú):</p><ol class="steps"><li><span><b><span class="math">\forall \varepsilon</span></b>: el rival elige una tolerancia <span class="math">\varepsilon &gt; 0</span>, tan pequeña como quiera. Es su turno porque el cuantificador es universal: tu respuesta tiene que funcionar contra cualquier elección.</span></li><li><span><b><span class="math">\exists \delta</span></b>: tú respondes con un <span class="math">\delta &gt; 0</span>. Es tu turno porque el cuantificador es existencial: basta que <b>exista</b> una respuesta buena, y la puedes elegir <b>sabiendo</b> el <span class="math">\varepsilon</span> del rival.</span></li><li><span><b><span class="math">\forall x</span></b>: el rival elige cualquier <span class="math">x</span> con <span class="math">0 &lt; |x - a| &lt; \delta</span>, buscando uno que se salga.</span></li><li><span>Ganas si <span class="math">|f(x) - L| &lt; \varepsilon</span>.</span></li></ol><p>El límite es <span class="math">L</span> cuando tienes una <b>estrategia ganadora</b> (<i>winning strategy</i>): una regla que, para cada <span class="math">\varepsilon</span>, produce un <span class="math">\delta</span> con el que ganas contra todos los <span class="math">x</span>. La lectura de las fórmulas como juegos, donde <span class="math">\forall</span> es turno del rival y <span class="math">\exists</span> turno propio, se llama <b>semántica de juegos</b> (<i>game semantics</i>) y la desarrolló, entre otros, el filósofo Jaakko Hintikka.</p></div><figure class="fig fig-flujo" id="02-diagrama-6"><div class="lienzo"><svg viewBox="0 0 770 324" style="min-width:620px" role="img" aria-label="El límite como un juego: el rival elige épsilon, tú respondes delta, el rival elige x cerca de a y se revisa si f de x está a menos de épsilon de L; a la derecha, una ronda con f de x igual a 3x en a igual a 2">
+<defs><marker id="c02d6-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="20" y="20" width="150" height="40" rx="10" class="c-apl"/>
+<text x="95" y="45" class="t t-b k-apl" text-anchor="middle">EL RIVAL</text>
+<rect x="220" y="20" width="150" height="40" rx="10" class="c-red"/>
+<text x="295" y="45" class="t t-b k-red" text-anchor="middle">TÚ</text>
+<line x1="95" y1="60" x2="95" y2="310" class="vida"/>
+<line x1="295" y1="60" x2="295" y2="310" class="vida"/>
+<rect x="15" y="72" width="160" height="34" rx="8" class="c-apl"/>
+<text x="95" y="94" class="t t-s t-b" text-anchor="middle">① elige ε &gt; 0</text>
+<text x="187" y="94" class="t t-b k-apl" text-anchor="start">∀ε</text>
+<rect x="215" y="132" width="160" height="34" rx="8" class="c-red"/>
+<text x="295" y="154" class="t t-s t-b" text-anchor="middle">② respondes δ &gt; 0</text>
+<text x="203" y="154" class="t t-b k-red" text-anchor="end">∃δ</text>
+<rect x="15" y="192" width="160" height="34" rx="8" class="c-apl"/>
+<text x="95" y="214" class="t t-s t-b" text-anchor="middle">③ elige x con 0 &lt; |x − a| &lt; δ</text>
+<text x="187" y="214" class="t t-b k-apl" text-anchor="start">∀x</text>
+<path d="M175 98 L 213 140" class="ln" marker-end="url(#c02d6-m)"/>
+<path d="M213 162 L 175 200" class="ln" marker-end="url(#c02d6-m)"/>
+<rect x="60" y="255" width="270" height="40" rx="8" class="c-enl"/>
+<text x="195" y="280" class="t t-s t-b" text-anchor="middle">④ ¿|f(x) − L| &lt; ε?  sí: ganas</text>
+<rect x="420" y="20" width="330" height="290" rx="12" class="caja"/>
+<text x="434" y="44" class="t t-xs t-b t-m" text-anchor="start">UNA RONDA CON f(x) = 3x, a = 2, L = 6</text>
+<text x="438" y="80" class="t t-s" text-anchor="start">① el rival: ε = 0,3</text>
+<text x="438" y="114" class="t t-s" text-anchor="start">② tú: δ = 0,1 (la regla δ = ε/3)</text>
+<text x="438" y="148" class="t t-s" text-anchor="start">③ el rival: x = 2,09</text>
+<text x="438" y="182" class="t t-s t-b k-enl" text-anchor="start">④ |3 · 2,09 − 6| = 0,27 &lt; 0,3: ganas</text>
+<text x="438" y="230" class="t t-s t-m" text-anchor="start">Una estrategia ganadora es una regla</text>
+<text x="438" y="248" class="t t-s t-m" text-anchor="start">δ(ε) que gana contra todos los x.</text>
+<text x="438" y="280" class="t t-s t-b" text-anchor="start">∀ = turno del rival · ∃ = tu turno</text>
+</svg></div><figcaption><b>El límite como un juego de tres turnos.</b> Dos columnas, el rival y tú, y el tiempo corre hacia abajo. ① El rival elige <span class="math">\varepsilon</span> (por el <span class="math">\forall \varepsilon</span>). ② Tú respondes con <span class="math">\delta</span>, conociendo <span class="math">\varepsilon</span> (por el <span class="math">\exists \delta</span>). ③ El rival elige un <span class="math">x</span> con <span class="math">0 &lt; |x - a| &lt; \delta</span> (por el <span class="math">\forall x</span>). ④ Se revisa si <span class="math">|f(x) - L| &lt; \varepsilon</span>. A la derecha, el mismo juego para <span class="math">f(x) = 3x</span> en <span class="math">a = 2</span>: el rival dice <span class="math">\varepsilon = 0{,}3</span>, tú dices <span class="math">\delta = 0{,}1</span>, el rival prueba <span class="math">x = 2{,}09</span> y <span class="math">|f(x) - 6| = 0{,}27 &lt; 0{,}3</span>.</figcaption></figure><div class="enunciado enunciado-ejemplo" id="c02-ej-limite"><p class="enunciado-t"><b>Ejemplo 2.8</b> <span class="nombre">(una estrategia ganadora)</span></p><p>Demostremos que <span class="math">\lim_{x \to 2} 3x = 6</span>. Hay que dar una regla para <span class="math">\delta</span> en función de <span class="math">\varepsilon</span>. Como <span class="math">|3x - 6| = 3|x - 2|</span>, para que sea menor que <span class="math">\varepsilon</span> basta <span class="math">|x - 2| &lt; \varepsilon/3</span>. Estrategia: <span class="math">\delta = \varepsilon/3</span>.</p><p>Comprobación: sea <span class="math">\varepsilon &gt; 0</span> y <span class="math">\delta = \varepsilon / 3</span>. Si <span class="math">0 &lt; |x - 2| &lt; \delta</span>, entonces <span class="math">|3x - 6| = 3|x - 2| &lt; 3\delta = \varepsilon</span>. Ganas contra cualquier <span class="math">x</span>, y como la regla funciona para cualquier <span class="math">\varepsilon</span>, el límite es 6.</p></div><div class="prose"><p>Negar la definición dice qué significa que el límite <b>no</b> sea <span class="math">L</span>, y el <a class="ref" href="#c02-negacion">Teorema 2.3</a> la produce sin pensar:</p><div class="math-display">\exists \varepsilon &gt; 0\ \ \forall \delta &gt; 0\ \ \exists x\ \big(0 &lt; |x - a| &lt; \delta \wedge |f(x) - L| \ge \varepsilon\big).</div><p>En el juego: el rival tiene una estrategia ganadora. Elige un <span class="math">\varepsilon</span> fijo y, respondas el <span class="math">\delta</span> que respondas, encuentra un <span class="math">x</span> a menos de <span class="math">\delta</span> de <span class="math">a</span> que se sale de la franja. Fíjate en que la implicación interna se negó como en el <a href="01-proposiciones-y-conectivos.html">capítulo 1</a>: <span class="math">\neg(p \to q) \equiv p \wedge \neg q</span>.</p></div><div class="enunciado enunciado-ejemplo" id="c02-ej-salto"><p class="enunciado-t"><b>Ejemplo 2.9</b> <span class="nombre">(un salto que no tiene límite)</span></p><p>Sea <span class="math">s(x) = 1</span> si <span class="math">x \ge 0</span> y <span class="math">s(x) = 0</span> si <span class="math">x &lt; 0</span>. Veamos que <span class="math">\lim_{x \to 0} s(x) \ne 1</span>. El rival elige <span class="math">\varepsilon = 1/2</span>. Respondas el <span class="math">\delta &gt; 0</span> que respondas, el rival toma <span class="math">x = -\delta/2</span>: cumple <span class="math">0 &lt; |x| &lt; \delta</span> y <span class="math">|s(x) - 1| = 1 \ge 1/2</span>. Con el mismo <span class="math">\varepsilon</span> y <span class="math">x = \delta/2</span> se ve que el límite tampoco es 0, y con un poco más de trabajo, que no es ningún <span class="math">L</span>.</p></div><div class="lab" id="02-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El juego del ε-δ: el rival elige ε, tú achicas δ hasta que la franja encierra la curva</h3></div><p class="hint">Elige una función. El rival dibuja la franja horizontal <span class="math">L \pm \varepsilon</span>; tú mueves el deslizador de <span class="math">\delta</span>, que dibuja la franja vertical <span class="math">a \pm \delta</span>. Ganas si el pedazo de la curva dentro de la franja vertical queda entero dentro de la horizontal; los puntos que se salen aparecen en naranja. Pulsa «El rival achica ε» para jugar otra ronda. En las funciones sin límite, ningún <span class="math">\delta</span> sirve: gana el rival.</p><div class="opciones"><label>Función, punto y límite propuesto<select id="c2l5-f">
+  <option value="lin">f(x) = 3x, en a = 2, L = 6</option>
+  <option value="cuad">f(x) = x², en a = 1, L = 1</option>
+  <option value="hueco">f(x) = (x² − 1)/(x − 1), en a = 1, L = 2</option>
+  <option value="xsin">f(x) = x·sen(1/x), en a = 0, L = 0</option>
+  <option value="salto">salto: 1 si x ≥ 0, 0 si x &lt; 0; en a = 0, L = 1</option>
+  <option value="sin">f(x) = sen(1/x), en a = 0, L = 0</option>
+</select></label></div>
+<div class="btns"><button type="button" id="c2l5-riv" class="primary">El rival achica ε</button><button type="button" id="c2l5-ini">Empezar de nuevo (ε = 1)</button></div>
+<div class="ctls"><label class="ctl">Tu respuesta δ <output id="c2l5-d-o"></output><input id="c2l5-d" type="range" min="0" max="300" step="1" value="255"></label></div>
+<canvas id="c2l5-c" role="img" aria-label="Gráfica de la función con la franja horizontal L más o menos épsilon y la franja vertical a más o menos delta"></canvas>
+<div class="legend"><span><i style="background:var(--warm-soft);border:1px solid var(--warm)"></i>franja del rival: L ± ε</span><span><i style="background:var(--accent-soft);border:1px solid var(--accent)"></i>tu franja: a ± δ</span><span><i style="background:var(--good)"></i>curva dentro</span><span><i style="background:var(--warm)"></i>curva que se sale</span></div>
+<div class="readout texto" id="c2l5-out" aria-live="polite"></div></div><div class="prose"><p>Este capítulo usa el límite como ejemplo de lectura. Su teoría, con las propiedades, la continuidad y las técnicas para hallar <span class="math">\delta</span>, está en <a href="https://aaramirez.github.io/mate-calculo/temario.html" target="_blank" rel="noopener">Cálculo</a>.</p></div></section>
+<section><h2>Existencia y unicidad: ∃!</h2><div class="prose"><p>«La ecuación <span class="math">2x + 3 = 7</span> tiene una única solución real.» Esa frase dice dos cosas: que hay al menos una solución, y que no hay dos distintas. Para escribirla se usa un cuantificador derivado.</p></div><div class="enunciado enunciado-definicion" id="c02-unicidad"><p class="enunciado-t"><b>Definición 2.10</b> <span class="nombre">(existe uno y solo uno)</span></p><p><span class="math">\exists! x \in U,\ P(x)</span>, «existe un único <span class="math">x</span> en <span class="math">U</span> tal que <span class="math">P(x)</span>», abrevia</p><div class="math-display" id="eq:c02-unicidad">\exists x \in U,\ P(x) \;\;\wedge\;\; \forall x \in U\ \forall y \in U\ \big(P(x) \wedge P(y) \to x = y\big).\tag{2.3}</div><p>La primera parte es la <b>existencia</b> (<i>existence</i>), «al menos uno», y la segunda, la <b>unicidad</b> (<i>uniqueness</i>), «a lo sumo uno».</p></div><div class="prose"><p>Ejemplo: <span class="math">\exists! x \in \mathbb{R},\ 2x + 3 = 7</span> es verdadera, con el único <span class="math">x = 2</span>. Contraejemplos: <span class="math">\exists! x \in \mathbb{R},\ x^2 = 4</span> es falsa porque falla la unicidad (<span class="math">2</span> y <span class="math">-2</span>); <span class="math">\exists! x \in \mathbb{R},\ x^2 = -4</span> es falsa porque falla la existencia. En cambio, <span class="math">\exists! x \in \mathbb{N},\ x^2 = 4</span> es verdadera: el dominio decide.</p></div><div class="enunciado enunciado-proposicion" id="c02-unicidad-equiv"><p class="enunciado-t"><b>Proposición 2.11</b> <span class="nombre">(otra forma de ∃!)</span></p><p><span class="math">\exists! x,\ P(x)</span> es equivalente a <span class="math">\exists x\, \big(P(x) \wedge \forall y\, (P(y) \to y = x)\big)</span>: existe un <span class="math">x</span> que cumple <span class="math">P</span> y todo <span class="math">y</span> que cumple <span class="math">P</span> es ese <span class="math">x</span>.</p></div><div class="prose"><p>La idea: las dos formas dicen «hay uno, y cualquier otro que cumpla es el mismo»; la segunda fija primero el testigo y compara todo con él.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c02-unicidad-equiv">Proposición 2.11</a></summary><p>(<span class="math">\Rightarrow</span>) Si vale <a class="ref" href="#eq:c02-unicidad">(2.3)</a>, hay un <span class="math">x_0</span> con <span class="math">P(x_0)</span>. Sea <span class="math">y</span> con <span class="math">P(y)</span>: por la unicidad aplicada a <span class="math">x_0</span> e <span class="math">y</span>, <span class="math">x_0 = y</span>. Así, <span class="math">x_0</span> cumple <span class="math">P(x_0) \wedge \forall y\,(P(y) \to y = x_0)</span>.</p><p>(<span class="math">\Leftarrow</span>) Sea <span class="math">x_0</span> con <span class="math">P(x_0)</span> y tal que todo <span class="math">y</span> con <span class="math">P(y)</span> es igual a <span class="math">x_0</span>. La existencia es inmediata. Para la unicidad, sean <span class="math">x, y</span> con <span class="math">P(x)</span> y <span class="math">P(y)</span>: entonces <span class="math">x = x_0</span> e <span class="math">y = x_0</span>, así que <span class="math">x = y</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>De la definición sale el esquema de toda demostración de unicidad: «supongamos que <span class="math">x</span> e <span class="math">y</span> cumplen <span class="math">P</span>; entonces… luego <span class="math">x = y</span>». Por ejemplo, el neutro de la suma es único: si <span class="math">e</span> y <span class="math">e'</span> cumplen <span class="math">a + e = a</span> y <span class="math">a + e' = a</span> para todo <span class="math">a</span>, entonces <span class="math">e = e + e' = e' + e = e'</span> (la primera igualdad usa que <span class="math">e'</span> es neutro con <span class="math">a = e</span>; la segunda, la conmutatividad, y la última, que <span class="math">e</span> es neutro con <span class="math">a = e'</span>).</p></div><figure class="fig fig-comparacion" id="02-diagrama-7"><div class="lienzo"><svg viewBox="0 0 770 324" style="min-width:620px" role="img" aria-label="Tres paneles con puntos y una región P: sin puntos adentro falla al menos uno; con exactamente uno valen las dos mitades y existe un único; con dos adentro falla a lo sumo uno, con el par que lo rompe unido en naranja">
+<rect x="20" y="20" width="230" height="290" rx="12" class="caja"/>
+<text x="34" y="42" class="t t-xs t-b t-m" text-anchor="start">NINGUNO ADENTRO</text>
+<circle cx="145" cy="130" r="45" class="c-red" style="stroke-dasharray:6 4"/>
+<text x="145" y="192" class="t t-s k-red" text-anchor="middle">región P</text>
+<circle cx="80" cy="80" r="7" class="caja" style="stroke-width:2;stroke:var(--ink)"/>
+<circle cx="210" cy="180" r="7" class="caja" style="stroke-width:2;stroke:var(--ink)"/>
+<circle cx="60" cy="190" r="7" class="caja" style="stroke-width:2;stroke:var(--ink)"/>
+<text x="34" y="230" class="t t-s" text-anchor="start">al menos uno</text>
+<rect x="180" y="214" width="56" height="24" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/><text x="208.0" y="231.0" class="t t-b t-mono k-warm" text-anchor="middle">F</text>
+<text x="34" y="262" class="t t-s" text-anchor="start">a lo sumo uno</text>
+<rect x="180" y="246" width="56" height="24" rx="6" class="c-enl"/><text x="208.0" y="263.0" class="t t-b t-mono k-enl" text-anchor="middle">V</text>
+<text x="34" y="294" class="t t-b" text-anchor="start">∃!</text>
+<rect x="180" y="278" width="56" height="24" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/><text x="208.0" y="295.0" class="t t-b t-mono k-warm" text-anchor="middle">F</text>
+<rect x="270" y="20" width="230" height="290" rx="12" class="caja"/>
+<text x="284" y="42" class="t t-xs t-b t-m" text-anchor="start">EXACTAMENTE UNO</text>
+<circle cx="395" cy="130" r="45" class="c-red" style="stroke-dasharray:6 4"/>
+<text x="395" y="192" class="t t-s k-red" text-anchor="middle">región P</text>
+<circle cx="330" cy="80" r="7" class="caja" style="stroke-width:2;stroke:var(--ink)"/>
+<circle cx="390" cy="130" r="7" class="c-enl" style="stroke-width:2;"/>
+<circle cx="310" cy="190" r="7" class="caja" style="stroke-width:2;stroke:var(--ink)"/>
+<text x="284" y="230" class="t t-s" text-anchor="start">al menos uno</text>
+<rect x="430" y="214" width="56" height="24" rx="6" class="c-enl"/><text x="458.0" y="231.0" class="t t-b t-mono k-enl" text-anchor="middle">V</text>
+<text x="284" y="262" class="t t-s" text-anchor="start">a lo sumo uno</text>
+<rect x="430" y="246" width="56" height="24" rx="6" class="c-enl"/><text x="458.0" y="263.0" class="t t-b t-mono k-enl" text-anchor="middle">V</text>
+<text x="284" y="294" class="t t-b" text-anchor="start">∃!</text>
+<rect x="430" y="278" width="56" height="24" rx="6" class="c-enl"/><text x="458.0" y="295.0" class="t t-b t-mono k-enl" text-anchor="middle">V</text>
+<rect x="520" y="20" width="230" height="290" rx="12" class="caja"/>
+<text x="534" y="42" class="t t-xs t-b t-m" text-anchor="start">DOS O MÁS ADENTRO</text>
+<circle cx="645" cy="130" r="45" class="c-red" style="stroke-dasharray:6 4"/>
+<text x="645" y="192" class="t t-s k-red" text-anchor="middle">región P</text>
+<line x1="625" y1="120" x2="660" y2="145" style="stroke:var(--warm);stroke-width:2;stroke-dasharray:4 3"/>
+<circle cx="580" cy="80" r="7" class="caja" style="stroke-width:2;stroke:var(--ink)"/>
+<circle cx="625" cy="120" r="7" class="c-enl" style="stroke-width:2;"/>
+<circle cx="660" cy="145" r="7" class="c-enl" style="stroke-width:2;"/>
+<circle cx="560" cy="190" r="7" class="caja" style="stroke-width:2;stroke:var(--ink)"/>
+<text x="534" y="230" class="t t-s" text-anchor="start">al menos uno</text>
+<rect x="680" y="214" width="56" height="24" rx="6" class="c-enl"/><text x="708.0" y="231.0" class="t t-b t-mono k-enl" text-anchor="middle">V</text>
+<text x="534" y="262" class="t t-s" text-anchor="start">a lo sumo uno</text>
+<rect x="680" y="246" width="56" height="24" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/><text x="708.0" y="263.0" class="t t-b t-mono k-warm" text-anchor="middle">F</text>
+<text x="534" y="294" class="t t-b" text-anchor="start">∃!</text>
+<rect x="680" y="278" width="56" height="24" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/><text x="708.0" y="295.0" class="t t-b t-mono k-warm" text-anchor="middle">F</text>
+</svg></div><figcaption><b>Las dos mitades de ∃!.</b> Tres paneles con puntos y una región sombreada, la propiedad <span class="math">P</span>. Con ningún punto adentro, «al menos uno» falla (naranja) y «a lo sumo uno» se cumple por vacuidad (verde). Con exactamente uno adentro, se cumplen las dos y vale <span class="math">\exists!</span>. Con dos o más adentro, «al menos uno» se cumple y «a lo sumo uno» falla, con el par de puntos que lo rompe marcado. Solo el panel del medio tiene las dos mitades en verde.</figcaption></figure><div class="lab" id="02-lab-6"><div class="lab-title"><span class="tag">Laboratorio</span><h3>¿Existe uno solo? Pon puntos, ajusta la propiedad y mira las dos mitades de ∃!</h3></div><p class="hint">Toca el plano para poner un punto y toca un punto para quitarlo. La propiedad <span class="math">P</span> es «estar dentro de la región»: elige la forma y su tamaño con el deslizador. La lectura evalúa por separado «existe al menos uno» y «a lo sumo uno», y cuando una falla te muestra el motivo: ningún punto adentro, o dos puntos distintos adentro.</p><style>
+[id="02-lab-6"] svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:crosshair;touch-action:manipulation}
+[id="02-lab-6"] .c2l6-m{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px}
+[id="02-lab-6"] .c2l6-m div{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:600 .92rem var(--f-display);background:var(--card)}
+[id="02-lab-6"] .c2l6-m b.v{color:var(--good)} [id="02-lab-6"] .c2l6-m b.f{color:var(--warm)}
+[id="02-lab-6"] .c2l6-m div.tot{border-width:2px}
+</style>
+<div class="opciones">
+  <label>La propiedad P: estar dentro de…<select id="c2l6-r">
+    <option value="circ">un círculo</option>
+    <option value="franja">una franja vertical</option>
+    <option value="semi">el semiplano de la derecha</option>
+  </select></label>
+</div>
+<div class="ctls"><label class="ctl">Tamaño de la región <output id="c2l6-t-o"></output><input id="c2l6-t" type="range" min="10" max="100" step="1" value="35"></label></div>
+<div class="btns"><button type="button" id="c2l6-add">Agregar un punto al azar</button><button type="button" id="c2l6-del">Quitar el último</button><button type="button" id="c2l6-cero">Quitar todos</button></div>
+<svg id="c2l6-s" viewBox="0 0 400 240" role="img" aria-label="Plano con puntos y la región de la propiedad P"></svg>
+<div class="c2l6-m" aria-live="polite"><div id="c2l6-a"></div><div id="c2l6-b"></div><div id="c2l6-c" class="tot"></div></div>
+<div class="readout texto" id="c2l6-out" aria-live="polite"></div></div><div class="prose"><p>Dónde se usa: un <b>identificador</b> en una base de datos (el número de cliente, la cédula) es un campo con unicidad. La restricción <code>UNIQUE</code> de SQL impone «a lo sumo una fila con este valor»; así, dado un número de cliente que está en la tabla, hay exactamente una fila con él: las dos mitades de <span class="math">\exists!</span>.</p></div><div class="ml"><b>En la práctica</b><p><b>«Para todo» en SQL: la doble negación.</b> SQL tiene <code>EXISTS</code> pero no tiene «para todo». ¿Cómo se buscan los clientes que compraron <b>todos</b> los productos de una categoría? Con el <a class="ref" href="#c02-negacion">Teorema 2.3</a>: «<span class="math">c</span> compró todos los productos» es «no existe un producto que <span class="math">c</span> no haya comprado», y se escribe con dos <code>NOT EXISTS</code> anidados: <code>SELECT c.id FROM clientes c WHERE NOT EXISTS (SELECT 1 FROM productos p WHERE NOT EXISTS (SELECT 1 FROM ventas v WHERE v.cliente = c.id AND v.producto = p.id))</code>. Es la llamada <b>división relacional</b> (<i>relational division</i>), y es exactamente <span class="math">\neg\exists p\, \neg\exists v</span>, que equivale a <span class="math">\forall p\, \exists v</span>. Las herramientas de <b>pruebas basadas en propiedades</b> (<i>property-based testing</i>), como Hypothesis para Python, hacen el trabajo inverso: reciben una propiedad universal sobre un programa, generan cientos de casos y buscan un contraejemplo, que muestran reducido al caso más simple posible.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c02-ejr-1"><p class="enunciado-t"><b>Ejercicio 2.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Con el dominio de los estudiantes de un curso y los predicados <span class="math">E(x)</span>: «<span class="math">x</span> entregó la tarea» y <span class="math">A(x)</span>: «<span class="math">x</span> aprobó», escribe en símbolos: (a) todos entregaron; (b) alguien aprobó sin entregar; (c) nadie que no entregó aprobó; (d) no todos los que entregaron aprobaron.</p></div><details class="pista"><summary>Pista</summary><p>Universal con implicación, existencial con conjunción. «Nadie» es <span class="math">\forall\ \neg</span> o <span class="math">\neg\exists</span>.</p></details><details class="solucion"><summary>Solución</summary><p>(a) <span class="math">\forall x,\ E(x)</span>. (b) <span class="math">\exists x\,(A(x) \wedge \neg E(x))</span>. (c) <span class="math">\forall x\,(\neg E(x) \to \neg A(x))</span>, equivalente a <span class="math">\neg\exists x\,(\neg E(x) \wedge A(x))</span>. (d) <span class="math">\neg\forall x\,(E(x) \to A(x))</span>, equivalente a <span class="math">\exists x\,(E(x) \wedge \neg A(x))</span>.</p></details><div class="ejercicio" id="c02-ejr-2"><p class="enunciado-t"><b>Ejercicio 2.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Di si cada proposición es verdadera o falsa, con un testigo o un contraejemplo: (a) <span class="math">\forall x \in \mathbb{Z},\ x^2 &gt; x</span>; (b) <span class="math">\exists x \in \mathbb{Q},\ x^2 = 2</span>; (c) <span class="math">\forall x \in \mathbb{R},\ \exists y \in \mathbb{R},\ y^3 = x</span>; (d) <span class="math">\exists y \in \mathbb{Z},\ \forall x \in \mathbb{Z},\ x + y = x</span>.</p></div><details class="pista"><summary>Pista</summary><p>En (a) prueba <span class="math">x = 0</span> y <span class="math">x = 1</span>. En (d), ¿qué <span class="math">y</span> no cambia nada al sumarlo?</p></details><details class="solucion"><summary>Solución</summary><p>(a) Falsa: <span class="math">x = 0</span> da <span class="math">0 &gt; 0</span>, falso (también <span class="math">x = 1</span>). (b) Falsa: <span class="math">\sqrt 2</span> es irracional, así que ningún racional cumple; no basta un contraejemplo porque es un existencial: hay que demostrar que nadie cumple (es la demostración clásica del capítulo 3). (c) Verdadera: dado <span class="math">x</span>, <span class="math">y = \sqrt[3]{x}</span> (la raíz cúbica real existe para todo real). (d) Verdadera: <span class="math">y = 0</span> sirve para todos los <span class="math">x</span>.</p></details><div class="ejercicio" id="c02-ejr-3"><p class="enunciado-t"><b>Ejercicio 2.3</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Niega y simplifica hasta que ningún <span class="math">\neg</span> quede delante de un cuantificador: (a) <span class="math">\forall x\, \exists y,\ x &lt; y</span>; (b) <span class="math">\exists x\, \forall y\, (P(y) \to x \le y)</span>; (c) <span class="math">\forall \varepsilon &gt; 0\ \exists N\ \forall n\, (n \ge N \to |a_n| &lt; \varepsilon)</span>.</p></div><details class="pista"><summary>Pista</summary><p>Cambia cada cuantificador al cruzarlo y usa <span class="math">\neg(p \to q) \equiv p \wedge \neg q</span> al final.</p></details><details class="solucion"><summary>Solución</summary><p>(a) <span class="math">\exists x\, \forall y,\ x \ge y</span>. (b) <span class="math">\forall x\, \exists y\, (P(y) \wedge x &gt; y)</span>. (c) <span class="math">\exists \varepsilon &gt; 0\ \forall N\ \exists n\, (n \ge N \wedge |a_n| \ge \varepsilon)</span>: hay una tolerancia que la sucesión supera infinitas veces, por lejos que se mire.</p></details><div class="ejercicio" id="c02-ejr-4"><p class="enunciado-t"><b>Ejercicio 2.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Sea <span class="math">R(x, y)</span>: «<span class="math">x \le y</span>» sobre un dominio <span class="math">U</span>. Decide, para <span class="math">U = \mathbb{N}</span>, <span class="math">U = \mathbb{Z}</span> y <span class="math">U = \{1, 2, 3\}</span>, el valor de <span class="math">\forall x\, \exists y,\ R(x, y)</span>, de <span class="math">\exists y\, \forall x,\ R(x, y)</span>, de <span class="math">\forall y\, \exists x,\ R(x, y)</span> y de <span class="math">\exists x\, \forall y,\ R(x, y)</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">\exists y\, \forall x,\ x \le y</span> dice que hay un máximo; <span class="math">\exists x\, \forall y,\ x \le y</span>, que hay un mínimo.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\forall x\, \exists y,\ x \le y</span> es verdadera en los tres (<span class="math">y = x</span>). <span class="math">\forall y\, \exists x,\ x \le y</span> también (<span class="math">x = y</span>). <span class="math">\exists y\, \forall x,\ x \le y</span> (hay máximo): falsa en <span class="math">\mathbb{N}</span> y en <span class="math">\mathbb{Z}</span>, verdadera en <span class="math">\{1, 2, 3\}</span> con <span class="math">y = 3</span>. <span class="math">\exists x\, \forall y,\ x \le y</span> (hay mínimo): verdadera en <span class="math">\mathbb{N}</span> (<span class="math">x = 0</span>) y en <span class="math">\{1, 2, 3\}</span> (<span class="math">x = 1</span>), falsa en <span class="math">\mathbb{Z}</span>.</p></details><div class="ejercicio" id="c02-ejr-5"><p class="enunciado-t"><b>Ejercicio 2.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que <span class="math">\forall x\,(P(x) \wedge Q(x)) \equiv \forall x\, P(x) \wedge \forall x\, Q(x)</span>, y que en cambio <span class="math">\forall x\,(P(x) \vee Q(x))</span> no es equivalente a <span class="math">\forall x\, P(x) \vee \forall x\, Q(x)</span>. ¿Cuál implica a cuál?</p></div><details class="pista"><summary>Pista</summary><p>Para el contraejemplo, usa <span class="math">\mathbb{N}</span> con <span class="math">P</span>: «es par» y <span class="math">Q</span>: «es impar».</p></details><details class="solucion"><summary>Solución</summary><p>Si todo <span class="math">x</span> cumple <span class="math">P(x) \wedge Q(x)</span>, todo <span class="math">x</span> cumple <span class="math">P</span> y todo <span class="math">x</span> cumple <span class="math">Q</span>; y si todo <span class="math">x</span> cumple <span class="math">P</span> y todo <span class="math">x</span> cumple <span class="math">Q</span>, cada <span class="math">x</span> cumple los dos. Para la disyunción: en <span class="math">\mathbb{N}</span>, todo número es par o impar, así que <span class="math">\forall x\,(P(x) \vee Q(x))</span> es V; pero ni todos son pares ni todos son impares, así que <span class="math">\forall x\, P(x) \vee \forall x\, Q(x)</span> es F. Sí vale <span class="math">\forall x\, P(x) \vee \forall x\, Q(x) \Rightarrow \forall x\,(P(x) \vee Q(x))</span>: si todos cumplen <span class="math">P</span>, cada uno cumple <span class="math">P \vee Q</span>, y lo mismo con <span class="math">Q</span>. Dualmente, <span class="math">\exists</span> se reparte sobre <span class="math">\vee</span> pero no sobre <span class="math">\wedge</span>.</p></details><div class="ejercicio" id="c02-ejr-6"><p class="enunciado-t"><b>Ejercicio 2.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra con la definición ε-δ que <span class="math">\lim_{x \to 1} (5x - 2) = 3</span>, y escribe qué <span class="math">\delta</span> responde a <span class="math">\varepsilon = 0{,}01</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">|(5x - 2) - 3| = 5|x - 1|</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Sea <span class="math">\varepsilon &gt; 0</span> y <span class="math">\delta = \varepsilon/5</span>. Si <span class="math">0 &lt; |x - 1| &lt; \delta</span>, entonces <span class="math">|(5x - 2) - 3| = |5x - 5| = 5|x - 1| &lt; 5\delta = \varepsilon</span>. Con <span class="math">\varepsilon = 0{,}01</span>, <span class="math">\delta = 0{,}002</span> (o cualquier número positivo menor).</p></details><div class="ejercicio" id="c02-ejr-7"><p class="enunciado-t"><b>Ejercicio 2.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que <span class="math">\lim_{x \to 3} x^2 = 9</span>. Sugerencia: primero acota <span class="math">|x + 3|</span> suponiendo <span class="math">\delta \le 1</span>, y después elige <span class="math">\delta = \min(1, \varepsilon/7)</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">|x^2 - 9| = |x - 3|\,|x + 3|</span>. Si <span class="math">|x - 3| &lt; 1</span>, entonces <span class="math">2 &lt; x &lt; 4</span> y <span class="math">|x + 3| &lt; 7</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Sea <span class="math">\varepsilon &gt; 0</span> y <span class="math">\delta = \min(1, \varepsilon/7)</span>. Si <span class="math">0 &lt; |x - 3| &lt; \delta</span>, entonces <span class="math">|x - 3| &lt; 1</span>, así que <span class="math">2 &lt; x &lt; 4</span> y <span class="math">5 &lt; x + 3 &lt; 7</span>, de donde <span class="math">|x + 3| &lt; 7</span>. Además <span class="math">|x - 3| &lt; \varepsilon/7</span>. Luego <span class="math">|x^2 - 9| = |x - 3|\,|x + 3| &lt; (\varepsilon/7) \cdot 7 = \varepsilon</span>. En el juego, la estrategia mira <span class="math">\varepsilon</span> y responde con el menor de dos valores: uno que controla el factor que crece y otro que controla el que se achica.</p></details><div class="ejercicio" id="c02-ejr-8"><p class="enunciado-t"><b>Ejercicio 2.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que para cada real <span class="math">a</span> existe un único real <span class="math">x</span> con <span class="math">x + a = 0</span>, usando solo que la suma es asociativa y conmutativa, que <span class="math">0</span> es neutro y que <span class="math">a + (-a) = 0</span>. Escribe la demostración con sus dos mitades, existencia y unicidad, marcadas.</p></div><details class="pista"><summary>Pista</summary><p>Existencia: el testigo es <span class="math">-a</span>. Unicidad: si <span class="math">x + a = 0</span> e <span class="math">y + a = 0</span>, calcula <span class="math">x = x + 0 = x + (a + y)</span> de dos maneras.</p></details><details class="solucion"><summary>Solución</summary><p><b>Existencia</b>: <span class="math">x = -a</span> cumple <span class="math">x + a = -a + a = a + (-a) = 0</span>. <b>Unicidad</b>: sean <span class="math">x, y</span> con <span class="math">x + a = 0</span> e <span class="math">y + a = 0</span>. Entonces <span class="math">x = x + 0 = x + (y + a) = x + (a + y) = (x + a) + y = 0 + y = y</span>. Como dos soluciones cualesquiera son iguales, hay a lo sumo una; con la existencia, hay exactamente una: <span class="math">\exists! x,\ x + a = 0</span>. Por eso tiene sentido llamarla «el» opuesto de <span class="math">a</span> y escribir <span class="math">-a</span>.</p></details><div class="ejercicio" id="c02-ejr-9"><p class="enunciado-t"><b>Ejercicio 2.9</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Escribe en símbolos «<span class="math">f</span> es continua en todo punto de <span class="math">\mathbb{R}</span>» y «<span class="math">f</span> es uniformemente continua en <span class="math">\mathbb{R}</span>», sabiendo que la segunda pide que el <span class="math">\delta</span> no dependa del punto. ¿Cuál implica a la otra? Relaciónalo con el <a class="ref" href="#c02-orden">Teorema 2.6</a>.</p></div><details class="pista"><summary>Pista</summary><p>Continua en <span class="math">a</span>: <span class="math">\forall \varepsilon\, \exists \delta\, \forall x\,(|x - a| &lt; \delta \to |f(x) - f(a)| &lt; \varepsilon)</span>. Ahora agrega <span class="math">\forall a</span> en dos posiciones distintas.</p></details><details class="solucion"><summary>Solución</summary><p>Continua en todo punto: <span class="math">\forall a\ \forall \varepsilon &gt; 0\ \exists \delta &gt; 0\ \forall x\,(|x - a| &lt; \delta \to |f(x) - f(a)| &lt; \varepsilon)</span>. Uniformemente continua: <span class="math">\forall \varepsilon &gt; 0\ \exists \delta &gt; 0\ \forall a\ \forall x\,(|x - a| &lt; \delta \to |f(x) - f(a)| &lt; \varepsilon)</span>. La diferencia es que <span class="math">\forall a</span> pasó de antes a después de <span class="math">\exists \delta</span>. Por el mismo argumento del <a class="ref" href="#c02-orden">Teorema 2.6</a> (un <span class="math">\delta</span> que sirve para todos los <span class="math">a</span> sirve para cada uno), la uniforme implica la continua en todo punto. La recíproca es falsa: <span class="math">f(x) = x^2</span> es continua en todo <span class="math">\mathbb{R}</span> pero no uniformemente, porque para un <span class="math">\varepsilon</span> fijo el <span class="math">\delta</span> necesario se achica cuando <span class="math">a</span> crece.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Formalizar y negar</h3></div><div class="code-copia"><pre><code>Dame, una por una, seis frases del lenguaje cotidiano o de la matemática con uno, dos o tres cuantificadores («todo cliente tiene un plan», «hay un número mayor que todos los de la lista»). Para cada una, pídeme que la escriba con $\forall$, $\exists$ y conectivos, que la niegue moviendo la negación hacia adentro y que diga cuál de las dos es verdadera en un dominio que tú propongas. Corrígeme después de cada respuesta, sin adelantarme la siguiente.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Juega conmigo el ε-δ</h3></div><div class="code-copia"><pre><code>Juguemos el juego de la definición de límite. Tú eres el rival: elige una función, un punto $a$ y un candidato a límite $L$, y después dame valores de $\varepsilon$ cada vez más pequeños. Yo respondo con un $\delta$. Para cada respuesta mía, busca un $x$ con $0 &lt; |x - a| &lt; \delta$ que rompa la condición, o reconoce que no lo encuentras y explica por qué. Al final, pídeme que escriba la estrategia general $\delta(\varepsilon)$ y revísala.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Un predicado es una frase con un hueco, y los cuantificadores la convierten en proposición sin llenar el hueco: <span class="math">\forall</span> pide que todos cumplan y <span class="math">\exists</span> que alguno cumpla. Negar los intercambia: «no todos» es «alguno no» y «no existe» es «todos no», y por eso un solo contraejemplo refuta un universal mientras que ningún número de ejemplos lo demuestra. Con varios cuantificadores, el orden importa: <span class="math">\exists y\, \forall x</span> implica <span class="math">\forall x\, \exists y</span>, pero no al revés, porque en la segunda el testigo puede depender de <span class="math">x</span>. Esa dependencia es el corazón de la definición de límite, que se lee como un juego. Negar «para todo» es encontrar un contraejemplo; negar «existe» es demostrar que nadie cumple.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Es «<span class="math">x^2 \ge 0</span>» una proposición?</summary><p>No, es un predicado. <span class="math">\forall x \in \mathbb{R},\ x^2 \ge 0</span> sí lo es, y es verdadera.</p></details><details><summary>¿Cuál es la negación de «todos los productos tienen precio»?</summary><p>«Algún producto no tiene precio». No es «ningún producto tiene precio».</p></details><details><summary>¿Cuánto vale <span class="math">\forall x \in \varnothing,\ P(x)</span>?</summary><p>Verdadero, por vacuidad: no hay ningún elemento que falle.</p></details><details><summary>¿Por qué «<span class="math">\exists x\, (\text{primo}(x) \to \text{par}(x))</span>» no expresa «algún primo es par»?</summary><p>Porque cualquier <span class="math">x</span> que no sea primo la hace verdadera por vacuidad; la forma correcta es <span class="math">\exists x\,(\text{primo}(x) \wedge \text{par}(x))</span>.</p></details><details><summary>¿<span class="math">\forall x\, \exists y,\ x + y = 0</span> es verdadera en <span class="math">\mathbb{N}</span>? ¿Y en <span class="math">\mathbb{Z}</span>?</summary><p>Falsa en <span class="math">\mathbb{N}</span> (para <span class="math">x = 1</span> no hay <span class="math">y</span> natural), verdadera en <span class="math">\mathbb{Z}</span> con <span class="math">y = -x</span>.</p></details><details><summary>¿Qué dos cosas hay que demostrar para un <span class="math">\exists!</span>?</summary><p>La existencia (hay al menos uno) y la unicidad (si dos cumplen, son iguales).</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la lógica de segundo orden y qué gana al cuantificar sobre predicados en lugar de solo sobre elementos?<small>Pista: busca «second-order logic» en la Stanford Encyclopedia of Philosophy.</small></li><li>¿Qué es la skolemización y cómo reemplaza un <span class="math">\exists y</span> que depende de <span class="math">x</span> por una función <span class="math">f(x)</span>?<small>Pista: busca «Skolem normal form».</small></li><li>¿Qué son los cuantificadores generalizados, como «la mayoría» o «infinitos», y por qué no se pueden definir con <span class="math">\forall</span> y <span class="math">\exists</span> de primer orden?<small>Pista: busca «generalized quantifiers».</small></li><li>¿Cómo trata SQL los <code>NULL</code> dentro de <code>NOT IN</code> y por qué esa consulta puede devolver cero filas aunque parezca que no debería?<small>Pista: busca «NOT IN NULL SQL trap».</small></li><li>¿Qué es la conjetura de Pólya y cuál fue el primer contraejemplo que se encontró?<small>Pista: busca «Pólya conjecture counterexample».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://plato.stanford.edu/entries/quantification/" target="_blank" rel="noopener">Quantifiers and Quantification <small>la entrada de la Stanford Encyclopedia of Philosophy sobre los cuantificadores, en inglés</small></a><a class="vid" href="https://plato.stanford.edu/entries/logic-games/" target="_blank" rel="noopener">Logic and Games <small>la semántica de juegos, con la lectura de <span class="math">\forall</span> y <span class="math">\exists</span> como turnos, en inglés</small></a><a class="vid" href="https://richardhammack.github.io/BookOfProof/" target="_blank" rel="noopener">Book of Proof <small>el libro gratuito de Richard Hammack, con cuantificadores y su negación en el capítulo de lógica, en inglés</small></a><a class="vid" href="https://aaramirez.github.io/logica-simbolica/04-predicados-y-cuantificadores.html" target="_blank" rel="noopener">Predicados y cuantificadores en Lógica simbólica <small>la versión formal: términos, alcance, variables libres y deducción con cuantificadores</small></a><a class="vid" href="https://hypothesis.readthedocs.io/" target="_blank" rel="noopener">Hypothesis <small>la biblioteca de Python que busca contraejemplos de propiedades universales, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="02-lab-3"]');const q=s=>raiz.querySelector(s);
+  const FN={primo:n=>{if(n<2||n%1)return false;for(let d=2;d*d<=n;d++)if(n%d===0)return false;return true;},par:n=>n%2===0,impar:n=>Math.abs(n%2)===1,cuadrado:n=>n>=0&&Number.isInteger(Math.sqrt(n))};
+  function compilar(src){
+    const toks=[];const re=/\s*(\d+(?:[.,]\d+)?|==|!=|<=|>=|≤|≥|≠|=|<|>|\+|-|−|\*|·|\/|%|\^|\(|\)|,|∧|∨|¬|&&|\|\||!|[a-záéíóú]+)/gy;let m,i=0;
+    const s=src.trim();re.lastIndex=0;
+    while(re.lastIndex<s.length){const pos=re.lastIndex;m=re.exec(s);if(!m||m.index!==pos){const r=s.slice(pos).trim();if(!r)break;throw new Error('No entiendo «'+r[0]+'».');}toks.push(m[1]);}
+    let k=0;const pk=()=>toks[k],tm=t=>{if(toks[k]===t){k++;return true;}return false;};
+    const OR=['o','or','∨','||'],AND=['y','and','∧','&&'],NOT=['no','not','¬','!'];
+    function orE(){let a=andE();while(OR.includes(pk())){k++;const b=andE(),aa=a;a=x=>bool(aa(x))||bool(b(x));}return a;}
+    function andE(){let a=notE();while(AND.includes(pk())){k++;const b=notE(),aa=a;a=x=>bool(aa(x))&&bool(b(x));}return a;}
+    function notE(){if(NOT.includes(pk())){k++;const a=notE();return x=>!bool(a(x));}return cmp();}
+    function cmp(){const a=add();const op=pk();const ops={'==':(u,v)=>u===v,'=':(u,v)=>u===v,'!=':(u,v)=>u!==v,'≠':(u,v)=>u!==v,'<':(u,v)=>u<v,'>':(u,v)=>u>v,'<=':(u,v)=>u<=v,'≤':(u,v)=>u<=v,'>=':(u,v)=>u>=v,'≥':(u,v)=>u>=v};
+      if(ops[op]){k++;const b=add(),f=ops[op];return x=>f(num(a(x)),num(b(x)));}return a;}
+    function add(){let a=mul();while(['+','-','−'].includes(pk())){const o=toks[k++],b=mul(),aa=a;a=o==='+'?x=>num(aa(x))+num(b(x)):x=>num(aa(x))-num(b(x));}return a;}
+    function mul(){let a=pot();while(['*','·','/','%'].includes(pk())){const o=toks[k++],b=pot(),aa=a;a=o==='/'?x=>num(aa(x))/num(b(x)):o==='%'?x=>((num(aa(x))%num(b(x)))+num(b(x)))%num(b(x)):x=>num(aa(x))*num(b(x));}return a;}
+    function pot(){const a=un();if(tm('^')){const b=pot();return x=>Math.pow(num(a(x)),num(b(x)));}return a;}
+    function un(){if(pk()==='-'||pk()==='−'){k++;const a=un();return x=>-num(a(x));}return at();}
+    function at(){const t=pk();if(t===undefined)throw new Error('La expresión termina antes de tiempo.');
+      if(tm('(')){const a=orE();if(!tm(')'))throw new Error('Falta cerrar un paréntesis.');return a;}
+      if(/^\d/.test(t)){k++;const v=parseFloat(t.replace(',','.'));return ()=>v;}
+      if(t==='x'){k++;return x=>x;}
+      if(FN[t]){k++;if(!tm('('))throw new Error('Después de '+t+' va un paréntesis: '+t+'(x).');const a=orE();if(!tm(')'))throw new Error('Falta cerrar el paréntesis de '+t+'.');const f=FN[t];return x=>f(num(a(x)));}
+      throw new Error('No entiendo «'+t+'». La única variable es x.');}
+    const f=orE();if(k<toks.length)throw new Error('Sobra «'+toks[k]+'».');return f;}
+  const bool=v=>{if(typeof v!=='boolean')throw new Error('Con y, o, no van condiciones, no números.');return v;};
+  const num=v=>{if(typeof v!=='number')throw new Error('Una comparación necesita números a los dos lados.');return v;};
+  function pintar(){
+    const n=+q('#c2l3-n').value;q('#c2l3-n-o').textContent=n;
+    const out=q('#c2l3-out'),g=q('#c2l3-g');let P,vals;
+    try{P=compilar(q('#c2l3-f').value);vals=[];for(let x=1;x<=30;x++){const v=P(x);if(typeof v!=='boolean')throw new Error('P(x) tiene que ser una condición (verdadera o falsa), no un número: agrega una comparación.');vals.push(v);}}
+    catch(e){out.innerHTML='<div class="warn">'+e.message+'</div>';q('#c2l3-a').innerHTML='';q('#c2l3-e').innerHTML='';g.innerHTML='';return;}
+    const dom=vals.slice(0,n),todos=dom.every(v=>v),alguno=dom.some(v=>v),cx=dom.indexOf(false)+1,tg=dom.indexOf(true)+1;
+    let h='';for(let x=1;x<=30;x++){let c=x>n?'fuera':(vals[x-1]?'si':'no');if(x<=n&&!todos&&x===cx)c+=' cx';if(x<=n&&alguno&&x===tg)c+=' tg';h+=`<span class="${c}">${x}</span>`;}
+    g.innerHTML=h;
+    const verdad=[];for(let x=1;x<=n;x++)if(vals[x-1])verdad.push(x);
+    q('#c2l3-a').innerHTML=`∀x P(x): <b class="${todos?'v':'f'}">${todos?'V':'F'}</b><br><small>${todos?'los '+n+' números lo cumplen':'contraejemplo: x = '+cx}</small>`;
+    q('#c2l3-e').innerHTML=`∃x P(x): <b class="${alguno?'v':'f'}">${alguno?'V':'F'}</b><br><small>${alguno?'testigo: x = '+tg:'ningún número lo cumple'}</small>`;
+    out.innerHTML=`<div>Dominio {1, …, ${n}}. Conjunto de verdad: {${verdad.join(', ')}} (${verdad.length} de ${n}).</div>`+
+      (!todos&&alguno?`<div>El contraejemplo, marcado en naranja, basta para que ∀x P(x) sea falsa; el testigo, con borde verde, basta para que ∃x P(x) sea verdadera.</div>`:todos?`<div>Sube el dominio o cambia el predicado: un solo número que falle volvería falsa la frase universal.</div>`:`<div>Sin testigo, la frase existencial es falsa: «nadie cumple» es lo mismo que «para todo x, no P(x)».</div>`);
+    g.setAttribute('aria-label','Números del 1 al '+n+' que cumplen P(x): '+(verdad.join(', ')||'ninguno'));}
+  q('#c2l3-f').addEventListener('input',pintar);q('#c2l3-n').addEventListener('input',pintar);
+  q('#c2l3-ej').addEventListener('change',e=>{q('#c2l3-f').value=e.target.value;pintar();});
+  pintar();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="02-lab-4"]');const q=s=>raiz.querySelector(s);
+  const primo=n=>{if(n<2)return false;for(let d=2;d*d<=n;d++)if(n%d===0)return false;return true;};
+  const factor=n=>{for(let d=2;d*d<=n;d++)if(n%d===0)return d;return n;};
+  const tres=n=>{for(let a=0;a*a<=n;a++)for(let b=a;a*a+b*b<=n;b++){const c=Math.round(Math.sqrt(n-a*a-b*b));if(c*c===n-a*a-b*b&&c>=b)return [a,b,c];}return null;};
+  const ent=x=>Number.isInteger(x);
+  // cada afirmación: dom(x) -> mensaje de error o '', hip(x) (si falla, no aplica), con(x) -> {ok, txt}
+  const AF={
+    primo:{t:'∀n ∈ ℕ, (n es primo → n es impar)',dom:x=>ent(x)&&x>=0?'':'usa un natural',hip:x=>primo(x),noap:x=>x+' no es primo: no cumple la hipótesis, así que no sirve como contraejemplo',
+      con:x=>({ok:x%2===1,txt:x%2===1?x+' es primo e impar':x+' es primo y es par'}),min:2},
+    poli:{t:'∀n ∈ ℕ, n² − n + 11 es primo',dom:x=>ent(x)&&x>=0&&x<=100000?'':'usa un natural hasta 100.000',hip:()=>true,
+      con:x=>{const v=x*x-x+11;return {ok:primo(v),txt:'n² − n + 11 = '+v+(primo(v)?', primo':' = '+factor(v)+' × '+v/factor(v))};},min:11},
+    pot:{t:'∀n ≥ 1, 2ⁿ > n²',dom:x=>ent(x)&&x>=1&&x<=50?'':'usa un natural de 1 a 50',hip:()=>true,
+      con:x=>{const a=Math.pow(2,x),b=x*x;return {ok:a>b,txt:'2^'+x+' = '+a+' y '+x+'² = '+b};},min:2},
+    cuad:{t:'∀x ∈ ℝ, x² ≥ x',dom:x=>isFinite(x)?'':'escribe un número (con punto o coma decimal)',hip:()=>true,
+      con:x=>{const v=x*x;return {ok:v>=x,txt:'x² = '+(+v.toFixed(6))+(v>=x?' ≥ ':' < ')+x};},min:0.5},
+    tres:{t:'∀n ≥ 1, ∃a, b, c ∈ ℕ, n = a² + b² + c²',dom:x=>ent(x)&&x>=1&&x<=100000?'':'usa un entero de 1 a 100.000',hip:()=>true,
+      con:x=>{const r=tres(x);return {ok:!!r,txt:r?x+' = '+r.map(v=>v+'²').join(' + '):'ninguna terna a, b, c sirve para '+x};},min:7},
+    fermat:{t:'∀n ∈ ℕ, 2^(2ⁿ) + 1 es primo',dom:x=>ent(x)&&x>=0&&x<=5?'':'el laboratorio calcula solo hasta n = 5: con n = 6 el número ya tiene 20 cifras',hip:()=>true,
+      con:x=>{const v=Math.pow(2,Math.pow(2,x))+1;const p=primo(v);return {ok:p,txt:'2^(2^'+x+') + 1 = '+v.toLocaleString('es')+(p?', primo':' = '+factor(v)+' × '+(v/factor(v)).toLocaleString('es'))};},min:5},
+    ocho:{t:'∀n ∈ ℤ, (n es impar → 8 divide a n² − 1)',dom:x=>ent(x)&&Math.abs(x)<=1e6?'':'usa un entero',hip:x=>Math.abs(x%2)===1,noap:x=>x+' es par: no cumple la hipótesis',
+      con:x=>{const v=x*x-1;return {ok:v%8===0,txt:'n² − 1 = '+v+' = 8 × '+v/8};},min:null}
+  };
+  let k='primo',prob=[],hallado=null;
+  const leerX=()=>parseFloat(String(q('#c2l4-x').value).replace(',','.').replace('−','-'));
+  function probar(x,silencio){
+    const A=AF[k],e=A.dom(x);if(e){if(!silencio)q('#c2l4-out').innerHTML='<div class="warn">'+e+'.</div>';return false;}
+    if(prob.some(p=>p.x===x)){if(!silencio)q('#c2l4-out').innerHTML='<div>Ya probaste '+x+'.</div>';return false;}
+    if(!A.hip(x)){prob.push({x,c:'na'});if(!silencio)pintar('<div>'+A.noap(x)+'.</div>');return true;}
+    const r=A.con(x);prob.push({x,c:r.ok?'':'mal'});
+    if(!r.ok&&hallado===null)hallado=x;
+    if(!silencio)pintar(r.ok?`<div>Con ${x}: ${r.txt}. La afirmación se cumple en este caso, pero eso no demuestra nada sobre todos.</div>`:`<div><span class="warn">¡Contraejemplo!</span> Con ${x}: ${r.txt}. Un solo caso así demuestra que la afirmación universal es falsa: su negación, «existe un caso que falla», es verdadera.</div>`);
+    return true;}
+  function pintar(msg){
+    const A=AF[k];q('#c2l4-af').textContent=A.t;
+    const ok=prob.filter(p=>p.c==='').length,na=prob.filter(p=>p.c==='na').length;
+    q('#c2l4-c').innerHTML=`${prob.length} <small>casos probados: ${ok} cumplen, ${prob.length-ok-na} fallan${na?', '+na+' no cumplen la hipótesis':''}</small>`;
+    q('#c2l4-f').innerHTML=prob.map(p=>`<span class="${p.c}">${String(p.x).replace('.',',')}</span>`).join('');
+    if(msg!==undefined)q('#c2l4-out').innerHTML=msg+(hallado!==null&&!/ontraejemplo/.test(msg)?`<div>Ya encontraste un contraejemplo: ${String(hallado).replace('.',',')}.</div>`:'');}
+  q('#c2l4-ok').addEventListener('click',()=>probar(leerX()));
+  q('#c2l4-x').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();probar(leerX());}});
+  q('#c2l4-diez').addEventListener('click',()=>{const A=AF[k];let x=prob.length?Math.max(...prob.map(p=>p.x)):(k==='pot'||k==='tres'?0:-1);if(!ent(x))x=Math.ceil(x);
+    let n=0,g=0;const antes=hallado;while(n<10&&g<200){x++;g++;if(A.dom(x))break;if(probar(x,true))n++;}
+    pintar(n?`<div>Se probaron ${n} valores seguidos.${hallado!==null&&antes===null?' <span class="warn">Apareció un contraejemplo: '+hallado+'.</span>':''}</div>`:'<div>No quedan valores en el rango que el laboratorio calcula.</div>');});
+  q('#c2l4-ver').addEventListener('click',()=>{const A=AF[k];
+    if(A.min===null){pintar('<div>No hay contraejemplo: esta afirmación es <span class="ok">un teorema</span>. Si n = 2k + 1, entonces n² − 1 = 4k(k + 1), y k(k + 1) es par porque uno de los dos factores lo es; luego n² − 1 es múltiplo de 8. Ninguna cantidad de casos lo habría demostrado; esta línea sí.</div>');return;}
+    const r=A.con(A.min);pintar(`<div>El contraejemplo más simple: <b>${String(A.min).replace('.',',')}</b>. ${r.txt}.${k==='fermat'?' Lo encontró Euler en 1732: 641 divide a 4.294.967.297.':''}${k==='tres'?' Ningún número de la forma 8m + 7 es suma de tres cuadrados.':''}${k==='cuad'?' Cualquier x entre 0 y 1 sirve.':''}</div>`);});
+  q('#c2l4-ej').addEventListener('change',e=>{k=e.target.value;prob=[];hallado=null;q('#c2l4-x').value=k==='cuad'?'2':'3';pintar('<div>Escribe un valor y pulsa «Probar».</div>');});
+  pintar('<div>Escribe un valor y pulsa «Probar». Para refutar una afirmación universal basta un caso que cumpla la hipótesis y falle la conclusión.</div>');
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="02-lab-2"]');const q=s=>raiz.querySelector(s);
+  const P=[
+    {t:'x + y > z',n:'x + y ≤ z',f:(x,y,z)=>x+y>z,r:'la negación de > es ≤'},
+    {t:'x · y = z',n:'x · y ≠ z',f:(x,y,z)=>x*y===z,r:'la negación de = es ≠'},
+    {t:'(x < y ∧ y < z)',n:'(x ≥ y ∨ y ≥ z)',f:(x,y,z)=>x<y&&y<z,r:'De Morgan: ¬(a ∧ b) ≡ ¬a ∨ ¬b, y ¬(x < y) es x ≥ y'},
+    {t:'(x = 0 → y = z)',n:'(x = 0 ∧ y ≠ z)',f:(x,y,z)=>x!==0||y===z,r:'¬(p → q) ≡ p ∧ ¬q (capítulo 1)'},
+    {t:'x + y = z',n:'x + y ≠ z',f:(x,y,z)=>x+y===z,r:'la negación de = es ≠'}];
+  const D=[0,1,2,3];
+  let paso=0;
+  const S={A:'∀',E:'∃'},OT={A:'E',E:'A'},V=['x','y','z'];
+  function eva(qs,f){const rec=(i,env)=>{if(i===3)return f(env[0],env[1],env[2]);const g=qs[i]==='A'?'every':'some';return D[g](v=>rec(i+1,env.concat(v)));};return rec(0,[]);}
+  function fila(k,qs,p){
+    // k = posición de la negación (0..3), 4 = predicado ya negado
+    let h='';
+    for(let i=0;i<3;i++){if(k===i)h+='<span class="neg">¬</span>';const cambio=i<k;h+=`<span class="${cambio?'cam':''}">${S[cambio?OT[qs[i]]:qs[i]]}${V[i]}</span> `;}
+    if(k===3)h+='<span class="neg">¬</span>'+p.t;else if(k===4)h+=`<span class="cam">${p.n}</span>`;else h+=p.t;
+    return h;}
+  function pintar(){
+    const qs=[q('#c2l2-q1').value,q('#c2l2-q2').value,q('#c2l2-q3').value],p=P[+q('#c2l2-p').value];
+    const reglas=['la frase completa, negada','¬'+S[qs[0]]+'x se vuelve '+S[OT[qs[0]]]+'x ¬','¬'+S[qs[1]]+'y se vuelve '+S[OT[qs[1]]]+'y ¬','¬'+S[qs[2]]+'z se vuelve '+S[OT[qs[2]]]+'z ¬',p.r];
+    let h='';for(let k=0;k<=paso;k++)h+=`<li class="${k===paso?'nuevo':''}"><span class="c2l2-f">${k===0?'':'≡ '}${fila(k,qs,p)}</span><span class="c2l2-r">${k===0?'Paso 0: ':'Paso '+k+': '}${reglas[k]}</span></li>`;
+    q('#c2l2-l').innerHTML=h;
+    const orig=eva(qs,p.f),neg=eva(qs.map(c=>OT[c]),(x,y,z)=>!p.f(x,y,z));
+    let r=`<div>En el dominio {0, 1, 2, 3}: la frase original <b>${S[qs[0]]}x ${S[qs[1]]}y ${S[qs[2]]}z ${p.t}</b> es <span class="${orig?'ok':'warn'}">${orig?'verdadera':'falsa'}</span>, y la negación final <b>${S[OT[qs[0]]]}x ${S[OT[qs[1]]]}y ${S[OT[qs[2]]]}z ${p.n}</b> es <span class="${neg?'ok':'warn'}">${neg?'verdadera':'falsa'}</span>.</div>`;
+    r+=paso<4?`<div>Paso ${paso} de 4: la negación todavía está delante de ${paso<3?'un cuantificador':'el predicado'}.</div>`:'<div>Listo: ningún ¬ queda delante de un cuantificador. Cada cuantificador cambió de tipo y el predicado quedó negado. Siempre exactamente una de las dos frases es verdadera.</div>';
+    q('#c2l2-out').innerHTML=r;
+    q('#c2l2-sig').disabled=paso>=4;}
+  q('#c2l2-sig').addEventListener('click',()=>{if(paso<4)paso++;pintar();});
+  q('#c2l2-todo').addEventListener('click',()=>{paso=4;pintar();});
+  q('#c2l2-ini').addEventListener('click',()=>{paso=0;pintar();});
+  ['#c2l2-q1','#c2l2-q2','#c2l2-q3','#c2l2-p'].forEach(s=>q(s).addEventListener('change',()=>{paso=0;pintar();}));
+  pintar();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="02-lab-1"]');const q=s=>raiz.querySelector(s);
+  const N=8,U=Array.from({length:N},(_,i)=>i+1);
+  const REL={suma:(x,y)=>x+y===9,divx:(x,y)=>x%y===0,mayor:(x,y)=>y>x,dist:(x,y)=>y!==x,mult:(x,y)=>y%x===0,max:(x,y)=>y>=x,vacia:()=>false};
+  let M=[],modo=1,sel=null;
+  function cargar(k){M=U.map(x=>U.map(y=>REL[k](x,y)));sel=null;pintar();}
+  const R=(x,y)=>M[x-1][y-1];
+  function pintar(){
+    const filaOk=x=>U.some(y=>R(x,y)),colLlena=y=>U.every(x=>R(x,y));
+    const fe=U.every(filaOk),ef=U.some(colLlena);
+    let h='<tr><th class="esq">x\\y</th>'+U.map(y=>`<th><button type="button" data-col="${y}" class="${modo===2&&sel===y?'activo':''}" aria-label="Columna y = ${y}">${y}</button></th>`).join('')+'</tr>';
+    let testigo=null,fallan=[];
+    if(sel!==null&&modo===1)testigo=U.find(y=>R(sel,y));
+    if(sel!==null&&modo===2)fallan=U.filter(x=>!R(x,sel));
+    U.forEach(x=>{h+=`<tr><th><button type="button" data-fila="${x}" class="${modo===1&&sel===x?'activo':''}" aria-label="Fila x = ${x}">${x}</button></th>`;
+      U.forEach(y=>{let c=R(x,y)?'si':'';
+        if(modo===1&&sel===x){c+=' fila';if(testigo===y)c+=' testigo';}
+        if(modo===2&&sel===y){c+=' col';if(fallan.includes(x))c+=' falla';else c+=' testigo';}
+        h+=`<td><button type="button" data-x="${x}" data-y="${y}" class="${c}" aria-pressed="${R(x,y)}" aria-label="R(${x}, ${y})"></button></td>`;});
+      h+='</tr>';});
+    q('#c2l1-t').innerHTML=h;
+    q('#c2l1-t').querySelectorAll('td button').forEach(b=>b.addEventListener('click',()=>{const x=+b.dataset.x,y=+b.dataset.y;M[x-1][y-1]=!M[x-1][y-1];pintar();}));
+    q('#c2l1-t').querySelectorAll('th button[data-fila]').forEach(b=>b.addEventListener('click',()=>{modo=1;sel=+b.dataset.fila;botones();pintar();}));
+    q('#c2l1-t').querySelectorAll('th button[data-col]').forEach(b=>b.addEventListener('click',()=>{modo=2;sel=+b.dataset.col;botones();pintar();}));
+    const sinTest=U.filter(x=>!filaOk(x)),llenas=U.filter(colLlena);
+    q('#c2l1-f1').innerHTML=`∀x ∃y R(x, y): <b class="${fe?'v':'f'}">${fe?'V':'F'}</b><br><small>${fe?'cada fila tiene al menos un punto':'la fila x = '+sinTest[0]+' no tiene ningún punto'}</small>`;
+    q('#c2l1-f2').innerHTML=`∃y ∀x R(x, y): <b class="${ef?'v':'f'}">${ef?'V':'F'}</b><br><small>${ef?'la columna y = '+llenas[0]+' está llena':'ninguna columna está llena'}</small>`;
+    let r='';
+    if(sel===null)r='<div>Toca el número de una fila (modo ∀x ∃y) o de una columna (modo ∃y ∀x).</div>';
+    else if(modo===1)r=testigo!==undefined?`<div>Para x = ${sel}, el laboratorio encontró y = <span class="ok">${testigo}</span>: R(${sel}, ${testigo}) es verdadera. Ese testigo sirve para esta fila; otra fila puede necesitar otro y.</div>`:`<div><span class="warn">Para x = ${sel} no hay ningún y</span>: la fila está vacía, así que ∀x ∃y R(x, y) es falsa y x = ${sel} es el contraejemplo.</div>`;
+    else r=fallan.length?`<div>Con y = ${sel} fijo, <span class="warn">fallan ${fallan.length} valores de x</span> (en naranja), por ejemplo x = ${fallan[0]}. Este y no sirve para todos.${ef?' Prueba la columna '+llenas[0]+'.':' Ninguna columna sirve: ∃y ∀x es falsa.'}</div>`:`<div>Con y = ${sel}, <span class="ok">todos los x cumplen</span>: un solo y sirve para todos, así que ∃y ∀x es verdadera, y con él también ∀x ∃y.</div>`;
+    if(fe&&!ef)r+='<div>Aquí cambiar el orden cambia la verdad: cada x tiene su propio y, pero ningún y sirve para todos.</div>';
+    q('#c2l1-out').innerHTML=r;}
+  function botones(){q('#c2l1-m1').setAttribute('aria-pressed',modo===1);q('#c2l1-m2').setAttribute('aria-pressed',modo===2);}
+  q('#c2l1-m1').addEventListener('click',()=>{modo=1;sel=null;botones();pintar();});
+  q('#c2l1-m2').addEventListener('click',()=>{modo=2;sel=null;botones();pintar();});
+  q('#c2l1-rel').addEventListener('change',e=>cargar(e.target.value));
+  cargar('suma');
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot}=window.Lab;
+  const raiz=document.querySelector('[id="02-lab-5"]');const q=s=>raiz.querySelector(s);
+  const F={
+    lin:{f:x=>3*x,a:2,L:6,lim:true,est:'δ = ε/3'},
+    cuad:{f:x=>x*x,a:1,L:1,lim:true,est:'δ = mín(1, ε/3)'},
+    hueco:{f:x=>(x*x-1)/(x-1),a:1,L:2,lim:true,est:'δ = ε (la función no está definida en 1, pero eso no importa: el límite mira solo los x ≠ a)',hueco:true},
+    xsin:{f:x=>x===0?NaN:x*Math.sin(1/x),a:0,L:0,lim:true,est:'δ = ε, porque |x·sen(1/x)| ≤ |x|',hueco:true},
+    salto:{f:x=>x>=0?1:0,a:0,L:1,lim:false,why:'a la izquierda de 0, por cerca que esté, la función vale 0: con ε ≤ 1 el rival siempre gana'},
+    sin:{f:x=>x===0?NaN:Math.sin(1/x),a:0,L:0,lim:false,why:'cerca de 0 la función oscila entre −1 y 1 infinitas veces: con ε ≤ 1 ningún δ encierra la curva'}
+  };
+  let k='lin',eps=1;
+  const delta=()=>Math.pow(10,-4+4*(+q('#c2l5-d').value)/300);
+  const fmt=v=>{const s=v>=0.1?v.toFixed(3):v.toPrecision(3);return String(parseFloat(s)).replace('.',',');};
+  const paso=(r,n)=>{const raw=r/n,m=Math.pow(10,Math.floor(Math.log10(raw))),z=raw/m;return (z<1.5?1:z<3?2:z<7?5:10)*m;};
+  const marca=(v,s)=>{const dec=Math.max(0,Math.ceil(-Math.log10(s)-1e-9));let r=(Math.round(v/s)*s).toFixed(dec);if(/^-0[,.]?0*$/.test(r))r=r.slice(1);return r.replace('-','−').replace('.',',');};
+  function revisar(){const G=F[k],d=delta();let peor=0,xp=null;
+    for(let i=1;i<=4000;i++){const t=i/4001,xs=[G.a-d*t,G.a+d*t];for(const x of xs){const y=G.f(x);if(!isFinite(y))continue;const e=Math.abs(y-G.L);if(e>peor){peor=e;xp=x;}}}
+    return {peor,xp,gana:peor<eps};}
+  const dib=canvasWidget(q('#c2l5-c'),w=>w<520?0.85:0.55,(ctx,w,h)=>{
+    const G=F[k],d=delta(),xr=Math.max(d*2.6,Math.min(1.6,eps*0.8),0.004),yr=Math.max(eps*2.4,0.01);
+    const sx=paso(2*xr,4),sy=paso(2*yr,5);
+    const R=frame(ctx,w,h,{x0:G.a-xr,x1:G.a+xr,y0:G.L-yr,y1:G.L+yr,sx,sy});
+    ctx.clearRect(0,0,R.p.l-1,h);ctx.clearRect(0,R.p.t+R.ph+1,w,h);
+    ctx.font='11px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.textBaseline='top';
+    for(let x=Math.ceil(R.x0/sx)*sx;x<=R.x1+1e-12;x+=sx){const s=marca(x,sx),hw=ctx.measureText(s).width/2+2,px=R.X(x);if(px-hw<0||px+hw>w)continue;ctx.fillText(s,px,R.p.t+R.ph+5);}
+    ctx.fillStyle=tok('--warm-soft');ctx.fillRect(R.p.l,R.Y(G.L+eps),R.pw,R.Y(G.L-eps)-R.Y(G.L+eps));
+    ctx.globalAlpha=.55;ctx.fillStyle=tok('--accent-soft');ctx.fillRect(R.X(G.a-d),R.p.t,R.X(G.a+d)-R.X(G.a-d),R.ph);ctx.globalAlpha=1;
+    ctx.strokeStyle=tok('--warm');ctx.setLineDash([5,4]);ctx.lineWidth=1.3;[G.L-eps,G.L+eps].forEach(y=>{ctx.beginPath();ctx.moveTo(R.p.l,R.Y(y));ctx.lineTo(R.p.l+R.pw,R.Y(y));ctx.stroke();});
+    ctx.strokeStyle=tok('--accent');[G.a-d,G.a+d].forEach(x=>{ctx.beginPath();ctx.moveTo(R.X(x),R.p.t);ctx.lineTo(R.X(x),R.p.t+R.ph);ctx.stroke();});ctx.setLineDash([]);
+    R.clip();const N=Math.max(1400,Math.round(w*4));let prev=null;
+    for(let i=0;i<=N;i++){const x=R.x0+(R.x1-R.x0)*i/N,y=G.f(x);if(!isFinite(y)||(G.hueco&&Math.abs(x-G.a)<1e-12)){prev=null;continue;}
+      const dentroX=Math.abs(x-G.a)<d,fuera=dentroX&&Math.abs(y-G.L)>=eps;
+      const col=dentroX?(fuera?tok('--warm'):tok('--good')):tok('--muted');
+      if(prev&&Math.abs(R.Y(y)-prev[1])<h*0.6){ctx.strokeStyle=col;ctx.lineWidth=dentroX?3:1.6;ctx.beginPath();ctx.moveTo(prev[0],prev[1]);ctx.lineTo(R.X(x),R.Y(y));ctx.stroke();}
+      prev=[R.X(x),R.Y(y)];}
+    ctx.restore();
+    if(G.hueco){ctx.beginPath();ctx.arc(R.X(G.a),R.Y(G.L),5,0,7);ctx.fillStyle=tok('--card');ctx.fill();ctx.strokeStyle=tok('--ink');ctx.lineWidth=1.5;ctx.stroke();}
+    if(k==='salto'){dot(ctx,R.X(0),R.Y(1),tok('--ink'),4);}
+    const r=revisar();if(r.xp!==null&&!r.gana){dot(ctx,R.X(r.xp),R.Y(G.f(r.xp)),tok('--warm'),6);}
+    ctx.font='11px '+tok('--f-mono');ctx.textAlign='left';ctx.textBaseline='middle';
+    for(let y=Math.ceil(R.y0/sy)*sy;y<=R.y1+1e-12;y+=sy){const yy=R.Y(y);if(yy<R.p.t+7||yy>R.p.t+R.ph-7)continue;const s=marca(y,sy),tw=ctx.measureText(s).width;
+      ctx.globalAlpha=.85;ctx.fillStyle=tok('--card');ctx.fillRect(R.p.l+2,yy-7,tw+6,14);ctx.globalAlpha=1;ctx.fillStyle=tok('--muted');ctx.fillText(s,R.p.l+5,yy);}
+  });
+  function leer(){
+    const G=F[k],d=delta(),r=revisar();q('#c2l5-d-o').textContent=fmt(d);
+    let t=`<div>El rival eligió <b>ε = ${fmt(eps)}</b>; tú respondes <b>δ = ${fmt(d)}</b>. En la franja 0 &lt; |x − ${G.a}| &lt; δ, la mayor distancia |f(x) − ${G.L}| es ${fmt(r.peor)}.</div>`;
+    t+=r.gana?`<div><span class="ok">Ganas esta ronda</span>: todo el pedazo de curva dentro de tu franja queda dentro de la del rival. Pulsa «El rival achica ε».</div>`
+      :`<div><span class="warn">Gana el rival</span>: elige x = ${String(parseFloat(r.xp.toPrecision(4))).replace('.',',')}, que está a menos de δ de ${G.a} y deja f(x) fuera de la franja. ${G.lim?'Achica δ.':'Prueba achicar δ.'}</div>`;
+    if(G.lim&&eps<0.2)t+=`<div>Una estrategia ganadora para cualquier ε: ${G.est}.</div>`;
+    if(!G.lim&&eps<=1)t+=`<div>Aquí el límite no es ${G.L}: ${G.why}. Esa es la negación de la definición, ∃ε ∀δ ∃x, jugada por el rival.</div>`;
+    q('#c2l5-out').innerHTML=t;
+    q('#c2l5-c').setAttribute('aria-label',`Gráfica con ε = ${fmt(eps)} y δ = ${fmt(d)}: ${r.gana?'la curva queda dentro de la franja':'una parte de la curva se sale de la franja'}`);}
+  function todo(){dib();leer();}
+  q('#c2l5-d').addEventListener('input',todo);
+  q('#c2l5-riv').addEventListener('click',()=>{eps=Math.max(eps/2,0.002);todo();});
+  q('#c2l5-ini').addEventListener('click',()=>{eps=1;q('#c2l5-d').value=255;todo();});
+  q('#c2l5-f').addEventListener('change',e=>{k=e.target.value;eps=k==='salto'||k==='sin'?0.5:1;q('#c2l5-d').value=255;todo();});
+  todo();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="02-lab-6"]');const q=s=>raiz.querySelector(s);
+  const svg=q('#c2l6-s');const W=400,H=240;
+  let pts=[{x:120,y:70},{x:300,y:180},{x:60,y:190},{x:330,y:60},{x:212,y:108}],cont=5;
+  pts.forEach((p,i)=>p.n=String.fromCharCode(65+i));
+  const tam=()=>+q('#c2l6-t').value;
+  function dentro(p){const t=tam(),r=q('#c2l6-r').value;
+    if(r==='circ'){return Math.hypot(p.x-200,p.y-120)<=t*1.1;}
+    if(r==='franja'){return Math.abs(p.x-200)<=t*0.9;}
+    return p.x>=W-t*2;}
+  function region(){const t=tam(),r=q('#c2l6-r').value,st='fill:var(--accent-soft);stroke:var(--accent);stroke-width:2;stroke-dasharray:6 4';
+    if(r==='circ')return `<circle cx="200" cy="120" r="${t*1.1}" style="${st}"/>`;
+    if(r==='franja')return `<rect x="${200-t*0.9}" y="0" width="${t*1.8}" height="${H}" style="${st}"/>`;
+    return `<rect x="${W-t*2}" y="0" width="${t*2}" height="${H}" style="${st}"/>`;}
+  function pintar(){
+    q('#c2l6-t-o').textContent=tam();
+    const ad=pts.filter(dentro),alm=ad.length>=1,amu=ad.length<=1,uni=alm&&amu;
+    let h=region()+`<text x="8" y="18" style="fill:var(--accent);font:700 12px var(--f-display)">región P</text>`;
+    if(ad.length>=2)h+=`<line x1="${ad[0].x}" y1="${ad[0].y}" x2="${ad[1].x}" y2="${ad[1].y}" style="stroke:var(--warm);stroke-width:2;stroke-dasharray:4 3"/>`;
+    pts.forEach(p=>{const d=dentro(p);h+=`<g data-n="${p.n}" style="cursor:pointer"><circle cx="${p.x}" cy="${p.y}" r="9" style="fill:${d?'var(--good)':'var(--card)'};stroke:${d?'var(--good)':'var(--ink)'};stroke-width:2"/><text x="${p.x+12}" y="${p.y-8}" style="fill:var(--ink);font:700 13px var(--f-mono)">${p.n}</text></g>`;});
+    svg.innerHTML=h;
+    svg.setAttribute('aria-label',`Plano con ${pts.length} puntos; dentro de la región: ${ad.map(p=>p.n).join(', ')||'ninguno'}`);
+    q('#c2l6-a').innerHTML=`∃x P(x), al menos uno: <b class="${alm?'v':'f'}">${alm?'V':'F'}</b>`;
+    q('#c2l6-b').innerHTML=`∀x ∀y (P(x) ∧ P(y) → x = y), a lo sumo uno: <b class="${amu?'v':'f'}">${amu?'V':'F'}</b>`;
+    q('#c2l6-c').innerHTML=`∃!x P(x): <b class="${uni?'v':'f'}">${uni?'V':'F'}</b>`;
+    q('#c2l6-c').style.borderColor=uni?'var(--good)':'var(--warm)';
+    let r='';
+    if(!alm)r=`<div>Ningún punto está en la región: falla la <b>existencia</b>. La unicidad se cumple por vacuidad (no hay dos puntos adentro que comparar).</div>`;
+    else if(!amu)r=`<div>Hay ${ad.length} puntos en la región: la existencia se cumple, pero falla la <b>unicidad</b>. El par ${ad[0].n} y ${ad[1].n} (unido en naranja) cumple P(${ad[0].n}) ∧ P(${ad[1].n}) con ${ad[0].n} ≠ ${ad[1].n}.</div>`;
+    else r=`<div>Exactamente un punto, <b>${ad[0].n}</b>, está en la región: se cumplen la existencia y la unicidad, así que ∃!x P(x) es verdadera.</div>`;
+    r+='<div>Toca el plano para agregar un punto; toca un punto para quitarlo.</div>';
+    q('#c2l6-out').innerHTML=r;}
+  function nuevo(x,y){if(pts.length>=16)return;const n=cont<26?String.fromCharCode(65+cont):'P'+(cont-25);cont++;pts.push({x,y,n});pintar();}
+  svg.addEventListener('click',e=>{const g=e.target.closest('g[data-n]');if(g){pts=pts.filter(p=>p.n!==g.dataset.n);pintar();return;}
+    const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const m=svg.getScreenCTM();if(!m)return;const c=pt.matrixTransform(m.inverse());
+    nuevo(Math.max(10,Math.min(W-10,Math.round(c.x))),Math.max(10,Math.min(H-10,Math.round(c.y))));});
+  q('#c2l6-add').addEventListener('click',()=>nuevo(15+Math.round(Math.random()*(W-30)),15+Math.round(Math.random()*(H-30))));
+  q('#c2l6-del').addEventListener('click',()=>{pts.pop();pintar();});
+  q('#c2l6-cero').addEventListener('click',()=>{pts=[];pintar();});
+  q('#c2l6-t').addEventListener('input',pintar);q('#c2l6-r').addEventListener('change',pintar);
+  pintar();
+})();
+</script>
+</body>
+</html>

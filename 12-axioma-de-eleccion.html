@@ -1,0 +1,1326 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Axioma de elección · Lógica y conjuntos · Lógica y conjuntos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="El lenguaje en que se escribe toda la matemática: proposiciones y cuantificadores, métodos de demostración, conjuntos, relaciones, funciones, órdenes, cardinalidad e infinito, y los axiomas de Zermelo-Fraenkel con el axioma de elección.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="axioma-de-eleccion">
+<header class="topbar"><a class="brand" href="index.html">Lógica y <b>conjuntos</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 12 DE 12</span><h1>El axioma de elección y el lema de Zorn</h1><p class="lede">Elegir un elemento de un conjunto no vacío es fácil. Elegir uno de cada conjunto de una familia infinita, sin una regla que diga cuál, ya no lo garantizan los axiomas del capítulo 11. El axioma de elección lo permite, y con él llegan el lema de Zorn, el buen orden de cualquier conjunto, las bases de todos los espacios vectoriales y también algunos resultados muy raros.</p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>Elegir de infinitos conjuntos a la vez: zapatos y calcetines</h2><div class="prose"><p>En un armario hay infinitos pares de zapatos, uno por cada número natural. Queremos un conjunto que tenga exactamente un zapato de cada par. Es fácil: «de cada par, el izquierdo». Ahora el armario tiene infinitos pares de calcetines, y los dos calcetines de cada par son idénticos. ¿Qué regla elige uno de cada par? «El izquierdo» no significa nada; «el de arriba» depende de cómo están guardados, no del par; «uno cualquiera» no es una regla.</p></div><div class="analogia"><b>Imagínalo así</b><p>Con un solo par de calcetines no hay problema: metes la mano y sacas uno. Con diez pares, lo haces diez veces. Con infinitos pares nunca terminas de meter la mano, y no hay una frase que describa de una vez cuál sacaste de cada par. Los zapatos no tienen ese problema porque traen su propia regla, el pie al que van.</p></div><div class="prose"><p>El ejemplo es de Bertrand Russell, en su <i>Introducción a la filosofía matemática</i> de 1919, con botas en lugar de zapatos: un millonario que compraba un par de calcetines cada vez que compraba un par de botas. Russell lo usaba para una pregunta concreta: con infinitos pares de calcetines, ¿cuántos calcetines hay? Para contarlos hay que emparejarlos con los naturales, y eso exige elegir, en cada par, cuál va primero.</p><p>Lo que muestra el ejemplo es una diferencia entre lo finito y lo infinito. Para finitas elecciones no hace falta nada nuevo.</p></div><div class="enunciado enunciado-proposicion" id="c12-finita"><p class="enunciado-t"><b>Proposición 12.1</b> <span class="nombre">(elegir un número finito de veces)</span></p><p>Sea <span class="math">n \in \omega</span> y sean <span class="math">A_1, \dots, A_n</span> conjuntos no vacíos. Entonces existe una función <span class="math">f</span> con dominio <span class="math">\{1, \dots, n\}</span> tal que <span class="math">f(i) \in A_i</span> para todo <span class="math">i</span>. Basta con los axiomas de ZF.</p></div><div class="prose"><p>La idea es la inducción del <a href="11-paradojas-y-zfc.html">capítulo 11</a>: cada paso es una sola elección, y una elección es solo la regla lógica «si existe un <span class="math">a</span> con <span class="math">a \in A</span>, llamémoslo <span class="math">a</span>».</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c12-finita">Proposición 12.1</a></summary><p>Por inducción sobre <span class="math">n</span>. Para <span class="math">n = 0</span> sirve la función vacía. Supongamos el resultado para <span class="math">n</span> y sean <span class="math">A_1, \dots, A_{n+1}</span> no vacíos. Por la hipótesis hay <span class="math">f</span> con <span class="math">f(i) \in A_i</span> para <span class="math">i \le n</span>. Como <span class="math">A_{n+1} \ne \varnothing</span>, existe <span class="math">a \in A_{n+1}</span>, y <span class="math">f' = f \cup \{(n+1, a)\}</span> es una función con dominio <span class="math">\{1, \dots, n+1\}</span> y <span class="math">f'(i) \in A_i</span> para todo <span class="math">i</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La inducción da una elección para cada <span class="math">n</span>, pero no una elección para todos los <span class="math">n</span> a la vez: cada <span class="math">n</span> tiene su demostración, con sus propias elecciones, y nada las pega en una sola función. Para los zapatos, la regla «el izquierdo» define la función de una vez, por separación. Para los calcetines no hay regla.</p></div><figure class="fig fig-comparacion" id="12-diagrama-1"><div class="lienzo"><svg viewBox="0 0 900 380" style="min-width:720px" role="img" aria-label="Arriba, pares de zapatos con izquierdo y derecho distintos; la regla el izquierdo marca uno de cada par de una sola vez. Abajo, pares de calcetines idénticos; una mano elige en el par 1, 2 y 3 y siempre quedan infinitos pares. A la derecha, la conclusión: para finitos pares basta la inducción, para infinitos sin regla hace falta un axioma">
+<defs><marker id="c12d1-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-fis)"/></marker></defs>
+<text x="20" y="28" class="t t-xs t-b k-enl">ZAPATOS: HAY UNA REGLA</text>
+<text x="20" y="208" class="t t-xs t-b k-fis">CALCETINES: NO HAY REGLA</text>
+<text x="70" y="56" class="t t-s t-m" text-anchor="middle">par 1</text>
+<path d="M30 70 h30 v50 q0 14 -14 14 h-6 q-10 0 -10 -10 z" class="c-enl" style="stroke-width:2.5"/><text x="45" y="100" class="t t-b k-enl" text-anchor="middle">I</text>
+<path d="M80 70 h30 v54 q0 10 -10 10 h-6 q-14 0 -14 -14 z" class="caja"/><text x="95" y="100" class="t t-b t-m" text-anchor="middle">D</text>
+<text x="70" y="236" class="t t-s t-m" text-anchor="middle">par 1</text>
+<path d="M36 250 h22 v40 q0 6 6 8 l10 4 q6 4 0 10 h-26 q-12 0 -12 -12 z" class="c-fis"/>
+<path d="M86 250 h22 v40 q0 6 6 8 l10 4 q6 4 0 10 h-26 q-12 0 -12 -12 z" class="caja"/>
+<text x="70" y="330" class="t t-s k-fis" text-anchor="middle">elección 1</text>
+<text x="190" y="56" class="t t-s t-m" text-anchor="middle">par 2</text>
+<path d="M150 70 h30 v50 q0 14 -14 14 h-6 q-10 0 -10 -10 z" class="c-enl" style="stroke-width:2.5"/><text x="165" y="100" class="t t-b k-enl" text-anchor="middle">I</text>
+<path d="M200 70 h30 v54 q0 10 -10 10 h-6 q-14 0 -14 -14 z" class="caja"/><text x="215" y="100" class="t t-b t-m" text-anchor="middle">D</text>
+<text x="190" y="236" class="t t-s t-m" text-anchor="middle">par 2</text>
+<path d="M156 250 h22 v40 q0 6 6 8 l10 4 q6 4 0 10 h-26 q-12 0 -12 -12 z" class="caja"/>
+<path d="M206 250 h22 v40 q0 6 6 8 l10 4 q6 4 0 10 h-26 q-12 0 -12 -12 z" class="c-fis"/>
+<text x="190" y="330" class="t t-s k-fis" text-anchor="middle">elección 2</text>
+<text x="310" y="56" class="t t-s t-m" text-anchor="middle">par 3</text>
+<path d="M270 70 h30 v50 q0 14 -14 14 h-6 q-10 0 -10 -10 z" class="c-enl" style="stroke-width:2.5"/><text x="285" y="100" class="t t-b k-enl" text-anchor="middle">I</text>
+<path d="M320 70 h30 v54 q0 10 -10 10 h-6 q-14 0 -14 -14 z" class="caja"/><text x="335" y="100" class="t t-b t-m" text-anchor="middle">D</text>
+<text x="310" y="236" class="t t-s t-m" text-anchor="middle">par 3</text>
+<path d="M276 250 h22 v40 q0 6 6 8 l10 4 q6 4 0 10 h-26 q-12 0 -12 -12 z" class="c-fis"/>
+<path d="M326 250 h22 v40 q0 6 6 8 l10 4 q6 4 0 10 h-26 q-12 0 -12 -12 z" class="caja"/>
+<text x="310" y="330" class="t t-s k-fis" text-anchor="middle">elección 3</text>
+<text x="430" y="56" class="t t-s t-m" text-anchor="middle">par 4</text>
+<path d="M390 70 h30 v50 q0 14 -14 14 h-6 q-10 0 -10 -10 z" class="c-enl" style="stroke-width:2.5"/><text x="405" y="100" class="t t-b k-enl" text-anchor="middle">I</text>
+<path d="M440 70 h30 v54 q0 10 -10 10 h-6 q-14 0 -14 -14 z" class="caja"/><text x="455" y="100" class="t t-b t-m" text-anchor="middle">D</text>
+<text x="430" y="236" class="t t-s t-m" text-anchor="middle">par 4</text>
+<path d="M396 250 h22 v40 q0 6 6 8 l10 4 q6 4 0 10 h-26 q-12 0 -12 -12 z" class="caja"/>
+<path d="M446 250 h22 v40 q0 6 6 8 l10 4 q6 4 0 10 h-26 q-12 0 -12 -12 z" class="caja"/>
+<text x="550" y="56" class="t t-s t-m" text-anchor="middle">par 5</text>
+<path d="M510 70 h30 v50 q0 14 -14 14 h-6 q-10 0 -10 -10 z" class="c-enl" style="stroke-width:2.5"/><text x="525" y="100" class="t t-b k-enl" text-anchor="middle">I</text>
+<path d="M560 70 h30 v54 q0 10 -10 10 h-6 q-14 0 -14 -14 z" class="caja"/><text x="575" y="100" class="t t-b t-m" text-anchor="middle">D</text>
+<text x="550" y="236" class="t t-s t-m" text-anchor="middle">par 5</text>
+<path d="M516 250 h22 v40 q0 6 6 8 l10 4 q6 4 0 10 h-26 q-12 0 -12 -12 z" class="caja"/>
+<path d="M566 250 h22 v40 q0 6 6 8 l10 4 q6 4 0 10 h-26 q-12 0 -12 -12 z" class="caja"/>
+<text x="630" y="100" class="t t-b">…</text><text x="630" y="280" class="t t-b">…</text>
+<text x="30" y="160" class="t t-s k-enl t-b">«de cada par, el izquierdo»: una sola frase define todas las elecciones</text>
+<text x="30" y="358" class="t t-s k-fis">una mano elige par por par, y siempre quedan infinitos pares por delante</text>
+<rect x="670" y="120" width="210" height="160" rx="12" class="caja"/>
+<text x="686" y="150" class="t t-s t-b">Finitos pares:</text>
+<text x="686" y="172" class="t t-s">inducción, sin axioma nuevo.</text>
+<text x="686" y="194" class="t t-s"></text>
+<text x="686" y="216" class="t t-s t-b">Infinitos pares sin regla:</text>
+<text x="686" y="238" class="t t-s">hace falta el axioma</text>
+<text x="686" y="260" class="t t-s">de elección.</text>
+</svg></div><figcaption><b>Zapatos y calcetines.</b> Dos filas de pares, numerados <span class="math">1, 2, 3, \dots</span> En la fila de arriba, los zapatos: cada par tiene un izquierdo (I) y un derecho (D) distintos, y la regla «el izquierdo», en verde, marca uno en cada par de una sola vez. En la fila de abajo, los calcetines: los dos de cada par son iguales; una mano elige en el par 1, en el par 2, en el par 3, en ámbar, y después de cada elección quedan infinitos pares por delante. A la derecha, la conclusión: para finitos pares basta la inducción; para infinitos sin regla hace falta un axioma.</figcaption></figure><div class="lab" id="12-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Zapatos y calcetines: con infinitos pares, la regla «el izquierdo» elige zapatos; intenta una regla para los calcetines y mira por qué ninguna sirve sin el axioma</h3></div><p class="hint">Elige zapatos o calcetines y una regla, y pulsa «Aplicar la regla». Los pares de la pantalla son los primeros de una fila infinita. Con los calcetines, prueba también a elegir a mano tocando un calcetín de cada par: el contador muestra cuántas elecciones llevas y cuántos pares quedan.</p><style>
+[id="12-lab-1"] .c12l1-fila{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin:10px 0}
+[id="12-lab-1"] .c12l1-par{display:grid;grid-template-columns:auto auto;gap:3px;border:1px dashed var(--line);border-radius:10px;padding:5px 5px 2px;text-align:center}
+[id="12-lab-1"] .c12l1-par small{grid-column:1/-1;font:600 .7rem var(--f-mono);color:var(--muted)}
+[id="12-lab-1"] .c12l1-p{width:34px;height:46px;border:2px solid var(--line);background:var(--card);border-radius:6px 6px 12px 12px;font:700 .75rem var(--f-mono);color:var(--muted);cursor:pointer;padding:0;min-width:0}
+[id="12-lab-1"] .c12l1-p.cal{border-radius:6px 6px 6px 16px}
+[id="12-lab-1"] .c12l1-p.si{border-color:var(--c-enl);background:var(--c-enl-s);color:var(--c-enl)}
+[id="12-lab-1"] .c12l1-p.mano{border-color:var(--c-fis);background:var(--c-fis-s);color:var(--c-fis)}
+[id="12-lab-1"] .c12l1-mas{font:700 1.3rem var(--f-mono);color:var(--muted);padding:0 6px 12px}
+</style>
+<div class="opciones">
+  <label>El armario<select id="c12l1-t"><option value="z">Infinitos pares de zapatos</option><option value="c">Infinitos pares de calcetines</option></select></label>
+  <label>La regla<select id="c12l1-r"><option value="izq">«De cada par, el izquierdo»</option><option value="arriba">«El que quedó arriba en el cajón»</option><option value="mano">Elijo yo, par por par (toca)</option></select></label>
+</div>
+<div class="btns"><button type="button" class="primary" id="c12l1-ap">Aplicar la regla</button><button type="button" id="c12l1-mez">Reacomodar el cajón</button><button type="button" id="c12l1-bo">Borrar</button></div>
+<div class="c12l1-fila" id="c12l1-f" aria-label="Los primeros pares del armario"></div>
+<div class="readout texto" id="c12l1-out" aria-live="polite"></div></div></section>
+<section><h2>El axioma de elección y las funciones de elección</h2><div class="prose"><p>La palabra que falta es la de una función que hace todas las elecciones a la vez.</p></div><div class="enunciado enunciado-definicion" id="c12-def-funcion-eleccion"><p class="enunciado-t"><b>Definición 12.2</b> <span class="nombre">(función de elección)</span></p><p>Sea <span class="math">\mathcal{F}</span> un conjunto de conjuntos no vacíos. Una <b>función de elección</b> (<i>choice function</i>) para <span class="math">\mathcal{F}</span> es una función <span class="math">g\colon \mathcal{F} \to \bigcup \mathcal{F}</span> tal que <span class="math">g(A) \in A</span> para todo <span class="math">A \in \mathcal{F}</span>.</p></div><div class="prose"><p>Ejemplo: si <span class="math">\mathcal{F}</span> es la familia de todos los subconjuntos no vacíos de <span class="math">\mathbb{N}</span>, la función <span class="math">g(A) = \min A</span> es una función de elección, gracias al buen orden de <span class="math">\mathbb{N}</span>, y existe por separación, sin ningún axioma nuevo. Contraejemplo: si <span class="math">\varnothing \in \mathcal{F}</span> no hay ninguna, porque <span class="math">g(\varnothing)</span> tendría que estar en <span class="math">\varnothing</span>. Y una regla parecida falla en <span class="math">\mathbb{R}</span>: el intervalo <span class="math">(0, 1)</span> no tiene mínimo, así que «el menor» no sirve para la familia de los subconjuntos no vacíos de <span class="math">\mathbb{R}</span>.</p></div><div class="enunciado enunciado-definicion" id="c12-def-ae"><p class="enunciado-t"><b>Definición 12.3</b> <span class="nombre">(axioma de elección)</span></p><p>El <b>axioma de elección</b> (<i>axiom of choice</i>, AC; en español se abrevia AE) dice: todo conjunto de conjuntos no vacíos tiene una función de elección. La teoría ZF más este axioma se llama <b>ZFC</b>.</p></div><div class="prose"><p>Zermelo lo formuló en 1904, para demostrar el teorema del buen orden de la próxima sección, y lo incluyó en su lista de axiomas de 1908. Russell lo llamó <b>axioma multiplicativo</b> (<i>multiplicative axiom</i>) por la forma que sigue: un producto de factores no nulos no es nulo.</p></div><figure class="fig fig-esquema" id="12-diagrama-2"><div class="lienzo"><svg viewBox="0 0 900 400" style="min-width:720px" role="img" aria-label="Una familia de cuatro conjuntos a la izquierda: uno-dos, dos-tres, cuatro y uno-tres-cinco; a la derecha su unión del uno al cinco. De cada conjunto sale una flecha verde a uno de sus elementos; dos conjuntos apuntan al uno. Abajo, el conjunto vacío, del que no puede salir ninguna flecha">
+<defs><marker id="c12d2-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-enl)"/></marker></defs>
+<text x="20" y="28" class="t t-xs t-b k-tra">LA FAMILIA F</text>
+<text x="620" y="28" class="t t-xs t-b k-red">LA UNIÓN ⋃F</text>
+<rect x="620" y="45" width="120" height="340" rx="40" class="c-red" style="fill-opacity:.5"/>
+<circle cx="680" cy="125" r="16" class="c-red"/><text x="680" y="130" class="t t-b k-red" text-anchor="middle">1</text>
+<circle cx="680" cy="180" r="16" class="c-red"/><text x="680" y="185" class="t t-b k-red" text-anchor="middle">2</text>
+<circle cx="680" cy="235" r="16" class="c-red"/><text x="680" y="240" class="t t-b k-red" text-anchor="middle">3</text>
+<circle cx="680" cy="290" r="16" class="c-red"/><text x="680" y="295" class="t t-b k-red" text-anchor="middle">4</text>
+<circle cx="680" cy="345" r="16" class="c-red"/><text x="680" y="350" class="t t-b k-red" text-anchor="middle">5</text>
+<ellipse cx="120" cy="60" rx="80" ry="24" class="c-tra"/><text x="120" y="65" class="t t-b t-mono k-tra" text-anchor="middle">{1, 2}</text>
+<path d="M202 60 C 400 60, 450 125, 660 125" class="ln" style="stroke:var(--c-enl);stroke-width:2" marker-end="url(#c12d2-m)"/>
+<ellipse cx="120" cy="130" rx="80" ry="24" class="c-tra"/><text x="120" y="135" class="t t-b t-mono k-tra" text-anchor="middle">{2, 3}</text>
+<path d="M202 130 C 400 130, 450 235, 660 235" class="ln" style="stroke:var(--c-enl);stroke-width:2" marker-end="url(#c12d2-m)"/>
+<ellipse cx="120" cy="200" rx="80" ry="24" class="c-tra"/><text x="120" y="205" class="t t-b t-mono k-tra" text-anchor="middle">{4}</text>
+<path d="M202 200 C 400 200, 450 290, 660 290" class="ln" style="stroke:var(--c-enl);stroke-width:2" marker-end="url(#c12d2-m)"/>
+<ellipse cx="120" cy="270" rx="80" ry="24" class="c-tra"/><text x="120" y="275" class="t t-b t-mono k-tra" text-anchor="middle">{1, 3, 5}</text>
+<path d="M202 270 C 400 270, 450 125, 660 125" class="ln" style="stroke:var(--c-enl);stroke-width:2" marker-end="url(#c12d2-m)"/>
+<text x="350" y="36" class="t t-s k-enl t-b" text-anchor="middle">g(A) ∈ A: una flecha por conjunto</text>
+<ellipse cx="120" cy="345" rx="50" ry="22" class="caja" style="stroke-dasharray:4 4"/><text x="120" y="350" class="t t-b t-mono t-m" text-anchor="middle">∅</text>
+<text x="190" y="350" class="t t-s t-m">sin elementos: ninguna flecha posible</text>
+<text x="760" y="95" class="t t-s">el 1 recibe</text><text x="760" y="112" class="t t-s">dos flechas: g no</text><text x="760" y="129" class="t t-s">tiene por qué</text><text x="760" y="146" class="t t-s">ser inyectiva</text>
+</svg></div><figcaption><b>Una función de elección como flechas.</b> A la izquierda, en morado, una familia de cuatro conjuntos dibujados como óvalos: <span class="math">\{1, 2\}</span>, <span class="math">\{2, 3\}</span>, <span class="math">\{4\}</span> y <span class="math">\{1, 3, 5\}</span>. A la derecha, en azul, su unión <span class="math">\{1, 2, 3, 4, 5\}</span>. De cada óvalo sale una sola flecha verde hacia uno de sus propios elementos: eso es <span class="math">g</span>. Dos conjuntos distintos pueden apuntar al mismo elemento (aquí, <span class="math">\{1, 2\}</span> y <span class="math">\{1, 3, 5\}</span> apuntan al 1): una función de elección no tiene por qué ser inyectiva. Abajo, en gris, un quinto óvalo vacío, <span class="math">\varnothing</span>, del que no puede salir ninguna flecha.</figcaption></figure><div class="enunciado enunciado-proposicion" id="c12-producto"><p class="enunciado-t"><b>Proposición 12.4</b> <span class="nombre">(el producto de conjuntos no vacíos)</span></p><p>Para una familia <span class="math">(A_i)_{i \in I}</span>, su <b>producto</b> es <span class="math">\prod_{i \in I} A_i = \{\, f\colon I \to \bigcup_{i} A_i \;:\; f(i) \in A_i \text{ para todo } i \in I \,\}</span>. El axioma de elección equivale a: si cada <span class="math">A_i</span> es no vacío, entonces <span class="math">\prod_{i \in I} A_i \ne \varnothing</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c12-producto">Proposición 12.4</a></summary><p>(<span class="math">\Rightarrow</span>) Sea <span class="math">g</span> una función de elección para el conjunto <span class="math">\{A_i : i \in I\}</span>, que existe por reemplazo. Entonces <span class="math">f(i) = g(A_i)</span> cumple <span class="math">f(i) \in A_i</span>: es un elemento del producto. (<span class="math">\Leftarrow</span>) Dado un conjunto <span class="math">\mathcal{F}</span> de conjuntos no vacíos, lo indexamos por sí mismo: <span class="math">I = \mathcal{F}</span> y <span class="math">A_X = X</span>. Un elemento del producto es una <span class="math">f</span> con <span class="math">f(X) \in X</span> para todo <span class="math">X \in \mathcal{F}</span>: una función de elección. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con dos o tres factores el producto se arma con pares, como en el <a href="05-producto-cartesiano-y-relaciones.html">capítulo 5</a>; con finitos, por la <a class="ref" href="#c12-finita">Proposición 12.1</a>. Solo con infinitos factores aparece el axioma.</p></div><figure class="fig fig-comparacion" id="12-diagrama-3"><div class="lienzo"><svg viewBox="0 0 900 380" style="min-width:720px" role="img" aria-label="Tabla con una columna por índice uno, dos, tres, cuatro y puntos suspensivos; cada columna apila los elementos de A sub i. Tres líneas de colores atraviesan la tabla tomando un elemento por columna: son elementos del producto. Si la columna A tres se vacía, todas las líneas se cortan. Debajo, la cuenta del número de funciones de elección como producto de tamaños">
+<text x="20" y="28" class="t t-xs t-b k-tra">UN ELEMENTO DEL PRODUCTO = UNA ELECCIÓN EN CADA COLUMNA</text>
+<rect x="80" y="72" width="80" height="110" rx="12" class="c-tra" style="fill-opacity:.45"/>
+<rect x="220" y="72" width="80" height="160" rx="12" class="c-tra" style="fill-opacity:.45"/>
+<rect x="360" y="72" width="80" height="110" rx="12" class="c-tra" style="fill-opacity:.45"/>
+<rect x="500" y="72" width="80" height="110" rx="12" class="c-tra" style="fill-opacity:.45"/>
+<polyline points="120,102 260,152 400,102 540,152 620,152" class="ln s-enl" style="stroke-width:3;opacity:.8;fill:none"/>
+<polyline points="120,152 260,102 400,152 540,102 620,102" class="ln s-red" style="stroke-width:3;opacity:.8;fill:none"/>
+<polyline points="120,102 260,202 400,152 540,152 620,152" class="ln s-fis" style="stroke-width:3;opacity:.8;fill:none"/>
+<text x="120" y="62" class="t t-b k-tra" text-anchor="middle">A₁</text>
+<circle cx="120" cy="102" r="16" class="caja"/><text x="120" y="107" class="t t-b t-mono" text-anchor="middle">a</text>
+<circle cx="120" cy="152" r="16" class="caja"/><text x="120" y="157" class="t t-b t-mono" text-anchor="middle">b</text>
+<text x="260" y="62" class="t t-b k-tra" text-anchor="middle">A₂</text>
+<circle cx="260" cy="102" r="16" class="caja"/><text x="260" y="107" class="t t-b t-mono" text-anchor="middle">p</text>
+<circle cx="260" cy="152" r="16" class="caja"/><text x="260" y="157" class="t t-b t-mono" text-anchor="middle">q</text>
+<circle cx="260" cy="202" r="16" class="caja"/><text x="260" y="207" class="t t-b t-mono" text-anchor="middle">r</text>
+<text x="400" y="62" class="t t-b k-tra" text-anchor="middle">A₃</text>
+<circle cx="400" cy="102" r="16" class="caja"/><text x="400" y="107" class="t t-b t-mono" text-anchor="middle">x</text>
+<circle cx="400" cy="152" r="16" class="caja"/><text x="400" y="157" class="t t-b t-mono" text-anchor="middle">y</text>
+<text x="540" y="62" class="t t-b k-tra" text-anchor="middle">A₄</text>
+<circle cx="540" cy="102" r="16" class="caja"/><text x="540" y="107" class="t t-b t-mono" text-anchor="middle">0</text>
+<circle cx="540" cy="152" r="16" class="caja"/><text x="540" y="157" class="t t-b t-mono" text-anchor="middle">1</text>
+<text x="640" y="160" class="t t-b">…</text>
+<rect x="680" y="70" width="200" height="140" rx="12" class="c-apl"/>
+<text x="694" y="98" class="t t-s t-b k-apl">Si A₃ = ∅:</text>
+<text x="694" y="122" class="t t-s">la columna queda vacía,</text>
+<text x="694" y="146" class="t t-s">ninguna fila la cruza</text>
+<text x="694" y="170" class="t t-s">y ∏ Aᵢ = ∅.</text>
+<text x="20" y="300" class="t t-s">Con finitos factores, las elecciones se cuentan: |A₁| · |A₂| · |A₃| · |A₄| = 2 · 3 · 2 · 2 = 24 filas posibles.</text>
+<text x="20" y="326" class="t t-s">Con infinitas columnas y no vacías, que haya al menos una fila es justo el axioma de elección.</text>
+</svg></div><figcaption><b>Un elemento del producto es una fila de elecciones.</b> Cuatro columnas moradas, <span class="math">A_1, \dots, A_4</span>, seguidas de puntos suspensivos, con los elementos de cada <span class="math">A_i</span> apilados. Tres líneas de colores atraviesan las columnas tomando un elemento de cada una: cada línea es un elemento de <span class="math">\prod A_i</span>. El recuadro rosado recuerda que si <span class="math">A_3</span> fuera vacío ninguna línea podría cruzarlo: un solo factor vacío deja el producto vacío. Debajo, la cuenta para factores finitos: <span class="math">2 \cdot 3 \cdot 2 \cdot 2 = 24</span> elecciones posibles.</figcaption></figure><div class="lab" id="12-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Funciones de elección: dibuja una familia de conjuntos, elige un elemento de cada uno y mira la función de elección como flechas</h3></div><p class="hint">Elige una familia. Toca un elemento dentro de cada conjunto para elegirlo: aparece la flecha. La lectura dice si ya tienes una función de elección, cuántas hay en total (el producto de los tamaños) y si es inyectiva. Prueba la regla «el mínimo» y la familia que incluye a <span class="math">\varnothing</span>.</p><style>
+[id="12-lab-2"] svg{width:100%;height:auto;display:block;max-height:420px}
+[id="12-lab-2"] .c12l2-el{cursor:pointer}
+[id="12-lab-2"] .c12l2-el:focus{outline:none}
+[id="12-lab-2"] .c12l2-el:focus circle{stroke-dasharray:3 2}
+</style>
+<div class="opciones"><label>La familia<select id="c12l2-f">
+  <option value="0">{1, 2}, {2, 3}, {4}, {1, 3, 5}</option>
+  <option value="1">{1, 2, 3}, {2, 3}, {3}</option>
+  <option value="2">{1, 2}, {2, 3, 4}, {1, 4}, {3, 5}</option>
+  <option value="3">{1, 2}, ∅, {3, 4}</option>
+</select></label></div>
+<div class="btns"><button type="button" id="c12l2-min">Regla «el mínimo»</button><button type="button" id="c12l2-max">Regla «el máximo»</button><button type="button" id="c12l2-bo">Borrar</button></div>
+<svg id="c12l2-g" viewBox="0 0 600 330" role="img" aria-label="Los conjuntos de la familia a la izquierda con sus elementos, la unión a la derecha y una flecha por cada elección"></svg>
+<div class="readout texto" id="c12l2-out" aria-live="polite"></div></div><div class="prose"><p>El axioma tiene otra cara que ya apareció en el <a href="07-funciones-como-conjuntos.html">capítulo 7</a>: las inversas por la derecha.</p></div><div class="enunciado enunciado-proposicion" id="c12-seccion"><p class="enunciado-t"><b>Proposición 12.5</b> <span class="nombre">(sobreyecciones con inversa por la derecha)</span></p><p>El axioma de elección equivale a: toda función sobreyectiva <span class="math">f\colon A \to B</span> tiene una inversa por la derecha, una <span class="math">h\colon B \to A</span> con <span class="math">f \circ h = \mathrm{id}_B</span>.</p></div><div class="prose"><p>La idea: una inversa por la derecha es elegir, para cada <span class="math">b</span>, un elemento de su preimagen. Y al revés, cualquier familia se puede disfrazar de preimágenes de una sobreyección.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c12-seccion">Proposición 12.5</a></summary><p>(<span class="math">\Rightarrow</span>) Si <span class="math">f</span> es sobreyectiva, cada <span class="math">f^{-1}(\{b\})</span> es no vacío. Sea <span class="math">g</span> una función de elección para <span class="math">\{f^{-1}(\{b\}) : b \in B\}</span> y sea <span class="math">h(b) = g(f^{-1}(\{b\}))</span>. Como <span class="math">h(b) \in f^{-1}(\{b\})</span>, <span class="math">f(h(b)) = b</span>. (<span class="math">\Leftarrow</span>) Sea <span class="math">\mathcal{F}</span> un conjunto de conjuntos no vacíos y sea <span class="math">A = \{(X, x) : X \in \mathcal{F},\ x \in X\}</span>, que existe por separación dentro de <span class="math">\mathcal{F} \times \bigcup \mathcal{F}</span>. La proyección <span class="math">p(X, x) = X</span> es sobreyectiva sobre <span class="math">\mathcal{F}</span> porque cada <span class="math">X</span> tiene algún elemento. Si <span class="math">h</span> es una inversa por la derecha, <span class="math">p(h(X)) = X</span>, así que <span class="math">h(X) = (X, x)</span> con <span class="math">x \in X</span>; la segunda coordenada de <span class="math">h(X)</span> define una función de elección. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>El axioma se usa a menudo sin decirlo: la unión numerable de numerables del <a href="09-cardinalidad.html">capítulo 9</a> elige una enumeración de cada conjunto, y allí basta el <b>axioma de elección numerable</b> (<i>countable choice</i>), que solo pide funciones de elección para familias numerables.</p><p>La tecnología tiene sus propias funciones de elección. En SQL, la función de agregación <code>any_value</code> (en PostgreSQL desde la versión 16) devuelve un valor cualquiera de cada grupo de un <code>GROUP BY</code>: elige un elemento de cada clase de una partición, sin prometer cuál. En Python, <code>next(iter(s))</code> saca un elemento de un conjunto, y <code>min(s)</code> es la regla del mínimo. En el asistente de demostraciones Lean, el axioma es una constante, <code>Classical.choice</code>, y toda definición cuyo valor depende de él tiene que marcarse <code>noncomputable</code>: el sistema sabe que el objeto existe, pero no puede calcularlo.</p></div></section>
+<section><h2>El lema de Zorn y el teorema del buen orden de Zermelo</h2><div class="prose"><p>Una escaladora sube por una montaña sin cima única: muchas puntas, ninguna más alta que todas. Si cada camino que puede recorrer, por largo que sea, termina por debajo de algún punto de la montaña, ¿llegará a una punta desde la que ya no se puede subir? En una montaña finita, sí: se sube mientras se pueda. En una infinita, la subida puede no terminar nunca, y el lema de Zorn dice que, aun así, una punta existe.</p><p>Recordemos del <a href="08-ordenes.html">capítulo 8</a> que en un orden parcial <span class="math">(P, \preceq)</span> una <b>cadena</b> (<i>chain</i>) es un subconjunto en el que dos elementos cualesquiera son comparables, una <b>cota superior</b> (<i>upper bound</i>) de <span class="math">S \subseteq P</span> es un <span class="math">u \in P</span> con <span class="math">s \preceq u</span> para todo <span class="math">s \in S</span>, y un elemento <span class="math">m</span> es <b>maximal</b> (<i>maximal</i>) si no hay ningún <span class="math">x \in P</span> con <span class="math">m \prec x</span>.</p></div><div class="enunciado enunciado-lema" id="c12-zorn"><p class="enunciado-t"><b>Lema 12.6</b> <span class="nombre">(Zorn)</span></p><p>Sea <span class="math">(P, \preceq)</span> un orden parcial no vacío en el que toda cadena tiene una cota superior en <span class="math">P</span>. Entonces <span class="math">P</span> tiene un elemento maximal.</p></div><div class="prose"><p>Ejemplo: el orden de los subconjuntos de un conjunto <span class="math">X</span> por inclusión cumple la hipótesis (la cota de una cadena es su unión) y tiene un maximal, <span class="math">X</span>. Contraejemplo: <span class="math">(\mathbb{N}, \le)</span> no tiene maximal, y la hipótesis falla porque la cadena <span class="math">\mathbb{N}</span> no tiene cota superior. En los órdenes finitos el lema es la proposición del capítulo 8 que dice que se sube mientras se pueda; su fuerza está en los infinitos. Lo publicó Max Zorn en 1935 como herramienta para el álgebra, aunque Felix Hausdorff (1909 y 1914) y Kazimierz Kuratowski (1922) habían publicado antes principios del mismo tipo.</p></div><figure class="fig fig-esquema" id="12-diagrama-4"><div class="lienzo"><svg viewBox="0 0 900 400" style="min-width:720px" role="img" aria-label="Diagrama de Hasse con diez puntos en cuatro pisos. La cadena a, c, f está resaltada en azul; sus cotas superiores f, h e i, con borde morado; los tres puntos de la cima h, i y j son maximales, en verde, y ninguno es máximo. A la derecha, la cadena de los naturales que sube sin cota y sin maximal">
+<text x="20" y="28" class="t t-xs t-b k-red">UNA CADENA, SUS COTAS Y LOS MAXIMALES</text>
+<line x1="120" y1="330" x2="120" y2="250" class="ln s-red" style="stroke-width:3"/>
+<line x1="120" y1="330" x2="260" y2="250" class="ln" style="stroke-width:1.4"/>
+<line x1="260" y1="330" x2="260" y2="250" class="ln" style="stroke-width:1.4"/>
+<line x1="260" y1="330" x2="400" y2="250" class="ln" style="stroke-width:1.4"/>
+<line x1="120" y1="250" x2="160" y2="170" class="ln s-red" style="stroke-width:3"/>
+<line x1="260" y1="250" x2="160" y2="170" class="ln" style="stroke-width:1.4"/>
+<line x1="260" y1="250" x2="330" y2="170" class="ln" style="stroke-width:1.4"/>
+<line x1="400" y1="250" x2="330" y2="170" class="ln" style="stroke-width:1.4"/>
+<line x1="160" y1="170" x2="110" y2="90" class="ln" style="stroke-width:1.4"/>
+<line x1="160" y1="170" x2="220" y2="90" class="ln" style="stroke-width:1.4"/>
+<line x1="330" y1="170" x2="220" y2="90" class="ln" style="stroke-width:1.4"/>
+<line x1="330" y1="170" x2="380" y2="90" class="ln" style="stroke-width:1.4"/>
+<circle cx="120" cy="330" r="17" class="c-red"/><text x="120" y="335" class="t t-b k-red" text-anchor="middle">a</text>
+<circle cx="260" cy="330" r="17" class="caja"/><text x="260" y="335" class="t t-b " text-anchor="middle">b</text>
+<circle cx="120" cy="250" r="17" class="c-red"/><text x="120" y="255" class="t t-b k-red" text-anchor="middle">c</text>
+<circle cx="260" cy="250" r="17" class="caja"/><text x="260" y="255" class="t t-b " text-anchor="middle">d</text>
+<circle cx="400" cy="250" r="17" class="caja"/><text x="400" y="255" class="t t-b " text-anchor="middle">e</text>
+<circle cx="160" cy="170" r="17" class="c-red" style="stroke-width:3;stroke:var(--c-tra)"/><text x="160" y="175" class="t t-b k-red" text-anchor="middle">f</text>
+<circle cx="330" cy="170" r="17" class="caja"/><text x="330" y="175" class="t t-b " text-anchor="middle">g</text>
+<circle cx="110" cy="90" r="17" class="c-enl" style="stroke-width:3;stroke:var(--c-tra)"/><text x="110" y="95" class="t t-b k-enl" text-anchor="middle">h</text>
+<circle cx="220" cy="90" r="17" class="c-enl" style="stroke-width:3;stroke:var(--c-tra)"/><text x="220" y="95" class="t t-b k-enl" text-anchor="middle">i</text>
+<circle cx="380" cy="90" r="17" class="c-enl"/><text x="380" y="95" class="t t-b k-enl" text-anchor="middle">j</text>
+<circle cx="470" cy="110" r="9" class="c-red" style=""/><text x="488" y="115" class="t t-s">la cadena a ≺ c ≺ f</text>
+<circle cx="470" cy="140" r="9" class="caja" style="stroke:var(--c-tra);stroke-width:3"/><text x="488" y="145" class="t t-s">cotas superiores de la cadena (borde morado): f, h, i</text>
+<circle cx="470" cy="170" r="9" class="c-enl" style=""/><text x="488" y="175" class="t t-s">maximales: h, i, j (ninguno es máximo)</text>
+<text x="470" y="225" class="t t-s t-m">j no es cota de la cadena: f y j son incomparables.</text>
+<line x1="455" y1="250" x2="880" y2="250" class="ln ln-d"/>
+<text x="470" y="276" class="t t-xs t-b t-m">CONTRAEJEMPLO: (ℕ, ≤)</text>
+<circle cx="490" cy="330" r="15" class="caja"/><text x="490" y="335" class="t t-b t-mono" text-anchor="middle">0</text>
+<line x1="505" y1="330" x2="545" y2="330" class="ln"/>
+<circle cx="560" cy="330" r="15" class="caja"/><text x="560" y="335" class="t t-b t-mono" text-anchor="middle">1</text>
+<line x1="575" y1="330" x2="615" y2="330" class="ln"/>
+<circle cx="630" cy="330" r="15" class="caja"/><text x="630" y="335" class="t t-b t-mono" text-anchor="middle">2</text>
+<line x1="645" y1="330" x2="685" y2="330" class="ln"/>
+<circle cx="700" cy="330" r="15" class="caja"/><text x="700" y="335" class="t t-b t-mono" text-anchor="middle">3</text>
+<line x1="715" y1="330" x2="755" y2="330" class="ln"/>
+<circle cx="770" cy="330" r="15" class="caja"/><text x="770" y="335" class="t t-b t-mono" text-anchor="middle">4</text>
+<text x="840" y="335" class="t t-b">…</text>
+<text x="470" y="375" class="t t-s t-m">la cadena ℕ no tiene cota: no hay maximal</text>
+</svg></div><figcaption><b>Cadenas, cotas y maximales en un diagrama de Hasse.</b> Diez puntos en cuatro pisos. Una cadena de tres puntos, <span class="math">a \prec c \prec f</span>, está resaltada en azul; sus cotas superiores, <span class="math">f</span> (porque <span class="math">f \preceq f</span>), <span class="math">h</span> e <span class="math">i</span>, llevan borde morado. En la cima hay tres puntos sin nada encima, en verde: <span class="math">h</span>, <span class="math">i</span> y <span class="math">j</span> son maximales, y ninguno es máximo porque no están por encima de todos; <span class="math">j</span> ni siquiera es cota de la cadena. A la derecha, en gris, el contraejemplo: la cadena <span class="math">0 \prec 1 \prec 2 \prec \dots</span> de <span class="math">\mathbb{N}</span> sube sin cota y sin maximal.</figcaption></figure><div class="lab" id="12-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Cadenas y cotas: sobre un orden parcial dibujado, arma cadenas y mira cómo Zorn asegura un elemento maximal</h3></div><p class="hint">Toca puntos del diagrama para armar un conjunto. La lectura dice si es una cadena y marca sus cotas superiores. Pulsa «Subir» para alargar la cadena con un punto de encima, hasta que ya no se pueda: termina en un maximal. Cambia de orden para ver uno sin máximo y uno infinito, donde la subida no se detiene.</p><style>
+[id="12-lab-3"] svg{width:100%;height:auto;display:block;max-height:420px}
+[id="12-lab-3"] .c12l3-n{cursor:pointer}
+[id="12-lab-3"] .c12l3-n:focus{outline:none}
+[id="12-lab-3"] .c12l3-n:focus circle{stroke-dasharray:3 2}
+</style>
+<div class="opciones"><label>El orden parcial<select id="c12l3-o">
+  <option value="0">Diez puntos, tres maximales</option>
+  <option value="1">Subconjuntos propios de {a, b, c}, por ⊆</option>
+  <option value="2">(ℕ, ≤): una cadena infinita</option>
+</select></label></div>
+<div class="btns"><button type="button" class="primary" id="c12l3-sub">Subir</button><button type="button" id="c12l3-bo">Borrar</button></div>
+<svg id="c12l3-g" viewBox="0 0 600 340" role="img" aria-label="Diagrama de Hasse del orden elegido, con la selección, sus cotas superiores y los elementos maximales marcados"></svg>
+<div class="legend"><span><i style="background:var(--c-red)"></i>tu selección</span><span><i style="background:var(--c-tra)"></i>cotas superiores</span><span><i style="background:var(--c-enl)"></i>maximales</span></div>
+<div class="readout texto" id="c12l3-out" aria-live="polite"></div></div><div class="prose"><p>La otra forma clásica habla de ordenar. Un <b>buen orden</b> (<i>well-order</i>) es un orden total en el que todo subconjunto no vacío tiene mínimo (capítulo 8). El orden usual de <span class="math">\mathbb{N}</span> lo es; el de <span class="math">\mathbb{Z}</span> no, pero <span class="math">0, -1, 1, -2, 2, \dots</span> sí. El orden usual de <span class="math">\mathbb{R}</span> no lo es, porque <span class="math">(0, 1)</span> no tiene mínimo.</p></div><div class="enunciado enunciado-teorema" id="c12-buen-orden"><p class="enunciado-t"><b>Teorema 12.7</b> <span class="nombre">(del buen orden de Zermelo)</span></p><p>Todo conjunto admite un buen orden.</p></div><div class="prose"><p>Zermelo lo demostró en 1904 con el axioma de elección. Para <span class="math">\mathbb{R}</span> dice algo que parece imposible: hay una manera de poner a todos los reales en fila de modo que cada subconjunto no vacío tenga un primero. Nadie puede escribir esa fila: sin elección, no se puede demostrar en ZF que exista un buen orden de <span class="math">\mathbb{R}</span>.</p></div><div class="lab" id="12-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Ordenar bien un intervalo: intenta elegir siempre «el siguiente» real y mira cómo cada paso pide una elección nueva</h3></div><p class="hint">Elige una regla para el siguiente elemento de la fila y pulsa «Un paso» o «Diez pasos». Los puntos elegidos se marcan en <span class="math">[0, 1]</span> con su lugar en la fila. La lectura dice si la regla se detuvo, qué parte de <span class="math">[0, 1]</span> cubre después de <span class="math">\omega</span> pasos y cuánto queda por ordenar.</p><div class="opciones"><label>La regla para «el siguiente»<select id="c12l4-r">
+  <option value="min">El menor de lo que queda</option>
+  <option value="rac">Racionales por denominador: 0, 1, 1/2, 1/3, 2/3, 1/4…</option>
+  <option value="mano">Elijo yo: toca la recta</option>
+</select></label></div>
+<div class="btns"><button type="button" class="primary" id="c12l4-1">Un paso</button><button type="button" id="c12l4-10">Diez pasos</button><button type="button" id="c12l4-w">Saltar a ω pasos</button><button type="button" id="c12l4-0">Reiniciar</button></div>
+<canvas id="c12l4-c" role="img" aria-label="El intervalo de cero a uno con los puntos elegidos y su lugar en la fila"></canvas>
+<div class="legend"><span><i style="background:var(--c-red)"></i>elegidos, con su lugar</span><span><i style="background:var(--c-apl)"></i>el último elegido</span></div>
+<div class="readout texto" id="c12l4-out" aria-live="polite"></div></div></section>
+<section><h2>La equivalencia de las tres formas (idea de la demostración)</h2><div class="prose"><p>El axioma de elección, el lema de Zorn y el teorema del buen orden parecen hablar de cosas distintas: elegir, subir y poner en fila. Son la misma afirmación.</p></div><div class="enunciado enunciado-teorema" id="c12-equivalencia"><p class="enunciado-t"><b>Teorema 12.8</b> <span class="nombre">(las tres formas del axioma)</span></p><p>En ZF son equivalentes: (1) el axioma de elección; (2) el lema de Zorn; (3) el teorema del buen orden.</p></div><div class="prose"><p>La idea de cada flecha cabe en una frase. Con un buen orden se elige el mínimo de cada conjunto. Con Zorn se fabrica un buen orden de todo <span class="math">A</span> como el maximal de los buenos órdenes parciales. Y con elección se sube por <span class="math">P</span> eligiendo en cada paso una cota estricta, hasta que la subida, si nunca parara, se comería a todos los ordinales.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c12-equivalencia">Teorema 12.8</a></summary><p><b>(3) ⇒ (1).</b> Sea <span class="math">\mathcal{F}</span> un conjunto de conjuntos no vacíos y sea <span class="math">\le</span> un buen orden de <span class="math">\bigcup \mathcal{F}</span>. Cada <span class="math">X \in \mathcal{F}</span> es un subconjunto no vacío de <span class="math">\bigcup \mathcal{F}</span>, así que tiene un mínimo, y <span class="math">g(X) = \min X</span> es una función de elección.</p><p><b>(2) ⇒ (3).</b> Sea <span class="math">A</span> un conjunto. Sea <span class="math">P</span> el conjunto de los pares <span class="math">(B, R)</span> con <span class="math">B \subseteq A</span> y <span class="math">R</span> un buen orden de <span class="math">B</span>. Decimos <span class="math">(B, R) \preceq (B', R')</span> si <span class="math">B \subseteq B'</span>, <span class="math">R'</span> restringido a <span class="math">B</span> es <span class="math">R</span> y todo elemento de <span class="math">B' \setminus B</span> es <span class="math">R'</span>-mayor que todos los de <span class="math">B</span> (<span class="math">B</span> es un <b>segmento inicial</b>, <i>initial segment</i>, de <span class="math">B'</span>). Es un orden parcial y <span class="math">(\varnothing, \varnothing) \in P</span>.</p><p><i>Las cadenas tienen cota.</i> Sea <span class="math">\mathcal{C}</span> una cadena, <span class="math">B^* = \bigcup\{B : (B, R) \in \mathcal{C}\}</span> y <span class="math">R^* = \bigcup\{R : (B, R) \in \mathcal{C}\}</span>. Dos elementos de <span class="math">B^*</span> están en un mismo <span class="math">B</span> (de dos miembros de la cadena, uno contiene al otro), así que <span class="math">R^*</span> es un orden total. Es un buen orden: sea <span class="math">S \subseteq B^*</span> no vacío, <span class="math">s \in S</span> y <span class="math">(B, R) \in \mathcal{C}</span> con <span class="math">s \in B</span>; sea <span class="math">m</span> el <span class="math">R</span>-mínimo de <span class="math">S \cap B</span>. Si <span class="math">t \in S</span> fuera <span class="math">R^*</span>-menor que <span class="math">m</span>, con <span class="math">t \in B'</span> y <span class="math">(B', R') \in \mathcal{C}</span>: si <span class="math">B' \subseteq B</span>, entonces <span class="math">t \in S \cap B</span> y <span class="math">m</span> no sería el mínimo; si <span class="math">B \subseteq B'</span> y <span class="math">t \notin B</span>, <span class="math">t</span> sería mayor que todo <span class="math">B</span>, incluido <span class="math">m</span>. Las dos opciones son imposibles, así que <span class="math">m</span> es el mínimo de <span class="math">S</span>. El mismo argumento muestra que cada <span class="math">B</span> es un segmento inicial de <span class="math">B^*</span>, y <span class="math">(B^*, R^*)</span> es una cota superior.</p><p><i>El maximal ordena todo <span class="math">A</span>.</i> Por Zorn hay un maximal <span class="math">(M, R_M)</span>. Si existiera <span class="math">a \in A \setminus M</span>, poner <span class="math">a</span> después de todos los elementos de <span class="math">M</span> daría un elemento de <span class="math">P</span> estrictamente mayor. Luego <span class="math">M = A</span> y <span class="math">R_M</span> es un buen orden de <span class="math">A</span>.</p><p><b>(1) ⇒ (2), la idea.</b> Supongamos que <span class="math">P</span> cumple la hipótesis de Zorn y no tiene maximal. Cada cadena <span class="math">C</span> tiene una cota <span class="math">u</span>, y como <span class="math">u</span> no es maximal hay <span class="math">v \succ u</span>: el conjunto de cotas <b>estrictas</b> de <span class="math">C</span> no es vacío. El axioma de elección da una función <span class="math">g</span> que asigna a cada cadena una cota estricta. Con ella se define, por <b>recursión transfinita</b> (<i>transfinite recursion</i>) sobre los ordinales, <span class="math">p_\alpha = g(\{p_\beta : \beta &lt; \alpha\})</span>: cada nuevo punto queda estrictamente por encima de los anteriores, así que los <span class="math">p_\alpha</span> son todos distintos. Eso daría una inyección de la clase de todos los ordinales en el conjunto <span class="math">P</span>, y por reemplazo los ordinales formarían un conjunto, lo que contradice la paradoja de Burali-Forti del <a href="11-paradojas-y-zfc.html">capítulo 11</a>. La recursión transfinita se desarrolla en <a href="https://aaramirez.github.io/mate-logica-matematica-avanzada/temario.html" target="_blank" rel="noopener">Lógica matemática avanzada</a>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="12-diagrama-5"><div class="lienzo"><svg viewBox="0 0 900 400" style="min-width:720px" role="img" aria-label="Triángulo de equivalencias: el axioma de elección arriba, el lema de Zorn abajo a la izquierda y el buen orden abajo a la derecha; flechas en ciclo de elección a Zorn, de Zorn a buen orden y de buen orden a elección, cada una con la herramienta de su demostración">
+<defs><marker id="c12d5-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<rect x="330" y="30" width="240" height="60" rx="12" class="c-tra"/><text x="450" y="56" class="t t-b k-tra" text-anchor="middle">Axioma de elección</text><text x="450" y="76" class="t t-s" text-anchor="middle">toda familia tiene función de elección</text>
+<rect x="60" y="290" width="240" height="60" rx="12" class="c-red"/><text x="180" y="316" class="t t-b k-red" text-anchor="middle">Lema de Zorn</text><text x="180" y="336" class="t t-s" text-anchor="middle">cadenas con cota ⇒ hay maximal</text>
+<rect x="600" y="290" width="240" height="60" rx="12" class="c-enl"/><text x="720" y="316" class="t t-b k-enl" text-anchor="middle">Buen orden</text><text x="720" y="336" class="t t-s" text-anchor="middle">todo conjunto se puede bien ordenar</text>
+<path d="M350 92 L 200 286" class="ln" style="stroke-width:2" marker-end="url(#c12d5-m)"/>
+<path d="M304 320 L 596 320" class="ln" style="stroke-width:2" marker-end="url(#c12d5-m)"/>
+<path d="M700 286 L 550 92" class="ln" style="stroke-width:2" marker-end="url(#c12d5-m)"/>
+<text x="40" y="170" class="t t-s t-b">(1) ⇒ (2)</text><text x="40" y="190" class="t t-s">elegir una cota estricta</text><text x="40" y="208" class="t t-s">en cada paso; recursión</text><text x="40" y="226" class="t t-s">transfinita y Burali-Forti</text>
+<text x="450" y="375" class="t t-s t-b" text-anchor="middle">(2) ⇒ (3): el maximal de los buenos órdenes parciales</text>
+<text x="680" y="170" class="t t-s t-b">(3) ⇒ (1)</text><text x="680" y="190" class="t t-s">elegir el mínimo</text><text x="680" y="208" class="t t-s">de cada conjunto</text>
+<text x="450" y="190" class="t t-s t-m" text-anchor="middle">tres implicaciones en ciclo:</text><text x="450" y="208" class="t t-s t-m" text-anchor="middle">las tres formas son equivalentes</text>
+</svg></div><figcaption><b>El triángulo de las equivalencias.</b> Tres cajas en los vértices de un triángulo: arriba, en morado, el axioma de elección; abajo a la izquierda, en azul, el lema de Zorn; abajo a la derecha, en verde, el buen orden. Las flechas recorren el triángulo en un solo sentido y cada una lleva la herramienta de su demostración: de elección a Zorn, «elegir una cota estricta en cada paso y recursión transfinita»; de Zorn al buen orden, «el maximal de los buenos órdenes parciales»; del buen orden a elección, «elegir el mínimo». Tres implicaciones en ciclo bastan para que las tres sean equivalentes.</figcaption></figure><figure class="fig fig-esquema" id="12-diagrama-6"><div class="lienzo"><svg viewBox="0 0 900 400" style="min-width:720px" role="img" aria-label="Línea de tiempo del axioma de elección de 1900 a 1990: arriba los resultados que lo usan, Zermelo 1904, Hamel y Vitali 1905, Banach y Tarski 1924, y los teoremas de Gödel 1938 y Cohen 1963; abajo las formas equivalentes: Zermelo 1908, Hausdorff 1909 y 1914, Kuratowski 1922, Zorn 1935, Kelley 1950 y Blass 1984">
+<text x="20" y="26" class="t t-xs t-b k-fis">LO QUE SE DEMUESTRA CON EL AXIOMA</text>
+<text x="880" y="26" class="t t-xs t-b k-red" text-anchor="end">SU INDEPENDENCIA</text>
+<text x="20" y="390" class="t t-xs t-b k-tra">FORMULACIONES Y FORMAS EQUIVALENTES</text>
+<line x1="30" y1="190" x2="870" y2="190" class="ln" style="stroke-width:2"/>
+<line x1="40" y1="185" x2="40" y2="195" class="ln"/><text x="40" y="210" class="t t-s t-m t-mono" text-anchor="middle">1900</text>
+<line x1="131" y1="185" x2="131" y2="195" class="ln"/><text x="131" y="210" class="t t-s t-m t-mono" text-anchor="middle">1910</text>
+<line x1="222" y1="185" x2="222" y2="195" class="ln"/><text x="222" y="210" class="t t-s t-m t-mono" text-anchor="middle">1920</text>
+<line x1="313" y1="185" x2="313" y2="195" class="ln"/><text x="313" y="210" class="t t-s t-m t-mono" text-anchor="middle">1930</text>
+<line x1="404" y1="185" x2="404" y2="195" class="ln"/><text x="404" y="210" class="t t-s t-m t-mono" text-anchor="middle">1940</text>
+<line x1="496" y1="185" x2="496" y2="195" class="ln"/><text x="496" y="210" class="t t-s t-m t-mono" text-anchor="middle">1950</text>
+<line x1="587" y1="185" x2="587" y2="195" class="ln"/><text x="587" y="210" class="t t-s t-m t-mono" text-anchor="middle">1960</text>
+<line x1="678" y1="185" x2="678" y2="195" class="ln"/><text x="678" y="210" class="t t-s t-m t-mono" text-anchor="middle">1970</text>
+<line x1="769" y1="185" x2="769" y2="195" class="ln"/><text x="769" y="210" class="t t-s t-m t-mono" text-anchor="middle">1980</text>
+<line x1="860" y1="185" x2="860" y2="195" class="ln"/><text x="860" y="210" class="t t-s t-m t-mono" text-anchor="middle">1990</text>
+<line x1="76" y1="190" x2="95" y2="90" class="ln ln-d"/>
+<circle cx="76" cy="190" r="5" class="c-fis"/>
+<rect x="20" y="40" width="150" height="50" rx="8" class="c-fis"/>
+<text x="95" y="60" class="t t-b k-fis" text-anchor="middle">Zermelo · 1904</text>
+<text x="95" y="78" class="t t-s" text-anchor="middle">el buen orden</text>
+<line x1="86" y1="190" x2="290" y2="155" class="ln ln-d"/>
+<circle cx="86" cy="190" r="5" class="c-fis"/>
+<rect x="200" y="105" width="180" height="50" rx="8" class="c-fis"/>
+<text x="290" y="125" class="t t-b k-fis" text-anchor="middle">Hamel, Vitali · 1905</text>
+<text x="290" y="143" class="t t-s" text-anchor="middle">base de ℝ; no medible</text>
+<line x1="259" y1="190" x2="485" y2="155" class="ln ln-d"/>
+<circle cx="259" cy="190" r="5" class="c-fis"/>
+<rect x="390" y="105" width="190" height="50" rx="8" class="c-fis"/>
+<text x="485" y="125" class="t t-b k-fis" text-anchor="middle">Banach y Tarski · 1924</text>
+<text x="485" y="143" class="t t-s" text-anchor="middle">una bola, dos bolas</text>
+<line x1="386" y1="190" x2="640" y2="90" class="ln ln-d"/>
+<circle cx="386" cy="190" r="5" class="c-red"/>
+<rect x="560" y="40" width="160" height="50" rx="8" class="c-red"/>
+<text x="640" y="60" class="t t-b k-red" text-anchor="middle">Gödel · 1938</text>
+<text x="640" y="78" class="t t-s" text-anchor="middle">consistente con ZF</text>
+<line x1="614" y1="190" x2="805" y2="90" class="ln ln-d"/>
+<circle cx="614" cy="190" r="5" class="c-red"/>
+<rect x="730" y="40" width="150" height="50" rx="8" class="c-red"/>
+<text x="805" y="60" class="t t-b k-red" text-anchor="middle">Cohen · 1963</text>
+<text x="805" y="78" class="t t-s" text-anchor="middle">independiente de ZF</text>
+<line x1="113" y1="190" x2="80" y2="240" class="ln ln-d"/>
+<circle cx="113" cy="190" r="5" class="c-tra"/>
+<rect x="20" y="240" width="120" height="50" rx="8" class="c-tra"/>
+<text x="80" y="260" class="t t-b k-tra" text-anchor="middle">Zermelo · 1908</text>
+<text x="80" y="278" class="t t-s" text-anchor="middle">axiomas</text>
+<line x1="168" y1="190" x2="245" y2="300" class="ln ln-d"/>
+<circle cx="168" cy="190" r="5" class="c-tra"/>
+<rect x="150" y="300" width="190" height="50" rx="8" class="c-tra"/>
+<text x="245" y="320" class="t t-b k-tra" text-anchor="middle">Hausdorff · 1909, 1914</text>
+<text x="245" y="338" class="t t-s" text-anchor="middle">principios maximales</text>
+<line x1="240" y1="190" x2="300" y2="240" class="ln ln-d"/>
+<circle cx="240" cy="190" r="5" class="c-tra"/>
+<rect x="230" y="240" width="140" height="50" rx="8" class="c-tra"/>
+<text x="300" y="260" class="t t-b k-tra" text-anchor="middle">Kuratowski · 1922</text>
+<text x="300" y="278" class="t t-s" text-anchor="middle">maximales</text>
+<line x1="359" y1="190" x2="445" y2="300" class="ln ln-d"/>
+<circle cx="359" cy="190" r="5" class="c-tra"/>
+<rect x="380" y="300" width="130" height="50" rx="8" class="c-tra"/>
+<text x="445" y="320" class="t t-b k-tra" text-anchor="middle">Zorn · 1935</text>
+<text x="445" y="338" class="t t-s" text-anchor="middle">el lema</text>
+<line x1="496" y1="190" x2="595" y2="240" class="ln ln-d"/>
+<circle cx="496" cy="190" r="5" class="c-tra"/>
+<rect x="520" y="240" width="150" height="50" rx="8" class="c-tra"/>
+<text x="595" y="260" class="t t-b k-tra" text-anchor="middle">Kelley · 1950</text>
+<text x="595" y="278" class="t t-s" text-anchor="middle">Tychonoff ⇔ AE</text>
+<line x1="805" y1="190" x2="795" y2="300" class="ln ln-d"/>
+<circle cx="805" cy="190" r="5" class="c-tra"/>
+<rect x="720" y="300" width="150" height="50" rx="8" class="c-tra"/>
+<text x="795" y="320" class="t t-b k-tra" text-anchor="middle">Blass · 1984</text>
+<text x="795" y="338" class="t t-s" text-anchor="middle">bases ⇒ AE</text>
+</svg></div><figcaption><b>Un siglo del axioma de elección.</b> Una línea de tiempo de 1900 a 1990. Arriba, en ámbar, los resultados que lo usan: Zermelo y el buen orden (1904), la base de Hamel y el conjunto de Vitali (1905), Banach y Tarski (1924); y en azul, su independencia: la consistencia de Gödel (1938) y la independencia de Cohen (1963). Abajo, en morado, las formulaciones y formas equivalentes: los axiomas de Zermelo (1908), los principios maximales de Hausdorff (1909 y 1914) y de Kuratowski (1922), el lema de Zorn (1935), Tychonoff equivale a elección (Kelley, 1950) y «todo espacio vectorial tiene base» implica elección (Blass, 1984).</figcaption></figure><div class="prose"><p>El chiste que circula entre matemáticos lo resume: el axioma de elección parece obviamente cierto, el buen orden parece obviamente falso, y del lema de Zorn nadie sabe qué pensar. Son la misma afirmación.</p></div></section>
+<section><h2>Usar Zorn: todo espacio vectorial tiene base</h2><div class="prose"><p>En <span class="math">\mathbb{R}^3</span> se construye una base agregando vectores: uno que no sea nulo, otro que no esté en su recta, otro que no esté en su plano. Al tercero ya no cabe ninguno. Esa subida termina porque la dimensión es finita. En un espacio de dimensión infinita no tiene por qué terminar, y ahí entra Zorn.</p><p>Un subconjunto <span class="math">L</span> de un espacio vectorial <span class="math">V</span> sobre un cuerpo <span class="math">K</span> es <b>linealmente independiente</b> (<i>linearly independent</i>) si ninguna combinación lineal finita de elementos distintos de <span class="math">L</span> con coeficientes no todos nulos da <span class="math">0</span>; <b>genera</b> <span class="math">V</span> (<i>spans</i>) si todo vector es combinación lineal finita de elementos de <span class="math">L</span>; y es una <b>base</b> (<i>basis</i>) si hace las dos cosas. Estas nociones se estudian en <a href="https://aaramirez.github.io/mate-algebra-lineal/temario.html" target="_blank" rel="noopener">Álgebra lineal</a>.</p></div><div class="enunciado enunciado-teorema" id="c12-base"><p class="enunciado-t"><b>Teorema 12.9</b> <span class="nombre">(todo espacio vectorial tiene base)</span></p><p>Todo espacio vectorial <span class="math">V</span> sobre un cuerpo <span class="math">K</span> tiene una base. Más aún, todo subconjunto linealmente independiente <span class="math">L_0 \subseteq V</span> está contenido en una base.</p></div><div class="prose"><p>La idea es el patrón de casi todos los usos de Zorn: el orden es la inclusión, la cota de una cadena es su unión y un maximal no puede dejar nada afuera, porque si lo dejara se podría agrandar.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c12-base">Teorema 12.9</a></summary><p>Sea <span class="math">P</span> el conjunto de los subconjuntos linealmente independientes de <span class="math">V</span> que contienen a <span class="math">L_0</span>, ordenado por <span class="math">\subseteq</span>. No es vacío: <span class="math">L_0 \in P</span> (para la primera afirmación, <span class="math">L_0 = \varnothing</span>).</p><p><i>Las cadenas tienen cota.</i> Sea <span class="math">\mathcal{C} \subseteq P</span> una cadena no vacía y <span class="math">U = \bigcup \mathcal{C}</span> (para la cadena vacía, <span class="math">L_0</span> es cota). <span class="math">U</span> contiene a <span class="math">L_0</span>. Si <span class="math">c_1 v_1 + \dots + c_n v_n = 0</span> con <span class="math">v_1, \dots, v_n \in U</span> distintos, cada <span class="math">v_i</span> está en algún <span class="math">L_i \in \mathcal{C}</span>; como <span class="math">\mathcal{C}</span> es una cadena, entre los finitos <span class="math">L_1, \dots, L_n</span> hay uno, <span class="math">L_j</span>, que contiene a los demás (por inducción sobre <span class="math">n</span>). Todos los <span class="math">v_i</span> están en <span class="math">L_j</span>, que es independiente, así que <span class="math">c_1 = \dots = c_n = 0</span>. Luego <span class="math">U \in P</span>, y es cota superior de <span class="math">\mathcal{C}</span>.</p><p><i>El maximal es una base.</i> Por <a class="ref" href="#c12-zorn">Lema 12.6</a> hay un maximal <span class="math">M</span>, independiente. Si no generara <span class="math">V</span>, habría <span class="math">v \in V</span> que no es combinación lineal de <span class="math">M</span>. Entonces <span class="math">M \cup \{v\}</span> es independiente: si <span class="math">c\,v + c_1 m_1 + \dots + c_n m_n = 0</span> con <span class="math">c \ne 0</span>, despejando <span class="math">v = -c^{-1}(c_1 m_1 + \dots + c_n m_n)</span>, que no puede ser; así que <span class="math">c = 0</span> y, por la independencia de <span class="math">M</span>, todos los <span class="math">c_i = 0</span>. Pero <span class="math">M \subsetneq M \cup \{v\} \in P</span> contradice que <span class="math">M</span> es maximal. Luego <span class="math">M</span> genera <span class="math">V</span>: es una base que contiene a <span class="math">L_0</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="c12-ej-hamel"><p class="enunciado-t"><b>Ejemplo 12.10</b> <span class="nombre">(una base de ℝ sobre ℚ)</span></p><p><span class="math">\mathbb{R}</span> es un espacio vectorial sobre <span class="math">\mathbb{Q}</span>: se suman reales y se multiplican por racionales. El conjunto <span class="math">\{1, \sqrt{2}\}</span> es independiente (si <span class="math">a + b\sqrt{2} = 0</span> con <span class="math">a, b</span> racionales y <span class="math">b \ne 0</span>, <span class="math">\sqrt{2} = -a/b</span> sería racional). Por el teorema se extiende a una base de <span class="math">\mathbb{R}</span> sobre <span class="math">\mathbb{Q}</span>, una <b>base de Hamel</b> (<i>Hamel basis</i>), por Georg Hamel, que en 1905 usó el buen orden para construirla. Tiene que ser no numerable: con una base numerable, <span class="math">\mathbb{R}</span> sería una unión numerable de conjuntos numerables. Nadie ha escrito una.</p></div><div class="prose"><p>Andreas Blass demostró en 1984 la recíproca: si todo espacio vectorial tiene base, vale el axioma de elección. El teorema de esta sección, entonces, es otra forma más del axioma.</p></div><figure class="fig fig-esquema" id="12-diagrama-7"><div class="lienzo"><svg viewBox="0 0 900 400" style="min-width:720px" role="img" aria-label="A la izquierda tres vectores u, v y w de R dos en tres direcciones distintas. A la derecha el diagrama de Hasse de los conjuntos independientes ordenados por inclusión: vacío abajo, los tres unitarios en el piso uno y los tres pares en el piso dos, en verde, que son las bases y los elementos maximales; una cadena resaltada en azul sube de vacío a u y a u, v">
+<defs><marker id="c12d7-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<text x="20" y="28" class="t t-xs t-b k-tra">TRES VECTORES DE ℝ²</text>
+<line x1="40" y1="250" x2="300" y2="250" class="ln"/><line x1="100" y1="370" x2="100" y2="60" class="ln"/>
+<path d="M100 250 L 220 250" class="ln s-tra" style="stroke-width:2.5" marker-end="url(#c12d7-m)"/><text x="228" y="256" class="t t-b k-tra">u</text>
+<path d="M100 250 L 170 140" class="ln s-tra" style="stroke-width:2.5" marker-end="url(#c12d7-m)"/><text x="176" y="136" class="t t-b k-tra">v</text>
+<path d="M100 250 L 60 120" class="ln s-tra" style="stroke-width:2.5" marker-end="url(#c12d7-m)"/><text x="48" y="114" class="t t-b k-tra">w</text>
+<text x="120" y="300" class="t t-s t-m">dos cualesquiera son independientes;</text><text x="120" y="318" class="t t-s t-m">los tres juntos, no</text>
+<text x="380" y="28" class="t t-xs t-b k-red">CONJUNTOS INDEPENDIENTES POR ⊆</text>
+<line x1="620" y1="350" x2="470" y2="250" class="ln s-red" style="stroke-width:3"/>
+<line x1="620" y1="350" x2="620" y2="250" class="ln" style="stroke-width:1.4"/>
+<line x1="620" y1="350" x2="770" y2="250" class="ln" style="stroke-width:1.4"/>
+<line x1="470" y1="250" x2="470" y2="130" class="ln s-red" style="stroke-width:3"/>
+<line x1="470" y1="250" x2="620" y2="130" class="ln" style="stroke-width:1.4"/>
+<line x1="620" y1="250" x2="470" y2="130" class="ln" style="stroke-width:1.4"/>
+<line x1="620" y1="250" x2="770" y2="130" class="ln" style="stroke-width:1.4"/>
+<line x1="770" y1="250" x2="620" y2="130" class="ln" style="stroke-width:1.4"/>
+<line x1="770" y1="250" x2="770" y2="130" class="ln" style="stroke-width:1.4"/>
+<rect x="578" y="333" width="84" height="34" rx="17" class="c-red"/><text x="620" y="355" class="t t-b t-mono k-red" text-anchor="middle">∅</text>
+<rect x="428" y="233" width="84" height="34" rx="17" class="c-red"/><text x="470" y="255" class="t t-b t-mono k-red" text-anchor="middle">{u}</text>
+<rect x="578" y="233" width="84" height="34" rx="17" class="caja"/><text x="620" y="255" class="t t-b t-mono " text-anchor="middle">{v}</text>
+<rect x="728" y="233" width="84" height="34" rx="17" class="caja"/><text x="770" y="255" class="t t-b t-mono " text-anchor="middle">{w}</text>
+<rect x="428" y="113" width="84" height="34" rx="17" class="c-enl" style="stroke:var(--c-red);stroke-width:3"/><text x="470" y="135" class="t t-b t-mono k-enl" text-anchor="middle">{u, v}</text>
+<rect x="578" y="113" width="84" height="34" rx="17" class="c-enl"/><text x="620" y="135" class="t t-b t-mono k-enl" text-anchor="middle">{u, w}</text>
+<rect x="728" y="113" width="84" height="34" rx="17" class="c-enl"/><text x="770" y="135" class="t t-b t-mono k-enl" text-anchor="middle">{v, w}</text>
+<text x="825" y="125" class="t t-s k-enl t-b">bases =</text><text x="825" y="143" class="t t-s k-enl t-b">maximales</text>
+<text x="380" y="80" class="t t-s t-m">no hay piso 3: {u, v, w} no es independiente</text>
+</svg></div><figcaption><b>Zorn para las bases de <span class="math">\mathbb{R}^2</span>.</b> Un diagrama de Hasse de conjuntos independientes ordenados por inclusión: abajo, <span class="math">\varnothing</span>; en el piso 1, tres conjuntos de un vector, <span class="math">\{u\}</span>, <span class="math">\{v\}</span> y <span class="math">\{w\}</span>, con <span class="math">u</span>, <span class="math">v</span> y <span class="math">w</span> en tres rectas distintas; en el piso 2, en verde, los pares <span class="math">\{u, v\}</span>, <span class="math">\{u, w\}</span> y <span class="math">\{v, w\}</span>, que son bases. No hay piso 3: ningún conjunto de tres vectores de <span class="math">\mathbb{R}^2</span> es independiente. Los maximales son exactamente las bases, y hay varios. Una cadena resaltada en azul, <span class="math">\varnothing \subseteq \{u\} \subseteq \{u, v\}</span>, es la subida de la demostración.</figcaption></figure><div class="lab" id="12-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Zorn en dimensión finita: agrega vectores independientes en R³ hasta que ninguno cabe y mira que el conjunto maximal es una base</h3></div><p class="hint">Mueve los tres deslizadores para elegir un vector candidato y pulsa «Agregar». Si es independiente de los que ya tienes, entra (verde) y el subespacio generado crece de punto a recta, de recta a plano y de plano a todo <span class="math">\mathbb{R}^3</span>. Si no, la lectura muestra la combinación que lo genera. Arrastra la figura para girarla.</p><style>
+[id="12-lab-5"] canvas{touch-action:none;cursor:grab}
+</style>
+<div class="ctls">
+  <label class="ctl">x <output id="c12l5-x-o"></output><input id="c12l5-x" type="range" min="-3" max="3" step="1" value="1"></label>
+  <label class="ctl">y <output id="c12l5-y-o"></output><input id="c12l5-y" type="range" min="-3" max="3" step="1" value="1"></label>
+  <label class="ctl">z <output id="c12l5-z-o"></output><input id="c12l5-z" type="range" min="-3" max="3" step="1" value="0"></label>
+</div>
+<div class="btns"><button type="button" class="primary" id="c12l5-ag">Agregar</button><button type="button" id="c12l5-va">Vaciar</button></div>
+<canvas id="c12l5-c" role="img" aria-label="Ejes de R3 con los vectores elegidos en verde, el candidato punteado y el subespacio que generan"></canvas>
+<div class="legend"><span><i style="background:var(--c-enl)"></i>vectores elegidos</span><span><i style="background:var(--c-fis)"></i>candidato</span><span><i style="background:var(--c-red)"></i>lo que generan</span></div>
+<div class="readout texto" id="c12l5-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Funciones de elección finitas y una base que se arma sola</h3></div><p>Vas a contar las funciones de elección de una familia finita y a construir con SymPy un conjunto linealmente independiente maximal en <span class="math">\mathbb{Q}^4</span>, recorriendo una lista de vectores en dos órdenes. Entra a la carpeta <code>logica</code> del capítulo 1 y activa su entorno. Si no la tienes, créala como en el <a href="01-proposiciones-y-conectivos.html">capítulo 1</a>.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\logica</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/logica</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>eleccion.py</code> dentro de <code>logica</code>:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Funciones de elección finitas y una base maximal construida paso a paso.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python eleccion.py</span>
+<span class="ln">"""</span>
+<span class="ln">from itertools import product</span>
+<span class="ln">from sympy import Matrix</span>
+<span class="ln"></span>
+<span class="ln"># 1. Una familia finita de conjuntos no vacíos y todas sus funciones de elección</span>
+<span class="ln">familia = [frozenset({1, 2}), frozenset({2, 3}), frozenset({1, 2, 3})]</span>
+<span class="ln">elecciones = list(product(*[sorted(A) for A in familia]))</span>
+<span class="ln">print("Funciones de elección:", len(elecciones), "= 2 · 2 · 3")</span>
+<span class="ln">print("La regla «el mínimo» elige:", [min(A) for A in familia])</span>
+<span class="ln">print("Con un conjunto vacío en la familia:", len(list(product([1, 2], []))), "funciones")</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln"># 2. Subir hasta un conjunto linealmente independiente maximal en Q^4</span>
+<span class="ln">def maximal(vectores):</span>
+<span class="ln">    elegidos = []</span>
+<span class="ln">    for v in vectores:</span>
+<span class="ln">        prueba = elegidos + [v]</span>
+<span class="ln">        if Matrix(prueba).rank() == len(prueba):  # sigue siendo independiente</span>
+<span class="ln">            elegidos = prueba</span>
+<span class="ln">    return elegidos</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">vs = [[1, 1, 0, 0], [2, 2, 0, 0], [0, 1, 1, 0], [1, 2, 1, 0],</span>
+<span class="ln">      [0, 0, 1, 1], [1, 0, 0, 1], [0, 0, 0, 1], [3, 1, 4, 1]]</span>
+<span class="ln">b1 = maximal(vs)</span>
+<span class="ln">b2 = maximal(list(reversed(vs)))</span>
+<span class="ln">print("Recorriendo en orden:   ", b1)</span>
+<span class="ln">print("Recorriendo al revés:   ", b2)</span>
+<span class="ln">print("Rangos:", Matrix(b1).rank(), Matrix(b2).rank(), "· ¿la misma base?", b1 == b2)</span>
+<span class="ln">print("¿b1 genera a los 8 vectores?", Matrix(b1 + vs).rank() == len(b1))</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 33 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python eleccion.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 eleccion.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">Funciones de elección: 12 = 2 · 2 · 3</span>
+<span class="ln">La regla «el mínimo» elige: [1, 2, 1]</span>
+<span class="ln">Con un conjunto vacío en la familia: 0 funciones</span>
+<span class="ln">Recorriendo en orden:    [[1, 1, 0, 0], [0, 1, 1, 0], [0, 0, 1, 1], [0, 0, 0, 1]]</span>
+<span class="ln">Recorriendo al revés:    [[3, 1, 4, 1], [0, 0, 0, 1], [1, 0, 0, 1], [0, 0, 1, 1]]</span>
+<span class="ln">Rangos: 4 4 · ¿la misma base? False</span>
+<span class="ln">¿b1 genera a los 8 vectores? True</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> la familia tiene <span class="math">2 \cdot 2 \cdot 3 = 12</span> funciones de elección, la regla del mínimo elige <code>[1, 2, 1]</code> y con un conjunto vacío no hay ninguna: el producto se anula. La función <code>maximal</code> es la subida de la demostración de <a class="ref" href="#c12-base">Teorema 12.9</a>: agrega un vector solo si el conjunto sigue siendo independiente. En orden se queda con <code>[1, 1, 0, 0]</code>, <code>[0, 1, 1, 0]</code>, <code>[0, 0, 1, 1]</code> y <code>[0, 0, 0, 1]</code>; al revés, con otra base de cuatro, que empieza por <code>[3, 1, 4, 1]</code> y comparte dos vectores con la primera. Las dos son bases (rango 4) y son distintas: hay muchos maximales, y cuál se obtiene depende de las elecciones. En dimensión finita la lista se recorre en finitos pasos; en dimensión infinita no hay lista, y eso es lo que pone Zorn.</p></div></section>
+<section><h2>Consecuencias extrañas: conjuntos no medibles (en Teoría de la medida) y Banach-Tarski</h2><div class="prose"><p>El axioma de elección no solo da bases que nadie puede escribir. También da objetos que contradicen la intuición geométrica.</p><p>El primero es de Giuseppe Vitali, en 1905: con una función de elección sobre las clases de la relación «<span class="math">x - y</span> es racional» (una relación de equivalencia del <a href="06-relaciones-de-equivalencia.html">capítulo 6</a>) se arma un subconjunto de <span class="math">[0, 1]</span> al que no se le puede asignar una longitud coherente. La construcción completa, con la medida de Lebesgue, está en el <a href="https://aaramirez.github.io/medida/04-medida-de-lebesgue.html" target="_blank" rel="noopener">capítulo 4 de Teoría de la medida</a>.</p><p>El segundo es más llamativo. En 1924 Stefan Banach y Alfred Tarski demostraron que una bola maciza de <span class="math">\mathbb{R}^3</span> se puede partir en un número finito de pedazos que, movidos solo con rotaciones y traslaciones, se rearman en <b>dos</b> bolas del mismo tamaño que la original. Raphael Robinson mostró en 1947 que bastan cinco pedazos. No hay truco: los pedazos son conjuntos tan dispersos que no tienen volumen, y el volumen solo se conserva para los conjuntos que lo tienen. Se construyen eligiendo un punto de cada órbita de un grupo de rotaciones, con el axioma de elección.</p></div><figure class="fig fig-esquema" id="12-diagrama-8"><div class="lienzo"><svg viewBox="0 0 900 360" style="min-width:720px" role="img" aria-label="Banach-Tarski: una bola azul a la izquierda; en el centro la misma bola partida en cinco pedazos dibujados como nubes de puntos de colores; a la derecha dos bolas del mismo tamaño, una armada con dos pedazos y la otra con tres, movidos con rotaciones y traslaciones">
+<defs><marker id="c12d8-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<circle cx="120" cy="160" r="80" class="c-red"/><text x="120" y="270" class="t t-s t-b" text-anchor="middle">una bola</text>
+<circle cx="430" cy="160" r="80" class="caja" style="stroke-dasharray:4 4;fill:none"/>
+<circle cx="388.1" cy="167.1" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="496.6" cy="155.8" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="484.0" cy="121.5" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="380.7" cy="194.7" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="483.8" cy="156.2" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="387.1" cy="104.3" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="412.4" cy="82.4" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="481.8" cy="123.1" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="465.0" cy="220.6" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="413.2" cy="208.1" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="408.5" cy="85.7" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="419.8" cy="180.3" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="417.4" cy="213.4" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="406.1" cy="173.6" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="387.2" cy="133.9" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="457.4" cy="106.1" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="441.1" cy="194.2" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="392.7" cy="99.9" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="415.7" cy="104.1" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="418.3" cy="146.4" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="357.1" cy="178.3" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="410.4" cy="173.8" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="430.9" cy="239.8" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="435.7" cy="231.8" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="396.7" cy="122.1" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="407.6" cy="102.1" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="410.3" cy="219.2" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="453.0" cy="175.3" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="479.8" cy="123.4" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="499.8" cy="150.0" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="433.4" cy="167.7" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="400.4" cy="140.2" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="451.1" cy="89.6" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="424.6" cy="188.7" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="447.4" cy="124.6" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="458.2" cy="234.1" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="450.5" cy="127.8" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="401.2" cy="138.2" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="471.3" cy="215.0" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="398.1" cy="140.3" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="371.0" cy="160.0" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="388.2" cy="110.0" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="453.9" cy="95.5" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="401.5" cy="133.4" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="420.1" cy="216.9" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="362.8" cy="198.7" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="491.6" cy="152.2" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="503.2" cy="130.4" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="379.4" cy="124.6" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="479.0" cy="135.2" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="417.4" cy="162.9" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="424.4" cy="181.5" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="417.2" cy="145.5" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="507.9" cy="149.5" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="355.2" cy="153.1" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="504.1" cy="167.0" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="478.5" cy="162.0" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="442.3" cy="82.1" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="377.5" cy="128.0" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="434.0" cy="146.2" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="505.5" cy="166.6" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="406.3" cy="111.6" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="388.3" cy="123.8" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="450.6" cy="218.0" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="471.0" cy="119.7" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="434.4" cy="147.7" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="401.7" cy="211.1" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="358.0" cy="157.3" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="430.3" cy="130.5" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="361.5" cy="141.7" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="443.9" cy="137.7" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="508.1" cy="148.6" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="438.9" cy="194.6" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="477.2" cy="170.7" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="409.7" cy="176.7" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="410.8" cy="208.2" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="450.4" cy="201.6" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="417.3" cy="191.1" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="393.2" cy="174.4" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="385.9" cy="100.9" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="499.8" cy="139.9" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="476.5" cy="121.9" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="460.5" cy="230.2" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="476.8" cy="186.8" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="440.2" cy="96.5" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="464.7" cy="155.8" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="490.9" cy="108.7" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="404.6" cy="216.4" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="485.0" cy="187.8" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="442.7" cy="207.8" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="434.6" cy="118.1" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="359.8" cy="131.9" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="422.7" cy="192.0" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="390.5" cy="175.9" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="439.1" cy="234.6" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="430.0" cy="235.7" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="416.4" cy="170.9" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="457.8" cy="162.7" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="375.0" cy="144.2" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="376.0" cy="159.7" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="496.7" cy="162.8" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="443.8" cy="217.3" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="392.8" cy="111.9" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="432.5" cy="229.6" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="502.5" cy="127.3" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="445.2" cy="173.5" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="492.3" cy="129.2" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="426.7" cy="141.2" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="441.2" cy="118.2" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="473.9" cy="103.0" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="462.2" cy="112.9" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="483.5" cy="211.5" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="475.3" cy="221.1" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="424.8" cy="116.7" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="453.7" cy="204.4" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="388.7" cy="110.3" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="372.0" cy="179.5" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="494.0" cy="120.8" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="400.1" cy="147.7" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="368.9" cy="122.3" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="355.8" cy="152.4" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="419.8" cy="157.7" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="453.1" cy="198.8" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="412.5" cy="167.1" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="419.2" cy="150.1" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="500.6" cy="139.9" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="471.2" cy="127.3" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="404.2" cy="170.6" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="368.1" cy="159.0" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="359.5" cy="127.1" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="468.8" cy="183.3" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="454.9" cy="99.7" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="372.6" cy="133.0" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="417.2" cy="128.1" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="423.2" cy="130.0" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="462.9" cy="97.2" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="470.7" cy="166.9" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="407.5" cy="122.5" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="426.6" cy="123.4" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="406.7" cy="133.3" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="421.7" cy="209.5" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="406.5" cy="215.5" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="374.3" cy="174.4" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="440.3" cy="225.6" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="379.6" cy="110.3" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="457.2" cy="142.6" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="444.7" cy="103.4" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="477.7" cy="167.2" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="440.9" cy="112.3" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="409.1" cy="126.9" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="411.3" cy="168.4" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="399.5" cy="159.7" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="459.9" cy="127.9" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="451.4" cy="97.2" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="428.7" cy="163.8" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="381.8" cy="205.1" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="355.9" cy="160.1" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="367.9" cy="125.3" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="371.7" cy="206.8" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="448.9" cy="161.0" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="436.2" cy="228.8" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="402.5" cy="135.0" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="461.8" cy="115.3" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="375.7" cy="159.5" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="436.0" cy="147.5" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="398.7" cy="154.3" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="420.1" cy="152.9" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="465.2" cy="138.7" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="421.6" cy="137.8" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="383.4" cy="205.3" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="486.9" cy="165.4" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="383.5" cy="107.3" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="430.6" cy="181.9" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="428.4" cy="89.6" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="414.5" cy="130.9" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="462.6" cy="88.2" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="356.3" cy="158.9" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="388.7" cy="142.3" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="376.4" cy="179.6" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="496.0" cy="175.1" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="394.0" cy="206.1" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="428.2" cy="169.8" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="480.3" cy="180.7" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="400.7" cy="89.1" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="505.1" cy="174.8" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="366.8" cy="188.9" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="358.6" cy="184.7" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="426.3" cy="208.6" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="398.8" cy="177.1" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="364.0" cy="126.9" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="368.3" cy="142.4" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="435.8" cy="204.5" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="377.9" cy="198.4" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="483.7" cy="168.5" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="408.1" cy="146.4" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="421.1" cy="192.4" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="393.1" cy="107.2" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="496.4" cy="191.5" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="470.3" cy="211.6" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="471.4" cy="188.4" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="401.2" cy="176.1" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="422.0" cy="223.5" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="381.2" cy="205.9" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="404.2" cy="129.8" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="362.9" cy="183.9" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="396.0" cy="113.4" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="432.5" cy="160.8" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="401.0" cy="221.3" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="424.8" cy="179.6" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="381.9" cy="222.9" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="367.4" cy="143.9" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="367.4" cy="157.7" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="414.5" cy="185.8" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="396.7" cy="231.2" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="480.4" cy="113.0" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="452.8" cy="134.7" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="427.5" cy="91.4" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="459.8" cy="138.3" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="446.9" cy="114.3" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="387.8" cy="150.2" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="384.9" cy="106.4" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="466.2" cy="220.0" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="424.2" cy="193.8" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="408.8" cy="110.6" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="501.9" cy="157.5" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="425.1" cy="174.0" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="396.7" cy="229.5" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="374.1" cy="160.6" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="452.3" cy="86.5" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="394.2" cy="149.2" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="424.9" cy="111.5" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="372.9" cy="151.1" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="421.0" cy="112.9" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="472.0" cy="192.1" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="409.6" cy="105.8" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="500.4" cy="155.9" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="409.8" cy="137.5" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="469.6" cy="228.8" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="434.9" cy="165.7" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="406.8" cy="234.5" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="419.2" cy="134.1" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="446.6" cy="209.8" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="399.9" cy="119.6" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="416.9" cy="121.7" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="471.8" cy="170.2" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="469.0" cy="214.6" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="431.4" cy="213.0" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="357.3" cy="157.7" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="424.8" cy="186.5" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="432.4" cy="139.4" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="397.0" cy="91.8" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="508.7" cy="167.5" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="473.9" cy="151.1" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="478.5" cy="152.4" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="374.8" cy="130.4" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="356.0" cy="157.7" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="448.0" cy="84.9" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="445.6" cy="98.6" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="394.8" cy="193.5" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="366.4" cy="187.0" r="2.2" style="fill:var(--c-fis)"/>
+<text x="430" y="270" class="t t-s t-b" text-anchor="middle">cinco pedazos sin volumen</text>
+<text x="430" y="290" class="t t-s t-m" text-anchor="middle">se eligen con el axioma de elección</text>
+<path d="M210 160 L 340 160" class="ln" style="stroke-width:2" marker-end="url(#c12d8-m)"/><text x="275" y="150" class="t t-s" text-anchor="middle">partir</text>
+<path d="M515 130 L 630 90" class="ln" style="stroke-width:2" marker-end="url(#c12d8-m)"/><path d="M515 190 L 630 230" class="ln" style="stroke-width:2" marker-end="url(#c12d8-m)"/>
+<text x="575" y="166" class="t t-s" text-anchor="middle">mover</text>
+<circle cx="720" cy="85" r="70" class="caja" style="stroke-dasharray:4 4;fill:none"/>
+<circle cx="654.7" cy="83.2" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="675.4" cy="68.7" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="694.3" cy="52.9" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="782.1" cy="59.4" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="727.7" cy="20.0" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="723.7" cy="119.0" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="738.4" cy="129.5" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="746.9" cy="75.4" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="714.6" cy="55.5" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="674.5" cy="83.1" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="744.4" cy="105.6" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="704.9" cy="40.2" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="693.5" cy="105.8" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="784.5" cy="89.9" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="759.0" cy="75.7" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="667.8" cy="64.3" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="701.9" cy="35.0" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="684.4" cy="64.6" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="716.2" cy="118.5" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="729.6" cy="80.0" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="711.9" cy="89.8" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="678.1" cy="98.2" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="692.1" cy="135.2" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="694.4" cy="132.6" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="707.3" cy="137.2" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="730.3" cy="37.1" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="746.0" cy="88.5" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="663.0" cy="90.7" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="695.6" cy="97.7" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="695.2" cy="85.9" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="739.1" cy="97.7" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="770.7" cy="131.9" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="675.5" cy="99.3" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="752.5" cy="62.7" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="713.4" cy="81.9" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="788.1" cy="89.0" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="708.4" cy="92.0" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="703.8" cy="152.4" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="722.0" cy="22.7" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="773.7" cy="75.4" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="749.6" cy="65.6" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="702.1" cy="66.9" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="702.2" cy="106.2" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="731.8" cy="35.5" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="679.3" cy="75.9" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="654.1" cy="90.4" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="724.8" cy="118.2" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="711.8" cy="110.5" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="721.3" cy="144.9" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="716.5" cy="139.6" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="727.4" cy="31.4" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="733.8" cy="26.9" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="761.4" cy="68.6" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="766.5" cy="40.7" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="669.6" cy="43.5" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="732.0" cy="148.0" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="711.1" cy="28.6" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="754.4" cy="60.0" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="695.4" cy="142.8" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="765.7" cy="61.4" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="773.4" cy="46.6" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="678.3" cy="69.9" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="657.3" cy="87.5" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="730.3" cy="26.9" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="764.9" cy="130.4" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="742.6" cy="89.0" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="730.2" cy="63.0" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="731.5" cy="66.0" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="694.1" cy="135.4" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="712.6" cy="116.0" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="738.1" cy="84.1" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="714.0" cy="144.9" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="767.9" cy="59.2" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="695.8" cy="49.6" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="683.1" cy="66.4" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="674.9" cy="50.1" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="752.5" cy="44.1" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="711.9" cy="94.1" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="717.6" cy="44.3" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="735.3" cy="39.6" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="733.8" cy="74.4" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="737.9" cy="76.9" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="661.0" cy="90.1" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="718.6" cy="96.1" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="722.8" cy="73.7" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="681.1" cy="129.4" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="717.6" cy="40.0" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="697.4" cy="117.5" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="665.1" cy="88.9" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="716.9" cy="90.5" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="702.5" cy="20.9" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="765.3" cy="43.4" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="733.0" cy="96.8" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="725.8" cy="153.4" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="779.3" cy="74.2" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="709.2" cy="66.8" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="685.0" cy="112.7" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="749.8" cy="60.4" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="694.8" cy="116.5" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="725.8" cy="80.2" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="727.4" cy="66.2" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="734.9" cy="113.3" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="720.7" cy="38.4" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="727.3" cy="31.4" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="771.6" cy="87.2" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="688.4" cy="82.1" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="682.3" cy="51.5" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="782.7" cy="81.7" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="670.6" cy="66.7" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="687.1" cy="124.2" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="743.4" cy="49.6" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="760.7" cy="117.7" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="663.8" cy="113.5" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="681.6" cy="79.0" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="695.7" cy="121.7" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="656.0" cy="83.7" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="702.1" cy="136.8" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="720.6" cy="111.2" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="786.9" cy="75.2" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="726.2" cy="97.0" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="760.7" cy="33.4" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="768.7" cy="116.8" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="686.0" cy="103.0" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="678.4" cy="37.2" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="717.8" cy="118.4" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="666.3" cy="62.2" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="686.3" cy="27.1" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="759.9" cy="69.7" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="727.4" cy="107.9" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="686.9" cy="113.1" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="659.8" cy="110.5" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="722.6" cy="60.9" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="704.4" cy="127.8" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="781.0" cy="116.0" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="711.8" cy="48.1" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="698.3" cy="47.2" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="704.9" cy="70.4" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="726.4" cy="98.6" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="663.5" cy="71.8" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="681.3" cy="78.6" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="703.4" cy="140.7" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="723.0" cy="74.7" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="762.0" cy="39.9" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="720.0" cy="29.0" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="711.4" cy="32.7" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="681.6" cy="88.7" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="667.1" cy="84.9" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="762.3" cy="118.7" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="737.0" cy="23.1" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="744.5" cy="57.7" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="718.8" cy="124.0" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="693.3" cy="93.8" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="661.7" cy="119.3" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="738.3" cy="26.6" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="721.7" cy="149.7" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="719.4" cy="65.7" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="779.7" cy="74.0" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="728.5" cy="69.7" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="698.1" cy="146.3" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="692.8" cy="118.3" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="760.1" cy="119.7" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="700.1" cy="106.1" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="784.0" cy="81.8" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="750.8" cy="99.0" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="706.3" cy="69.0" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="720.2" cy="50.7" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="729.1" cy="62.6" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="764.7" cy="66.0" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="700.9" cy="116.6" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="723.6" cy="34.3" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="707.9" cy="133.3" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="717.0" cy="68.0" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="735.8" cy="81.4" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="740.4" cy="115.1" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="677.2" cy="139.7" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="758.7" cy="140.9" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="664.6" cy="45.0" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="726.9" cy="33.0" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="710.9" cy="35.3" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="746.7" cy="102.7" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="694.2" cy="77.0" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="782.9" cy="59.4" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="680.0" cy="32.0" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="684.1" cy="46.0" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="682.1" cy="141.2" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="728.2" cy="123.3" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="728.4" cy="70.8" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="764.3" cy="48.6" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="755.4" cy="129.8" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="760.8" cy="63.1" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="728.1" cy="31.3" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="685.2" cy="89.7" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="687.2" cy="55.3" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="713.1" cy="43.6" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="743.1" cy="29.9" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="750.2" cy="126.3" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="685.1" cy="32.4" r="2.2" style="fill:var(--c-apl)"/>
+<circle cx="698.1" cy="38.7" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="735.0" cy="24.5" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="727.8" cy="17.8" r="2.2" style="fill:var(--c-tra)"/>
+<circle cx="720" cy="245" r="70" class="caja" style="stroke-dasharray:4 4;fill:none"/>
+<circle cx="759.0" cy="236.3" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="717.6" cy="191.8" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="701.7" cy="294.6" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="703.5" cy="247.2" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="702.5" cy="225.6" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="752.4" cy="305.8" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="717.1" cy="244.4" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="692.7" cy="207.7" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="674.5" cy="286.3" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="693.9" cy="225.8" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="767.5" cy="293.4" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="703.1" cy="190.0" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="713.2" cy="279.2" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="772.5" cy="251.8" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="665.3" cy="281.9" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="689.3" cy="267.7" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="711.6" cy="192.3" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="680.0" cy="273.7" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="695.0" cy="308.7" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="748.3" cy="265.4" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="680.4" cy="257.2" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="748.2" cy="223.8" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="723.1" cy="268.7" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="736.8" cy="303.0" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="770.3" cy="214.4" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="756.2" cy="251.3" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="711.3" cy="229.6" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="777.0" cy="250.0" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="697.1" cy="282.3" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="691.4" cy="185.3" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="752.2" cy="258.2" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="785.2" cy="246.4" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="779.0" cy="262.6" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="734.1" cy="226.0" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="741.0" cy="239.1" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="765.5" cy="210.2" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="724.9" cy="279.2" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="676.9" cy="285.0" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="662.2" cy="271.7" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="759.6" cy="230.4" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="678.3" cy="211.7" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="781.1" cy="262.5" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="713.7" cy="254.2" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="701.5" cy="201.9" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="711.5" cy="243.4" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="777.7" cy="264.1" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="675.0" cy="239.4" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="719.5" cy="295.3" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="716.7" cy="208.7" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="727.4" cy="225.9" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="675.1" cy="241.3" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="731.3" cy="208.4" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="721.2" cy="250.3" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="755.2" cy="207.0" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="669.9" cy="215.0" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="698.9" cy="284.8" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="731.1" cy="195.9" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="743.8" cy="231.7" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="780.4" cy="272.8" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="708.7" cy="226.1" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="675.3" cy="286.8" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="707.0" cy="181.2" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="772.9" cy="281.3" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="660.8" cy="235.8" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="777.1" cy="223.7" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="753.6" cy="305.0" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="733.8" cy="310.6" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="754.8" cy="289.1" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="747.2" cy="215.3" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="682.0" cy="298.6" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="684.3" cy="197.0" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="677.3" cy="254.8" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="724.1" cy="290.2" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="765.8" cy="291.7" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="756.3" cy="229.9" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="702.9" cy="189.8" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="730.4" cy="290.6" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="686.3" cy="292.7" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="742.8" cy="228.0" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="758.3" cy="196.5" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="722.3" cy="215.0" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="773.9" cy="281.2" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="751.8" cy="202.1" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="765.1" cy="266.4" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="741.2" cy="205.2" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="702.3" cy="257.5" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="684.5" cy="301.3" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="730.0" cy="307.4" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="772.8" cy="232.8" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="726.5" cy="306.4" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="736.7" cy="192.6" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="757.7" cy="269.2" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="723.3" cy="197.6" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="757.0" cy="281.4" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="677.1" cy="224.7" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="744.1" cy="297.0" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="709.0" cy="299.2" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="704.8" cy="232.5" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="699.8" cy="300.6" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="769.8" cy="240.0" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="659.9" cy="210.4" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="666.1" cy="251.2" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="732.6" cy="223.7" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="765.6" cy="256.1" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="730.3" cy="195.7" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="681.5" cy="286.0" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="699.7" cy="249.7" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="713.8" cy="300.8" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="679.0" cy="285.0" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="759.3" cy="190.3" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="748.4" cy="253.5" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="744.3" cy="293.7" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="712.3" cy="187.2" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="660.1" cy="243.0" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="671.5" cy="208.1" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="717.9" cy="231.6" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="737.1" cy="290.1" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="773.2" cy="264.7" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="737.8" cy="178.6" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="757.8" cy="208.1" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="769.9" cy="292.2" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="783.8" cy="219.3" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="728.0" cy="234.6" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="691.2" cy="236.3" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="714.5" cy="191.9" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="737.6" cy="259.8" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="681.7" cy="299.1" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="687.4" cy="192.6" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="653.7" cy="229.0" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="726.2" cy="296.3" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="683.2" cy="289.6" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="715.8" cy="272.8" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="762.1" cy="225.3" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="694.2" cy="184.5" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="746.2" cy="261.9" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="738.4" cy="294.6" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="750.1" cy="228.8" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="698.1" cy="293.2" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="678.6" cy="278.6" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="759.5" cy="216.9" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="737.9" cy="196.7" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="661.6" cy="256.9" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="744.0" cy="310.1" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="692.9" cy="185.0" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="723.7" cy="280.4" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="684.5" cy="206.0" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="731.3" cy="239.9" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="738.8" cy="215.7" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="763.7" cy="195.1" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="745.8" cy="267.6" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="786.6" cy="227.1" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="708.0" cy="287.9" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="711.4" cy="253.7" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="724.7" cy="285.6" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="736.4" cy="219.2" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="735.4" cy="211.4" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="713.6" cy="254.8" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="771.3" cy="197.7" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="731.8" cy="275.2" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="749.5" cy="216.8" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="745.0" cy="215.9" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="732.9" cy="201.3" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="655.9" cy="232.6" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="735.8" cy="227.5" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="759.8" cy="196.6" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="702.8" cy="296.6" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="748.0" cy="199.7" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="665.8" cy="254.8" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="753.1" cy="223.6" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="693.3" cy="264.7" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="768.1" cy="214.1" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="755.2" cy="203.6" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="750.1" cy="300.8" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="684.9" cy="220.0" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="659.7" cy="263.2" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="702.7" cy="177.7" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="669.1" cy="231.4" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="710.9" cy="245.0" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="770.2" cy="209.6" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="693.8" cy="285.5" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="707.8" cy="307.6" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="665.6" cy="266.6" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="684.1" cy="199.4" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="700.2" cy="253.0" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="699.1" cy="188.1" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="715.8" cy="217.6" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="722.9" cy="245.3" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="683.8" cy="219.3" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="678.2" cy="198.9" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="752.7" cy="285.2" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="671.9" cy="223.1" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="760.9" cy="280.8" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="743.4" cy="199.3" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="713.6" cy="301.2" r="2.2" style="fill:var(--c-enl)"/>
+<circle cx="725.2" cy="222.1" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="749.0" cy="202.3" r="2.2" style="fill:var(--c-red)"/>
+<circle cx="686.5" cy="305.9" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="729.3" cy="217.7" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="763.5" cy="241.7" r="2.2" style="fill:var(--c-fis)"/>
+<circle cx="721.5" cy="269.6" r="2.2" style="fill:var(--c-enl)"/>
+<text x="800" y="90" class="t t-s">2 pedazos</text><text x="800" y="250" class="t t-s">3 pedazos</text>
+<text x="20" y="340" class="t t-s">El volumen se conserva al mover un conjunto que tiene volumen; estos pedazos no lo tienen, y por eso no hay contradicción.</text>
+</svg></div><figcaption><b>Banach-Tarski en tres pasos.</b> A la izquierda, una bola, en azul. En el centro, la misma bola partida en cinco pedazos de colores, dibujados como nubes de puntos sueltos para recordar que no tienen volumen; un rótulo dice «se eligen con el axioma de elección». A la derecha, dos bolas del mismo tamaño que la primera: una armada con dos pedazos y la otra con tres, cada pedazo movido con una rotación o una traslación (flechas grises). Abajo, la explicación: el volumen se conserva al mover un conjunto que tiene volumen, y estos pedazos no lo tienen.</figcaption></figure><div class="prose"><p>¿Entonces el axioma es falso? No se puede saber con los demás axiomas. Kurt Gödel demostró hacia 1938 que si ZF es consistente, también lo es ZFC, y Paul Cohen, en 1963, que también lo es ZF con la negación del axioma. Robert Solovay construyó en 1970 un modelo de ZF, con una forma débil de elección, en el que todos los subconjuntos de <span class="math">\mathbb{R}</span> son medibles, a cambio de suponer la existencia de un cardinal muy grande. La matemática de todos los días acepta el axioma, porque sin él fallan resultados que se usan sin pensar: las bases, el teorema de Tychonoff en <a href="https://aaramirez.github.io/mate-topologia/temario.html" target="_blank" rel="noopener">Topología</a> (que equivale al axioma, como mostró John Kelley en 1950), el teorema de Hahn-Banach en <a href="https://aaramirez.github.io/mate-analisis-funcional/temario.html" target="_blank" rel="noopener">Análisis funcional</a> o la existencia de ideales maximales en los anillos, que Wolfgang Krull demostró en 1929. La matemática constructiva, la que exige saber construir lo que afirma que existe, lo deja de lado.</p></div><div class="ml"><b>En la práctica</b><p><b>El axioma marcado con tinta.</b> En Lean con la biblioteca Mathlib, el lema de Zorn está disponible con nombres como <code>zorn_subset</code>, y la base de cualquier espacio vectorial es <code>Module.Basis.ofVectorSpace</code>, definida con la palabra <code>noncomputable</code>: Lean acepta que existe y deja usarla en demostraciones, pero no puede evaluarla. La orden <code>#print axioms</code> aplicada a un teorema lista los axiomas de los que depende, y <code>Classical.choice</code> aparece en cuanto la demostración usa elección en cualquier paso. Es una manera de saber qué resultados se pueden convertir en programas y cuáles no: un teorema sin <code>Classical.choice</code> (y sin otros axiomas clásicos) es constructivo, y de su demostración se puede extraer un algoritmo.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c12-ejr-1"><p class="enunciado-t"><b>Ejercicio 12.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Da una función de elección explícita, sin usar el axioma, para la familia de todos los subconjuntos no vacíos de <span class="math">\mathbb{Z}</span>.</p></div><details class="pista"><summary>Pista</summary><p>El mínimo no sirve (los negativos no tienen mínimo). Ordena <span class="math">\mathbb{Z}</span> como <span class="math">0, -1, 1, -2, 2, \dots</span></p></details><details class="solucion"><summary>Solución</summary><p>Sea <span class="math">g(A)</span> el elemento de <span class="math">A</span> de menor valor absoluto y, si hay dos (<span class="math">k</span> y <span class="math">-k</span>), el negativo. Está bien definido: el conjunto <span class="math">\{|a| : a \in A\}</span> es un subconjunto no vacío de <span class="math">\mathbb{N}</span>, tiene mínimo <span class="math">k</span>, y en <span class="math">A</span> hay uno o dos elementos con valor absoluto <span class="math">k</span>. Es el mínimo de <span class="math">A</span> en el buen orden <span class="math">0, -1, 1, -2, 2, \dots</span>, y existe por separación.</p></details><div class="ejercicio" id="c12-ejr-2"><p class="enunciado-t"><b>Ejercicio 12.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>¿Cuántas funciones de elección tiene la familia <span class="math">\{\{1, 2\}, \{2, 3\}, \{1, 2, 3\}, \{4\}\}</span>? ¿Cuántas son inyectivas?</p></div><details class="pista"><summary>Pista</summary><p>Una por cada elemento del producto. Para las inyectivas, el <span class="math">\{4\}</span> no estorba; mira las otras tres.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">2 \cdot 2 \cdot 3 \cdot 1 = 12</span>. Para que sea inyectiva, los elegidos de <span class="math">\{1, 2\}</span>, <span class="math">\{2, 3\}</span> y <span class="math">\{1, 2, 3\}</span> deben ser distintos (el 4 no se repite con nadie). Si de <span class="math">\{1, 2\}</span> se elige 1: de <span class="math">\{2, 3\}</span> se elige 2 o 3, y de <span class="math">\{1, 2, 3\}</span> el que queda: 2 casos. Si se elige 2: de <span class="math">\{2, 3\}</span> solo el 3, y de <span class="math">\{1, 2, 3\}</span> el 1: 1 caso. Son 3 inyectivas.</p></details><div class="ejercicio" id="c12-ejr-3"><p class="enunciado-t"><b>Ejercicio 12.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra sin el axioma de elección que toda función sobreyectiva <span class="math">f\colon A \to B</span> con <span class="math">A \subseteq \mathbb{N}</span> tiene una inversa por la derecha.</p></div><details class="pista"><summary>Pista</summary><p>Cada preimagen <span class="math">f^{-1}(\{b\})</span> es un subconjunto no vacío de <span class="math">\mathbb{N}</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Para cada <span class="math">b \in B</span>, <span class="math">f^{-1}(\{b\})</span> es no vacío (porque <span class="math">f</span> es sobreyectiva) y está contenido en <span class="math">\mathbb{N}</span>, así que tiene mínimo. La función <span class="math">h(b) = \min f^{-1}(\{b\})</span> está definida por una regla, existe por separación dentro de <span class="math">B \times A</span>, y cumple <span class="math">f(h(b)) = b</span>.</p></details><div class="ejercicio" id="c12-ejr-4"><p class="enunciado-t"><b>Ejercicio 12.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que el lema de Zorn implica el axioma de elección directamente: dado un conjunto <span class="math">\mathcal{F}</span> de conjuntos no vacíos, aplica Zorn al conjunto de las <b>funciones de elección parciales</b>, las funciones <span class="math">g</span> con dominio <span class="math">\mathcal{G} \subseteq \mathcal{F}</span> y <span class="math">g(X) \in X</span> para todo <span class="math">X \in \mathcal{G}</span>, ordenadas por inclusión.</p></div><details class="pista"><summary>Pista</summary><p>Una función es un conjunto de pares: la unión de una cadena de funciones compatibles es una función. Si un maximal no estuviera definido en algún <span class="math">X</span>, agrégale un par.</p></details><details class="solucion"><summary>Solución</summary><p>Sea <span class="math">P</span> el conjunto de las funciones de elección parciales, ordenado por <span class="math">\subseteq</span> (como conjuntos de pares). La función vacía está en <span class="math">P</span>. Si <span class="math">\mathcal{C}</span> es una cadena, <span class="math">u = \bigcup \mathcal{C}</span> es una función: si <span class="math">(X, a)</span> y <span class="math">(X, b)</span> están en <span class="math">u</span>, vienen de <span class="math">g_1, g_2 \in \mathcal{C}</span>, una contiene a la otra, y por ser función <span class="math">a = b</span>. Además <span class="math">u(X) \in X</span> para todo <span class="math">X</span> de su dominio. Luego <span class="math">u \in P</span> es cota de <span class="math">\mathcal{C}</span>. Por Zorn hay un maximal <span class="math">g</span>. Si existiera <span class="math">X \in \mathcal{F}</span> fuera del dominio de <span class="math">g</span>, como <span class="math">X \ne \varnothing</span> hay <span class="math">x \in X</span> y <span class="math">g \cup \{(X, x)\}</span> sería una función de elección parcial estrictamente mayor. Luego el dominio de <span class="math">g</span> es <span class="math">\mathcal{F}</span>, y <span class="math">g</span> es una función de elección.</p></details><div class="ejercicio" id="c12-ejr-5"><p class="enunciado-t"><b>Ejercicio 12.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>En <span class="math">\mathbb{R}^3</span>, extiende el conjunto independiente <span class="math">\{(1, 1, 0)\}</span> a una base, recorriendo en orden los vectores <span class="math">(2, 2, 0)</span>, <span class="math">(0, 1, 0)</span>, <span class="math">(1, 0, 0)</span>, <span class="math">(0, 0, 1)</span>. ¿Qué vectores entran y por qué?</p></div><details class="pista"><summary>Pista</summary><p>Un vector entra si no es combinación lineal de los que ya entraron.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">(2, 2, 0) = 2(1, 1, 0)</span>: no entra. <span class="math">(0, 1, 0)</span> no es múltiplo de <span class="math">(1, 1, 0)</span>: entra. <span class="math">(1, 0, 0) = (1, 1, 0) - (0, 1, 0)</span>: no entra. <span class="math">(0, 0, 1)</span> tiene tercera coordenada no nula y los dos elegidos tienen tercera coordenada 0: entra. La base es <span class="math">\{(1, 1, 0), (0, 1, 0), (0, 0, 1)\}</span>, maximal porque ya tiene 3 vectores independientes en un espacio de dimensión 3.</p></details><div class="ejercicio" id="c12-ejr-6"><p class="enunciado-t"><b>Ejercicio 12.6</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra con el axioma de elección que todo conjunto infinito <span class="math">A</span> contiene un subconjunto numerable (hay una inyección <span class="math">\mathbb{N} \to A</span>). Es la afirmación que el <a href="09-cardinalidad.html">capítulo 9</a> dejó pendiente.</p></div><details class="pista"><summary>Pista</summary><p>Usa el teorema del buen orden y toma los primeros elementos. O bien una función de elección <span class="math">g</span> sobre los subconjuntos no vacíos de <span class="math">A</span> y la recursión <span class="math">a_n = g(A \setminus \{a_0, \dots, a_{n-1}\})</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Sea <span class="math">g</span> una función de elección para <span class="math">\mathcal{P}(A) \setminus \{\varnothing\}</span>. Definimos por recursión <span class="math">a_n = g(A \setminus \{a_0, \dots, a_{n-1}\})</span>. El conjunto <span class="math">A \setminus \{a_0, \dots, a_{n-1}\}</span> no es vacío porque <span class="math">A</span> es infinito y <span class="math">\{a_0, \dots, a_{n-1}\}</span> es finito, así que <span class="math">a_n</span> está definido y es distinto de los anteriores. La función <span class="math">n \mapsto a_n</span> es una inyección de <span class="math">\mathbb{N}</span> en <span class="math">A</span>: si <span class="math">m &lt; n</span>, <span class="math">a_n \notin \{a_0, \dots, a_{n-1}\} \ni a_m</span>. Toda la sucesión se define con la misma <span class="math">g</span>, elegida una vez: eso es lo que la inducción sola no podía dar.</p></details><div class="ejercicio" id="c12-ejr-7"><p class="enunciado-t"><b>Ejercicio 12.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra con el lema de Zorn el <b>principio maximal de Hausdorff</b> (<i>Hausdorff maximal principle</i>): en todo orden parcial, toda cadena está contenida en una cadena maximal (una cadena que no está contenida estrictamente en otra).</p></div><details class="pista"><summary>Pista</summary><p>Ordena por inclusión las cadenas que contienen a la dada. Comprueba que la unión de una cadena de cadenas es una cadena.</p></details><details class="solucion"><summary>Solución</summary><p>Sea <span class="math">C_0</span> una cadena de <span class="math">(P, \preceq)</span> y sea <span class="math">\mathcal{Q}</span> el conjunto de las cadenas de <span class="math">P</span> que contienen a <span class="math">C_0</span>, ordenado por <span class="math">\subseteq</span>; <span class="math">C_0 \in \mathcal{Q}</span>. Si <span class="math">\mathcal{K} \subseteq \mathcal{Q}</span> es una cadena no vacía, sea <span class="math">U = \bigcup \mathcal{K}</span>. Dados <span class="math">x, y \in U</span>, <span class="math">x \in C_1</span> e <span class="math">y \in C_2</span> con <span class="math">C_1, C_2 \in \mathcal{K}</span>; uno contiene al otro, digamos <span class="math">C_1 \subseteq C_2</span>, y <span class="math">x, y \in C_2</span> son comparables. Así <span class="math">U</span> es una cadena que contiene a <span class="math">C_0</span>: es cota de <span class="math">\mathcal{K}</span> en <span class="math">\mathcal{Q}</span> (la cadena vacía tiene cota <span class="math">C_0</span>). Por Zorn, <span class="math">\mathcal{Q}</span> tiene un maximal <span class="math">M</span>. Si <span class="math">M \subsetneq C'</span> con <span class="math">C'</span> cadena, entonces <span class="math">C' \in \mathcal{Q}</span>, lo que contradice la maximalidad. Luego <span class="math">M</span> es una cadena maximal que contiene a <span class="math">C_0</span>.</p></details><div class="ejercicio" id="c12-ejr-8"><p class="enunciado-t"><b>Ejercicio 12.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Usando una base de Hamel <span class="math">H</span> de <span class="math">\mathbb{R}</span> sobre <span class="math">\mathbb{Q}</span> que contenga al 1, demuestra que existe una función <span class="math">f\colon \mathbb{R} \to \mathbb{R}</span> con <span class="math">f(x + y) = f(x) + f(y)</span> para todos <span class="math">x, y</span> que no es de la forma <span class="math">f(x) = cx</span>.</p></div><details class="pista"><summary>Pista</summary><p>Define <span class="math">f</span> en la base y extiéndela por linealidad sobre <span class="math">\mathbb{Q}</span>: <span class="math">f(1) = 1</span> y <span class="math">f(h) = 0</span> para <span class="math">h \in H</span>, <span class="math">h \ne 1</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Todo real se escribe de manera única como <span class="math">x = q_1 h_1 + \dots + q_n h_n</span> con <span class="math">h_i \in H</span> distintos y <span class="math">q_i \in \mathbb{Q}</span>. Sea <span class="math">f(x)</span> el coeficiente de <span class="math">1</span> en esa escritura. Como las coordenadas de una suma son las sumas de las coordenadas, <span class="math">f(x + y) = f(x) + f(y)</span>. Si fuera <span class="math">f(x) = cx</span>, de <span class="math">f(1) = 1</span> saldría <span class="math">c = 1</span>. Pero <span class="math">H</span> tiene un elemento <span class="math">h \ne 1</span> (es no numerable), y <span class="math">f(h) = 0 \ne h</span>, porque <span class="math">h \ne 0</span> (un elemento de una base no es nulo). Esa <span class="math">f</span> no es lineal sobre <span class="math">\mathbb{R}</span>, solo sobre <span class="math">\mathbb{Q}</span>.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>¿Dónde se usó la elección?</h3></div><div class="code-copia"><pre><code>Te paso una demostración que escribí. Señálame cada paso en el que elijo algo, dime si es una sola elección, finitas o infinitas, y si en los casos infinitos hay una regla explícita (como «el mínimo») que haga innecesario el axioma de elección.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Un uso nuevo de Zorn</h3></div><div class="code-copia"><pre><code>Plantéame un problema que se resuelva con el lema de Zorn (por ejemplo, que todo grafo conexo infinito tiene un árbol generador) y guíame sin darme la respuesta: ¿qué conjunto ordeno?, ¿por qué orden?, ¿cuál es la cota de una cadena? y ¿por qué el maximal es lo que busco?</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Elegir un elemento de cada conjunto de una familia finita es inducción; de una familia infinita, sin una regla como «el mínimo» o «el izquierdo», lo garantiza solo el axioma de elección: todo conjunto de conjuntos no vacíos tiene una función de elección. Equivale a que un producto de conjuntos no vacíos no es vacío, a que toda sobreyección tiene inversa por la derecha, al teorema del buen orden de Zermelo y al lema de Zorn: si toda cadena tiene cota superior, hay un elemento maximal. Con Zorn se demuestra que todo espacio vectorial tiene base, y con el mismo axioma salen los conjuntos de Vitali y la paradoja de Banach-Tarski. El axioma es independiente de ZF y la matemática lo acepta. El lema de Zorn asegura que existe un objeto maximal aunque nadie sepa construirlo.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué los zapatos no necesitan el axioma de elección y los calcetines sí?</summary><p>Porque para los zapatos hay una regla que elige en todos los pares a la vez, «el izquierdo», y para los calcetines idénticos no hay ninguna.</p></details><details><summary>¿Qué es una función de elección para <span class="math">\mathcal{F}</span>?</summary><p>Una función <span class="math">g</span> definida en <span class="math">\mathcal{F}</span> con <span class="math">g(A) \in A</span> para todo <span class="math">A \in \mathcal{F}</span>.</p></details><details><summary>¿Por qué elegir de finitos conjuntos no necesita el axioma?</summary><p>Porque se demuestra por inducción sobre el número de conjuntos: cada paso es una sola elección.</p></details><details><summary>¿Qué pide el lema de Zorn y qué asegura?</summary><p>Pide un orden parcial no vacío en el que toda cadena tenga cota superior, y asegura que hay un elemento maximal.</p></details><details><summary>En la demostración de que todo espacio vectorial tiene base, ¿cuál es la cota de una cadena de conjuntos independientes?</summary><p>Su unión, que es independiente porque toda combinación usa finitos vectores y estos caben en un mismo miembro de la cadena.</p></details><details><summary>¿Cómo se obtiene una función de elección a partir de un buen orden?</summary><p>Se elige el mínimo de cada conjunto.</p></details><details><summary>¿Es el axioma de elección consecuencia de los demás axiomas de ZF?</summary><p>No: Gödel mostró que se puede agregar y Cohen que se puede negar sin contradicción nueva.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es el axioma de elección dependiente y por qué basta para casi todo el análisis real?<small>Pista: busca «dependent choice analysis Solovay».</small></li><li>¿Qué es el lema del ultrafiltro y por qué es más débil que el axioma de elección?<small>Pista: busca «ultrafilter lemma Boolean prime ideal theorem».</small></li><li>¿Qué es un cardinal inaccesible y por qué el modelo de Solovay lo necesita?<small>Pista: busca «inaccessible cardinal Solovay model».</small></li><li>¿Cómo prueba el teorema de Diaconescu que el axioma de elección implica el tercero excluido en la lógica intuicionista?<small>Pista: busca «Diaconescu theorem excluded middle».</small></li><li>¿Qué es el axioma de determinación y por qué contradice al de elección?<small>Pista: busca «axiom of determinacy choice».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://plato.stanford.edu/entries/axiom-choice/" target="_blank" rel="noopener">The Axiom of Choice <small>historia, formas equivalentes y consecuencias en la Stanford Encyclopedia of Philosophy, en inglés</small></a><a class="vid" href="https://ncatlab.org/nlab/show/axiom+of+choice" target="_blank" rel="noopener">Axiom of choice en nLab <small>las formas del axioma y sus versiones débiles, en inglés</small></a><a class="vid" href="https://mathshistory.st-andrews.ac.uk/Biographies/Zorn/" target="_blank" rel="noopener">Max Zorn en MacTutor <small>biografía del autor del lema, en inglés</small></a><a class="vid" href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Zorn.html" target="_blank" rel="noopener">Mathlib: el lema de Zorn <small>los enunciados de Zorn en Lean, con <code>zorn_subset</code>, en inglés</small></a><a class="vid" href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Basis/VectorSpace.html" target="_blank" rel="noopener">Mathlib: bases de espacios vectoriales <small><code>Module.Basis.ofVectorSpace</code>, la base que da Zorn, en inglés</small></a><a class="vid" href="https://www.postgresql.org/docs/16/functions-aggregate.html" target="_blank" rel="noopener">Funciones de agregación de PostgreSQL <small><code>any_value</code>, una función de elección en SQL, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="12-lab-1"]');
+  const q=s=>raiz.querySelector(s);
+  const N=8;
+  let tipo='z',sel=Array(N).fill(-1),porMano=Array(N).fill(false),arriba=Array(N).fill(0).map(()=>Math.random()<.5?0:1),msg='';
+  function pintar(){
+    const cal=tipo==='c';
+    q('#c12l1-f').innerHTML=sel.map((s,i)=>`<div class="c12l1-par"><button type="button" class="c12l1-p${cal?' cal':''}${s===0?(porMano[i]?' mano':' si'):''}" data-i="${i}" data-l="0" aria-label="par ${i+1}, ${cal?'calcetín':'zapato izquierdo'}">${cal?'':'I'}${!cal?'':(arriba[i]===0?'↑':'')}</button><button type="button" class="c12l1-p${cal?' cal':''}${s===1?(porMano[i]?' mano':' si'):''}" data-i="${i}" data-l="1" aria-label="par ${i+1}, ${cal?'calcetín':'zapato derecho'}">${cal?'':'D'}${!cal?'':(arriba[i]===1?'↑':'')}</button><small>par ${i+1}</small></div>`).join('')+'<span class="c12l1-mas">…</span>';
+    q('#c12l1-f').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{if(q('#c12l1-r').value!=='mano'){msg='Para elegir a mano, cambia la regla a «Elijo yo».';leer();return;}const i=+b.dataset.i;sel[i]=+b.dataset.l;porMano[i]=true;msg='';pintar();}));
+    leer();
+  }
+  function aplicar(){
+    const r=q('#c12l1-r').value;porMano.fill(false);
+    if(r==='mano'){msg='Toca un elemento de cada par.';pintar();return;}
+    if(r==='izq'){
+      if(tipo==='z'){sel.fill(0);msg='<span class="ok">La regla elige en todos los pares a la vez, también en los infinitos que no se ven: «el izquierdo» es una propiedad de cada zapato. La función de elección existe por separación, sin axioma nuevo.</span>';}
+      else{sel.fill(-1);msg='<span class="warn">Los dos calcetines de un par son iguales: «el izquierdo» no distingue a ninguno. La regla no elige nada.</span>';}
+    }
+    if(r==='arriba'){sel=arriba.slice();msg=tipo==='z'?'Elige, pero según cómo están guardados. Para los zapatos no hace falta: ya había una regla que solo mira el par.':'<span class="warn">Elige algo, pero pulsa «Reacomodar el cajón»: con los mismos pares, la elección cambia. La regla habla del cajón, no de los calcetines; y para infinitos pares, nada en los axiomas dice que exista un cajón con «uno arriba» en cada par.</span>';}
+    pintar();
+  }
+  function leer(){
+    const r=q('#c12l1-r').value,k=sel.filter(s=>s>=0).length;
+    let s=`<div>Pares en pantalla: ${N} de una fila infinita. Elegidos: <b>${k}</b>.</div>`;
+    if(r==='mano'){s+=`<div>Llevas <b>${k}</b> elecciones a mano. ${k===N?'Terminaste los de la pantalla, pero detrás quedan infinitos pares: a mano nunca se termina.':'Cada toque es una elección; finitas elecciones son siempre posibles (por inducción).'}</div>`;
+      if(tipo==='c')s+='<div class="warn">Para tener un calcetín de <b>cada</b> par de una vez, sin regla, hace falta el axioma de elección.</div>';}
+    if(msg)s+=`<div>${msg}</div>`;
+    q('#c12l1-out').innerHTML=s;
+  }
+  q('#c12l1-ap').addEventListener('click',aplicar);
+  q('#c12l1-mez').addEventListener('click',()=>{arriba=arriba.map(()=>Math.random()<.5?0:1);if(q('#c12l1-r').value==='arriba')aplicar();else pintar();});
+  q('#c12l1-bo').addEventListener('click',()=>{sel.fill(-1);porMano.fill(false);msg='';pintar();});
+  q('#c12l1-t').addEventListener('change',e=>{tipo=e.target.value;sel.fill(-1);porMano.fill(false);msg='';pintar();});
+  q('#c12l1-r').addEventListener('change',()=>{msg='';leer();});
+  pintar();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="12-lab-2"]');
+  const q=s=>raiz.querySelector(s);
+  const NS='http://www.w3.org/2000/svg';
+  const FAM=[[[1,2],[2,3],[4],[1,3,5]],[[1,2,3],[2,3],[3]],[[1,2],[2,3,4],[1,4],[3,5]],[[1,2],[],[3,4]]];
+  let F=FAM[0],el=[];
+  const txt=A=>A.length?'{'+A.join(', ')+'}':'∅';
+  function dibujar(){
+    const g=q('#c12l2-g'),H=Math.max(230,40+F.length*70);g.setAttribute('viewBox',`0 0 600 ${H}`);g.innerHTML='';
+    const U=[...new Set(F.flat())].sort((a,b)=>a-b),uy={};
+    U.forEach((u,i)=>uy[u]=40+i*(H-70)/Math.max(U.length-1,1));
+    let h=`<text x="20" y="20" style="fill:var(--c-tra);font:700 11px var(--f-display);letter-spacing:.08em">LA FAMILIA (TOCA UN ELEMENTO)</text><text x="520" y="20" text-anchor="middle" style="fill:var(--c-red);font:700 11px var(--f-display);letter-spacing:.08em">⋃F</text>`;
+    U.forEach(u=>{h+=`<circle cx="520" cy="${uy[u]}" r="15" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:2"/><text x="520" y="${uy[u]+5}" text-anchor="middle" style="fill:var(--c-red);font:700 13px var(--f-mono)">${u}</text>`;});
+    F.forEach((A,i)=>{const y=50+i*70,w=Math.max(70,A.length*42+20);
+      h+=`<rect x="20" y="${y-24}" width="${w}" height="48" rx="22" style="fill:${A.length?'var(--c-tra-s)':'none'};stroke:var(${A.length?'--c-tra':'--muted'});stroke-width:2;${A.length?'':'stroke-dasharray:4 4'}"/>`;
+      if(!A.length)h+=`<text x="${20+w/2}" y="${y+5}" text-anchor="middle" style="fill:var(--muted);font:700 14px var(--f-mono)">∅</text>`;
+      A.forEach((a,j)=>{const x=40+j*42+11,s=el[i]===a;
+        h+=`<g class="c12l2-el" tabindex="0" role="button" aria-label="elegir ${a} en ${txt(A)}" data-i="${i}" data-a="${a}"><circle cx="${x}" cy="${y}" r="15" style="fill:var(${s?'--c-enl-s':'--card'});stroke:var(${s?'--c-enl':'--line'});stroke-width:${s?3:1.5}"/><text x="${x}" y="${y+5}" text-anchor="middle" style="fill:var(${s?'--c-enl':'--ink'});font:700 13px var(--f-mono);pointer-events:none">${a}</text></g>`;
+        if(s)h+=`<path d="M${20+w} ${y} C ${330} ${y}, ${380} ${uy[a]}, ${500} ${uy[a]}" style="fill:none;stroke:var(--c-enl);stroke-width:2.2"/><circle cx="502" cy="${uy[a]}" r="3.5" style="fill:var(--c-enl)"/>`;});
+    });
+    g.innerHTML=h;
+    g.querySelectorAll('.c12l2-el').forEach(e=>{const f=()=>{const i=+e.dataset.i,a=+e.dataset.a;el[i]=el[i]===a?undefined:a;dibujar();};e.addEventListener('click',f);e.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();f();}});});
+    leer();
+  }
+  function leer(){
+    const tot=F.reduce((p,A)=>p*A.length,1),k=F.filter((A,i)=>el[i]!==undefined).length,vacio=F.some(A=>!A.length);
+    const elegidos=F.map((A,i)=>el[i]).filter(x=>x!==undefined),iny=new Set(elegidos).size===elegidos.length;
+    let s=`<div>Funciones de elección posibles: ${F.map(A=>A.length).join(' · ')} = <b>${tot}</b>. Elegiste en <b>${k}</b> de ${F.length} conjuntos.</div>`;
+    if(vacio)s+='<div class="warn">La familia contiene a ∅: de él no sale ninguna flecha, y el producto de los tamaños es 0. No hay función de elección.</div>';
+    else if(k===F.length)s+=`<div class="ok">Es una función de elección: g = {${F.map((A,i)=>txt(A)+' ↦ '+el[i]).join(', ')}}. ${iny?'Además es inyectiva.':'No es inyectiva: dos conjuntos eligieron el mismo elemento, y está permitido.'}</div>`;
+    else s+='<div>Falta elegir en algún conjunto: todavía es una función de elección <b>parcial</b>.</div>';
+    q('#c12l2-out').innerHTML=s;
+  }
+  q('#c12l2-f').addEventListener('change',e=>{F=FAM[+e.target.value];el=[];dibujar();});
+  q('#c12l2-min').addEventListener('click',()=>{el=F.map(A=>A.length?Math.min(...A):undefined);dibujar();});
+  q('#c12l2-max').addEventListener('click',()=>{el=F.map(A=>A.length?Math.max(...A):undefined);dibujar();});
+  q('#c12l2-bo').addEventListener('click',()=>{el=[];dibujar();});
+  dibujar();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="12-lab-3"]');
+  const q=s=>raiz.querySelector(s);
+  // cada orden: nodos con posición y aristas de cubrimiento (abajo, arriba)
+  const OR=[
+    {P:{a:[120,300],b:[280,300],c:[120,225],d:[280,225],e:[440,225],f:[170,150],g:[380,150],h:[110,70],i:[270,70],j:[470,70]},
+     E:[['a','c'],['a','d'],['b','d'],['b','e'],['c','f'],['d','f'],['d','g'],['e','g'],['f','h'],['f','i'],['g','i'],['g','j']]},
+    {P:{'∅':[300,300],'{a}':[150,190],'{b}':[300,190],'{c}':[450,190],'{a,b}':[150,80],'{a,c}':[300,80],'{b,c}':[450,80]},
+     E:[['∅','{a}'],['∅','{b}'],['∅','{c}'],['{a}','{a,b}'],['{a}','{a,c}'],['{b}','{a,b}'],['{b}','{b,c}'],['{c}','{a,c}'],['{c}','{b,c}']]},
+    {P:{},E:[],inf:true}
+  ];
+  for(let k=0;k<8;k++){OR[2].P[k]=[300,310-k*38];if(k)OR[2].E.push([String(k-1),String(k)]);}
+  let o=OR[0],sel=new Set(),msg='';
+  function menores(){const m={};Object.keys(o.P).forEach(x=>m[x]=new Set([x]));let cambio=true;
+    while(cambio){cambio=false;o.E.forEach(([a,b])=>{m[a].forEach(z=>{if(!m[b].has(z)){m[b].add(z);cambio=true;}});});}return m;}// m[x] = {y : y ⪯ x}
+  function analizar(){const m=menores(),N=Object.keys(o.P),S=[...sel];
+    const le=(x,y)=>m[y].has(x);
+    const cadena=S.every(x=>S.every(y=>le(x,y)||le(y,x)));
+    const cotas=N.filter(u=>S.every(s=>le(s,u)));
+    const maxi=N.filter(x=>!N.some(y=>y!==x&&le(x,y)));
+    return {le,cadena,cotas,maxi,N,S};}
+  function dibujar(){
+    const g=q('#c12l3-g'),A=analizar();
+    let h='';
+    o.E.forEach(([a,b])=>{const [x1,y1]=o.P[a],[x2,y2]=o.P[b],en=sel.has(a)&&sel.has(b);h+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:var(${en?'--c-red':'--muted'});stroke-width:${en?3:1.4}"/>`;});
+    if(o.inf)h+='<text x="300" y="22" text-anchor="middle" style="fill:var(--muted);font:700 18px var(--f-mono)">⋮</text>';
+    A.N.forEach(x=>{const [cx,cy]=o.P[x],s=sel.has(x),c=A.cotas.includes(x)&&sel.size>0,mx=A.maxi.includes(x);
+      const fill=s?'--c-red-s':(mx?'--c-enl-s':'--card'),st=c?'--c-tra':(s?'--c-red':(mx?'--c-enl':'--line'));
+      const r=x.length>3?26:17;
+      h+=`<g class="c12l3-n" tabindex="0" role="button" aria-label="elemento ${x}" data-x="${x}"><circle cx="${cx}" cy="${cy}" r="${r}" style="fill:var(${fill});stroke:var(${st});stroke-width:${c||s?3:1.6}"/><text x="${cx}" y="${cy+5}" text-anchor="middle" style="fill:var(--ink);font:700 ${x.length>3?11:13}px var(--f-mono);pointer-events:none">${x}</text></g>`;});
+    g.innerHTML=h;
+    g.querySelectorAll('.c12l3-n').forEach(e=>{const f=()=>{const x=e.dataset.x;sel.has(x)?sel.delete(x):sel.add(x);msg='';dibujar();};e.addEventListener('click',f);e.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();f();}});});
+    leer(A);
+  }
+  function subir(){
+    const A=analizar();
+    if(!A.cadena){msg='Tu selección no es una cadena: primero quita los elementos incomparables.';dibujar();return;}
+    const tope=A.S.find(x=>A.S.every(y=>A.le(y,x)));
+    let cand;
+    if(!tope)cand=A.N.filter(x=>!A.N.some(y=>y!==x&&A.le(y,x)));// mínimos
+    else cand=o.E.filter(([a])=>a===tope).map(([,b])=>b);
+    if(!cand.length){msg=o.inf?'':'Ya no se puede subir: el tope de la cadena es <b>maximal</b>.';
+      if(o.inf)msg='En pantalla se acabaron los puntos, pero ℕ sigue: después de '+tope+' viene '+(+tope+1)+', y así sin fin. La cadena ℕ no tiene cota superior, y por eso Zorn no promete nada: no hay maximal.';dibujar();return;}
+    sel.add(cand[0]);msg=`Subiste a ${cand[0]}, un punto que cubre al tope de la cadena.`;dibujar();
+  }
+  function leer(A){
+    let s='';
+    if(!sel.size)s='<div>Toca puntos para armar una selección, o pulsa «Subir» para empezar desde abajo.</div>';
+    else{
+      s=`<div>Selección: {${A.S.join(', ')}}. ${A.cadena?'<span class="ok">Es una cadena</span>: todos sus elementos son comparables.':'<span class="warn">No es una cadena</span>: hay elementos incomparables.'}</div>`;
+      s+=`<div>Cotas superiores en el orden: ${A.cotas.length?A.cotas.join(', '):(o.inf?'ninguna en pantalla; en ℕ, todo n mayor que el tope':'ninguna')}.</div>`;
+    }
+    s+=`<div>Maximales: <b>${o.inf?'ninguno (ℕ no tiene maximal)':A.maxi.join(', ')}</b>${!o.inf&&A.maxi.length>1?', y ningún máximo':''}.</div>`;
+    if(!o.inf)s+='<div>En este orden finito toda cadena tiene cota superior (su punto más alto), y Zorn asegura un maximal: la subida siempre se detiene en uno.</div>';
+    if(msg)s+=`<div>${msg}</div>`;
+    q('#c12l3-out').innerHTML=s;
+  }
+  q('#c12l3-o').addEventListener('change',e=>{o=OR[+e.target.value];sel=new Set();msg='';dibujar();});
+  q('#c12l3-sub').addEventListener('click',subir);
+  q('#c12l3-bo').addEventListener('click',()=>{sel=new Set();msg='';dibujar();});
+  dibujar();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const raiz=document.querySelector('[id="12-lab-4"]');
+  const q=s=>raiz.querySelector(s);
+  let fila=[],atasco=false,omega=false,msg='';
+  const gcd=(a,b)=>b?gcd(b,a%b):a;
+  function racional(k){// k-ésimo racional de [0,1] por denominador
+    const L=[[0,1],[1,1]];for(let d=2;L.length<=k;d++)for(let n=1;n<d;n++)if(gcd(n,d)===1)L.push([n,d]);return L[k];}
+  const frac=([n,d])=>d===1?String(n):n+'/'+d;
+  function paso(){
+    const r=q('#c12l4-r').value;
+    if(omega){msg='Ya pasaron ω pasos: para el lugar ω hay que elegir un irracional, y la regla no dice cuál. Cualquier elección concreta es una más, y después de ella quedan otra vez no numerables.';return;}
+    if(r==='min'){
+      if(fila.length===0){fila.push({x:0,t:'0'});msg='El menor de [0, 1] es 0.';}
+      else{atasco=true;msg='Lo que queda es (0, 1], y no tiene mínimo: para cualquier x > 0, x/2 es menor y también queda. La regla se detiene en el paso 2.';}
+    }else if(r==='rac'){const f=racional(fila.length);fila.push({x:f[0]/f[1],t:frac(f)});msg=`Lugar ${fila.length-1}: ${frac(f)}.`;}
+    else msg='Con esta regla, cada paso lo das tú tocando la recta: cada toque es una elección.';
+  }
+  const dibujar=canvasWidget(q('#c12l4-c'),w=>w<520?.55:.3,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const L=28,R=w-28,y=h*.55,X=v=>L+(R-L)*v;
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(R,y);ctx.stroke();
+    ctx.font='12px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='center';
+    [0,.25,.5,.75,1].forEach(v=>{ctx.beginPath();ctx.moveTo(X(v),y-5);ctx.lineTo(X(v),y+5);ctx.stroke();ctx.fillText(String(v),X(v),y+22);});
+    if(omega){ctx.fillStyle=tok('--c-red');ctx.globalAlpha=.25;ctx.fillRect(L,y-14,R-L,28);ctx.globalAlpha=1;}
+    const vis=fila.slice(0,400);
+    vis.forEach((p,i)=>{const ult=i===fila.length-1&&!omega;ctx.strokeStyle=tok(ult?'--c-apl':'--c-red');ctx.lineWidth=ult?3:Math.max(1,2.4-i/30);
+      const hh=ult?34:Math.max(8,26-i*.6);ctx.beginPath();ctx.moveTo(X(p.x),y);ctx.lineTo(X(p.x),y-hh);ctx.stroke();
+      if(i<8||ult){ctx.fillStyle=tok(ult?'--c-apl':'--c-red');ctx.font='600 11px '+tok('--f-mono');ctx.fillText(String(i),X(p.x),y-hh-5);}});
+    if(atasco){ctx.fillStyle=tok('--warm');ctx.font='600 13px '+tok('--f-body');ctx.textAlign='left';ctx.fillText('¿el siguiente? (0, 1] no tiene mínimo',X(0)+8,y-48);}
+  });
+  function leer(){
+    const r=q('#c12l4-r').value;let s=`<div>Lugares ocupados: <b>${omega?'ω (todos los naturales)':fila.length}</b>.</div>`;
+    if(omega)s+='<div class="ok">Después de ω pasos los racionales de [0, 1] están todos en la fila (la franja azul): el lugar de cada uno es un natural.</div><div class="warn">Pero los racionales son numerables y [0, 1] no (capítulo 9): quedan no numerables puntos sin lugar, como √2/2 o π/4. Seguir con ω, ω + 1, ω + 2… exige elegir en cada paso, y harían falta no numerables pasos. Que una fila así exista es el teorema del buen orden, y sin elección no se puede demostrar.</div>';
+    else if(r==='rac'&&fila.length)s+='<div>Esta regla no se atasca: cada paso tiene un siguiente bien definido. Pulsa «Saltar a ω pasos» para ver qué queda.</div>';
+    if(r==='mano'&&fila.length)s+=`<div>Elegiste ${fila.length} punto${fila.length===1?'':'s'}. Después de cualquier cantidad finita de toques, siguen quedando no numerables puntos.</div>`;
+    if(msg)s+=`<div>${msg}</div>`;
+    q('#c12l4-out').innerHTML=s;
+  }
+  const todo=()=>{dibujar();leer();};
+  q('#c12l4-1').addEventListener('click',()=>{if(!atasco)paso();todo();});
+  q('#c12l4-10').addEventListener('click',()=>{for(let i=0;i<10&&!atasco;i++)paso();todo();});
+  q('#c12l4-w').addEventListener('click',()=>{if(q('#c12l4-r').value!=='rac'){msg='Solo la regla de los racionales llega a ω pasos sin atascarse ni pedirte elecciones.';todo();return;}while(fila.length<300)paso();omega=true;msg='';todo();});
+  q('#c12l4-0').addEventListener('click',()=>{fila=[];atasco=false;omega=false;msg='';todo();});
+  q('#c12l4-r').addEventListener('change',()=>{fila=[];atasco=false;omega=false;msg='';todo();});
+  q('#c12l4-c').addEventListener('click',e=>{if(q('#c12l4-r').value!=='mano'||omega)return;const b=e.target.getBoundingClientRect(),L=28,R=b.width-28;
+    const v=Math.min(1,Math.max(0,(e.clientX-b.left-L)/(R-L)));fila.push({x:v,t:v.toFixed(3)});msg=`Lugar ${fila.length-1}: elegiste ${v.toFixed(3)}.`;todo();});
+  todo();
+})();
+</script>
+<script>
+(function(){
+  const {tok,canvasWidget,bindOut}=window.Lab;
+  const raiz=document.querySelector('[id="12-lab-5"]');
+  const q=s=>raiz.querySelector(s);
+  let V=[],az=.7,el=.45,msg='';
+  const cand=()=>['x','y','z'].map(k=>+q('#c12l5-'+k).value);
+  const sub=(a,b)=>a.map((v,i)=>v-b[i]),cruz=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  const det=(a,b,c)=>dot(a,cruz(b,c));
+  const indep=(L,v)=>L.length===0?v.some(x=>x):L.length===1?cruz(L[0],v).some(x=>x):L.length===2?det(L[0],L[1],v)!==0:false;
+  function fr(x){for(let d=1;d<=60;d++){const n=Math.round(x*d);if(Math.abs(n/d-x)<1e-9)return d===1?String(n):n+'/'+d;}return x.toFixed(3);}
+  function coefs(L,v){// resuelve v = sum c_i L_i (L independiente, v en su generado)
+    if(L.length===0)return [];
+    if(L.length===1){const i=L[0].findIndex(x=>x);return [v[i]/L[0][i]];}
+    if(L.length===2){const n=cruz(L[0],L[1]);// usar dos coordenadas con determinante no nulo
+      for(const [i,j] of [[0,1],[0,2],[1,2]]){const D=L[0][i]*L[1][j]-L[0][j]*L[1][i];if(D)return [(v[i]*L[1][j]-v[j]*L[1][i])/D,(L[0][i]*v[j]-L[0][j]*v[i])/D];}}
+    const D=det(L[0],L[1],L[2]);return [det(v,L[1],L[2])/D,det(L[0],v,L[2])/D,det(L[0],L[1],v)/D];}
+  function proy(p,w,h){const s=Math.min(w,h)/7.5;const ca=Math.cos(az),sa=Math.sin(az),ce=Math.cos(el),se=Math.sin(el);
+    const x=p[0]*ca-p[1]*sa,y0=p[0]*sa+p[1]*ca;const y=p[2]*ce-y0*se;return [w/2+x*s,h/2-y*s];}
+  const dibujar=canvasWidget(q('#c12l5-c'),w=>w<520?.9:.55,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);const P=p=>proy(p,w,h);
+    const linea=(a,b,c,lw,dash)=>{const A=P(a),B=P(b);ctx.strokeStyle=c;ctx.lineWidth=lw;ctx.setLineDash(dash||[]);ctx.beginPath();ctx.moveTo(A[0],A[1]);ctx.lineTo(B[0],B[1]);ctx.stroke();ctx.setLineDash([]);};
+    const flecha=(v,c,lw,dash)=>{linea([0,0,0],v,c,lw,dash);const B=P(v);ctx.fillStyle=c;ctx.beginPath();ctx.arc(B[0],B[1],4,0,7);ctx.fill();};
+    // generado
+    ctx.globalAlpha=.18;ctx.fillStyle=tok('--c-red');
+    if(V.length===2){const [a,b]=V,t=3.2/Math.max(Math.hypot(...a),Math.hypot(...b));const pts=[[1,1],[1,-1],[-1,-1],[-1,1]].map(([s,r])=>P(a.map((x,i)=>t*(s*x+r*b[i]))));ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.closePath();ctx.fill();}
+    if(V.length===3){ctx.fillRect(0,0,w,h);}
+    ctx.globalAlpha=1;
+    if(V.length===1){const a=V[0],t=3.6/Math.hypot(...a);linea(a.map(x=>-t*x),a.map(x=>t*x),tok('--c-red'),2);}
+    [[[3.5,0,0],'x'],[[0,3.5,0],'y'],[[0,0,3.5],'z']].forEach(([e,n])=>{linea(e.map(x=>-x),e,tok('--muted'),1);const B=P(e);ctx.fillStyle=tok('--muted');ctx.font='12px '+tok('--f-mono');ctx.fillText(n,B[0]+4,B[1]-4);});
+    V.forEach((v,i)=>{flecha(v,tok('--c-enl'),3);const B=P(v);ctx.fillStyle=tok('--c-enl');ctx.font='600 12px '+tok('--f-mono');ctx.fillText('v'+(i+1),B[0]+6,B[1]+4);});
+    const c=cand();if(c.some(x=>x))flecha(c,tok('--c-fis'),2.5,[6,4]);
+  });
+  function leer(){
+    const c=cand(),dim=['el origen {0}','una recta','un plano','todo ℝ³'][V.length];
+    let s=`<div>Elegidos: <b>${V.length}</b> ${V.length?'('+V.map(v=>'('+v.join(', ')+')').join(', ')+')':''}. Generan ${dim}.</div>`;
+    if(V.length===3)s+='<div class="ok">El conjunto es maximal: ningún vector se puede agregar sin perder la independencia, y genera todo ℝ³. Es una base. Es la demostración de Zorn en dimensión finita: aquí la subida termina en 3 pasos.</div>';
+    else if(!c.some(x=>x))s+='<div class="warn">El candidato es el vector nulo: nunca es independiente de nada.</div>';
+    else if(indep(V,c))s+=`<div>El candidato (${c.join(', ')}) está fuera de lo que generan los elegidos: si lo agregas, el conjunto sigue siendo independiente.</div>`;
+    else{const k=coefs(V,c);s+=`<div class="warn">El candidato (${c.join(', ')}) ya está en lo generado: (${c.join(', ')}) = ${k.map((x,i)=>(i?(x<0?' − ':' + '):(x<0?'−':''))+fr(Math.abs(x))+'·v'+(i+1)).join('')}. Agregarlo rompería la independencia.</div>`;}
+    if(msg)s+=`<div>${msg}</div>`;
+    q('#c12l5-out').innerHTML=s;
+  }
+  const todo=()=>{dibujar();leer();};
+  ['x','y','z'].forEach(k=>{bindOut('#c12l5-'+k);q('#c12l5-'+k).addEventListener('input',()=>{msg='';todo();});});
+  q('#c12l5-ag').addEventListener('click',()=>{const c=cand();if(V.length<3&&indep(V,c)){V.push(c);msg=`Entró v${V.length}.`;}else msg=V.length===3?'Ya tienes una base: no cabe ninguno más.':'No entra: no es independiente de los elegidos.';todo();});
+  q('#c12l5-va').addEventListener('click',()=>{V=[];msg='';todo();});
+  let arr=null;const cv=q('#c12l5-c');
+  cv.addEventListener('pointerdown',e=>{arr=[e.clientX,e.clientY,az,el];cv.setPointerCapture(e.pointerId);});
+  cv.addEventListener('pointermove',e=>{if(!arr)return;az=arr[2]+(e.clientX-arr[0])*.01;el=Math.max(-1.2,Math.min(1.2,arr[3]+(e.clientY-arr[1])*.01));dibujar();});
+  cv.addEventListener('pointerup',()=>{arr=null;});
+  todo();
+})();
+</script>
+</body>
+</html>

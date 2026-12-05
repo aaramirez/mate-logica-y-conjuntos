@@ -1,0 +1,927 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Funciones · Lógica y conjuntos · Lógica y conjuntos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="El lenguaje en que se escribe toda la matemática: proposiciones y cuantificadores, métodos de demostración, conjuntos, relaciones, funciones, órdenes, cardinalidad e infinito, y los axiomas de Zermelo-Fraenkel con el axioma de elección.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="funciones-como-conjuntos">
+<header class="topbar"><a class="brand" href="index.html">Lógica y <b>conjuntos</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 07 DE 12</span><h1>Funciones como conjuntos</h1><p class="lede">En un gimnasio, a cada socio le toca un casillero: uno y solo uno. Esa regla tan simple es la definición de función que usa toda la matemática. Este capítulo la escribe como un conjunto de pares, mira qué hace con los subconjuntos, distingue las funciones que no repiten de las que no dejan huecos y responde cuándo se puede deshacer lo que una función hace.</p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>Una función es una relación con exactamente una salida</h2><div class="prose"><p>Un gimnasio de barrio tiene cuatro socios, Elsa, Félix, Gina y Hernán, y una fila de casilleros numerados del 1 al 5. Al inscribirse, cada socio recibe la llave de un casillero. La recepcionista anota la asignación en una tabla de dos columnas: socio y casillero. Para que la tabla sirva tiene que cumplir dos reglas. Todo socio aparece (nadie se queda sin casillero) y ningún socio aparece dos veces con casilleros distintos (nadie tiene dos llaves). En cambio, no importa que sobre un casillero vacío ni, en principio, que dos socios compartan uno.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en una máquina expendedora. Cada botón entrega un producto, siempre el mismo: si al apretar B3 a veces sale agua y a veces jugo, la máquina está dañada, y si B3 no entrega nada, también. Puede haber productos que ningún botón entrega y dos botones que entregan el mismo producto. Una función es una máquina expendedora sana: cada entrada tiene exactamente una salida.</p></div><div class="prose"><p>En el <a href="05-producto-cartesiano-y-relaciones.html">capítulo 5</a> una relación de <span class="math">A</span> en <span class="math">B</span> era un subconjunto de <span class="math">A\times B</span>, un conjunto de pares. La tabla del gimnasio es una relación entre socios y casilleros. Una función es una relación con una propiedad más.</p></div><div class="enunciado enunciado-definicion" id="c07-def-funcion"><p class="enunciado-t"><b>Definición 7.1</b> <span class="nombre">(función)</span></p><p>Sean <span class="math">A</span> y <span class="math">B</span> conjuntos. Una <b>función</b> (<i>function</i>) de <span class="math">A</span> en <span class="math">B</span> es una relación <span class="math">f\subseteq A\times B</span> tal que</p><div class="math-display">\forall a\in A\ \exists!\, b\in B\ \ (a,b)\in f.</div><p>Se escribe <span class="math">f\colon A\to B</span> y, para el único <span class="math">b</span> con <span class="math">(a,b)\in f</span>, <span class="math">f(a)=b</span>. El conjunto <span class="math">A</span> es el <b>dominio</b> (<i>domain</i>) de <span class="math">f</span> y <span class="math">B</span> es el <b>codominio</b> (<i>codomain</i>). El conjunto de todas las funciones de <span class="math">A</span> en <span class="math">B</span> se escribe <span class="math">B^A</span>.</p></div><div class="prose"><p>La condición <span class="math">\exists!</span> del <a href="02-cuantificadores.html">capítulo 2</a> tiene dos mitades, y cada una prohíbe un defecto: «existe al menos un <span class="math">b</span>» prohíbe que un elemento de <span class="math">A</span> quede sin salida, y «a lo sumo uno» prohíbe que tenga dos.</p></div><div class="enunciado enunciado-ejemplo" id="c07-ej-funcion"><p class="enunciado-t"><b>Ejemplo 7.2</b> <span class="nombre">(una función y dos que no lo son)</span></p><p>Con <span class="math">A=\{\text{Elsa},\text{Félix},\text{Gina},\text{Hernán}\}</span> y <span class="math">B=\{1,2,3,4,5\}</span>, el conjunto</p><div class="math-display">f=\{(\text{Elsa},3),(\text{Félix},1),(\text{Gina},4),(\text{Hernán},1)\}</div><p>es una función: cada socio aparece una sola vez. Félix y Hernán comparten el casillero 1, y el 2 y el 5 quedan vacíos; nada de eso lo impide la definición. En cambio, estas dos relaciones no son funciones de <span class="math">A</span> en <span class="math">B</span>:</p><div class="math-display">\{(\text{Elsa},3),(\text{Félix},1),(\text{Gina},4)\}\qquad\text{y}\qquad\{(\text{Elsa},3),(\text{Elsa},2),(\text{Félix},1),(\text{Gina},4),(\text{Hernán},5)\}.</div><p>En la primera Hernán no tiene salida, y en la segunda Elsa tiene dos.</p></div><figure class="fig fig-comparacion" id="07-diagrama-1"><div class="lienzo"><svg viewBox="0 0 920 360" style="min-width:700px" role="img" aria-label="Tres diagramas de flechas entre los socios Elsa, Félix, Gina y Hernán y los casilleros 1 a 5. En el primero cada socio tiene exactamente una flecha y es una función. En el segundo Hernán no tiene flecha. En el tercero Elsa tiene dos flechas.">
+<defs><marker id="c7d1-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-red)"/></marker><marker id="c7d1-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-fis)"/></marker><marker id="c7d1-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<rect x="15" y="15" width="285" height="330" rx="12" class="caja"/>
+<text x="30" y="40" class="t t-xs t-b k-enl">ES FUNCIÓN</text>
+<line x1="107.1" y1="98.7" x2="216.4" y2="166.6" class="ln" style="stroke:var(--c-red);stroke-width:1.8" marker-end="url(#c7d1-red)"/>
+<line x1="108.3" y1="135.4" x2="215.7" y2="82.1" class="ln" style="stroke:var(--c-red);stroke-width:1.8" marker-end="url(#c7d1-red)"/>
+<line x1="110.8" y1="211.9" x2="214.1" y2="223.2" class="ln" style="stroke:var(--c-red);stroke-width:1.8" marker-end="url(#c7d1-red)"/>
+<line x1="100.5" y1="250.1" x2="220.5" y2="87.9" class="ln" style="stroke:var(--c-red);stroke-width:1.8" marker-end="url(#c7d1-red)"/>
+<rect x="37" y="72" width="52" height="26" rx="13" class="caja"/><text x="63" y="89.5" class="t t-s t-b" text-anchor="middle">Elsa</text>
+<rect x="37" y="134" width="52" height="26" rx="13" class="caja"/><text x="63" y="151.5" class="t t-s t-b" text-anchor="middle">Félix</text>
+<rect x="37" y="196" width="52" height="26" rx="13" class="caja"/><text x="63" y="213.5" class="t t-s t-b" text-anchor="middle">Gina</text>
+<rect x="37" y="258" width="52" height="26" rx="13" class="caja"/><text x="63" y="275.5" class="t t-s t-b" text-anchor="middle">Hernán</text>
+<circle cx="245" cy="75" r="15" class="caja"/><text x="245" y="79.5" class="t t-b  " text-anchor="middle">1</text>
+<circle cx="245" cy="125" r="15" class="caja"/><text x="245" y="129.5" class="t t-b  " text-anchor="middle">2</text>
+<circle cx="245" cy="175" r="15" class="caja"/><text x="245" y="179.5" class="t t-b  " text-anchor="middle">3</text>
+<circle cx="245" cy="225" r="15" class="caja"/><text x="245" y="229.5" class="t t-b  " text-anchor="middle">4</text>
+<circle cx="245" cy="275" r="15" class="caja"/><text x="245" y="279.5" class="t t-b  " text-anchor="middle">5</text>
+<text x="30" y="330" class="t t-s t-m">De cada socio sale exactamente una flecha.</text>
+<rect x="315" y="15" width="285" height="330" rx="12" class="caja"/>
+<text x="330" y="40" class="t t-xs t-b k-fis">NO: HERNÁN SIN SALIDA</text>
+<line x1="407.1" y1="98.7" x2="516.4" y2="166.6" class="ln" style="stroke:var(--c-red);stroke-width:1.8" marker-end="url(#c7d1-red)"/>
+<line x1="408.3" y1="135.4" x2="515.7" y2="82.1" class="ln" style="stroke:var(--c-red);stroke-width:1.8" marker-end="url(#c7d1-red)"/>
+<line x1="410.8" y1="211.9" x2="514.1" y2="223.2" class="ln" style="stroke:var(--c-red);stroke-width:1.8" marker-end="url(#c7d1-red)"/>
+<rect x="337" y="72" width="52" height="26" rx="13" class="caja"/><text x="363" y="89.5" class="t t-s t-b" text-anchor="middle">Elsa</text>
+<rect x="337" y="134" width="52" height="26" rx="13" class="caja"/><text x="363" y="151.5" class="t t-s t-b" text-anchor="middle">Félix</text>
+<rect x="337" y="196" width="52" height="26" rx="13" class="caja"/><text x="363" y="213.5" class="t t-s t-b" text-anchor="middle">Gina</text>
+<rect x="337" y="258" width="52" height="26" rx="13" class="c-fis"/><text x="363" y="275.5" class="t t-s t-b" text-anchor="middle">Hernán</text>
+<circle cx="545" cy="75" r="15" class="caja"/><text x="545" y="79.5" class="t t-b  " text-anchor="middle">1</text>
+<circle cx="545" cy="125" r="15" class="caja"/><text x="545" y="129.5" class="t t-b  " text-anchor="middle">2</text>
+<circle cx="545" cy="175" r="15" class="caja"/><text x="545" y="179.5" class="t t-b  " text-anchor="middle">3</text>
+<circle cx="545" cy="225" r="15" class="caja"/><text x="545" y="229.5" class="t t-b  " text-anchor="middle">4</text>
+<circle cx="545" cy="275" r="15" class="caja"/><text x="545" y="279.5" class="t t-b  " text-anchor="middle">5</text>
+<text x="330" y="330" class="t t-s t-m">Falla «existe»: Hernán no tiene casillero.</text>
+<rect x="615" y="15" width="285" height="330" rx="12" class="caja"/>
+<text x="630" y="40" class="t t-xs t-b k-fis">NO: ELSA CON DOS</text>
+<line x1="707.1" y1="98.7" x2="816.4" y2="166.6" class="ln" style="stroke:var(--c-fis);stroke-width:1.8" marker-end="url(#c7d1-fis)"/>
+<line x1="710.1" y1="91.9" x2="814.6" y2="120.7" class="ln" style="stroke:var(--c-fis);stroke-width:1.8" marker-end="url(#c7d1-fis)"/>
+<line x1="708.3" y1="135.4" x2="815.7" y2="82.1" class="ln" style="stroke:var(--c-red);stroke-width:1.8" marker-end="url(#c7d1-red)"/>
+<line x1="710.8" y1="211.9" x2="814.1" y2="223.2" class="ln" style="stroke:var(--c-red);stroke-width:1.8" marker-end="url(#c7d1-red)"/>
+<line x1="711.0" y1="271.7" x2="814.0" y2="274.6" class="ln" style="stroke:var(--c-red);stroke-width:1.8" marker-end="url(#c7d1-red)"/>
+<rect x="637" y="72" width="52" height="26" rx="13" class="c-fis"/><text x="663" y="89.5" class="t t-s t-b" text-anchor="middle">Elsa</text>
+<rect x="637" y="134" width="52" height="26" rx="13" class="caja"/><text x="663" y="151.5" class="t t-s t-b" text-anchor="middle">Félix</text>
+<rect x="637" y="196" width="52" height="26" rx="13" class="caja"/><text x="663" y="213.5" class="t t-s t-b" text-anchor="middle">Gina</text>
+<rect x="637" y="258" width="52" height="26" rx="13" class="caja"/><text x="663" y="275.5" class="t t-s t-b" text-anchor="middle">Hernán</text>
+<circle cx="845" cy="75" r="15" class="caja"/><text x="845" y="79.5" class="t t-b  " text-anchor="middle">1</text>
+<circle cx="845" cy="125" r="15" class="caja"/><text x="845" y="129.5" class="t t-b  " text-anchor="middle">2</text>
+<circle cx="845" cy="175" r="15" class="caja"/><text x="845" y="179.5" class="t t-b  " text-anchor="middle">3</text>
+<circle cx="845" cy="225" r="15" class="caja"/><text x="845" y="229.5" class="t t-b  " text-anchor="middle">4</text>
+<circle cx="845" cy="275" r="15" class="caja"/><text x="845" y="279.5" class="t t-b  " text-anchor="middle">5</text>
+<text x="630" y="330" class="t t-s t-m">Falla «a lo sumo uno»: Elsa tiene dos.</text>
+</svg></div><figcaption><b>Tres relaciones entre socios y casilleros, y solo una es función.</b> Cada panel dibuja los socios a la izquierda y los casilleros a la derecha, con una flecha por cada par de la relación. En el primero, de cada socio sale exactamente una flecha: es una función, aunque dos flechas lleguen al casillero 1 y el 2 y el 5 no reciban ninguna. En el segundo, de Hernán no sale ninguna flecha (falla «existe»). En el tercero, de Elsa salen dos (falla «a lo sumo uno»). Lo que pasa del lado derecho no decide nada: la definición solo mira el lado izquierdo.</figcaption></figure><div class="prose"><p>Que una función <i>sea</i> un conjunto de pares tiene consecuencias. Dos funciones <span class="math">f,g\colon A\to B</span> son iguales cuando son iguales como conjuntos, y por el <a href="04-conjuntos-y-operaciones.html">capítulo 4</a> eso pasa cuando cada par de una está en la otra, es decir, cuando <span class="math">f(a)=g(a)</span> para todo <span class="math">a\in A</span>. No importa la fórmula: <span class="math">f(x)=(x+1)^2</span> y <span class="math">g(x)=x^2+2x+1</span> son la misma función, porque tienen los mismos pares. Y una función no necesita fórmula: una tabla cualquiera, sin regla visible, define una función si cumple la condición. Esa idea de función como correspondencia arbitraria, sin fórmula, se le atribuye a Peter Gustav Lejeune Dirichlet, que en 1837 la propuso para los números reales: basta una regla que determine un único valor <span class="math">y</span> para cada <span class="math">x</span>.</p></div><div class="enunciado enunciado-observacion" id="c07-obs-codominio"><p class="enunciado-t"><b>Observación 7.3</b> <span class="nombre">(el codominio no se lee en los pares)</span></p><p>El conjunto <span class="math">f</span> del ejemplo es también un subconjunto de <span class="math">A\times\{1,2,3,4,5,6\}</span>, así que, como conjunto de pares, no dice si su codominio es <span class="math">\{1,\dots,5\}</span> o <span class="math">\{1,\dots,6\}</span>. Por eso, cuando importa el codominio (y en la sobreyectividad importa), una función se da con su dominio y su codominio: <span class="math">f\colon A\to B</span>. Algunos libros la definen como la terna <span class="math">(A,B,f)</span>. En este curso, al escribir <span class="math">f\colon A\to B</span> queda fijado <span class="math">B</span>.</p></div><figure class="fig fig-esquema" id="07-diagrama-2"><div class="lienzo"><svg viewBox="0 0 900 360" style="min-width:700px" role="img" aria-label="A la izquierda, la cuadrícula A por B con los socios en el eje horizontal y los casilleros en el vertical, y la función marcada con un punto en cada columna. A la derecha, la parábola y igual a x al cuadrado corta cada recta vertical una vez, y la circunferencia la corta dos veces en x igual a 0 y ninguna en x igual a 2.">
+<defs><marker id="c7d2-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<rect x="15" y="15" width="400" height="330" rx="12" class="caja"/>
+<text x="30" y="40" class="t t-xs t-b k-apl">LA FUNCIÓN f COMO SUBCONJUNTO DE A × B</text>
+<text x="70" y="294" class="t t-s t-m" text-anchor="end">1</text>
+<line x1="90" y1="290" x2="350" y2="290" class="ln ln-d" style="stroke-width:.8"/>
+<text x="70" y="249" class="t t-s t-m" text-anchor="end">2</text>
+<line x1="90" y1="245" x2="350" y2="245" class="ln ln-d" style="stroke-width:.8"/>
+<text x="70" y="204" class="t t-s t-m" text-anchor="end">3</text>
+<line x1="90" y1="200" x2="350" y2="200" class="ln ln-d" style="stroke-width:.8"/>
+<text x="70" y="159" class="t t-s t-m" text-anchor="end">4</text>
+<line x1="90" y1="155" x2="350" y2="155" class="ln ln-d" style="stroke-width:.8"/>
+<text x="70" y="114" class="t t-s t-m" text-anchor="end">5</text>
+<line x1="90" y1="110" x2="350" y2="110" class="ln ln-d" style="stroke-width:.8"/>
+<line x1="110" y1="300" x2="110" y2="90" class="ln ln-d" style="stroke-width:.8"/>
+<text x="110" y="318" class="t t-s t-b" text-anchor="middle">Elsa</text>
+<circle cx="110" cy="290" r="3" class="fl-muted"/><circle cx="110" cy="245" r="3" class="fl-muted"/><circle cx="110" cy="200" r="3" class="fl-muted"/><circle cx="110" cy="155" r="3" class="fl-muted"/><circle cx="110" cy="110" r="3" class="fl-muted"/><line x1="180" y1="300" x2="180" y2="90" class="ln ln-d" style="stroke-width:.8"/>
+<text x="180" y="318" class="t t-s t-b" text-anchor="middle">Félix</text>
+<circle cx="180" cy="290" r="3" class="fl-muted"/><circle cx="180" cy="245" r="3" class="fl-muted"/><circle cx="180" cy="200" r="3" class="fl-muted"/><circle cx="180" cy="155" r="3" class="fl-muted"/><circle cx="180" cy="110" r="3" class="fl-muted"/><line x1="250" y1="300" x2="250" y2="90" class="ln ln-d" style="stroke-width:.8"/>
+<text x="250" y="318" class="t t-s t-b" text-anchor="middle">Gina</text>
+<circle cx="250" cy="290" r="3" class="fl-muted"/><circle cx="250" cy="245" r="3" class="fl-muted"/><circle cx="250" cy="200" r="3" class="fl-muted"/><circle cx="250" cy="155" r="3" class="fl-muted"/><circle cx="250" cy="110" r="3" class="fl-muted"/><line x1="320" y1="300" x2="320" y2="90" class="ln ln-d" style="stroke-width:.8"/>
+<text x="320" y="318" class="t t-s t-b" text-anchor="middle">Hernán</text>
+<circle cx="320" cy="290" r="3" class="fl-muted"/><circle cx="320" cy="245" r="3" class="fl-muted"/><circle cx="320" cy="200" r="3" class="fl-muted"/><circle cx="320" cy="155" r="3" class="fl-muted"/><circle cx="320" cy="110" r="3" class="fl-muted"/><circle cx="110" cy="200" r="8" class="c-apl"/>
+<circle cx="180" cy="290" r="8" class="c-apl"/>
+<circle cx="250" cy="155" r="8" class="c-apl"/>
+<circle cx="320" cy="290" r="8" class="c-apl"/>
+<text x="30" y="335" class="t t-s t-m">Un punto por columna: cada socio, un solo casillero.</text>
+<rect x="430" y="15" width="455" height="330" rx="12" class="caja"/>
+<text x="445" y="40" class="t t-xs t-b k-tra">LA PRUEBA DE LA RECTA VERTICAL</text>
+<line x1="450" y1="260" x2="670" y2="260" class="ln"/><line x1="560" y1="280" x2="560" y2="60" class="ln"/>
+<polyline points="474.5,97.6 476.8,106.0 479.0,114.2 481.2,122.2 483.5,130.0 485.8,137.5 488.0,144.8 490.2,151.9 492.5,158.8 494.8,165.4 497.0,171.8 499.2,178.0 501.5,183.9 503.8,189.7 506.0,195.2 508.2,200.5 510.5,205.5 512.8,210.4 515.0,215.0 517.2,219.4 519.5,223.6 521.8,227.5 524.0,231.2 526.2,234.7 528.5,237.9 530.8,241.0 533.0,243.8 535.2,246.4 537.5,248.8 539.8,250.9 542.0,252.8 544.2,254.5 546.5,255.9 548.8,257.2 551.0,258.2 553.2,259.0 555.5,259.6 557.8,259.9 560.0,260.0 562.2,259.9 564.5,259.6 566.8,259.0 569.0,258.2 571.2,257.2 573.5,255.9 575.8,254.5 578.0,252.8 580.2,250.9 582.5,248.8 584.8,246.4 587.0,243.8 589.2,241.0 591.5,237.9 593.8,234.7 596.0,231.2 598.2,227.5 600.5,223.6 602.8,219.4 605.0,215.0 607.2,210.4 609.5,205.5 611.8,200.5 614.0,195.2 616.2,189.7 618.5,183.9 620.8,178.0 623.0,171.8 625.2,165.4 627.5,158.8 629.8,151.9 632.0,144.8 634.2,137.5 636.5,130.0 638.8,122.2 641.0,114.2 643.2,106.0 645.5,97.6" class="ln" style="stroke:var(--c-apl);stroke-width:2.4"/>
+<line x1="614.0" y1="275" x2="614.0" y2="65" class="ln ln-d" style="stroke:var(--c-tra)"/>
+<circle cx="614.0" cy="195.2" r="5" class="c-tra"/><text x="460" y="85" class="t t-b k-apl">y = x²</text>
+<text x="622" y="292" class="t t-s k-tra">un corte</text>
+<line x1="655" y1="165" x2="865" y2="165" class="ln"/><line x1="735" y1="250" x2="735" y2="80" class="ln"/>
+<circle cx="735" cy="165" r="55" class="ln" style="stroke:var(--c-red);stroke-width:2.4"/>
+<circle cx="735" cy="110" r="5" class="c-red"/><circle cx="735" cy="220" r="5" class="c-red"/>
+<line x1="845" y1="245" x2="845" y2="85" class="ln ln-d" style="stroke:var(--c-red)"/>
+<text x="680" y="70" class="t t-b k-red">x² + y² = 1</text>
+<text x="735" y="270" class="t t-s k-red" text-anchor="middle">en x = 0: dos cortes</text>
+<text x="839" y="97" class="t t-s k-red" text-anchor="end">en x = 2:</text>
+<text x="839" y="111" class="t t-s k-red" text-anchor="end">ninguno</text>
+<text x="445" y="335" class="t t-s t-m">La parábola es una función; la circunferencia, no.</text>
+</svg></div><figcaption><b>La función como un conjunto de puntos de <span class="math">A\times B</span>.</b> A la izquierda, la cuadrícula <span class="math">A\times B</span> con los socios en el eje horizontal y los casilleros en el vertical; la función <span class="math">f</span> del ejemplo son cuatro puntos marcados, uno en cada columna. A la derecha, la misma prueba en el plano: la gráfica de <span class="math">y=x^2</span> corta cada recta vertical exactamente una vez, y la circunferencia <span class="math">x^2+y^2=1</span> la corta dos veces en <span class="math">x=0</span> y ninguna en <span class="math">x=2</span>, así que no es la gráfica de una función de <span class="math">\mathbb{R}</span> en <span class="math">\mathbb{R}</span>. «Exactamente un punto por columna» es la condición <span class="math">\exists!</span> dibujada.</figcaption></figure><div class="prose"><p>La función más sencilla de todas es la <b>identidad</b> (<i>identity function</i>) <span class="math">\mathrm{id}_A\colon A\to A</span>, <span class="math">\mathrm{id}_A(a)=a</span>, que como conjunto es la diagonal <span class="math">\{(a,a):a\in A\}</span>. Y hay un caso límite que conviene tener a mano: si <span class="math">A=\varnothing</span>, la condición <span class="math">\forall a\in\varnothing\ \dots</span> se cumple sin hacer nada, y la relación vacía es una función de <span class="math">\varnothing</span> en cualquier <span class="math">B</span>, la única. En cambio, si <span class="math">A\ne\varnothing</span> y <span class="math">B=\varnothing</span>, no hay ninguna función de <span class="math">A</span> en <span class="math">B</span>: el primer elemento de <span class="math">A</span> no tendría adónde ir.</p></div><div class="lab" id="07-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>¿Es función? Marca pares entre dos conjuntos y mira las alertas</h3></div><p class="hint">Toca un elemento de la izquierda y después uno de la derecha para agregar o quitar el par. La lectura dice si la relación es una función y, si no, qué elemento falla y por qué: sin salida (falla «existe») o con dos salidas (falla «a lo sumo uno»). Cambia los conjuntos con el selector y prueba también el caso <span class="math">A=\varnothing</span>.</p><style>
+[id="07-lab-3"] svg{width:100%;height:auto;display:block;max-height:420px;background:var(--card);border-radius:8px}
+[id="07-lab-3"] .l73-n{cursor:pointer}
+[id="07-lab-3"] .l73-n circle{fill:var(--card);stroke:var(--muted);stroke-width:2}
+[id="07-lab-3"] .l73-n text{fill:var(--ink);font:700 13px var(--f-mono);text-anchor:middle;pointer-events:none}
+[id="07-lab-3"] .l73-n.sel circle{fill:var(--accent-soft);stroke:var(--accent);stroke-width:3.5}
+[id="07-lab-3"] .l73-n.ok circle{stroke:var(--good);stroke-width:3}
+[id="07-lab-3"] .l73-n.mal circle{fill:var(--warm-soft);stroke:var(--warm);stroke-width:3.5}
+[id="07-lab-3"] .l73-n:focus{outline:none}
+[id="07-lab-3"] .l73-n:focus circle{stroke-dasharray:3 2}
+[id="07-lab-3"] .l73-ar{stroke:var(--accent);stroke-width:2;fill:none}
+[id="07-lab-3"] .l73-ar.mal{stroke:var(--warm);stroke-width:2.6}
+[id="07-lab-3"] .l73-tit{fill:var(--muted);font:700 12px var(--f-display);letter-spacing:.06em;text-anchor:middle}
+[id="07-lab-3"] .l73-av{fill:var(--warm);font:700 12px var(--f-display);text-anchor:end}
+</style>
+<div class="opciones"><label>Conjuntos<select id="l73-ej">
+  <option value="gim">Socios {Elsa, Félix, Gina, Hernán} y casilleros {1,…,5}</option>
+  <option value="chico">A = {1, 2, 3} y B = {x, y}</option>
+  <option value="vacio">A = ∅ y B = {x, y, z}</option>
+  <option value="bvacio">A = {1, 2} y B = ∅</option>
+</select></label></div>
+<div class="btns"><button type="button" id="l73-lim">Borrar todos los pares</button></div>
+<svg id="l73-g" viewBox="0 0 440 320" role="img" aria-label="Dos conjuntos con flechas que representan los pares de una relación; los elementos que fallan la definición de función se marcan en ámbar"></svg>
+<div class="readout texto" id="l73-out" aria-live="polite"></div></div></section>
+<section><h2>Imagen y preimagen de un conjunto, y cómo se portan con uniones e intersecciones</h2><div class="prose"><p>La recepcionista recibe dos preguntas distintas. El dueño pregunta: «¿qué casilleros usan los socios de la clase de spinning, Elsa y Félix?». El cerrajero pregunta: «voy a cambiar las cerraduras de los casilleros 1 y 2; ¿a qué socios aviso?». La primera empuja un conjunto de socios hacia adelante; la segunda tira de un conjunto de casilleros hacia atrás.</p></div><div class="enunciado enunciado-definicion" id="c07-def-imagen"><p class="enunciado-t"><b>Definición 7.4</b> <span class="nombre">(imagen y preimagen)</span></p><p>Sea <span class="math">f\colon A\to B</span>. Para <span class="math">C\subseteq A</span>, la <b>imagen</b> (<i>image</i>) de <span class="math">C</span> es</p><div class="math-display">f(C)=\{f(a):a\in C\}=\{b\in B:\exists a\in C\ \ f(a)=b\}.</div><p>Para <span class="math">D\subseteq B</span>, la <b>preimagen</b> o imagen inversa (<i>preimage</i>, <i>inverse image</i>) de <span class="math">D</span> es</p><div class="math-display">f^{-1}(D)=\{a\in A:f(a)\in D\}.</div><p>La imagen de todo el dominio, <span class="math">f(A)</span>, se llama el <b>recorrido</b> o rango (<i>range</i>) de <span class="math">f</span>.</p></div><div class="prose"><p>Con la <span class="math">f</span> del gimnasio, <span class="math">f(\{\text{Elsa},\text{Félix}\})=\{3,1\}</span> y <span class="math">f^{-1}(\{1,2\})=\{\text{Félix},\text{Hernán}\}</span>. La preimagen de un casillero vacío es vacía: <span class="math">f^{-1}(\{5\})=\varnothing</span>. Y el recorrido es <span class="math">f(A)=\{1,3,4\}</span>, más chico que el codominio.</p></div><div class="enunciado enunciado-observacion" id="c07-obs-notacion"><p class="enunciado-t"><b>Observación 7.5</b> <span class="nombre">(una notación que confunde)</span></p><p>El símbolo <span class="math">f^{-1}(D)</span> está definido para <b>toda</b> función, tenga o no inversa. Con la <span class="math">f</span> del gimnasio, que no tiene inversa (dos socios comparten casillero), <span class="math">f^{-1}(\{1\})=\{\text{Félix},\text{Hernán}\}</span> tiene sentido: es un conjunto de socios, no «el» socio del casillero 1. Algunos libros escriben <span class="math">f[C]</span> y <span class="math">f^{-1}[D]</span> con corchetes para no confundir la imagen de un conjunto con el valor en un elemento; aquí usamos paréntesis y el contexto decide.</p></div><figure class="fig fig-esquema" id="07-diagrama-3"><div class="lienzo"><svg viewBox="0 0 860 510" style="min-width:680px" role="img" aria-label="Arriba, la imagen: el conjunto C formado por Elsa y Félix se marca en el dominio y sus flechas llegan a los casilleros 1 y 3, que forman f de C. Abajo, la preimagen: se marca D igual a los casilleros 1 y 2 y se siguen al revés las flechas que llegan a ellos, que salen de Félix y Hernán; al casillero 2 no llega ninguna.">
+<defs><marker id="c7d3-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="c7d3-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-enl)"/></marker><marker id="c7d3-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<rect x="15" y="15" width="620" height="235" rx="12" class="caja"/>
+<text x="30" y="40" class="t t-xs t-b k-apl">IMAGEN: EMPUJAR C HACIA ADELANTE</text>
+<line x1="123.3" y1="97.0" x2="304.9" y2="192.1" class="ln" style="stroke:var(--c-apl);stroke-width:2.4" marker-end="url(#c7d3-apl)"/>
+<line x1="217.9" y1="98.9" x2="93.7" y2="189.9" class="ln" style="stroke:var(--c-apl);stroke-width:2.4" marker-end="url(#c7d3-apl)"/>
+<line x1="359.5" y1="101.6" x2="429.2" y2="186.8" class="ln" style="stroke-width:1.2" marker-end="url(#c7d3-m)"/>
+<line x1="455.6" y1="94.1" x2="96.4" y2="195.4" class="ln" style="stroke-width:1.2" marker-end="url(#c7d3-m)"/>
+<rect x="82" y="76" width="56" height="28" rx="14" class="c-apl"/><text x="110" y="94.5" class="t t-s t-b" text-anchor="middle">Elsa</text>
+<rect x="202" y="76" width="56" height="28" rx="14" class="c-apl"/><text x="230" y="94.5" class="t t-s t-b" text-anchor="middle">Félix</text>
+<rect x="322" y="76" width="56" height="28" rx="14" class="caja"/><text x="350" y="94.5" class="t t-s t-b" text-anchor="middle">Gina</text>
+<rect x="442" y="76" width="56" height="28" rx="14" class="caja"/><text x="470" y="94.5" class="t t-s t-b" text-anchor="middle">Hernán</text>
+<circle cx="80" cy="200" r="15" class="c-apl"/><text x="80" y="204.5" class="t t-b  " text-anchor="middle">1</text>
+<circle cx="200" cy="200" r="15" class="caja"/><text x="200" y="204.5" class="t t-b  " text-anchor="middle">2</text>
+<circle cx="320" cy="200" r="15" class="c-apl"/><text x="320" y="204.5" class="t t-b  " text-anchor="middle">3</text>
+<circle cx="440" cy="200" r="15" class="caja"/><text x="440" y="204.5" class="t t-b  " text-anchor="middle">4</text>
+<circle cx="560" cy="200" r="15" class="caja"/><text x="560" y="204.5" class="t t-b  " text-anchor="middle">5</text>
+<text x="650" y="95" class="t t-b k-apl">C = {Elsa, Félix}</text>
+<text x="650" y="205" class="t t-b k-apl">f(C) = {1, 3}</text>
+<text x="650" y="150" class="t t-s k-apl">↓ se siguen las flechas</text>
+<rect x="15" y="265" width="620" height="235" rx="12" class="caja"/>
+<text x="30" y="290" class="t t-xs t-b k-enl">PREIMAGEN: TIRAR DE D HACIA ATRÁS</text>
+<line x1="123.3" y1="347.0" x2="304.9" y2="442.1" class="ln" style="stroke-width:1.2" marker-end="url(#c7d3-m)"/>
+<line x1="217.9" y1="348.9" x2="93.7" y2="439.9" class="ln" style="stroke:var(--c-enl);stroke-width:2.4" marker-end="url(#c7d3-enl)"/>
+<line x1="359.5" y1="351.6" x2="429.2" y2="436.8" class="ln" style="stroke-width:1.2" marker-end="url(#c7d3-m)"/>
+<line x1="455.6" y1="344.1" x2="96.4" y2="445.4" class="ln" style="stroke:var(--c-enl);stroke-width:2.4" marker-end="url(#c7d3-enl)"/>
+<rect x="82" y="326" width="56" height="28" rx="14" class="caja"/><text x="110" y="344.5" class="t t-s t-b" text-anchor="middle">Elsa</text>
+<rect x="202" y="326" width="56" height="28" rx="14" class="c-enl"/><text x="230" y="344.5" class="t t-s t-b" text-anchor="middle">Félix</text>
+<rect x="322" y="326" width="56" height="28" rx="14" class="caja"/><text x="350" y="344.5" class="t t-s t-b" text-anchor="middle">Gina</text>
+<rect x="442" y="326" width="56" height="28" rx="14" class="c-enl"/><text x="470" y="344.5" class="t t-s t-b" text-anchor="middle">Hernán</text>
+<circle cx="80" cy="450" r="15" class="c-enl"/><text x="80" y="454.5" class="t t-b  " text-anchor="middle">1</text>
+<circle cx="200" cy="450" r="15" class="c-enl"/><text x="200" y="454.5" class="t t-b  " text-anchor="middle">2</text>
+<circle cx="320" cy="450" r="15" class="caja"/><text x="320" y="454.5" class="t t-b  " text-anchor="middle">3</text>
+<circle cx="440" cy="450" r="15" class="caja"/><text x="440" y="454.5" class="t t-b  " text-anchor="middle">4</text>
+<circle cx="560" cy="450" r="15" class="caja"/><text x="560" y="454.5" class="t t-b  " text-anchor="middle">5</text>
+<text x="650" y="345" class="t t-b k-enl">f⁻¹(D) = {Félix, Hernán}</text>
+<text x="650" y="455" class="t t-b k-enl">D = {1, 2}</text>
+<text x="650" y="477" class="t t-s t-m">el 2 no aporta nada:</text>
+<text x="650" y="493" class="t t-s t-m">no le llega ninguna flecha</text>
+<text x="650" y="400" class="t t-s k-enl">↑ se siguen al revés</text>
+</svg></div><figcaption><b>Empujar y tirar.</b> Dos copias del diagrama de flechas del gimnasio. Arriba, la imagen: se marca el conjunto <span class="math">C=\{\text{Elsa},\text{Félix}\}</span> en el dominio y se siguen sus flechas hacia adelante; llegan a <span class="math">f(C)=\{1,3\}</span>. Abajo, la preimagen: se marca <span class="math">D=\{1,2\}</span> en el codominio y se siguen hacia atrás las flechas que llegan a él; salen de <span class="math">f^{-1}(D)=\{\text{Félix},\text{Hernán}\}</span>. El casillero 2 no aporta nada a la preimagen, porque ninguna flecha llega a él.</figcaption></figure><div class="lab" id="07-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Preimágenes: elige un subconjunto del codominio y mira qué parte del dominio se ilumina</h3></div><p class="hint">Toca casilleros para formar <span class="math">D</span>. Se ilumina <span class="math">f^{-1}(D)</span> en el dominio y la lectura muestra además <span class="math">f(f^{-1}(D))</span>, que siempre queda dentro de <span class="math">D</span>. Busca un <span class="math">D</span> con <span class="math">f(f^{-1}(D))\ne D</span> y cambia de función para ver cuándo ese hueco desaparece.</p><style>
+[id="07-lab-2"] svg{width:100%;height:auto;display:block;max-height:440px;background:var(--card);border-radius:8px}
+[id="07-lab-2"] .l72-n circle{fill:var(--card);stroke:var(--muted);stroke-width:2}
+[id="07-lab-2"] .l72-n text{fill:var(--ink);font:700 13px var(--f-mono);text-anchor:middle;pointer-events:none}
+[id="07-lab-2"] .l72-n.b{cursor:pointer}
+[id="07-lab-2"] .l72-n.d circle{fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:3.5}
+[id="07-lab-2"] .l72-n.pre circle{fill:var(--good-soft);stroke:var(--good);stroke-width:3.5}
+[id="07-lab-2"] .l72-n.ffd circle{stroke:var(--good);stroke-width:3.5}
+[id="07-lab-2"] .l72-n:focus{outline:none}
+[id="07-lab-2"] .l72-n:focus circle{stroke-dasharray:3 2}
+[id="07-lab-2"] .l72-ar{stroke:var(--line);stroke-width:1.6;fill:none}
+[id="07-lab-2"] .l72-ar.on{stroke:var(--good);stroke-width:2.6}
+[id="07-lab-2"] .l72-tit{fill:var(--muted);font:700 12px var(--f-display);letter-spacing:.06em;text-anchor:middle}
+</style>
+<div class="opciones"><label>Función<select id="l72-ej">
+  <option value="gim">Socios → casilleros</option>
+  <option value="cua">n ↦ n² en {−3,…,3}</option>
+  <option value="sob">Sobreyectiva</option>
+  <option value="biy">Biyectiva</option>
+</select></label></div>
+<div class="btns"><button type="button" id="l72-todo">D = todo el codominio</button><button type="button" id="l72-nada">Vaciar D</button></div>
+<svg id="l72-g" viewBox="0 0 440 340" role="img" aria-label="Diagrama de flechas; al tocar puntos del codominio se forma D y se ilumina su preimagen en el dominio"></svg>
+<div class="legend"><span><i style="background:var(--c-apl)"></i>D, elegido en el codominio</span><span><i style="background:var(--good)"></i>la preimagen f⁻¹(D) y sus flechas</span></div>
+<div class="readout texto" id="l72-out" aria-live="polite"></div></div><div class="prose"><p>¿Cómo se llevan la imagen y la preimagen con las operaciones del <a href="04-conjuntos-y-operaciones.html">capítulo 4</a>? La preimagen se porta perfecto; la imagen, no del todo.</p></div><div class="enunciado enunciado-proposicion" id="c07-prop-preimagen"><p class="enunciado-t"><b>Proposición 7.6</b> <span class="nombre">(la preimagen respeta todas las operaciones)</span></p><p>Sea <span class="math">f\colon A\to B</span> y sean <span class="math">D,E\subseteq B</span>. Entonces</p><div class="math-display">f^{-1}(D\cup E)=f^{-1}(D)\cup f^{-1}(E),\qquad f^{-1}(D\cap E)=f^{-1}(D)\cap f^{-1}(E),</div><div class="math-display">f^{-1}(B\setminus D)=A\setminus f^{-1}(D).</div><p>Lo mismo vale para uniones e intersecciones de cualquier familia <span class="math">(D_i)_{i\in I}</span>.</p></div><div class="prose"><p>La idea: «<span class="math">a</span> está en la preimagen» es una frase sobre el único valor <span class="math">f(a)</span>, y las operaciones de conjuntos son conectivos aplicados a esa frase.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c07-prop-preimagen">Proposición 7.6</a></summary><p>Para todo <span class="math">a\in A</span>: <span class="math">a\in f^{-1}(D\cup E)\Leftrightarrow f(a)\in D\cup E\Leftrightarrow f(a)\in D\vee f(a)\in E\Leftrightarrow a\in f^{-1}(D)\vee a\in f^{-1}(E)\Leftrightarrow a\in f^{-1}(D)\cup f^{-1}(E)</span>. Con <span class="math">\wedge</span> en lugar de <span class="math">\vee</span> sale la intersección. Para el complemento: <span class="math">a\in f^{-1}(B\setminus D)\Leftrightarrow f(a)\in B\wedge f(a)\notin D\Leftrightarrow \neg\,(a\in f^{-1}(D))</span>, porque <span class="math">f(a)\in B</span> siempre. Para una familia, se cambia <span class="math">\vee</span> por <span class="math">\exists i</span> y <span class="math">\wedge</span> por <span class="math">\forall i</span> en la misma cadena. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-proposicion" id="c07-prop-imagen"><p class="enunciado-t"><b>Proposición 7.7</b> <span class="nombre">(la imagen con uniones e intersecciones)</span></p><p>Sea <span class="math">f\colon A\to B</span> y sean <span class="math">C_1,C_2\subseteq A</span>. Entonces</p><ol class="steps"><li><span><span class="math">f(C_1\cup C_2)=f(C_1)\cup f(C_2)</span>;</span></li><li><span><span class="math">f(C_1\cap C_2)\subseteq f(C_1)\cap f(C_2)</span>, y la inclusión puede ser estricta;</span></li><li><span>la igualdad <span class="math">f(C_1\cap C_2)=f(C_1)\cap f(C_2)</span> vale para todos los <span class="math">C_1,C_2\subseteq A</span> si y solo si <span class="math">f</span> es inyectiva (sección siguiente: <span class="math">f(a)=f(a')</span> implica <span class="math">a=a'</span>).</span></li></ol></div><div class="prose"><p>La idea de la inclusión estricta: un elemento de <span class="math">f(C_1)\cap f(C_2)</span> es la imagen de alguien de <span class="math">C_1</span> y de alguien de <span class="math">C_2</span>, pero no tiene por qué ser <b>el mismo</b> alguien.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c07-prop-imagen">Proposición 7.7</a></summary><p>(1) <span class="math">b\in f(C_1\cup C_2)</span> si y solo si existe <span class="math">a\in C_1\cup C_2</span> con <span class="math">f(a)=b</span>, si y solo si existe <span class="math">a\in C_1</span> con <span class="math">f(a)=b</span> o existe <span class="math">a\in C_2</span> con <span class="math">f(a)=b</span> (el <span class="math">\exists</span> se reparte sobre el <span class="math">\vee</span>), si y solo si <span class="math">b\in f(C_1)\cup f(C_2)</span>.</p><p>(2) Si <span class="math">b=f(a)</span> con <span class="math">a\in C_1\cap C_2</span>, ese mismo <span class="math">a</span> muestra que <span class="math">b\in f(C_1)</span> y que <span class="math">b\in f(C_2)</span>. Para la estrictez, en el gimnasio sean <span class="math">C_1=\{\text{Félix}\}</span> y <span class="math">C_2=\{\text{Hernán}\}</span>: <span class="math">C_1\cap C_2=\varnothing</span> y <span class="math">f(\varnothing)=\varnothing</span>, pero <span class="math">f(C_1)\cap f(C_2)=\{1\}</span>.</p><p>(3) Si <span class="math">f</span> es inyectiva y <span class="math">b\in f(C_1)\cap f(C_2)</span>, hay <span class="math">a_1\in C_1</span> y <span class="math">a_2\in C_2</span> con <span class="math">f(a_1)=b=f(a_2)</span>; por la inyectividad <span class="math">a_1=a_2</span>, que está en <span class="math">C_1\cap C_2</span>, y <span class="math">b\in f(C_1\cap C_2)</span>. Recíprocamente, si <span class="math">f</span> no es inyectiva hay <span class="math">a\ne a'</span> con <span class="math">f(a)=f(a')</span>, y <span class="math">C_1=\{a\}</span>, <span class="math">C_2=\{a'\}</span> dan <span class="math">f(C_1\cap C_2)=\varnothing\ne\{f(a)\}=f(C_1)\cap f(C_2)</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-comparacion" id="07-diagrama-4"><div class="lienzo"><svg viewBox="0 0 900 360" style="min-width:760px" role="img" aria-label="Tabla que compara imagen y preimagen. La preimagen respeta siempre la unión, la intersección y el complemento. La imagen respeta la unión, cumple solo una inclusión en la intersección, con igualdad si f es inyectiva, y no tiene relación general con el complemento. En la ida y vuelta, C está contenido en la preimagen de f de C, con igualdad si f es inyectiva, y f de la preimagen de D está contenido en D, con igualdad si f es sobreyectiva.">
+<rect x="15" y="15" width="870" height="310" rx="12" class="caja"/>
+<text x="30" y="48" class="t t-xs t-b t-m">OPERACIÓN</text>
+<text x="190" y="48" class="t t-xs t-b k-apl">IMAGEN f(·)</text>
+<text x="540" y="48" class="t t-xs t-b k-enl">PREIMAGEN f⁻¹(·)</text>
+<line x1="25" y1="70" x2="875" y2="70" class="ln" style="stroke-width:.8"/>
+<text x="30" y="102" class="t t-b">Unión</text>
+<rect x="180" y="78" width="330" height="46" rx="8" class="c-enl"/><text x="195" y="98" class="t t-mono t-b">f(C₁ ∪ C₂) = f(C₁) ∪ f(C₂)</text>
+<text x="195" y="116" class="t t-s t-b k-enl">siempre</text>
+<rect x="530" y="78" width="340" height="46" rx="8" class="c-enl"/><text x="545" y="98" class="t t-mono t-b">f⁻¹(D ∪ E) = f⁻¹(D) ∪ f⁻¹(E)</text>
+<text x="545" y="116" class="t t-s t-b k-enl">siempre</text>
+<line x1="25" y1="133" x2="875" y2="133" class="ln" style="stroke-width:.8"/>
+<text x="30" y="165" class="t t-b">Intersección</text>
+<rect x="180" y="141" width="330" height="46" rx="8" class="c-fis"/><text x="195" y="161" class="t t-mono t-b">f(C₁ ∩ C₂) ⊆ f(C₁) ∩ f(C₂)</text>
+<text x="195" y="179" class="t t-s t-b k-fis">= si f es inyectiva</text>
+<rect x="530" y="141" width="340" height="46" rx="8" class="c-enl"/><text x="545" y="161" class="t t-mono t-b">f⁻¹(D ∩ E) = f⁻¹(D) ∩ f⁻¹(E)</text>
+<text x="545" y="179" class="t t-s t-b k-enl">siempre</text>
+<line x1="25" y1="196" x2="875" y2="196" class="ln" style="stroke-width:.8"/>
+<text x="30" y="228" class="t t-b">Complemento</text>
+<rect x="180" y="204" width="330" height="46" rx="8" class="caja"/><text x="195" y="224" class="t t-mono t-b">sin relación general</text>
+<rect x="530" y="204" width="340" height="46" rx="8" class="c-enl"/><text x="545" y="224" class="t t-mono t-b">f⁻¹(Dᶜ) = (f⁻¹(D))ᶜ</text>
+<text x="545" y="242" class="t t-s t-b k-enl">siempre</text>
+<line x1="25" y1="259" x2="875" y2="259" class="ln" style="stroke-width:.8"/>
+<text x="30" y="291" class="t t-b">Ida y vuelta</text>
+<rect x="180" y="267" width="330" height="46" rx="8" class="c-fis"/><text x="195" y="287" class="t t-mono t-b">C ⊆ f⁻¹(f(C))</text>
+<text x="195" y="305" class="t t-s t-b k-fis">= si f es inyectiva</text>
+<rect x="530" y="267" width="340" height="46" rx="8" class="c-fis"/><text x="545" y="287" class="t t-mono t-b">f(f⁻¹(D)) ⊆ D</text>
+<text x="545" y="305" class="t t-s t-b k-fis">= si f es sobreyectiva</text>
+<text x="30" y="345" class="t t-s t-m">Verde: vale para toda función. Ámbar: vale con una condición sobre f. La preimagen respeta todo; la imagen, solo la unión.</text>
+</svg></div><figcaption><b>Qué respeta cada operación.</b> Una tabla de dos columnas, imagen y preimagen, y cuatro filas: unión, intersección, complemento e ida y vuelta. La columna de la preimagen tiene un signo igual en las tres primeras filas. La de la imagen tiene igual en la unión y una inclusión <span class="math">\subseteq</span> en la intersección, con la nota «igual si <span class="math">f</span> es inyectiva»; en el complemento no hay relación general. En la última fila, <span class="math">C\subseteq f^{-1}(f(C))</span> (igual si <span class="math">f</span> es inyectiva) y <span class="math">f(f^{-1}(D))\subseteq D</span> (igual si <span class="math">f</span> es sobreyectiva).</figcaption></figure><div class="lab" id="07-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Imagen de una intersección: compara f(C₁ ∩ C₂) con f(C₁) ∩ f(C₂)</h3></div><p class="hint">Toca los puntos del dominio para ponerlos en <span class="math">C_1</span>, en <span class="math">C_2</span>, en los dos o en ninguno (cada toque cambia el estado). La lectura calcula <span class="math">f(C_1\cap C_2)</span> y <span class="math">f(C_1)\cap f(C_2)</span> y marca los elementos que sobran en la segunda. Con la función inyectiva nunca sobra nada; con la que no es inyectiva, pon en <span class="math">C_1</span> y en <span class="math">C_2</span> dos puntos que van al mismo lugar.</p><style>
+[id="07-lab-4"] svg{width:100%;height:auto;display:block;max-height:420px;background:var(--card);border-radius:8px}
+[id="07-lab-4"] .l74-n circle{fill:var(--card);stroke:var(--muted);stroke-width:2}
+[id="07-lab-4"] .l74-n text{fill:var(--ink);font:700 13px var(--f-mono);text-anchor:middle;pointer-events:none}
+[id="07-lab-4"] .l74-n.a{cursor:pointer}
+[id="07-lab-4"] .l74-n:focus{outline:none}
+[id="07-lab-4"] .l74-n:focus circle{stroke-dasharray:3 2}
+[id="07-lab-4"] .l74-n.sobra circle{fill:var(--warm-soft);stroke:var(--warm);stroke-width:3.5}
+[id="07-lab-4"] .l74-n.ambos circle{stroke:var(--good);stroke-width:3.5}
+[id="07-lab-4"] .l74-ar{stroke:var(--line);stroke-width:1.6;fill:none}
+[id="07-lab-4"] .l74-tit{fill:var(--muted);font:700 12px var(--f-display);letter-spacing:.06em;text-anchor:middle}
+[id="07-lab-4"] .l74-et{font:700 11px var(--f-mono)}
+</style>
+<div class="opciones"><label>Función<select id="l74-ej">
+  <option value="no">No inyectiva</option>
+  <option value="si">Inyectiva</option>
+</select></label></div>
+<div class="btns"><button type="button" id="l74-trampa">Ejemplo: C₁ = {1}, C₂ = {2}</button><button type="button" id="l74-lim">Vaciar C₁ y C₂</button></div>
+<svg id="l74-g" viewBox="0 0 440 330" role="img" aria-label="Diagrama de flechas; cada punto del dominio puede estar en C₁, en C₂, en los dos o en ninguno, y se comparan f(C₁ ∩ C₂) con f(C₁) ∩ f(C₂)"></svg>
+<div class="legend"><span><i style="background:var(--c-apl)"></i>en C₁ (mitad izquierda)</span><span><i style="background:var(--c-tra)"></i>en C₂ (mitad derecha)</span><span><i style="background:var(--warm)"></i>está en f(C₁) ∩ f(C₂) pero no en f(C₁ ∩ C₂)</span></div>
+<div class="readout texto" id="l74-out" aria-live="polite"></div></div><div class="prose"><p>Esta asimetría tiene peso fuera de este curso. En topología una función es continua cuando la preimagen de todo abierto es abierta, y la definición usa la preimagen justamente porque respeta uniones, intersecciones y complementos. En probabilidad, una variable aleatoria se define con la misma condición sobre preimágenes de intervalos.</p></div></section>
+<section><h2>Inyectiva, sobreyectiva y biyectiva</h2><div class="prose"><p>Al gerente del gimnasio le importan dos cosas de la asignación de casilleros. Que no haya dos socios con el mismo casillero, porque se pelean. Y, si el gimnasio crece, que no quede ningún casillero vacío, porque cada uno cuesta dinero.</p></div><div class="enunciado enunciado-definicion" id="c07-def-tipos"><p class="enunciado-t"><b>Definición 7.8</b> <span class="nombre">(inyectiva, sobreyectiva, biyectiva)</span></p><p>Sea <span class="math">f\colon A\to B</span>.</p><ul><li><span class="math">f</span> es <b>inyectiva</b> (<i>injective</i>, <i>one-to-one</i>) si <span class="math">f(a)=f(a')</span> implica <span class="math">a=a'</span> para todos <span class="math">a,a'\in A</span>. Dicho de otra forma, elementos distintos van a imágenes distintas.</li><li><span class="math">f</span> es <b>sobreyectiva</b> o suprayectiva (<i>surjective</i>, <i>onto</i>) si para todo <span class="math">b\in B</span> existe <span class="math">a\in A</span> con <span class="math">f(a)=b</span>, es decir, si <span class="math">f(A)=B</span>.</li><li><span class="math">f</span> es <b>biyectiva</b> (<i>bijective</i>) si es inyectiva y sobreyectiva. Una función biyectiva se llama <b>biyección</b> (<i>bijection</i>).</li></ul></div><div class="prose"><p>Las tres palabras (<i>injection</i>, <i>surjection</i>, <i>bijection</i>) se generalizaron a partir de 1954, cuando las adoptó el grupo Bourbaki, el colectivo de matemáticos franceses que reescribió la matemática sobre la teoría de conjuntos.</p><p>Mirado desde el codominio, las tres propiedades son una sola pregunta: ¿cuántas flechas llegan a cada <span class="math">b</span>? En una inyectiva llegan <b>a lo sumo una</b>; en una sobreyectiva, <b>al menos una</b>; en una biyectiva, <b>exactamente una</b>. La definición de función pide «exactamente una» del lado del dominio; la biyección la pide de los dos lados.</p></div><div class="enunciado enunciado-ejemplo" id="c07-ej-tipos"><p class="enunciado-t"><b>Ejemplo 7.9</b> <span class="nombre">(las cuatro combinaciones)</span></p><ul><li><span class="math">f\colon\mathbb{N}\to\mathbb{N}</span>, <span class="math">f(n)=2n</span>: inyectiva (<span class="math">2n=2m\Rightarrow n=m</span>) y no sobreyectiva (el 3 no es doble de nadie).</li><li><span class="math">g\colon\mathbb{Z}\to\mathbb{N}</span>, <span class="math">g(n)=|n|</span>: sobreyectiva (<span class="math">g(n)=n</span> para <span class="math">n\ge0</span>) y no inyectiva (<span class="math">g(-1)=g(1)</span>).</li><li><span class="math">h\colon\mathbb{Z}\to\mathbb{Z}</span>, <span class="math">h(n)=n+1</span>: biyectiva; deshacerla es restar 1.</li><li><span class="math">k\colon\mathbb{Z}\to\mathbb{Z}</span>, <span class="math">k(n)=n^2</span>: ni inyectiva (<span class="math">k(-2)=k(2)</span>) ni sobreyectiva (el 2 no es un cuadrado).</li></ul><p>El mismo par de fórmulas cambia de tipo si cambia el codominio: <span class="math">f(n)=2n</span> como función de <span class="math">\mathbb{N}</span> en el conjunto de los pares sí es sobreyectiva. Por eso la observación anterior insistía en fijar <span class="math">B</span>.</p></div><figure class="fig fig-comparacion" id="07-diagrama-5"><div class="lienzo"><svg viewBox="0 0 895 540" style="min-width:700px" role="img" aria-label="Cuatro diagramas de flechas. Inyectiva y no sobreyectiva: tres puntos van a tres de cuatro y uno queda vacío. Sobreyectiva y no inyectiva: cuatro puntos van a tres y a uno le llegan dos flechas. Ni una ni otra: a un punto le llegan dos flechas y otro queda vacío. Biyectiva: cuatro con cuatro, una flecha en cada llegada.">
+<defs><marker id="c7d5-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-red)"/></marker><marker id="c7d5-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<rect x="15" y="15" width="425" height="245" rx="12" class="caja"/>
+<text x="30" y="40" class="t t-xs t-b k-red">INYECTIVA, NO SOBREYECTIVA</text>
+<line x1="140.0" y1="75.0" x2="268.0" y2="75.0" class="ln" style="stroke:var(--c-red);stroke-width:1.8" marker-end="url(#c7d5-red)"/>
+<line x1="139.8" y1="150.1" x2="268.2" y2="129.4" class="ln" style="stroke:var(--c-red);stroke-width:1.8" marker-end="url(#c7d5-red)"/>
+<line x1="140.0" y1="230.0" x2="268.0" y2="230.0" class="ln" style="stroke:var(--c-red);stroke-width:1.8" marker-end="url(#c7d5-red)"/>
+<circle cx="125" cy="75.0" r="15" class="caja"/><text x="125" y="79.5" class="t t-b  " text-anchor="middle">1</text>
+<circle cx="125" cy="152.5" r="15" class="caja"/><text x="125" y="157.0" class="t t-b  " text-anchor="middle">2</text>
+<circle cx="125" cy="230.0" r="15" class="caja"/><text x="125" y="234.5" class="t t-b  " text-anchor="middle">3</text>
+<circle cx="300" cy="75.0" r="15" class="caja"/><text x="300" y="79.5" class="t t-b  " text-anchor="middle">a</text>
+<text x="325" y="79.0" class="t t-s t-m">1 flecha</text>
+<circle cx="300" cy="126.66666666666666" r="15" class="caja"/><text x="300" y="131.16666666666666" class="t t-b  " text-anchor="middle">b</text>
+<text x="325" y="130.66666666666666" class="t t-s t-m">1 flecha</text>
+<circle cx="300" cy="178.33333333333331" r="15" class="c-fis"/><text x="300" y="182.83333333333331" class="t t-b  " text-anchor="middle">c</text>
+<text x="325" y="182.33333333333331" class="t t-s t-b k-fis">0 flechas</text>
+<circle cx="300" cy="230.0" r="15" class="caja"/><text x="300" y="234.5" class="t t-b  " text-anchor="middle">d</text>
+<text x="325" y="234.0" class="t t-s t-m">1 flecha</text>
+<rect x="455" y="15" width="425" height="245" rx="12" class="caja"/>
+<text x="470" y="40" class="t t-xs t-b k-red">SOBREYECTIVA, NO INYECTIVA</text>
+<line x1="580.0" y1="75.0" x2="708.0" y2="75.0" class="ln" style="stroke:var(--c-red);stroke-width:1.8" marker-end="url(#c7d5-red)"/>
+<line x1="579.8" y1="129.1" x2="708.2" y2="149.8" class="ln" style="stroke:var(--c-red);stroke-width:1.8" marker-end="url(#c7d5-red)"/>
+<line x1="579.8" y1="175.9" x2="708.2" y2="155.2" class="ln" style="stroke:var(--c-red);stroke-width:1.8" marker-end="url(#c7d5-red)"/>
+<line x1="580.0" y1="230.0" x2="708.0" y2="230.0" class="ln" style="stroke:var(--c-red);stroke-width:1.8" marker-end="url(#c7d5-red)"/>
+<circle cx="565" cy="75.0" r="15" class="caja"/><text x="565" y="79.5" class="t t-b  " text-anchor="middle">1</text>
+<circle cx="565" cy="126.66666666666666" r="15" class="caja"/><text x="565" y="131.16666666666666" class="t t-b  " text-anchor="middle">2</text>
+<circle cx="565" cy="178.33333333333331" r="15" class="caja"/><text x="565" y="182.83333333333331" class="t t-b  " text-anchor="middle">3</text>
+<circle cx="565" cy="230.0" r="15" class="caja"/><text x="565" y="234.5" class="t t-b  " text-anchor="middle">4</text>
+<circle cx="740" cy="75.0" r="15" class="caja"/><text x="740" y="79.5" class="t t-b  " text-anchor="middle">a</text>
+<text x="765" y="79.0" class="t t-s t-m">1 flecha</text>
+<circle cx="740" cy="152.5" r="15" class="c-fis"/><text x="740" y="157.0" class="t t-b  " text-anchor="middle">b</text>
+<text x="765" y="156.5" class="t t-s t-b k-fis">2 flechas</text>
+<circle cx="740" cy="230.0" r="15" class="caja"/><text x="740" y="234.5" class="t t-b  " text-anchor="middle">c</text>
+<text x="765" y="234.0" class="t t-s t-m">1 flecha</text>
+<rect x="15" y="275" width="425" height="245" rx="12" class="caja"/>
+<text x="30" y="300" class="t t-xs t-b k-red">NI INYECTIVA NI SOBREYECTIVA</text>
+<line x1="140.0" y1="335.0" x2="268.0" y2="335.0" class="ln" style="stroke:var(--c-red);stroke-width:1.8" marker-end="url(#c7d5-red)"/>
+<line x1="138.5" y1="406.0" x2="269.7" y2="342.4" class="ln" style="stroke:var(--c-red);stroke-width:1.8" marker-end="url(#c7d5-red)"/>
+<line x1="140.0" y1="490.0" x2="268.0" y2="490.0" class="ln" style="stroke:var(--c-red);stroke-width:1.8" marker-end="url(#c7d5-red)"/>
+<circle cx="125" cy="335.0" r="15" class="caja"/><text x="125" y="339.5" class="t t-b  " text-anchor="middle">1</text>
+<circle cx="125" cy="412.5" r="15" class="caja"/><text x="125" y="417.0" class="t t-b  " text-anchor="middle">2</text>
+<circle cx="125" cy="490.0" r="15" class="caja"/><text x="125" y="494.5" class="t t-b  " text-anchor="middle">3</text>
+<circle cx="300" cy="335.0" r="15" class="c-fis"/><text x="300" y="339.5" class="t t-b  " text-anchor="middle">a</text>
+<text x="325" y="339.0" class="t t-s t-b k-fis">2 flechas</text>
+<circle cx="300" cy="412.5" r="15" class="c-fis"/><text x="300" y="417.0" class="t t-b  " text-anchor="middle">b</text>
+<text x="325" y="416.5" class="t t-s t-b k-fis">0 flechas</text>
+<circle cx="300" cy="490.0" r="15" class="caja"/><text x="300" y="494.5" class="t t-b  " text-anchor="middle">c</text>
+<text x="325" y="494.0" class="t t-s t-m">1 flecha</text>
+<rect x="455" y="275" width="425" height="245" rx="12" class="caja"/>
+<text x="470" y="300" class="t t-xs t-b k-enl">BIYECTIVA</text>
+<line x1="579.3" y1="339.6" x2="708.8" y2="381.4" class="ln" style="stroke:var(--c-red);stroke-width:1.8" marker-end="url(#c7d5-red)"/>
+<line x1="579.3" y1="382.1" x2="708.8" y2="340.2" class="ln" style="stroke:var(--c-red);stroke-width:1.8" marker-end="url(#c7d5-red)"/>
+<line x1="579.3" y1="442.9" x2="708.8" y2="484.8" class="ln" style="stroke:var(--c-red);stroke-width:1.8" marker-end="url(#c7d5-red)"/>
+<line x1="579.3" y1="485.4" x2="708.8" y2="443.6" class="ln" style="stroke:var(--c-red);stroke-width:1.8" marker-end="url(#c7d5-red)"/>
+<circle cx="565" cy="335.0" r="15" class="caja"/><text x="565" y="339.5" class="t t-b  " text-anchor="middle">1</text>
+<circle cx="565" cy="386.6666666666667" r="15" class="caja"/><text x="565" y="391.1666666666667" class="t t-b  " text-anchor="middle">2</text>
+<circle cx="565" cy="438.3333333333333" r="15" class="caja"/><text x="565" y="442.8333333333333" class="t t-b  " text-anchor="middle">3</text>
+<circle cx="565" cy="490.0" r="15" class="caja"/><text x="565" y="494.5" class="t t-b  " text-anchor="middle">4</text>
+<circle cx="740" cy="335.0" r="15" class="caja"/><text x="740" y="339.5" class="t t-b  " text-anchor="middle">a</text>
+<text x="765" y="339.0" class="t t-s t-m">1 flecha</text>
+<circle cx="740" cy="386.6666666666667" r="15" class="caja"/><text x="740" y="391.1666666666667" class="t t-b  " text-anchor="middle">b</text>
+<text x="765" y="390.6666666666667" class="t t-s t-m">1 flecha</text>
+<circle cx="740" cy="438.3333333333333" r="15" class="caja"/><text x="740" y="442.8333333333333" class="t t-b  " text-anchor="middle">c</text>
+<text x="765" y="442.3333333333333" class="t t-s t-m">1 flecha</text>
+<circle cx="740" cy="490.0" r="15" class="caja"/><text x="740" y="494.5" class="t t-b  " text-anchor="middle">d</text>
+<text x="765" y="494.0" class="t t-s t-m">1 flecha</text>
+</svg></div><figcaption><b>Las cuatro combinaciones en diagramas de flechas.</b> Una cuadrícula de dos por dos con conjuntos pequeños. Arriba a la izquierda, inyectiva y no sobreyectiva: tres puntos que van a tres de cuatro, con uno vacío (en ámbar). Arriba a la derecha, sobreyectiva y no inyectiva: cuatro puntos que van a tres, con dos flechas que llegan al mismo (en ámbar). Abajo a la izquierda, ni una ni otra: una llegada doble y un vacío a la vez. Abajo a la derecha, biyectiva: cuatro con cuatro, una flecha en cada llegada. Debajo de cada panel, cuántas flechas llegan a cada punto del codominio.</figcaption></figure><div class="lab" id="07-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Diagrama de flechas: conecta dos conjuntos finitos y mira si la función es inyectiva, sobreyectiva o biyectiva</h3></div><p class="hint">Toca un punto del dominio y después uno del codominio: la flecha de ese punto se mueve allí (cada punto del dominio tiene siempre una sola flecha, así que lo que dibujas es siempre una función). Cambia los tamaños con los deslizadores. Debajo de cada punto del codominio aparece cuántas flechas le llegan, y la lectura dice el tipo. Intenta una biyección con 4 y 5 puntos y mira por qué no se puede.</p><style>
+[id="07-lab-1"] svg{width:100%;height:auto;display:block;max-height:440px;background:var(--card);border-radius:8px}
+[id="07-lab-1"] .l71-n{cursor:pointer}
+[id="07-lab-1"] .l71-n circle{fill:var(--card);stroke:var(--muted);stroke-width:2}
+[id="07-lab-1"] .l71-n text{fill:var(--ink);font:700 14px var(--f-mono);text-anchor:middle;pointer-events:none}
+[id="07-lab-1"] .l71-n.sel circle{fill:var(--accent-soft);stroke:var(--accent);stroke-width:3.5}
+[id="07-lab-1"] .l71-n.doble circle{stroke:var(--warm);fill:var(--warm-soft)}
+[id="07-lab-1"] .l71-n.vacio circle{stroke:var(--warm);stroke-dasharray:4 3}
+[id="07-lab-1"] .l71-n:focus{outline:none}
+[id="07-lab-1"] .l71-n:focus circle{stroke-dasharray:3 2}
+[id="07-lab-1"] .l71-cnt{fill:var(--muted);font:600 12px var(--f-mono);text-anchor:start}
+[id="07-lab-1"] .l71-cnt.w{fill:var(--warm)}
+[id="07-lab-1"] .l71-tit{fill:var(--muted);font:700 12px var(--f-display);letter-spacing:.06em;text-anchor:middle}
+[id="07-lab-1"] .l71-ar{stroke:var(--accent);stroke-width:2;fill:none}
+</style>
+<div class="ctls">
+  <label class="ctl">Elementos del dominio A <output id="l71-na-o"></output>
+    <input id="l71-na" type="range" min="1" max="6" step="1" value="4"></label>
+  <label class="ctl">Elementos del codominio B <output id="l71-nb-o"></output>
+    <input id="l71-nb" type="range" min="1" max="6" step="1" value="4"></label>
+</div>
+<div class="btns"><button type="button" id="l71-azar">Función al azar</button><button type="button" id="l71-biy">Probar una biyección</button></div>
+<svg id="l71-g" viewBox="0 0 440 330" role="img" aria-label="Diagrama de flechas de una función de A en B; toca un punto de A y después uno de B para mover su flecha"></svg>
+<div class="readout texto" id="l71-out" aria-live="polite"></div></div><div class="prose"><p>Cuando los dos conjuntos son finitos, los tamaños ya dicen mucho. Si <span class="math">|A|&gt;|B|</span>, ninguna <span class="math">f\colon A\to B</span> es inyectiva: es el principio del palomar, que se estudia en <a href="https://aaramirez.github.io/matematicas-discretas/03-palomar-e-inclusion-exclusion.html" target="_blank" rel="noopener">Matemáticas discretas</a>. Si <span class="math">|A|&lt;|B|</span>, ninguna es sobreyectiva, porque <span class="math">|f(A)|\le|A|&lt;|B|</span>. Y si los tamaños coinciden pasa algo que no ocurre con conjuntos infinitos.</p></div><div class="enunciado enunciado-proposicion" id="c07-prop-finito"><p class="enunciado-t"><b>Proposición 7.10</b> <span class="nombre">(entre finitos del mismo tamaño, inyectiva es sobreyectiva)</span></p><p>Sean <span class="math">A</span> y <span class="math">B</span> conjuntos finitos con <span class="math">|A|=|B|</span> y sea <span class="math">f\colon A\to B</span>. Entonces <span class="math">f</span> es inyectiva si y solo si es sobreyectiva, y en ese caso es biyectiva.</p></div><div class="prose"><p>La idea: una función inyectiva no pierde elementos, así que su imagen tiene tantos como el dominio, que son tantos como el codominio; y un subconjunto de un finito con tantos elementos como él es todo el conjunto.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c07-prop-finito">Proposición 7.10</a></summary><p>Sea <span class="math">n=|A|=|B|</span>. Para cualquier <span class="math">f</span>, cada <span class="math">b\in f(A)</span> tiene una preimagen <span class="math">f^{-1}(\{b\})</span> no vacía, estas preimágenes son disjuntas dos a dos (cada <span class="math">a</span> tiene un solo valor) y su unión es <span class="math">A</span>. Entonces <span class="math">n=|A|=\sum_{b\in f(A)}|f^{-1}(\{b\})|\ge|f(A)|</span>, con igualdad si y solo si cada preimagen tiene exactamente un elemento, es decir, si y solo si <span class="math">f</span> es inyectiva.</p><p>Si <span class="math">f</span> es inyectiva, <span class="math">|f(A)|=n=|B|</span> y, como <span class="math">f(A)\subseteq B</span> es un subconjunto finito con tantos elementos como <span class="math">B</span>, <span class="math">f(A)=B</span>: es sobreyectiva. Si <span class="math">f</span> es sobreyectiva, <span class="math">f(A)=B</span> tiene <span class="math">n</span> elementos, la desigualdad es una igualdad y <span class="math">f</span> es inyectiva. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con conjuntos infinitos la proposición es falsa, y el primer ejemplo lo muestra: <span class="math">n\mapsto2n</span> es inyectiva de <span class="math">\mathbb{N}</span> en <span class="math">\mathbb{N}</span> y no es sobreyectiva. Esa diferencia es exactamente lo que el <a href="09-cardinalidad.html">capítulo 9</a> usa para caracterizar los conjuntos infinitos (la idea de Dedekind) y para alojar huéspedes nuevos en el hotel de Hilbert.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Funciones finitas como diccionarios de Python</h3></div><p>Vas a representar una función finita como un <code>dict</code>, a escribir las pruebas de inyectividad y sobreyectividad y a contarlas entre todas las funciones de un conjunto pequeño en sí mismo. Entra a la carpeta <code>logica</code> del capítulo 1 y activa su entorno; esta práctica no necesita bibliotecas. Si no la tienes, créala como en el <a href="01-proposiciones-y-conectivos.html">capítulo 1</a>.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\logica</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/logica</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>funciones.py</code> dentro de <code>logica</code>:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Funciones finitas como diccionarios: inyectiva, sobreyectiva, biyectiva.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python funciones.py</span>
+<span class="ln">"""</span>
+<span class="ln">from itertools import product</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def es_funcion(pares, A, B):</span>
+<span class="ln">    """Un conjunto de pares es función de A en B si cada a de A tiene exactamente una salida en B."""</span>
+<span class="ln">    return all(sum(1 for (x, y) in pares if x == a) == 1 for a in A) and all(</span>
+<span class="ln">        x in A and y in B for (x, y) in pares)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def es_inyectiva(f):</span>
+<span class="ln">    return len(set(f.values())) == len(f)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def es_sobreyectiva(f, B):</span>
+<span class="ln">    return set(f.values()) == set(B)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def preimagen(f, D):</span>
+<span class="ln">    return {a for a in f if f[a] in D}</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">A = ["Elsa", "Félix", "Gina", "Hernán"]</span>
+<span class="ln">B = [1, 2, 3, 4]</span>
+<span class="ln">casilleros = {"Elsa": 3, "Félix": 1, "Gina": 4, "Hernán": 2}</span>
+<span class="ln">print("¿Es función {(Elsa,3),(Elsa,1),...}?", es_funcion({("Elsa", 3), ("Elsa", 1), ("Félix", 2), ("Gina", 4), ("Hernán", 2)}, A, B))</span>
+<span class="ln">print("casilleros:", casilleros)</span>
+<span class="ln">print("inyectiva:", es_inyectiva(casilleros), " sobreyectiva:", es_sobreyectiva(casilleros, B))</span>
+<span class="ln">print("preimagen de {1, 2}:", sorted(preimagen(casilleros, {1, 2})))</span>
+<span class="ln"></span>
+<span class="ln"># Todas las funciones de un conjunto de n elementos en otro de n elementos</span>
+<span class="ln">for n in range(1, 6):</span>
+<span class="ln">    X = range(n)</span>
+<span class="ln">    total = iny = sob = 0</span>
+<span class="ln">    for valores in product(X, repeat=n):</span>
+<span class="ln">        f = dict(zip(X, valores))</span>
+<span class="ln">        total += 1</span>
+<span class="ln">        iny += es_inyectiva(f)</span>
+<span class="ln">        sob += es_sobreyectiva(f, X)</span>
+<span class="ln">    print(f"n = {n}: {total:&gt;5} funciones, {iny:&gt;4} inyectivas, {sob:&gt;4} sobreyectivas")</span>
+<span class="ln"></span>
+<span class="ln"># Con tamaños distintos ya no coinciden</span>
+<span class="ln">X, Y = range(3), range(4)</span>
+<span class="ln">fs = [dict(zip(X, v)) for v in product(Y, repeat=3)]</span>
+<span class="ln">print("De 3 en 4:", len(fs), "funciones,", sum(map(es_inyectiva, fs)), "inyectivas,",</span>
+<span class="ln">      sum(es_sobreyectiva(f, Y) for f in fs), "sobreyectivas")</span>
+<span class="ln"></span>
+<span class="ln"># Invertir un diccionario: solo funciona si es inyectivo</span>
+<span class="ln">inversa = {v: k for k, v in casilleros.items()}</span>
+<span class="ln">print("inversa:", inversa)</span>
+<span class="ln">notas = {"Elsa": 18, "Félix": 15, "Gina": 18}</span>
+<span class="ln">print("invertir notas pierde datos:", {v: k for k, v in notas.items()})</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 55 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python funciones.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 funciones.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">¿Es función {(Elsa,3),(Elsa,1),...}? False</span>
+<span class="ln">casilleros: {'Elsa': 3, 'Félix': 1, 'Gina': 4, 'Hernán': 2}</span>
+<span class="ln">inyectiva: True  sobreyectiva: True</span>
+<span class="ln">preimagen de {1, 2}: ['Félix', 'Hernán']</span>
+<span class="ln">n = 1:     1 funciones,    1 inyectivas,    1 sobreyectivas</span>
+<span class="ln">n = 2:     4 funciones,    2 inyectivas,    2 sobreyectivas</span>
+<span class="ln">n = 3:    27 funciones,    6 inyectivas,    6 sobreyectivas</span>
+<span class="ln">n = 4:   256 funciones,   24 inyectivas,   24 sobreyectivas</span>
+<span class="ln">n = 5:  3125 funciones,  120 inyectivas,  120 sobreyectivas</span>
+<span class="ln">De 3 en 4: 64 funciones, 24 inyectivas, 0 sobreyectivas</span>
+<span class="ln">inversa: {3: 'Elsa', 1: 'Félix', 4: 'Gina', 2: 'Hernán'}</span>
+<span class="ln">invertir notas pierde datos: {18: 'Gina', 15: 'Félix'}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> un <code>dict</code> de Python ya es una función, porque una clave no puede repetirse: la condición «a lo sumo una salida» la impone el lenguaje, y «al menos una» es que el dominio sea el conjunto de claves. Entre dos conjuntos del mismo tamaño finito, inyectiva y sobreyectiva son lo mismo: en cada fila las dos columnas coinciden (<span class="math">n^n</span> funciones y <span class="math">n!</span> biyecciones). De 3 en 4 hay 24 inyectivas y ninguna sobreyectiva. Y al invertir un diccionario que no es inyectivo, Python no avisa: Elsa desaparece, porque la clave 18 se sobrescribe con Gina.</p></div></section>
+<section><h2>Composición y su asociatividad</h2><div class="prose"><p>El gimnasio tiene un plano: cada casillero está en un pasillo (los casilleros 1 y 2 en el pasillo norte, los demás en el sur). Si alguien pregunta en qué pasillo deja sus cosas Elsa, se encadenan dos funciones: de socio a casillero y de casillero a pasillo.</p></div><div class="enunciado enunciado-definicion" id="c07-def-composicion"><p class="enunciado-t"><b>Definición 7.11</b> <span class="nombre">(composición)</span></p><p>Sean <span class="math">f\colon A\to B</span> y <span class="math">g\colon B\to C</span>. La <b>composición</b> (<i>composition</i>) <span class="math">g\circ f\colon A\to C</span> es la función</p><div class="math-display">(g\circ f)(a)=g(f(a)).</div><p>Como conjunto de pares, <span class="math">g\circ f=\{(a,c)\in A\times C:\exists b\in B\ \ (a,b)\in f\wedge(b,c)\in g\}</span>, la composición de relaciones del <a href="05-producto-cartesiano-y-relaciones.html">capítulo 5</a>.</p></div><div class="prose"><p>Se lee «<span class="math">g</span> después de <span class="math">f</span>»: aunque <span class="math">g</span> se escribe primero, se aplica segunda. La composición de dos funciones es una función: para cada <span class="math">a</span>, el <span class="math">b=f(a)</span> es único y el <span class="math">c=g(b)</span> también. Pero el orden importa. Con <span class="math">f(x)=x+1</span> y <span class="math">g(x)=x^2</span> en <span class="math">\mathbb{R}</span>, <span class="math">(g\circ f)(x)=(x+1)^2</span> y <span class="math">(f\circ g)(x)=x^2+1</span>, que son distintas (en <span class="math">x=1</span> dan 4 y 2). La composición no es conmutativa. Lo que sí es, es asociativa.</p></div><div class="enunciado enunciado-teorema" id="c07-teo-asociativa"><p class="enunciado-t"><b>Teorema 7.12</b> <span class="nombre">(la composición es asociativa)</span></p><p>Si <span class="math">f\colon A\to B</span>, <span class="math">g\colon B\to C</span> y <span class="math">h\colon C\to D</span>, entonces <span class="math">h\circ(g\circ f)=(h\circ g)\circ f</span>. Además, <span class="math">f\circ\mathrm{id}_A=f=\mathrm{id}_B\circ f</span>.</p></div><div class="prose"><p>La idea: las dos funciones hacen lo mismo con cada <span class="math">a</span> (aplicar <span class="math">f</span>, después <span class="math">g</span>, después <span class="math">h</span>), y dos funciones con los mismos valores son el mismo conjunto de pares.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c07-teo-asociativa">Teorema 7.12</a></summary><p>Las dos funciones van de <span class="math">A</span> en <span class="math">D</span>. Para cada <span class="math">a\in A</span>,</p><div class="math-display">\big(h\circ(g\circ f)\big)(a)=h\big((g\circ f)(a)\big)=h\big(g(f(a))\big)=(h\circ g)\big(f(a)\big)=\big((h\circ g)\circ f\big)(a).</div><p>Como coinciden en todo <span class="math">a</span>, son iguales. Para la identidad: <span class="math">(f\circ\mathrm{id}_A)(a)=f(a)</span> y <span class="math">(\mathrm{id}_B\circ f)(a)=f(a)</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Por la asociatividad se escribe <span class="math">h\circ g\circ f</span> sin paréntesis: una cadena de funciones se aplica en un solo orden, de derecha a izquierda, y no importa cómo se agrupe.</p></div><figure class="fig fig-esquema" id="07-diagrama-6"><div class="lienzo"><svg viewBox="0 0 800 400" style="min-width:640px" role="img" aria-label="Cuatro conjuntos A, B, C y D en fila unidos por f, g y h. Por arriba, un arco de A a C rotulado g compuesta con f y otro de A a D rotulado h compuesta con g compuesta con f. Por abajo, un arco de B a D rotulado h compuesta con g y otro de A a D rotulado h compuesta con g, compuesta con f. Un elemento a recorre f, g y h por los dos caminos y llega al mismo punto.">
+<defs><marker id="c7d6-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker><marker id="c7d6-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-enl)"/></marker><marker id="c7d6-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<ellipse cx="90" cy="200" rx="42" ry="58" class="caja"/><text x="90" y="168" class="t t-b" text-anchor="middle">A</text>
+<circle cx="90" cy="200" r="6" class="c-red"/><ellipse cx="300" cy="200" rx="42" ry="58" class="caja"/><text x="300" y="168" class="t t-b" text-anchor="middle">B</text>
+<circle cx="300" cy="200" r="6" class="c-red"/><ellipse cx="510" cy="200" rx="42" ry="58" class="caja"/><text x="510" y="168" class="t t-b" text-anchor="middle">C</text>
+<circle cx="510" cy="200" r="6" class="c-red"/><ellipse cx="720" cy="200" rx="42" ry="58" class="caja"/><text x="720" y="168" class="t t-b" text-anchor="middle">D</text>
+<circle cx="720" cy="200" r="6" class="c-red"/><line x1="102.0" y1="200.0" x2="288.0" y2="200.0" class="ln" style="stroke-width:2" marker-end="url(#c7d6-m)"/>
+<text x="195.0" y="190" class="t t-b" text-anchor="middle">f</text>
+<line x1="312.0" y1="200.0" x2="498.0" y2="200.0" class="ln" style="stroke-width:2" marker-end="url(#c7d6-m)"/>
+<text x="405.0" y="190" class="t t-b" text-anchor="middle">g</text>
+<line x1="522.0" y1="200.0" x2="708.0" y2="200.0" class="ln" style="stroke-width:2" marker-end="url(#c7d6-m)"/>
+<text x="615.0" y="190" class="t t-b" text-anchor="middle">h</text>
+<text x="90" y="225" class="t t-s t-b" text-anchor="middle">a</text>
+<text x="300" y="225" class="t t-s t-b" text-anchor="middle">f(a)</text>
+<text x="510" y="225" class="t t-s t-b" text-anchor="middle">g(f(a))</text>
+<text x="720" y="225" class="t t-s t-b" text-anchor="middle">h(g(f(a)))</text>
+<path d="M90 138 Q 300.0 70 510 138" class="ln" style="stroke:var(--c-tra);stroke-width:2" marker-end="url(#c7d6-tra)"/>
+<text x="300.0" y="98" class="t t-b k-tra" text-anchor="middle">g ∘ f</text>
+<path d="M80 135 Q 405.0 -15 720 138" class="ln" style="stroke:var(--c-tra);stroke-width:2" marker-end="url(#c7d6-tra)"/>
+<text x="465.0" y="50" class="t t-b k-tra" text-anchor="middle">h ∘ (g ∘ f)</text>
+<path d="M300 262 Q 510.0 330 720 262" class="ln" style="stroke:var(--c-enl);stroke-width:2" marker-end="url(#c7d6-enl)"/>
+<text x="510.0" y="312" class="t t-b k-enl" text-anchor="middle">h ∘ g</text>
+<path d="M90 265 Q 405.0 415 730 265" class="ln" style="stroke:var(--c-enl);stroke-width:2" marker-end="url(#c7d6-enl)"/>
+<text x="345.0" y="360" class="t t-b k-enl" text-anchor="middle">(h ∘ g) ∘ f</text>
+<text x="20" y="30" class="t t-xs t-b t-m">LOS DOS CAMINOS LARGOS VAN DEL MISMO a AL MISMO h(g(f(a)))</text>
+</svg></div><figcaption><b>La composición en flechas y su asociatividad.</b> Arriba, cuatro conjuntos en fila, <span class="math">A\to B\to C\to D</span>, unidos por <span class="math">f</span>, <span class="math">g</span> y <span class="math">h</span>. Por encima, un arco morado de <span class="math">A</span> a <span class="math">C</span> rotulado <span class="math">g\circ f</span>, y de él otro arco de <span class="math">A</span> a <span class="math">D</span> rotulado <span class="math">h\circ(g\circ f)</span>. Por debajo, un arco verde de <span class="math">B</span> a <span class="math">D</span> rotulado <span class="math">h\circ g</span>, y de él otro de <span class="math">A</span> a <span class="math">D</span> rotulado <span class="math">(h\circ g)\circ f</span>. Los dos arcos largos llegan al mismo punto desde el mismo punto: un elemento <span class="math">a</span> recorre <span class="math">f</span>, <span class="math">g</span> y <span class="math">h</span> en ese orden por cualquiera de los dos caminos.</figcaption></figure><div class="prose"><p>¿Qué pasa con la inyectividad y la sobreyectividad al componer? Las propiedades viajan en un sentido, no en el otro.</p></div><div class="enunciado enunciado-proposicion" id="c07-prop-composicion"><p class="enunciado-t"><b>Proposición 7.13</b> <span class="nombre">(composición e inyectividad)</span></p><p>Sean <span class="math">f\colon A\to B</span> y <span class="math">g\colon B\to C</span>.</p><ol class="steps"><li><span>Si <span class="math">f</span> y <span class="math">g</span> son inyectivas, <span class="math">g\circ f</span> es inyectiva. Si <span class="math">f</span> y <span class="math">g</span> son sobreyectivas, <span class="math">g\circ f</span> es sobreyectiva.</span></li><li><span>Si <span class="math">g\circ f</span> es inyectiva, <span class="math">f</span> es inyectiva (pero <span class="math">g</span> puede no serlo).</span></li><li><span>Si <span class="math">g\circ f</span> es sobreyectiva, <span class="math">g</span> es sobreyectiva (pero <span class="math">f</span> puede no serlo).</span></li></ol></div><div class="prose"><p>La idea de (2): si <span class="math">f</span> juntara dos elementos, <span class="math">g</span> ya no podría separarlos. La de (3): todo lo que alcanza <span class="math">g\circ f</span> lo alcanza <span class="math">g</span>, porque <span class="math">g\circ f</span> es <span class="math">g</span> aplicada a algunos elementos.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c07-prop-composicion">Proposición 7.13</a></summary><p>(1) Si <span class="math">g(f(a))=g(f(a'))</span>, por ser <span class="math">g</span> inyectiva <span class="math">f(a)=f(a')</span> y por ser <span class="math">f</span> inyectiva <span class="math">a=a'</span>. Si <span class="math">c\in C</span>, por ser <span class="math">g</span> sobreyectiva hay <span class="math">b</span> con <span class="math">g(b)=c</span> y por ser <span class="math">f</span> sobreyectiva hay <span class="math">a</span> con <span class="math">f(a)=b</span>; entonces <span class="math">(g\circ f)(a)=c</span>.</p><p>(2) Si <span class="math">f(a)=f(a')</span>, aplicando <span class="math">g</span> queda <span class="math">(g\circ f)(a)=(g\circ f)(a')</span> y, como <span class="math">g\circ f</span> es inyectiva, <span class="math">a=a'</span>. Contraejemplo para <span class="math">g</span>: <span class="math">A=\{1\}</span>, <span class="math">B=\{1,2\}</span>, <span class="math">C=\{1\}</span>, <span class="math">f(1)=1</span> y <span class="math">g</span> constante; <span class="math">g\circ f</span> es inyectiva (su dominio tiene un elemento) y <span class="math">g</span> no lo es.</p><p>(3) Si <span class="math">c\in C</span>, hay <span class="math">a</span> con <span class="math">g(f(a))=c</span>, y entonces <span class="math">b=f(a)</span> cumple <span class="math">g(b)=c</span>. Con el mismo <span class="math">A</span>, <span class="math">B</span> y <span class="math">C</span> de antes, <span class="math">g\circ f</span> es sobreyectiva y <span class="math">f</span> no lo es (el 2 queda vacío). <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="lab" id="07-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Predice la composición: conecta f y g como flechas y predice si g ∘ f es inyectiva o sobreyectiva</h3></div><p class="hint">Arma <span class="math">f\colon A\to B</span> y <span class="math">g\colon B\to C</span> tocando un punto y después su destino. Antes de mirar, marca tu predicción para <span class="math">g\circ f</span> y pulsa «Revelar»: aparecen las flechas de <span class="math">g\circ f</span> y la lectura dice si acertaste. El marcador cuenta tus aciertos. Busca un caso con <span class="math">g\circ f</span> biyectiva y <span class="math">g</span> no inyectiva.</p><style>
+[id="07-lab-5"] svg{width:100%;height:auto;display:block;max-height:440px;background:var(--card);border-radius:8px}
+[id="07-lab-5"] .l75-n{cursor:pointer}
+[id="07-lab-5"] .l75-n circle{fill:var(--card);stroke:var(--muted);stroke-width:2}
+[id="07-lab-5"] .l75-n text{fill:var(--ink);font:700 13px var(--f-mono);text-anchor:middle;pointer-events:none}
+[id="07-lab-5"] .l75-n.sel circle{fill:var(--accent-soft);stroke:var(--accent);stroke-width:3.5}
+[id="07-lab-5"] .l75-n:focus{outline:none}
+[id="07-lab-5"] .l75-n:focus circle{stroke-dasharray:3 2}
+[id="07-lab-5"] .l75-f{stroke:var(--accent);stroke-width:2;fill:none}
+[id="07-lab-5"] .l75-g{stroke:var(--c-tra);stroke-width:2;fill:none}
+[id="07-lab-5"] .l75-gf{stroke:var(--good);stroke-width:2.4;fill:none;stroke-dasharray:6 4}
+[id="07-lab-5"] .l75-tit{fill:var(--muted);font:700 12px var(--f-display);letter-spacing:.06em;text-anchor:middle}
+[id="07-lab-5"] .l75-pred{display:flex;flex-wrap:wrap;gap:10px 18px;font:500 .9rem var(--f-display)}
+[id="07-lab-5"] .l75-pred select{margin-left:6px}
+</style>
+<div class="opciones">
+  <label>|A|<select id="l75-na"><option>2</option><option selected>3</option><option>4</option></select></label>
+  <label>|B|<select id="l75-nb"><option>2</option><option>3</option><option selected>4</option></select></label>
+  <label>|C|<select id="l75-nc"><option>2</option><option selected>3</option><option>4</option></select></label>
+</div>
+<div class="l75-pred">
+  <label>Predigo que g ∘ f es inyectiva:<select id="l75-pi"><option value="">?</option><option value="1">sí</option><option value="0">no</option></select></label>
+  <label>y sobreyectiva:<select id="l75-ps"><option value="">?</option><option value="1">sí</option><option value="0">no</option></select></label>
+</div>
+<div class="btns"><button type="button" id="l75-rev">Revelar g ∘ f</button><button type="button" id="l75-azar">f y g al azar</button></div>
+<svg id="l75-g" viewBox="0 0 520 360" role="img" aria-label="Tres conjuntos A, B y C con las flechas de f de A en B y de g de B en C; al revelar aparecen las flechas de g compuesta con f"></svg>
+<div class="legend"><span><i style="background:var(--accent)"></i>f</span><span><i style="background:var(--c-tra)"></i>g</span><span><i style="background:var(--good)"></i>g ∘ f (al revelar)</span></div>
+<div class="readout texto" id="l75-out" aria-live="polite"></div></div><div class="prose"><p>En programación la composición es tan común que casi no se nota: <code>sorted(set(lista))</code> es la composición de <code>set</code> y <code>sorted</code>, y una tubería de la terminal como <code>cat datos.txt | sort | uniq</code> encadena tres funciones de izquierda a derecha, el orden inverso al de <span class="math">\circ</span>.</p></div></section>
+<section><h2>Inversa, inversa por la izquierda e inversa por la derecha</h2><div class="prose"><p>El sistema del gimnasio guarda la tabla socio → casillero. ¿Se puede reconstruir el socio a partir del casillero? Si dos socios comparten casillero, no: el casillero 1 no dice si es de Félix o de Hernán. Si hay un casillero vacío, tampoco del todo: el casillero 5 no tiene socio que devolver. Deshacer una función tiene dos obstáculos, y cada uno corresponde a una propiedad.</p></div><div class="enunciado enunciado-definicion" id="c07-def-inversa"><p class="enunciado-t"><b>Definición 7.14</b> <span class="nombre">(inversas)</span></p><p>Sea <span class="math">f\colon A\to B</span>.</p><ul><li>Una <b>inversa por la izquierda</b> o <b>retracción</b> (<i>left inverse</i>, <i>retraction</i>) de <span class="math">f</span> es una <span class="math">g\colon B\to A</span> con <span class="math">g\circ f=\mathrm{id}_A</span>: deshace <span class="math">f</span> si se aplica después.</li><li>Una <b>inversa por la derecha</b> o <b>sección</b> (<i>right inverse</i>, <i>section</i>) de <span class="math">f</span> es una <span class="math">h\colon B\to A</span> con <span class="math">f\circ h=\mathrm{id}_B</span>: aplicada antes, <span class="math">f</span> la deshace.</li><li>Una <b>inversa</b> (<i>inverse</i>) de <span class="math">f</span> es una función que es inversa por los dos lados. Si existe, se escribe <span class="math">f^{-1}\colon B\to A</span>, y se dice que <span class="math">f</span> es <b>invertible</b>.</li></ul></div><div class="enunciado enunciado-teorema" id="c07-teo-lados"><p class="enunciado-t"><b>Teorema 7.15</b> <span class="nombre">(cada lado, una propiedad)</span></p><p>Sea <span class="math">f\colon A\to B</span> con <span class="math">A\ne\varnothing</span>.</p><ol class="steps"><li><span><span class="math">f</span> tiene inversa por la izquierda si y solo si es inyectiva.</span></li><li><span>Si <span class="math">f</span> tiene inversa por la derecha, es sobreyectiva. Si <span class="math">f</span> es sobreyectiva y <span class="math">A</span> es finito (o, más en general, si se puede elegir un elemento de cada preimagen <span class="math">f^{-1}(\{b\})</span>), <span class="math">f</span> tiene inversa por la derecha.</span></li></ol></div><div class="prose"><p>La idea: para deshacer por la izquierda hay que saber de dónde vino cada imagen, y eso es la inyectividad; lo que no es imagen de nadie se manda a cualquier lado. Para la derecha hay que elegir, para cada <span class="math">b</span>, alguien que vaya a él, y eso es la sobreyectividad más una elección.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c07-teo-lados">Teorema 7.15</a></summary><p>(1) Si <span class="math">g\circ f=\mathrm{id}_A</span> y <span class="math">f(a)=f(a')</span>, aplicando <span class="math">g</span> queda <span class="math">a=g(f(a))=g(f(a'))=a'</span>: <span class="math">f</span> es inyectiva (es la parte (2) de <a class="ref" href="#c07-prop-composicion">Proposición 7.13</a> con <span class="math">g\circ f=\mathrm{id}_A</span>, que es inyectiva). Recíprocamente, sea <span class="math">f</span> inyectiva y fijemos <span class="math">a_0\in A</span>, que existe porque <span class="math">A\ne\varnothing</span>. Definimos <span class="math">g\colon B\to A</span> así: si <span class="math">b\in f(A)</span>, <span class="math">g(b)</span> es el único <span class="math">a</span> con <span class="math">f(a)=b</span> (único por la inyectividad); si <span class="math">b\notin f(A)</span>, <span class="math">g(b)=a_0</span>. Es una función, y <span class="math">g(f(a))=a</span> para todo <span class="math">a</span>.</p><p>(2) Si <span class="math">f\circ h=\mathrm{id}_B</span>, todo <span class="math">b\in B</span> cumple <span class="math">b=f(h(b))</span>, así que <span class="math">b\in f(A)</span>: <span class="math">f</span> es sobreyectiva (parte (3) de <a class="ref" href="#c07-prop-composicion">Proposición 7.13</a>). Recíprocamente, si <span class="math">f</span> es sobreyectiva, cada <span class="math">f^{-1}(\{b\})</span> es no vacío. Si <span class="math">A</span> es finito, numeramos sus elementos y tomamos <span class="math">h(b)</span> = el de menor número en <span class="math">f^{-1}(\{b\})</span>; en general, tomamos <span class="math">h(b)</span> = el elemento elegido de <span class="math">f^{-1}(\{b\})</span>. En los dos casos <span class="math">f(h(b))=b</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La condición sobre las elecciones no es un detalle técnico. Que <b>toda</b> sobreyección tenga inversa por la derecha es equivalente al axioma de elección, el tema del <a href="12-axioma-de-eleccion.html">capítulo 12</a>: con infinitas preimágenes y ninguna regla para escoger en ellas, nada en los otros axiomas garantiza que la elección se pueda hacer de una vez.</p></div><div class="enunciado enunciado-teorema" id="c07-teo-inversa"><p class="enunciado-t"><b>Teorema 7.16</b> <span class="nombre">(una función tiene inversa si y solo si es biyectiva)</span></p><p>Sea <span class="math">f\colon A\to B</span>. Entonces <span class="math">f</span> tiene inversa si y solo si es biyectiva. En ese caso la inversa es única, es la relación inversa <span class="math">f^{-1}=\{(b,a):(a,b)\in f\}</span> y también es biyectiva, con <span class="math">(f^{-1})^{-1}=f</span>.</p></div><div class="prose"><p>La idea: con las dos propiedades a la vez no hay que elegir nada (cada preimagen tiene un solo elemento), y si hay dos inversas, la asociatividad obliga a que sean iguales.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c07-teo-inversa">Teorema 7.16</a></summary><p>Si <span class="math">f</span> tiene inversa <span class="math">g</span>, entonces <span class="math">g\circ f=\mathrm{id}_A</span> y <span class="math">f\circ g=\mathrm{id}_B</span>, y por <a class="ref" href="#c07-teo-lados">Teorema 7.15</a> es inyectiva y sobreyectiva (el argumento de esa parte no usa <span class="math">A\ne\varnothing</span>). Recíprocamente, si <span class="math">f</span> es biyectiva, la relación inversa <span class="math">f^{-1}=\{(b,a):(a,b)\in f\}</span> es una función de <span class="math">B</span> en <span class="math">A</span>: para cada <span class="math">b</span> existe un <span class="math">a</span> con <span class="math">f(a)=b</span> (sobreyectiva) y es único (inyectiva). Por construcción <span class="math">f^{-1}(f(a))=a</span> y <span class="math">f(f^{-1}(b))=b</span>.</p><p>Unicidad: si <span class="math">g</span> y <span class="math">g'</span> son inversas de <span class="math">f</span>, entonces, por <a class="ref" href="#c07-teo-asociativa">Teorema 7.12</a>,</p><div class="math-display">g=g\circ\mathrm{id}_B=g\circ(f\circ g')=(g\circ f)\circ g'=\mathrm{id}_A\circ g'=g'.</div><p>Finalmente, las dos igualdades <span class="math">f^{-1}\circ f=\mathrm{id}_A</span> y <span class="math">f\circ f^{-1}=\mathrm{id}_B</span> dicen que <span class="math">f</span> es inversa de <span class="math">f^{-1}</span>, así que <span class="math">f^{-1}</span> es biyectiva y <span class="math">(f^{-1})^{-1}=f</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La misma cuenta da algo más: si <span class="math">f</span> tiene una inversa por la izquierda <span class="math">g</span> y una por la derecha <span class="math">h</span>, entonces <span class="math">g=g\circ(f\circ h)=(g\circ f)\circ h=h</span>, y las dos son la inversa. Por eso, cuando <span class="math">f</span> es inyectiva pero no sobreyectiva, tiene en general varias inversas por la izquierda (una por cada forma de mandar lo que sobra; más de una si <span class="math">A</span> tiene al menos dos elementos) y ninguna por la derecha.</p></div><figure class="fig fig-esquema" id="07-diagrama-7"><div class="lienzo"><svg viewBox="0 0 890 390" style="min-width:700px" role="img" aria-label="A la izquierda, una inyección f de 1, 2, 3 en a, b, c, d y una inversa por la izquierda g que devuelve a, b y c a su origen y manda d al 1; g compuesta con f es la identidad y f compuesta con g no. A la derecha, una sobreyección de 1, 2, 3, 4 en x, y, z con 1 y 2 yendo a x, y una inversa por la derecha h que elige el 2 para x; f compuesta con h es la identidad y h compuesta con f no.">
+<defs><marker id="c7d7-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker><marker id="c7d7-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-enl)"/></marker><marker id="c7d7-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<rect x="15" y="15" width="430" height="360" rx="12" class="caja"/>
+<text x="30" y="40" class="t t-xs t-b k-apl">INYECCIÓN f Y UNA INVERSA POR LA IZQUIERDA g</text>
+<path d="M140.0 75.0 Q 219.0 61.0 298.0 75.0" class="ln" style="stroke:var(--c-tra);stroke-width:2" marker-end="url(#c7d7-tra)"/>
+<path d="M139.8 162.7 Q 216.8 136.3 298.2 137.7" class="ln" style="stroke:var(--c-tra);stroke-width:2" marker-end="url(#c7d7-tra)"/>
+<path d="M139.3 250.5 Q 214.8 212.0 298.8 200.1" class="ln" style="stroke:var(--c-tra);stroke-width:2" marker-end="url(#c7d7-tra)"/>
+<path d="M300.0 75.0 Q 221.0 89.0 142.0 75.0" class="ln ln-d" style="stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#c7d7-enl)"/>
+<path d="M300.2 137.3 Q 223.2 163.7 141.8 162.3" class="ln ln-d" style="stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#c7d7-enl)"/>
+<path d="M300.7 199.5 Q 225.2 238.0 141.2 249.9" class="ln ln-d" style="stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#c7d7-enl)"/>
+<path d="M304.1 244.7 Q 211.1 175.9 137.3 86.7" class="ln ln-d" style="stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#c7d7-enl)"/>
+<circle cx="125" cy="75.0" r="15" class="caja"/><text x="125" y="79.5" class="t t-b  " text-anchor="middle">1</text>
+<circle cx="125" cy="165.0" r="15" class="caja"/><text x="125" y="169.5" class="t t-b  " text-anchor="middle">2</text>
+<circle cx="125" cy="255.0" r="15" class="caja"/><text x="125" y="259.5" class="t t-b  " text-anchor="middle">3</text>
+<circle cx="315" cy="75.0" r="15" class="caja"/><text x="315" y="79.5" class="t t-b  " text-anchor="middle">a</text>
+<circle cx="315" cy="135.0" r="15" class="caja"/><text x="315" y="139.5" class="t t-b  " text-anchor="middle">b</text>
+<circle cx="315" cy="195.0" r="15" class="caja"/><text x="315" y="199.5" class="t t-b  " text-anchor="middle">c</text>
+<circle cx="315" cy="255.0" r="15" class="c-fis"/><text x="315" y="259.5" class="t t-b  " text-anchor="middle">d</text>
+<text x="35" y="305" class="t t-s k-fis">d no es imagen de nadie: g(d) = 1 (podría ser 2 o 3).</text>
+<text x="35" y="330" class="t t-s t-b k-enl">g ∘ f = id: 1→1, 2→2, 3→3.</text>
+<text x="35" y="352" class="t t-s t-b k-fis">f ∘ g ≠ id: d → 1 → a.</text>
+<rect x="460" y="15" width="430" height="360" rx="12" class="caja"/>
+<text x="475" y="40" class="t t-xs t-b k-apl">SOBREYECCIÓN f Y UNA INVERSA POR LA DERECHA h</text>
+<path d="M585.0 75.0 Q 664.0 61.0 743.0 75.0" class="ln" style="stroke:var(--c-tra);stroke-width:2" marker-end="url(#c7d7-tra)"/>
+<path d="M584.3 130.5 Q 659.8 92.0 743.8 80.1" class="ln" style="stroke:var(--c-tra);stroke-width:2" marker-end="url(#c7d7-tra)"/>
+<path d="M584.8 192.7 Q 661.8 166.3 743.2 167.7" class="ln" style="stroke:var(--c-tra);stroke-width:2" marker-end="url(#c7d7-tra)"/>
+<path d="M585.0 255.0 Q 664.0 241.0 743.0 255.0" class="ln" style="stroke:var(--c-tra);stroke-width:2" marker-end="url(#c7d7-tra)"/>
+<path d="M745.7 79.5 Q 670.2 118.0 586.2 129.9" class="ln ln-d" style="stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#c7d7-enl)"/>
+<path d="M745.2 167.3 Q 668.2 193.7 586.8 192.3" class="ln ln-d" style="stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#c7d7-enl)"/>
+<path d="M745.0 255.0 Q 666.0 269.0 587.0 255.0" class="ln ln-d" style="stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#c7d7-enl)"/>
+<circle cx="570" cy="75.0" r="15" class="caja"/><text x="570" y="79.5" class="t t-b  " text-anchor="middle">1</text>
+<circle cx="570" cy="135.0" r="15" class="caja"/><text x="570" y="139.5" class="t t-b  " text-anchor="middle">2</text>
+<circle cx="570" cy="195.0" r="15" class="caja"/><text x="570" y="199.5" class="t t-b  " text-anchor="middle">3</text>
+<circle cx="570" cy="255.0" r="15" class="caja"/><text x="570" y="259.5" class="t t-b  " text-anchor="middle">4</text>
+<circle cx="760" cy="75.0" r="15" class="c-fis"/><text x="760" y="79.5" class="t t-b  " text-anchor="middle">x</text>
+<circle cx="760" cy="165.0" r="15" class="caja"/><text x="760" y="169.5" class="t t-b  " text-anchor="middle">y</text>
+<circle cx="760" cy="255.0" r="15" class="caja"/><text x="760" y="259.5" class="t t-b  " text-anchor="middle">z</text>
+<text x="480" y="305" class="t t-s k-fis">x tiene dos preimágenes, 1 y 2: h elige el 2.</text>
+<text x="480" y="330" class="t t-s t-b k-enl">f ∘ h = id: x→x, y→y, z→z.</text>
+<text x="480" y="352" class="t t-s t-b k-fis">h ∘ f ≠ id: 1 → x → 2.</text>
+</svg></div><figcaption><b>Una inversa por cada lado.</b> A la izquierda, una inyección <span class="math">f</span> de <span class="math">\{1,2,3\}</span> en <span class="math">\{a,b,c,d\}</span> (en morado) y una inversa por la izquierda <span class="math">g</span> (en verde, de vuelta): <span class="math">a</span>, <span class="math">b</span> y <span class="math">c</span> vuelven a su origen y <span class="math">d</span>, que nadie alcanza, se manda al 1, aunque podría ir a cualquiera. Debajo, <span class="math">g\circ f=\mathrm{id}</span> se cumple; <span class="math">f\circ g</span> manda <span class="math">d</span> a <span class="math">a</span>, así que no es la identidad. A la derecha, una sobreyección de <span class="math">\{1,2,3,4\}</span> en <span class="math">\{x,y,z\}</span> con <span class="math">1</span> y <span class="math">2</span> yendo a <span class="math">x</span>, y una inversa por la derecha <span class="math">h</span> que elige el 2 como representante de <span class="math">x</span>. Debajo, <span class="math">f\circ h=\mathrm{id}</span> y <span class="math">h\circ f</span> manda el 1 al 2.</figcaption></figure><div class="lab" id="07-lab-6"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Inversa por un solo lado: construye una inversa por la izquierda y mira por qué ninguna sirve por la derecha</h3></div><p class="hint">La función <span class="math">f</span> es inyectiva y no sobreyectiva. Elige con los selectores adónde manda <span class="math">g</span> cada elemento del codominio. La lectura comprueba <span class="math">g\circ f=\mathrm{id}</span> y <span class="math">f\circ g=\mathrm{id}</span> elemento por elemento y marca dónde fallan. Cambia a la sobreyección para construir una inversa por la derecha y cuenta cuántas hay.</p><style>
+[id="07-lab-6"] svg{width:100%;height:auto;display:block;max-height:400px;background:var(--card);border-radius:8px}
+[id="07-lab-6"] .l76-n circle{fill:var(--card);stroke:var(--muted);stroke-width:2}
+[id="07-lab-6"] .l76-n text{fill:var(--ink);font:700 13px var(--f-mono);text-anchor:middle}
+[id="07-lab-6"] .l76-n.mal circle{fill:var(--warm-soft);stroke:var(--warm);stroke-width:3.5}
+[id="07-lab-6"] .l76-n.bien circle{stroke:var(--good);stroke-width:3}
+[id="07-lab-6"] .l76-f{stroke:var(--accent);stroke-width:2.2;fill:none}
+[id="07-lab-6"] .l76-g{stroke:var(--good);stroke-width:2;fill:none;stroke-dasharray:6 4}
+[id="07-lab-6"] .l76-tit{fill:var(--muted);font:700 12px var(--f-display);letter-spacing:.06em;text-anchor:middle}
+[id="07-lab-6"] .l76-sel{display:flex;flex-wrap:wrap;gap:8px 16px;font:600 .9rem var(--f-mono)}
+</style>
+<div class="opciones"><label>Función f<select id="l76-ej">
+  <option value="iny">Inyectiva, no sobreyectiva</option>
+  <option value="sob">Sobreyectiva, no inyectiva</option>
+</select></label></div>
+<div class="l76-sel" id="l76-sel"></div>
+<svg id="l76-g" viewBox="0 0 440 300" role="img" aria-label="La función f con flechas de izquierda a derecha y la función g que propones con flechas punteadas de vuelta"></svg>
+<div class="legend"><span><i style="background:var(--accent)"></i>f, de izquierda a derecha</span><span><i style="background:var(--good)"></i>g, tu propuesta de vuelta</span><span><i style="background:var(--warm)"></i>donde falla la identidad</span></div>
+<div class="readout texto" id="l76-out" aria-live="polite"></div></div><figure class="fig fig-flujo" id="07-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 440" style="min-width:620px" role="img" aria-label="Diagrama de flujo con dos preguntas independientes. Desde f de A en B salen dos ramas. A la izquierda: si dos elementos de A van al mismo lugar, f no es inyectiva y no tiene inversa por la izquierda; si no, es inyectiva y la tiene. A la derecha: si algún elemento de B queda sin flecha, f no es sobreyectiva y no tiene inversa por la derecha; si no, es sobreyectiva y la tiene, eligiendo un elemento de cada preimagen. Las dos respuestas positivas se juntan abajo: f es biyectiva y su inversa única es la relación inversa.">
+<defs><marker id="c7d8-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="c7d8-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-enl)"/></marker><marker id="c7d8-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-fis)"/></marker></defs>
+<rect x="300" y="15" width="160" height="40" rx="10" class="caja"/><text x="380" y="40" class="t t-b" text-anchor="middle">f : A → B</text>
+
+<line x1="350" y1="55" x2="200" y2="84" class="ln" marker-end="url(#c7d8-m)"/>
+<line x1="410" y1="55" x2="560" y2="84" class="ln" marker-end="url(#c7d8-m)"/>
+
+<path d="M190 85 L320 130 L190 175 L60 130 Z" class="c-apl"/><text x="190" y="127" class="t t-s t-b k-apl" text-anchor="middle">¿dos elementos de A</text>
+<text x="190" y="143" class="t t-s t-b k-apl" text-anchor="middle">van al mismo lugar?</text>
+<path d="M570 85 L700 130 L570 175 L440 130 Z" class="c-apl"/><text x="570" y="127" class="t t-s t-b k-apl" text-anchor="middle">¿algún elemento de B</text>
+<text x="570" y="143" class="t t-s t-b k-apl" text-anchor="middle">queda sin flecha?</text>
+
+<line x1="190" y1="175" x2="105" y2="228" class="ln" style="stroke:var(--c-fis);stroke-width:1.8" marker-end="url(#c7d8-fis)"/>
+<text x="130" y="200" class="t t-s t-b k-fis" text-anchor="middle">sí</text>
+<line x1="190" y1="175" x2="280" y2="228" class="ln" style="stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#c7d8-enl)"/>
+<text x="255" y="200" class="t t-s t-b k-enl" text-anchor="middle">no</text>
+<line x1="570" y1="175" x2="480" y2="228" class="ln" style="stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#c7d8-enl)"/>
+<text x="505" y="200" class="t t-s t-b k-enl" text-anchor="middle">no</text>
+<line x1="570" y1="175" x2="655" y2="228" class="ln" style="stroke:var(--c-fis);stroke-width:1.8" marker-end="url(#c7d8-fis)"/>
+<text x="630" y="200" class="t t-s t-b k-fis" text-anchor="middle">sí</text>
+
+<rect x="15" y="230" width="170" height="80" rx="10" class="c-fis"/><text x="100" y="265" class="t t-s t-b" text-anchor="middle">no es inyectiva:</text>
+<text x="100" y="281" class="t t-s t-b" text-anchor="middle">sin inversa izquierda</text>
+<rect x="195" y="230" width="175" height="80" rx="10" class="c-enl"/><text x="282.5" y="265" class="t t-s t-b" text-anchor="middle">inyectiva:</text>
+<text x="282.5" y="281" class="t t-s t-b" text-anchor="middle">con inversa izquierda</text>
+<rect x="390" y="230" width="175" height="80" rx="10" class="c-enl"/><text x="477.5" y="254" class="t t-s t-b" text-anchor="middle">sobreyectiva:</text>
+<text x="477.5" y="270" class="t t-s t-b" text-anchor="middle">con inversa derecha</text>
+<text x="477.5" y="287" class="t t-xs t-m" text-anchor="middle">(eligiendo un elemento</text>
+<text x="477.5" y="300" class="t t-xs t-m" text-anchor="middle">de cada preimagen)</text>
+<rect x="575" y="230" width="170" height="80" rx="10" class="c-fis"/><text x="660" y="265" class="t t-s t-b" text-anchor="middle">no es sobreyectiva:</text>
+<text x="660" y="281" class="t t-s t-b" text-anchor="middle">sin inversa derecha</text>
+
+<line x1="282" y1="310" x2="370" y2="368" class="ln" style="stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#c7d8-enl)"/>
+<line x1="478" y1="310" x2="390" y2="368" class="ln" style="stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#c7d8-enl)"/>
+<text x="380" y="340" class="t t-xs t-m" text-anchor="middle">las dos</text>
+<rect x="200" y="370" width="360" height="55" rx="10" class="c-enl"/><text x="380" y="394" class="t t-b" text-anchor="middle">biyectiva: inversa única f⁻¹,</text>
+<text x="380" y="410" class="t t-b" text-anchor="middle">que es la relación inversa</text>
+</svg></div><figcaption><b>¿Tiene inversa? Un esquema de decisión.</b> Un diagrama de flujo que empieza en «<span class="math">f\colon A\to B</span>» y se abre en dos preguntas independientes, que se hacen siempre las dos. A la izquierda: «¿dos elementos van al mismo lugar?». Si la respuesta es sí, <span class="math">f</span> no es inyectiva y no tiene inversa por la izquierda; si es no, la tiene. A la derecha: «¿algún elemento de <span class="math">B</span> queda sin flecha?». Si es sí, no es sobreyectiva y no tiene inversa por la derecha; si es no, la tiene (eligiendo un representante en cada preimagen). Las dos respuestas positivas se juntan abajo en «biyectiva: inversa única <span class="math">f^{-1}</span>, que es la relación inversa».</figcaption></figure></section>
+<section><h2>Restricción, extensión y función característica</h2><div class="prose"><p>A veces una función sirve, pero en otro dominio. El gimnasio abre una sucursal y hereda la asignación solo para los socios que se mudan; o abre inscripciones y necesita asignar casillero a socios nuevos sin mover a los viejos.</p></div><div class="enunciado enunciado-definicion" id="c07-def-restriccion"><p class="enunciado-t"><b>Definición 7.17</b> <span class="nombre">(restricción y extensión)</span></p><p>Sea <span class="math">f\colon A\to B</span> y <span class="math">C\subseteq A</span>. La <b>restricción</b> (<i>restriction</i>) de <span class="math">f</span> a <span class="math">C</span> es la función <span class="math">f|_C\colon C\to B</span>, <span class="math">f|_C(c)=f(c)</span>; como conjunto, <span class="math">f|_C=f\cap(C\times B)</span>. Si <span class="math">A\subseteq A'</span> y <span class="math">F\colon A'\to B</span> cumple <span class="math">F|_A=f</span>, se dice que <span class="math">F</span> es una <b>extensión</b> (<i>extension</i>) de <span class="math">f</span>.</p></div><div class="prose"><p>Restringir puede arreglar una función: <span class="math">x\mapsto x^2</span> no es inyectiva en <span class="math">\mathbb{R}</span>, pero su restricción a <span class="math">[0,\infty)</span> sí lo es, y por eso la raíz cuadrada se define como la inversa de esa restricción. Extender, en cambio, casi nunca es único: la función <span class="math">f\colon\{1,2\}\to\mathbb{R}</span> con <span class="math">f(1)=f(2)=0</span> se extiende a <span class="math">\{1,2,3\}</span> de tantas formas como valores hay para <span class="math">f(3)</span>. Como conjuntos de pares, la restricción es un subconjunto y la extensión es un superconjunto: <span class="math">f|_C\subseteq f\subseteq F</span>.</p><p>Esta mirada da una herramienta para pegar funciones. Si <span class="math">f\colon A\to B</span> y <span class="math">g\colon C\to B</span> coinciden en <span class="math">A\cap C</span>, la unión <span class="math">f\cup g</span> es una función de <span class="math">A\cup C</span> en <span class="math">B</span> que extiende a las dos. Así se definen las funciones por tramos, como el valor absoluto: <span class="math">x</span> en <span class="math">[0,\infty)</span> y <span class="math">-x</span> en <span class="math">(-\infty,0]</span>, que coinciden en el 0.</p><p>Un tipo de función convierte los subconjuntos en funciones. Imagina la lista de asistencia de una clase: junto a cada nombre, un 1 si vino y un 0 si no. La lista describe el subconjunto de los que vinieron.</p></div><div class="enunciado enunciado-definicion" id="c07-def-caracteristica"><p class="enunciado-t"><b>Definición 7.18</b> <span class="nombre">(función característica)</span></p><p>Sea <span class="math">X</span> un conjunto y <span class="math">C\subseteq X</span>. La <b>función característica</b> o indicadora (<i>characteristic function</i>, <i>indicator function</i>) de <span class="math">C</span> es <span class="math">\chi_C\colon X\to\{0,1\}</span>,</p><div class="math-display">\chi_C(x)=\begin{cases}1 &amp; \text{si } x\in C,\\ 0 &amp; \text{si } x\notin C.\end{cases}</div></div><div class="prose"><p>Con <span class="math">X=\{1,2,3,4,5\}</span> y <span class="math">C=\{2,3,5\}</span>, <span class="math">\chi_C</span> es la lista <span class="math">0,1,1,0,1</span>. Con <span class="math">C=\varnothing</span> es la función constante 0 y con <span class="math">C=X</span>, la constante 1. Lo importante es que la correspondencia funciona en los dos sentidos: toda función <span class="math">\varphi\colon X\to\{0,1\}</span> es la característica de un único conjunto, <span class="math">\varphi^{-1}(\{1\})</span>.</p></div><div class="enunciado enunciado-proposicion" id="c07-prop-caracteristica"><p class="enunciado-t"><b>Proposición 7.19</b> <span class="nombre">(los subconjuntos son funciones a {0, 1})</span></p><p>Para todo conjunto <span class="math">X</span>, la función <span class="math">\Phi\colon\mathcal{P}(X)\to\{0,1\}^X</span>, <span class="math">\Phi(C)=\chi_C</span>, es una biyección, con inversa <span class="math">\varphi\mapsto\varphi^{-1}(\{1\})</span>. Además, para <span class="math">C,D\subseteq X</span>,</p><div class="math-display">\chi_{C\cap D}=\chi_C\cdot\chi_D,\qquad \chi_{C^c}=1-\chi_C,\qquad \chi_{C\cup D}=\chi_C+\chi_D-\chi_C\cdot\chi_D.</div></div><div class="prose"><p>La idea: un subconjunto es una respuesta sí o no para cada elemento, y una función a <span class="math">\{0,1\}</span> es exactamente lo mismo; las operaciones de conjuntos se vuelven aritmética de ceros y unos.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c07-prop-caracteristica">Proposición 7.19</a></summary><p>Sea <span class="math">\Psi(\varphi)=\varphi^{-1}(\{1\})</span>. Para <span class="math">C\subseteq X</span>, <span class="math">\Psi(\Phi(C))=\{x:\chi_C(x)=1\}=C</span>. Para <span class="math">\varphi\colon X\to\{0,1\}</span> y <span class="math">C=\Psi(\varphi)</span>, en cada <span class="math">x</span>: si <span class="math">\varphi(x)=1</span>, <span class="math">x\in C</span> y <span class="math">\chi_C(x)=1</span>; si <span class="math">\varphi(x)=0</span>, <span class="math">x\notin C</span> y <span class="math">\chi_C(x)=0</span>. Así <span class="math">\Phi(\Psi(\varphi))=\varphi</span>. Las dos composiciones son identidades y, por <a class="ref" href="#c07-teo-inversa">Teorema 7.16</a>, <span class="math">\Phi</span> es biyectiva con inversa <span class="math">\Psi</span>.</p><p>Para las fórmulas basta revisar cada <span class="math">x</span>. <span class="math">\chi_C(x)\chi_D(x)</span> vale 1 si y solo si los dos factores valen 1, es decir, si <span class="math">x\in C\cap D</span>. <span class="math">1-\chi_C(x)</span> vale 1 si y solo si <span class="math">x\notin C</span>. Y <span class="math">\chi_C+\chi_D-\chi_C\chi_D</span> vale <span class="math">0</span> si <span class="math">x</span> no está en ninguno, <span class="math">1+0-0=1</span> o <span class="math">0+1-0=1</span> si está en uno solo, y <span class="math">1+1-1=1</span> si está en los dos. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-comparacion" id="07-diagrama-9"><div class="lienzo"><svg viewBox="0 0 865 390" style="min-width:700px" role="img" aria-label="A la izquierda, los ocho subconjuntos de 1, 2, 3 con su función característica escrita como tres bits: vacío es 000, el 3 es 001, el 2 es 010 y así hasta 1, 2, 3, que es 111. A la derecha, operaciones hechas con bits: 1, 2 intersección 2, 3 es 110 AND 011 igual a 010, que es el 2; 1 unión 3 es 100 OR 001 igual a 101; el complemento de 1 es NOT 100 igual a 011, que es 2, 3.">
+<rect x="15" y="15" width="380" height="360" rx="12" class="caja"/>
+<text x="30" y="42" class="t t-xs t-b k-apl">SUBCONJUNTO DE {1, 2, 3}</text>
+<text x="260" y="42" class="t t-xs t-b k-enl">χ(1) χ(2) χ(3)</text>
+<line x1="25" y1="50" x2="385" y2="50" class="ln" style="stroke-width:.6"/>
+<text x="40" y="72" class="t t-b">∅</text>
+<rect x="258" y="55" width="28" height="24" rx="5" class="caja"/><text x="272" y="72" class="t t-mono t-b" text-anchor="middle">0</text>
+<rect x="294" y="55" width="28" height="24" rx="5" class="caja"/><text x="308" y="72" class="t t-mono t-b" text-anchor="middle">0</text>
+<rect x="330" y="55" width="28" height="24" rx="5" class="caja"/><text x="344" y="72" class="t t-mono t-b" text-anchor="middle">0</text>
+
+<line x1="25" y1="88" x2="385" y2="88" class="ln" style="stroke-width:.6"/>
+<text x="40" y="110" class="t t-b">{3}</text>
+<rect x="258" y="93" width="28" height="24" rx="5" class="caja"/><text x="272" y="110" class="t t-mono t-b" text-anchor="middle">0</text>
+<rect x="294" y="93" width="28" height="24" rx="5" class="caja"/><text x="308" y="110" class="t t-mono t-b" text-anchor="middle">0</text>
+<rect x="330" y="93" width="28" height="24" rx="5" class="c-enl"/><text x="344" y="110" class="t t-mono t-b" text-anchor="middle">1</text>
+
+<line x1="25" y1="126" x2="385" y2="126" class="ln" style="stroke-width:.6"/>
+<text x="40" y="148" class="t t-b">{2}</text>
+<rect x="258" y="131" width="28" height="24" rx="5" class="caja"/><text x="272" y="148" class="t t-mono t-b" text-anchor="middle">0</text>
+<rect x="294" y="131" width="28" height="24" rx="5" class="c-enl"/><text x="308" y="148" class="t t-mono t-b" text-anchor="middle">1</text>
+<rect x="330" y="131" width="28" height="24" rx="5" class="caja"/><text x="344" y="148" class="t t-mono t-b" text-anchor="middle">0</text>
+
+<line x1="25" y1="164" x2="385" y2="164" class="ln" style="stroke-width:.6"/>
+<text x="40" y="186" class="t t-b">{2, 3}</text>
+<rect x="258" y="169" width="28" height="24" rx="5" class="caja"/><text x="272" y="186" class="t t-mono t-b" text-anchor="middle">0</text>
+<rect x="294" y="169" width="28" height="24" rx="5" class="c-enl"/><text x="308" y="186" class="t t-mono t-b" text-anchor="middle">1</text>
+<rect x="330" y="169" width="28" height="24" rx="5" class="c-enl"/><text x="344" y="186" class="t t-mono t-b" text-anchor="middle">1</text>
+
+<line x1="25" y1="202" x2="385" y2="202" class="ln" style="stroke-width:.6"/>
+<text x="40" y="224" class="t t-b">{1}</text>
+<rect x="258" y="207" width="28" height="24" rx="5" class="c-enl"/><text x="272" y="224" class="t t-mono t-b" text-anchor="middle">1</text>
+<rect x="294" y="207" width="28" height="24" rx="5" class="caja"/><text x="308" y="224" class="t t-mono t-b" text-anchor="middle">0</text>
+<rect x="330" y="207" width="28" height="24" rx="5" class="caja"/><text x="344" y="224" class="t t-mono t-b" text-anchor="middle">0</text>
+
+<line x1="25" y1="240" x2="385" y2="240" class="ln" style="stroke-width:.6"/>
+<text x="40" y="262" class="t t-b">{1, 3}</text>
+<rect x="258" y="245" width="28" height="24" rx="5" class="c-enl"/><text x="272" y="262" class="t t-mono t-b" text-anchor="middle">1</text>
+<rect x="294" y="245" width="28" height="24" rx="5" class="caja"/><text x="308" y="262" class="t t-mono t-b" text-anchor="middle">0</text>
+<rect x="330" y="245" width="28" height="24" rx="5" class="c-enl"/><text x="344" y="262" class="t t-mono t-b" text-anchor="middle">1</text>
+
+<line x1="25" y1="278" x2="385" y2="278" class="ln" style="stroke-width:.6"/>
+<text x="40" y="300" class="t t-b">{1, 2}</text>
+<rect x="258" y="283" width="28" height="24" rx="5" class="c-enl"/><text x="272" y="300" class="t t-mono t-b" text-anchor="middle">1</text>
+<rect x="294" y="283" width="28" height="24" rx="5" class="c-enl"/><text x="308" y="300" class="t t-mono t-b" text-anchor="middle">1</text>
+<rect x="330" y="283" width="28" height="24" rx="5" class="caja"/><text x="344" y="300" class="t t-mono t-b" text-anchor="middle">0</text>
+
+<line x1="25" y1="316" x2="385" y2="316" class="ln" style="stroke-width:.6"/>
+<text x="40" y="338" class="t t-b">{1, 2, 3}</text>
+<rect x="258" y="321" width="28" height="24" rx="5" class="c-enl"/><text x="272" y="338" class="t t-mono t-b" text-anchor="middle">1</text>
+<rect x="294" y="321" width="28" height="24" rx="5" class="c-enl"/><text x="308" y="338" class="t t-mono t-b" text-anchor="middle">1</text>
+<rect x="330" y="321" width="28" height="24" rx="5" class="c-enl"/><text x="344" y="338" class="t t-mono t-b" text-anchor="middle">1</text>
+
+<rect x="410" y="15" width="440" height="360" rx="12" class="caja"/>
+<text x="425" y="42" class="t t-xs t-b k-tra">LAS OPERACIONES SON BIT A BIT</text>
+<text x="430" y="85" class="t t-b">{1, 2} ∩ {2, 3}</text>
+<text x="430" y="115" class="t t-mono t-b k-tra">110 AND 011 = 010</text>
+<text x="430" y="140" class="t t-s t-m">que es {2}</text>
+<text x="430" y="180" class="t t-b">{1} ∪ {3}</text>
+<text x="430" y="210" class="t t-mono t-b k-tra">100 OR 001 = 101</text>
+<text x="430" y="235" class="t t-s t-m">que es {1, 3}</text>
+<text x="430" y="275" class="t t-b">{1}ᶜ</text>
+<text x="430" y="305" class="t t-mono t-b k-tra">NOT 100 = 011</text>
+<text x="430" y="330" class="t t-s t-m">que es {2, 3}</text>
+<text x="425" y="360" class="t t-s t-m">Cada subconjunto es una lista de sí y no.</text>
+</svg></div><figcaption><b>Subconjuntos y vectores de bits.</b> Una tabla con los 8 subconjuntos de <span class="math">X=\{1,2,3\}</span> en una columna y, a su lado, su función característica escrita como tres bits <span class="math">\chi(1)\chi(2)\chi(3)</span>: <span class="math">\varnothing</span> es 000, <span class="math">\{3\}</span> es 001, <span class="math">\{2\}</span> es 010, y así hasta <span class="math">\{1,2,3\}</span>, que es 111. A la derecha, dos ejemplos de operaciones hechas con bits: <span class="math">\{1,2\}\cap\{2,3\}</span> es 110 AND 011 = 010, que es <span class="math">\{2\}</span>, y el complemento de <span class="math">\{1\}</span> es NOT 100 = 011, que es <span class="math">\{2,3\}</span>.</figcaption></figure><div class="prose"><p>Esta biyección explica la cuenta del <a href="04-conjuntos-y-operaciones.html">capítulo 4</a>: un conjunto de <span class="math">n</span> elementos tiene <span class="math">2^n</span> subconjuntos porque hay <span class="math">2^n</span> listas de <span class="math">n</span> ceros y unos, y por eso algunos libros escriben <span class="math">2^X</span> en lugar de <span class="math">\mathcal{P}(X)</span>. Para conjuntos infinitos, <span class="math">\{0,1\}^{\mathbb{N}}</span> son las sucesiones infinitas de ceros y unos, y el <a href="10-cardinales.html">capítulo 10</a> las usa para medir el tamaño de <span class="math">\mathcal{P}(\mathbb{N})</span>.</p><p>Los conjuntos de bits del <a href="04-conjuntos-y-operaciones.html">capítulo 4</a>, los permisos <code>rwx</code> de Linux y los filtros de pandas (<code>df[df.edad &gt; 18]</code>) son funciones características.</p></div></section>
+<section><h2>Las funciones reales, sus gráficas y su catálogo están en Funciones</h2><div class="prose"><p>Este capítulo trata la función como objeto de la teoría de conjuntos: un conjunto de pares con una condición. Las funciones de <span class="math">\mathbb{R}</span> en <span class="math">\mathbb{R}</span> que se estudian en el cálculo (polinomios, exponenciales, logaritmos, trigonométricas), sus gráficas, sus transformaciones y la manera de leer su comportamiento son el tema del curso <a href="https://aaramirez.github.io/mate-funciones/temario.html" target="_blank" rel="noopener">Funciones</a>. Todo lo de aquí vale allá: la gráfica de una función real es el conjunto de pares de la <a class="ref" href="#c07-def-funcion">Definición 7.1</a>, la prueba de la recta vertical es la condición <span class="math">\exists!</span> y la inversa de una función real existe exactamente cuando es biyectiva entre su dominio y su recorrido.</p><p>Los vectores y las matrices como funciones lineales están en <a href="https://aaramirez.github.io/mate-algebra-lineal/temario.html" target="_blank" rel="noopener">Álgebra lineal</a>, donde «inyectiva» se vuelve «núcleo cero» y «sobreyectiva», «la imagen es todo el espacio».</p><p>En el verificador Lean, la biblioteca Mathlib define <code>Function.Injective f</code> como, en esencia, <code>∀ a₁ a₂, f a₁ = f a₂ → a₁ = a₂</code>, la misma frase de la <a class="ref" href="#c07-def-tipos">Definición 7.8</a>.</p></div><div class="ml"><b>En la práctica</b><p><b>Una clave que identifica y otra que no.</b> Un sistema de inscripción guarda a cada estudiante con un número de matrícula que la base de datos declara <code>PRIMARY KEY</code> o <code>UNIQUE</code>: la asignación de estudiante a matrícula es inyectiva y la base lo garantiza rechazando duplicados. El correo electrónico parece cumplir lo mismo, hasta que dos hermanos comparten uno o alguien lo escribe con mayúsculas distintas. Cuando un equipo decide qué columna sirve de identificador, la pregunta que hace es la de este capítulo: ¿la función de la persona a ese dato es inyectiva? Si no lo es, invertirla, como el diccionario de notas de la práctica, pierde datos sin avisar.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c07-ejr-1"><p class="enunciado-t"><b>Ejercicio 7.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Sea <span class="math">A=\{1,2,3\}</span> y <span class="math">B=\{x,y\}</span>. Di cuáles de estas relaciones son funciones de <span class="math">A</span> en <span class="math">B</span> y, para las que lo sean, si son inyectivas o sobreyectivas: <span class="math">R_1=\{(1,x),(2,y),(3,x)\}</span>, <span class="math">R_2=\{(1,x),(2,y)\}</span>, <span class="math">R_3=\{(1,x),(1,y),(2,x),(3,y)\}</span>, <span class="math">R_4=\{(1,y),(2,y),(3,y)\}</span>.</p></div><details class="pista"><summary>Pista</summary><p>Cuenta las flechas que salen de cada elemento de <span class="math">A</span>; después, las que llegan a cada elemento de <span class="math">B</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">R_1</span> es función, sobreyectiva y no inyectiva (<span class="math">1</span> y <span class="math">3</span> van a <span class="math">x</span>). <span class="math">R_2</span> no es función: el 3 no tiene salida. <span class="math">R_3</span> no es función: el 1 tiene dos salidas. <span class="math">R_4</span> es función, no es inyectiva y no es sobreyectiva (<span class="math">x</span> queda sin flecha). Ninguna función de <span class="math">A</span> en <span class="math">B</span> puede ser inyectiva, porque <span class="math">|A|=3&gt;2=|B|</span>.</p></details><div class="ejercicio" id="c07-ejr-2"><p class="enunciado-t"><b>Ejercicio 7.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Sea <span class="math">f\colon\mathbb{Z}\to\mathbb{Z}</span>, <span class="math">f(n)=n^2</span>. Calcula <span class="math">f(\{-2,-1,0,1,2\})</span>, <span class="math">f^{-1}(\{0,1,2,3,4\})</span>, <span class="math">f^{-1}(\{2\})</span> y <span class="math">f(f^{-1}(\{1,2\}))</span>.</p></div><details class="pista"><summary>Pista</summary><p>Para la preimagen, pregunta qué enteros tienen el cuadrado en el conjunto.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">f(\{-2,\dots,2\})=\{0,1,4\}</span>. <span class="math">f^{-1}(\{0,1,2,3,4\})=\{-2,-1,0,1,2\}</span>. <span class="math">f^{-1}(\{2\})=\varnothing</span>, porque 2 no es un cuadrado. <span class="math">f^{-1}(\{1,2\})=\{-1,1\}</span> y su imagen es <span class="math">\{1\}</span>, estrictamente dentro de <span class="math">\{1,2\}</span>.</p></details><div class="ejercicio" id="c07-ejr-3"><p class="enunciado-t"><b>Ejercicio 7.3</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Sean <span class="math">f,g\colon\mathbb{R}\to\mathbb{R}</span>, <span class="math">f(x)=2x+3</span> y <span class="math">g(x)=x^2-1</span>. Calcula <span class="math">g\circ f</span>, <span class="math">f\circ g</span> y la inversa de <span class="math">f</span>. ¿Tiene inversa <span class="math">g</span>?</p></div><details class="pista"><summary>Pista</summary><p>Para la inversa de <span class="math">f</span>, despeja <span class="math">x</span> de <span class="math">y=2x+3</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">(g\circ f)(x)=(2x+3)^2-1=4x^2+12x+8</span> y <span class="math">(f\circ g)(x)=2(x^2-1)+3=2x^2+1</span>. <span class="math">f</span> es biyectiva y <span class="math">f^{-1}(y)=(y-3)/2</span>: en efecto <span class="math">f(f^{-1}(y))=y</span> y <span class="math">f^{-1}(f(x))=x</span>. <span class="math">g</span> no tiene inversa: no es inyectiva (<span class="math">g(1)=g(-1)=0</span>) ni sobreyectiva (<span class="math">-2</span> no es valor de <span class="math">g</span>, porque <span class="math">x^2-1\ge-1</span>).</p></details><div class="ejercicio" id="c07-ejr-4"><p class="enunciado-t"><b>Ejercicio 7.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Sea <span class="math">f\colon A\to B</span>, <span class="math">C\subseteq A</span> y <span class="math">D\subseteq B</span>. Demuestra que <span class="math">C\subseteq f^{-1}(f(C))</span> y <span class="math">f(f^{-1}(D))\subseteq D</span>. Demuestra que la primera inclusión es una igualdad para todo <span class="math">C</span> si y solo si <span class="math">f</span> es inyectiva, y que la segunda lo es para todo <span class="math">D</span> si y solo si <span class="math">f</span> es sobreyectiva.</p></div><details class="pista"><summary>Pista</summary><p>Para el «solo si», usa conjuntos de un elemento: <span class="math">C=\{a\}</span> y <span class="math">D=\{b\}</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Si <span class="math">a\in C</span>, <span class="math">f(a)\in f(C)</span>, así que <span class="math">a\in f^{-1}(f(C))</span>. Si <span class="math">b\in f(f^{-1}(D))</span>, <span class="math">b=f(a)</span> con <span class="math">f(a)\in D</span>, así que <span class="math">b\in D</span>.</p><p>Si <span class="math">f</span> es inyectiva y <span class="math">a\in f^{-1}(f(C))</span>, entonces <span class="math">f(a)=f(c)</span> para algún <span class="math">c\in C</span>, y <span class="math">a=c\in C</span>. Si <span class="math">f</span> no es inyectiva, con <span class="math">f(a)=f(a')</span> y <span class="math">a\ne a'</span>, el conjunto <span class="math">C=\{a\}</span> cumple <span class="math">a'\in f^{-1}(f(C))\setminus C</span>.</p><p>Si <span class="math">f</span> es sobreyectiva y <span class="math">b\in D</span>, hay <span class="math">a</span> con <span class="math">f(a)=b</span>; entonces <span class="math">a\in f^{-1}(D)</span> y <span class="math">b\in f(f^{-1}(D))</span>. Si no lo es, con <span class="math">b\notin f(A)</span>, el conjunto <span class="math">D=\{b\}</span> tiene <span class="math">f^{-1}(D)=\varnothing</span> y <span class="math">f(f^{-1}(D))=\varnothing\ne D</span>.</p></details><div class="ejercicio" id="c07-ejr-5"><p class="enunciado-t"><b>Ejercicio 7.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que <span class="math">f(C_1\setminus C_2)\supseteq f(C_1)\setminus f(C_2)</span> para toda <span class="math">f\colon A\to B</span> y todos <span class="math">C_1,C_2\subseteq A</span>, y da un ejemplo donde la inclusión es estricta.</p></div><details class="pista"><summary>Pista</summary><p>Para el ejemplo, piensa en dos elementos que van al mismo lugar, uno en <span class="math">C_1</span> y otro en <span class="math">C_2</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Si <span class="math">b\in f(C_1)\setminus f(C_2)</span>, hay <span class="math">a\in C_1</span> con <span class="math">f(a)=b</span>, y <span class="math">a\notin C_2</span> porque si estuviera, <span class="math">b\in f(C_2)</span>. Así <span class="math">a\in C_1\setminus C_2</span> y <span class="math">b\in f(C_1\setminus C_2)</span>. Ejemplo: <span class="math">f</span> constante igual a 0 en <span class="math">\{1,2\}</span>, <span class="math">C_1=\{1,2\}</span>, <span class="math">C_2=\{2\}</span>. Entonces <span class="math">f(C_1\setminus C_2)=f(\{1\})=\{0\}</span>, mientras <span class="math">f(C_1)\setminus f(C_2)=\{0\}\setminus\{0\}=\varnothing</span>.</p></details><div class="ejercicio" id="c07-ejr-6"><p class="enunciado-t"><b>Ejercicio 7.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Sean <span class="math">f\colon A\to B</span> y <span class="math">g\colon B\to C</span> biyectivas. Demuestra que <span class="math">g\circ f</span> es biyectiva y que <span class="math">(g\circ f)^{-1}=f^{-1}\circ g^{-1}</span>.</p></div><details class="pista"><summary>Pista</summary><p>Para vestirte te pones primero los calcetines y después los zapatos; para desvestirte, al revés. Comprueba que <span class="math">f^{-1}\circ g^{-1}</span> es inversa de <span class="math">g\circ f</span> por los dos lados y usa la unicidad.</p></details><details class="solucion"><summary>Solución</summary><p>Por <a class="ref" href="#c07-prop-composicion">Proposición 7.13</a>, <span class="math">g\circ f</span> es inyectiva y sobreyectiva. Por la asociatividad, <span class="math">(f^{-1}\circ g^{-1})\circ(g\circ f)=f^{-1}\circ(g^{-1}\circ g)\circ f=f^{-1}\circ\mathrm{id}_B\circ f=f^{-1}\circ f=\mathrm{id}_A</span>, y del mismo modo <span class="math">(g\circ f)\circ(f^{-1}\circ g^{-1})=g\circ(f\circ f^{-1})\circ g^{-1}=\mathrm{id}_C</span>. Por la unicidad de la inversa en <a class="ref" href="#c07-teo-inversa">Teorema 7.16</a>, <span class="math">(g\circ f)^{-1}=f^{-1}\circ g^{-1}</span>.</p></details><div class="ejercicio" id="c07-ejr-7"><p class="enunciado-t"><b>Ejercicio 7.7</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Sea <span class="math">f\colon\{1,2,3\}\to\{a,b,c,d\}</span> con <span class="math">f(1)=a</span>, <span class="math">f(2)=b</span>, <span class="math">f(3)=c</span>. ¿Cuántas inversas por la izquierda tiene? Sea ahora <span class="math">s\colon\{1,2,3,4\}\to\{x,y\}</span> con <span class="math">s(1)=s(2)=x</span> y <span class="math">s(3)=s(4)=y</span>. ¿Cuántas inversas por la derecha tiene?</p></div><details class="pista"><summary>Pista</summary><p>Una inversa por la izquierda está obligada en <span class="math">f(A)</span> y libre fuera. Una por la derecha elige un elemento de cada preimagen.</p></details><details class="solucion"><summary>Solución</summary><p>Una inversa por la izquierda <span class="math">g</span> debe cumplir <span class="math">g(a)=1</span>, <span class="math">g(b)=2</span>, <span class="math">g(c)=3</span>, y <span class="math">g(d)</span> puede ser cualquiera de los 3 elementos: hay 3. Una inversa por la derecha <span class="math">h</span> de <span class="math">s</span> debe elegir <span class="math">h(x)\in\{1,2\}</span> y <span class="math">h(y)\in\{3,4\}</span>: hay <span class="math">2\cdot2=4</span>. En general, una inyección finita tiene <span class="math">|A|^{|B\setminus f(A)|}</span> inversas por la izquierda (si <span class="math">A\ne\varnothing</span>) y una sobreyección tiene <span class="math">\prod_b|f^{-1}(\{b\})|</span> inversas por la derecha.</p></details><div class="ejercicio" id="c07-ejr-8"><p class="enunciado-t"><b>Ejercicio 7.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Sean <span class="math">f\colon A\to B</span> y <span class="math">g\colon B\to A</span> con <span class="math">g\circ f=\mathrm{id}_A</span>. Demuestra que <span class="math">f</span> es inyectiva, que <span class="math">g</span> es sobreyectiva y que <span class="math">f\circ g\colon B\to B</span> cumple <span class="math">(f\circ g)\circ(f\circ g)=f\circ g</span>. ¿Qué conjunto deja fijo <span class="math">f\circ g</span>?</p></div><details class="pista"><summary>Pista</summary><p>Para la última parte, desarrolla <span class="math">f\circ(g\circ f)\circ g</span>. Un <span class="math">b</span> queda fijo si <span class="math">f(g(b))=b</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Por <a class="ref" href="#c07-prop-composicion">Proposición 7.13</a>, como <span class="math">g\circ f=\mathrm{id}_A</span> es inyectiva y sobreyectiva, <span class="math">f</span> es inyectiva y <span class="math">g</span> es sobreyectiva. Por la asociatividad, <span class="math">(f\circ g)\circ(f\circ g)=f\circ(g\circ f)\circ g=f\circ\mathrm{id}_A\circ g=f\circ g</span>: aplicar <span class="math">f\circ g</span> dos veces es lo mismo que una (es <b>idempotente</b>). Si <span class="math">b=f(a)</span>, entonces <span class="math">f(g(b))=f(g(f(a)))=f(a)=b</span>; recíprocamente, si <span class="math">f(g(b))=b</span>, entonces <span class="math">b\in f(A)</span>. El conjunto de puntos fijos es exactamente el recorrido <span class="math">f(A)</span>: <span class="math">f\circ g</span> proyecta <span class="math">B</span> sobre <span class="math">f(A)</span>.</p></details><div class="ejercicio" id="c07-ejr-9"><p class="enunciado-t"><b>Ejercicio 7.9</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Sea <span class="math">X</span> un conjunto no vacío. Demuestra que no existe una función sobreyectiva <span class="math">F\colon X\to\{0,1\}^X</span>. Sugerencia: dada <span class="math">F</span>, define <span class="math">\varphi(x)=1-F(x)(x)</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">F(x)</span> es una función de <span class="math">X</span> en <span class="math">\{0,1\}</span>, así que <span class="math">F(x)(x)</span> es un 0 o un 1. Compara <span class="math">\varphi</span> con <span class="math">F(x)</span> en el punto <span class="math">x</span>.</p></details><details class="solucion"><summary>Solución</summary><p>La función <span class="math">\varphi\colon X\to\{0,1\}</span> está bien definida. Si <span class="math">F</span> fuera sobreyectiva, habría <span class="math">x_0</span> con <span class="math">F(x_0)=\varphi</span>, y evaluando en <span class="math">x_0</span>: <span class="math">F(x_0)(x_0)=\varphi(x_0)=1-F(x_0)(x_0)</span>, que es imposible porque un 0 o un 1 no es igual a uno menos sí mismo. Por <a class="ref" href="#c07-prop-caracteristica">Proposición 7.19</a>, esto dice que ninguna <span class="math">X\to\mathcal{P}(X)</span> es sobreyectiva: es el teorema de Cantor del <a href="09-cardinalidad.html">capítulo 9</a>, y <span class="math">\varphi</span> es la función característica del conjunto diagonal <span class="math">\{x:x\notin F^{*}(x)\}</span>, donde <span class="math">F^{*}(x)=F(x)^{-1}(\{1\})</span>.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisar mi demostración</h3></div><div class="code-copia"><pre><code>Te paso mi demostración de que si $g\circ f$ es inyectiva entonces $f$ es inyectiva. Revísala línea por línea: dime qué hipótesis usa cada paso, si en algún momento usé sin querer que $g$ es inyectiva y cómo la escribiría alguien que corrige un examen de primer año. No me des la demostración completa si la mía tiene un error: dame solo una pista.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Inversas en mi propio ejemplo</h3></div><div class="code-copia"><pre><code>Dame tres funciones entre conjuntos de mi vida diaria (estudiantes y salones, productos y códigos de barra, teléfonos y personas) y para cada una pregúntame si es inyectiva y si es sobreyectiva antes de decírmelo. Después pídeme que construya una inversa por la izquierda o por la derecha cuando exista y corrige lo que yo proponga.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Una función de <span class="math">A</span> en <span class="math">B</span> es un conjunto de pares en el que cada elemento de <span class="math">A</span> aparece exactamente una vez; nada más. Con esa definición se calculan imágenes y preimágenes: la preimagen respeta uniones, intersecciones y complementos, mientras que la imagen solo respeta las uniones, salvo que la función sea inyectiva. Inyectiva es no repetir llegadas, sobreyectiva es no dejar huecos y biyectiva es las dos cosas; entre conjuntos finitos del mismo tamaño, una sola alcanza, y en los infinitos no. La composición es asociativa y transmite esas propiedades, y deshacer una función tiene dos obstáculos que corresponden a dos lados: la inyectividad da una inversa por la izquierda y la sobreyectividad, con una elección, una por la derecha. Por eso, <b>una función tiene inversa si y solo si es biyectiva</b>.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué dos defectos prohíbe la condición <span class="math">\exists!</span> en la definición de función?</summary><p>Que un elemento del dominio quede sin salida (lo prohíbe «existe») y que tenga dos salidas (lo prohíbe «a lo sumo uno»).</p></details><details><summary>¿Cuál es la diferencia entre el codominio y el recorrido?</summary><p>El codominio <span class="math">B</span> es el conjunto donde la función toma valores, fijado al escribir <span class="math">f\colon A\to B</span>; el recorrido <span class="math">f(A)</span> son los valores que efectivamente alcanza. Son iguales si y solo si <span class="math">f</span> es sobreyectiva.</p></details><details><summary>¿Tiene sentido <span class="math">f^{-1}(\{3\})</span> si <span class="math">f</span> no es biyectiva?</summary><p>Sí: es la preimagen, el conjunto de los elementos que van a 3, y está definida para toda función. Puede ser vacía o tener muchos elementos.</p></details><details><summary>¿Cuál de las dos, imagen o preimagen, respeta la intersección siempre?</summary><p>La preimagen. La imagen solo cumple <span class="math">f(C_1\cap C_2)\subseteq f(C_1)\cap f(C_2)</span>, con igualdad para todos los conjuntos si y solo si <span class="math">f</span> es inyectiva.</p></details><details><summary>Si <span class="math">g\circ f</span> es sobreyectiva, ¿cuál de las dos funciones tiene que ser sobreyectiva?</summary><p><span class="math">g</span>, la que se aplica al final. <span class="math">f</span> puede dejar huecos.</p></details><details><summary>¿Por qué una inyección de <span class="math">\{1,2\}</span> en <span class="math">\{a,b,c\}</span> no tiene inversa por la derecha?</summary><p>Porque tener inversa por la derecha obliga a ser sobreyectiva, y una función de dos elementos no alcanza los tres de <span class="math">\{a,b,c\}</span>.</p></details><details><summary>¿Cuántos subconjuntos tiene un conjunto de 6 elementos y por qué?</summary><p><span class="math">2^6=64</span>: cada subconjunto corresponde a su función característica, una lista de 6 ceros y unos.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es una función parcial y cómo la representan los lenguajes de programación con tipos como <code>Optional</code> o <code>Maybe</code>?<small>Pista: busca «partial function Option type Maybe».</small></li><li>¿Qué es un monomorfismo y un epimorfismo en teoría de categorías, y por qué en algunas categorías un epimorfismo no es sobreyectivo?<small>Pista: busca «epimorphism not surjective rings Z to Q».</small></li><li>¿Qué es una función de hash criptográfica y qué significa que sea «resistente a colisiones»?<small>Pista: busca «collision resistance SHA-256».</small></li><li>¿Qué es la «currificación» de una función de dos variables y qué relación tiene con <span class="math">C^{A\times B}</span> y <span class="math">(C^B)^A</span>?<small>Pista: busca «currying Haskell Curry exponential law sets».</small></li><li>¿Qué dice el axioma de reemplazo de Zermelo-Fraenkel sobre la imagen de un conjunto por una función definida por una fórmula?<small>Pista: busca «axiom schema of replacement Fraenkel 1922».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://richardhammack.github.io/BookOfProof/" target="_blank" rel="noopener">Book of Proof <small>el libro abierto de Richard Hammack, con un capítulo entero sobre funciones, imágenes, preimágenes e inversas, y muchos ejercicios, en inglés</small></a><a class="vid" href="https://mathshistory.st-andrews.ac.uk/Biographies/Dirichlet/" target="_blank" rel="noopener">Dirichlet, en MacTutor <small>la biografía de Dirichlet en el archivo de historia de la Universidad de St Andrews, con su definición de función de 1837, en inglés</small></a><a class="vid" href="https://leanprover-community.github.io/mathematics_in_lean/" target="_blank" rel="noopener">Mathematics in Lean <small>el libro de Avigad y Massot para demostrar en Lean, con un capítulo de conjuntos y funciones que incluye imágenes, preimágenes e inyectividad, en inglés</small></a><a class="vid" href="https://docs.python.org/es/3/tutorial/datastructures.html#dictionaries" target="_blank" rel="noopener">Diccionarios, documentación de Python <small>el tutorial oficial de Python sobre <code>dict</code>, la función finita del lenguaje, en español</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="07-lab-3"]');
+  const q=s=>raiz.querySelector(s);
+  const EJ={
+    gim:{A:['Elsa','Félix','Gina','Hernán'],B:['1','2','3','4','5'],R:[[0,2],[0,1],[1,0],[2,3]]},
+    chico:{A:['1','2','3'],B:['x','y'],R:[[0,0],[1,1]]},
+    vacio:{A:[],B:['x','y','z'],R:[]},
+    bvacio:{A:['1','2'],B:[],R:[]}
+  };
+  let ej,R,sel=null;
+  const y=(i,n)=>60+(n===1?115:i*230/(n-1));
+  function cargar(k){ej=EJ[k];R=ej.R.map(p=>p.slice());sel=null;dibujar();}
+  const tiene=(i,j)=>R.some(p=>p[0]===i&&p[1]===j);
+  function dibujar(){
+    const A=ej.A,B=ej.B,sal=A.map((_,i)=>R.filter(p=>p[0]===i).length);
+    let h=`<defs><marker id="l73-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>`;
+    h+=`<text x="120" y="26" class="l73-tit">A</text><text x="330" y="26" class="l73-tit">B</text>`;
+    if(!A.length)h+=`<text x="120" y="175" class="l73-tit">∅ (sin elementos)</text>`;
+    if(!B.length)h+=`<text x="330" y="175" class="l73-tit">∅ (sin elementos)</text>`;
+    R.forEach(([i,j])=>{const y1=y(i,A.length),y2=y(j,B.length),dx=170,dy=y2-y1,L=Math.hypot(dx,dy);
+      h+=`<line class="l73-ar${sal[i]>1?' mal':''}" x1="140" y1="${y1}" x2="${310-20*dx/L}" y2="${y2-20*dy/L}" marker-end="url(#l73-m)"/>`;});
+    A.forEach((a,i)=>{const c=sel===i?' sel':sal[i]===1?' ok':' mal';
+      h+=`<g class="l73-n a${c}" data-i="${i}" tabindex="0" role="button" aria-label="${a} en A"><circle cx="120" cy="${y(i,A.length)}" r="20"/><text x="120" y="${y(i,A.length)+5}"${a.length>4?' style="font-size:10px"':''}>${a}</text></g>`;
+      if(sal[i]!==1)h+=`<text x="92" y="${y(i,A.length)+4}" class="l73-av">${sal[i]===0?'sin salida':sal[i]+' salidas'}</text>`;});
+    B.forEach((b,j)=>{h+=`<g class="l73-n b" data-j="${j}" tabindex="0" role="button" aria-label="${b} en B"><circle cx="330" cy="${y(j,B.length)}" r="18"/><text x="330" y="${y(j,B.length)+5}">${b}</text></g>`;});
+    const g=q('#l73-g');g.innerHTML=h;
+    g.querySelectorAll('.l73-n').forEach(el=>{const t=()=>{
+        if(el.dataset.i!==undefined){const i=+el.dataset.i;sel=sel===i?null:i;}
+        else if(sel!==null){const j=+el.dataset.j;if(tiene(sel,j))R=R.filter(p=>!(p[0]===sel&&p[1]===j));else R.push([sel,j]);sel=null;}
+        dibujar();};
+      el.addEventListener('click',t);el.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();t();}});});
+    const sin=A.filter((a,i)=>sal[i]===0),dos=A.filter((a,i)=>sal[i]>1);
+    const orden=R.slice().sort((p,r)=>p[0]-r[0]||p[1]-r[1]);
+    let o=`<div>R = ${orden.length?'{'+orden.map(([i,j])=>`(${A[i]}, ${B[j]})`).join(', ')+'}':'∅'}</div>`;
+    if(!sin.length&&!dos.length){
+      o+=`<div class="ok">R es una función de A en B: cada elemento de A tiene exactamente una salida.</div>`;
+      if(!A.length)o+=`<div>Con A = ∅ la condición «para todo a de A…» se cumple sin nada que revisar: la relación vacía es la única función de ∅ en B.</div>`;
+    }else{
+      o+=`<div class="warn">R no es una función de A en B.</div>`;
+      if(sin.length)o+=`<div>Falla «existe»: ${sin.join(', ')} no ${sin.length>1?'tienen':'tiene'} salida.${!B.length?' Con B = ∅ no hay ninguna salida posible: no existe ninguna función de A en ∅.':''}</div>`;
+      if(dos.length)o+=`<div>Falla «a lo sumo uno»: ${dos.join(', ')} ${dos.length>1?'tienen':'tiene'} dos o más salidas.</div>`;
+    }
+    o+=`<div>Lo que pasa en B no importa para ser función: dos flechas pueden llegar al mismo punto y puede haber puntos sin flecha.</div>`;
+    if(sel!==null)o+=`<div>Elegiste ${A[sel]}: toca un punto de B para agregar o quitar el par.</div>`;
+    q('#l73-out').innerHTML=o;
+  }
+  q('#l73-ej').addEventListener('change',e=>cargar(e.target.value));
+  q('#l73-lim').addEventListener('click',()=>{R=[];sel=null;dibujar();});
+  cargar('gim');
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="07-lab-2"]');
+  const q=s=>raiz.querySelector(s);
+  const EJ={
+    gim:{A:['Elsa','Félix','Gina','Hernán'],B:['1','2','3','4','5'],f:[2,0,3,0]},
+    cua:{A:['−3','−2','−1','0','1','2','3'],B:['0','1','4','9','2','5'],f:[3,2,1,0,1,2,3]},
+    sob:{A:['1','2','3','4','5','6'],B:['a','b','c'],f:[0,0,1,2,2,2]},
+    biy:{A:['1','2','3','4','5'],B:['a','b','c','d','e'],f:[3,0,4,1,2]}
+  };
+  let ej=EJ.gim,D=new Set([0,1]);
+  const y=(i,n)=>55+(n===1?130:i*260/(n-1));
+  const conj=a=>a.length?'{'+a.join(', ')+'}':'∅';
+  function dibujar(){
+    const A=ej.A,B=ej.B,f=ej.f;
+    const pre=A.map((_,i)=>D.has(f[i]));
+    const ffd=new Set(f.filter((v,i)=>pre[i]));
+    let h=`<defs><marker id="l72-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>`;
+    h+=`<text x="95" y="26" class="l72-tit">DOMINIO</text><text x="335" y="26" class="l72-tit">CODOMINIO</text>`;
+    f.forEach((v,i)=>{const y1=y(i,A.length),y2=y(v,B.length),dx=200,dy=y2-y1,L=Math.hypot(dx,dy);
+      h+=`<line class="l72-ar${pre[i]?' on':''}" x1="117" y1="${y1}" x2="${317-20*dx/L}" y2="${y2-20*dy/L}" marker-end="url(#l72-m)"/>`;});
+    A.forEach((a,i)=>{h+=`<g class="l72-n${pre[i]?' pre':''}"><circle cx="95" cy="${y(i,A.length)}" r="20"/><text x="95" y="${y(i,A.length)+4}"${a.length>4?' style="font-size:10px"':''}>${a}</text></g>`;});
+    B.forEach((b,j)=>{const c=D.has(j)?' d':'';h+=`<g class="l72-n b${c}${ffd.has(j)?' ffd':''}" data-j="${j}" tabindex="0" role="button" aria-pressed="${D.has(j)}" aria-label="${b} en el codominio"><circle cx="335" cy="${y(j,B.length)}" r="18"/><text x="335" y="${y(j,B.length)+5}">${b}</text></g>`;});
+    const g=q('#l72-g');g.innerHTML=h;
+    g.querySelectorAll('.l72-n.b').forEach(el=>{const t=()=>{const j=+el.dataset.j;D.has(j)?D.delete(j):D.add(j);dibujar();};
+      el.addEventListener('click',t);el.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();t();}});});
+    const Dl=[...D].sort((a,b)=>a-b).map(j=>B[j]),Pl=A.filter((a,i)=>pre[i]),Fl=[...ffd].sort((a,b)=>a-b).map(j=>B[j]);
+    const sobran=[...D].filter(j=>!ffd.has(j)).sort((a,b)=>a-b).map(j=>B[j]);
+    let o=`<div>D = ${conj(Dl)}</div><div><b>f⁻¹(D) = ${conj(Pl)}</b></div><div>f(f⁻¹(D)) = ${conj(Fl)}</div>`;
+    o+=sobran.length?`<div class="warn">f(f⁻¹(D)) ≠ D: falta ${conj(sobran)}, que no es imagen de nadie (la función no es sobreyectiva).</div>`:`<div class="ok">f(f⁻¹(D)) = D${D.size?'':' (los dos vacíos)'}.</div>`;
+    const fib=B.map((b,j)=>`${b}: ${conj(A.filter((a,i)=>f[i]===j))}`);
+    o+=`<div>Preimágenes de cada punto: ${fib.join(' · ')}</div>`;
+    q('#l72-out').innerHTML=o;
+  }
+  q('#l72-ej').addEventListener('change',e=>{ej=EJ[e.target.value];D=new Set([0]);dibujar();});
+  q('#l72-todo').addEventListener('click',()=>{D=new Set(ej.B.map((_,j)=>j));dibujar();});
+  q('#l72-nada').addEventListener('click',()=>{D.clear();dibujar();});
+  dibujar();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="07-lab-4"]');
+  const q=s=>raiz.querySelector(s);
+  const EJ={no:{A:['1','2','3','4','5'],B:['a','b','c'],f:[0,0,1,2,2]},si:{A:['1','2','3','4','5'],B:['a','b','c','d','e','f'],f:[1,3,0,5,2]}};
+  let ej=EJ.no,est=[1,2,0,0,0]; // 0 ninguno, 1 A, 2 B, 3 ambos
+  const y=(i,n)=>55+(n===1?130:i*250/(n-1));
+  const conj=s=>s.length?'{'+s.join(', ')+'}':'∅';
+  function img(pred){const s=new Set();ej.f.forEach((v,i)=>{if(pred(i))s.add(v);});return s;}
+  function dibujar(){
+    const A=ej.A,B=ej.B,f=ej.f;
+    const fA=img(i=>est[i]&1),fB=img(i=>est[i]&2),fAB=img(i=>est[i]===3);
+    const inter=[...fA].filter(v=>fB.has(v)),sobra=inter.filter(v=>!fAB.has(v));
+    let h=`<defs><marker id="l74-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>`;
+    h+=`<text x="100" y="24" class="l74-tit">DOMINIO</text><text x="330" y="24" class="l74-tit">CODOMINIO</text>`;
+    f.forEach((v,i)=>{const y1=y(i,A.length),y2=y(v,B.length),dx=190,dy=y2-y1,L=Math.hypot(dx,dy);
+      h+=`<line class="l74-ar" x1="122" y1="${y1}" x2="${312-20*dx/L}" y2="${y2-20*dy/L}" marker-end="url(#l74-m)"/>`;});
+    A.forEach((a,i)=>{const cy=y(i,A.length),e=est[i];
+      h+=`<g class="l74-n a" data-i="${i}" tabindex="0" role="button" aria-label="${a}: ${['fuera de C₁ y de C₂','en C₁','en C₂','en C₁ y en C₂'][e]}">`;
+      h+=`<circle cx="100" cy="${cy}" r="20"/>`;
+      if(e&1)h+=`<path d="M100 ${cy-20} A20 20 0 0 0 100 ${cy+20} Z" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:2.5"/>`;
+      if(e&2)h+=`<path d="M100 ${cy-20} A20 20 0 0 1 100 ${cy+20} Z" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:2.5"/>`;
+      h+=`<text x="100" y="${cy+5}">${a}</text></g>`;
+      h+=`<text x="48" y="${cy+4}" class="l74-et" text-anchor="middle" style="fill:var(--muted)">${['·','C₁','C₂','C₁,C₂'][e]}</text>`;});
+    B.forEach((b,j)=>{const c=sobra.includes(j)?' sobra':fAB.has(j)?' ambos':'';
+      h+=`<g class="l74-n${c}"><circle cx="330" cy="${y(j,B.length)}" r="18"/><text x="330" y="${y(j,B.length)+5}">${b}</text></g>`;
+      const tag=(fA.has(j)?'f(C₁) ':'')+(fB.has(j)?'f(C₂)':'');if(tag)h+=`<text x="356" y="${y(j,B.length)+4}" class="l74-et" style="fill:var(--muted)">${tag}</text>`;});
+    const g=q('#l74-g');g.innerHTML=h;
+    g.querySelectorAll('.l74-n.a').forEach(el=>{const t=()=>{const i=+el.dataset.i;est[i]=(est[i]+1)%4;dibujar();};
+      el.addEventListener('click',t);el.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();t();}});});
+    const nom=s=>[...s].sort((a,b)=>a-b).map(j=>B[j]);
+    const Al=A.filter((a,i)=>est[i]&1),Bl=A.filter((a,i)=>est[i]&2),ABl=A.filter((a,i)=>est[i]===3);
+    let o=`<div>C₁ = ${conj(Al)}, C₂ = ${conj(Bl)}, C₁ ∩ C₂ = ${conj(ABl)}</div>`;
+    o+=`<div>f(C₁) = ${conj(nom(fA))}, f(C₂) = ${conj(nom(fB))}</div>`;
+    o+=`<div><b>f(C₁ ∩ C₂) = ${conj(nom(fAB))}</b> &nbsp; <b>f(C₁) ∩ f(C₂) = ${conj(nom(new Set(inter)))}</b></div>`;
+    if(sobra.length){const j=sobra[0],da=A.filter((a,i)=>(est[i]&1)&&f[i]===j),db=A.filter((a,i)=>(est[i]&2)&&f[i]===j);
+      o+=`<div class="warn">Son distintos: ${conj(sobra.map(j=>B[j]))} está en f(C₁) ∩ f(C₂) pero no en f(C₁ ∩ C₂). Por ejemplo, ${B[j]} es imagen de ${da.join(', ')} (de C₁) y de ${db.join(', ')} (de C₂), pero de nadie que esté en los dos.</div>`;}
+    else o+=`<div class="ok">Aquí coinciden.${ej===EJ.si?' Con una función inyectiva siempre coinciden: cada punto del codominio viene de un solo elemento.':''}</div>`;
+    q('#l74-out').innerHTML=o;
+  }
+  q('#l74-ej').addEventListener('change',e=>{ej=EJ[e.target.value];est=[0,0,0,0,0];dibujar();});
+  q('#l74-trampa').addEventListener('click',()=>{est=[1,2,0,0,0];dibujar();});
+  q('#l74-lim').addEventListener('click',()=>{est=[0,0,0,0,0];dibujar();});
+  dibujar();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="07-lab-1"]');
+  const q=s=>raiz.querySelector(s);
+  const NS='http://www.w3.org/2000/svg';
+  const LB='abcdef';
+  let f=[0,1,2,3],sel=null;
+  const na=()=>+q('#l71-na').value, nb=()=>+q('#l71-nb').value;
+  const y=(i,n)=>60+(n===1?120:i*240/(n-1));
+  function ajustar(){const n=na(),m=nb();f=f.slice(0,n);while(f.length<n)f.push(f.length%m);f=f.map(v=>v<m?v:v%m);sel=null;dibujar();}
+  function dibujar(){
+    const n=na(),m=nb(),g=q('#l71-g');
+    q('#l71-na-o').textContent=n;q('#l71-nb-o').textContent=m;
+    const lleg=Array(m).fill(0);f.forEach(v=>lleg[v]++);
+    let h=`<defs><marker id="l71-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>`;
+    h+=`<text x="90" y="28" class="l71-tit">DOMINIO A</text><text x="330" y="28" class="l71-tit">CODOMINIO B</text>`;
+    f.forEach((v,i)=>{const y1=y(i,n),y2=y(v,m);const dx=310-110,dy=y2-y1,L=Math.hypot(dx,dy);
+      h+=`<line class="l71-ar" x1="${110}" y1="${y1}" x2="${310-20*dx/L}" y2="${y2-20*dy/L}" marker-end="url(#l71-m)"/>`;});
+    for(let i=0;i<n;i++)h+=`<g class="l71-n a${sel===i?' sel':''}" data-i="${i}" tabindex="0" role="button" aria-label="elemento ${i+1} del dominio"><circle cx="90" cy="${y(i,n)}" r="18"/><text x="90" y="${y(i,n)+5}">${i+1}</text></g>`;
+    for(let j=0;j<m;j++){const c=lleg[j]>1?' doble':lleg[j]===0?' vacio':'';
+      h+=`<g class="l71-n b${c}" data-j="${j}" tabindex="0" role="button" aria-label="elemento ${LB[j]} del codominio"><circle cx="330" cy="${y(j,m)}" r="18"/><text x="330" y="${y(j,m)+5}">${LB[j]}</text></g>`;
+      h+=`<text x="356" y="${y(j,m)+4}" class="l71-cnt${lleg[j]!==1?' w':''}">${lleg[j]} ${lleg[j]===1?'flecha':'flechas'}</text>`;}
+    g.innerHTML=h;
+    g.querySelectorAll('.l71-n').forEach(el=>{const act=()=>{
+        if(el.dataset.i!==undefined){const i=+el.dataset.i;sel=sel===i?null:i;}
+        else if(sel!==null){f[sel]=+el.dataset.j;sel=null;}
+        dibujar();};
+      el.addEventListener('click',act);el.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();act();}});});
+    const iny=lleg.every(c=>c<=1),sob=lleg.every(c=>c>=1);
+    const dob=lleg.map((c,j)=>c>1?LB[j]:null).filter(Boolean),vac=lleg.map((c,j)=>c===0?LB[j]:null).filter(Boolean);
+    let o=`<div>f = {${f.map((v,i)=>`(${i+1}, ${LB[v]})`).join(', ')}}</div>`;
+    o+=`<div><b>${iny?'Inyectiva':'No es inyectiva'}</b>: ${iny?'a cada punto de B llega a lo sumo una flecha.':'a '+dob.join(', ')+' llegan dos o más flechas.'}</div>`;
+    o+=`<div><b>${sob?'Sobreyectiva':'No es sobreyectiva'}</b>: ${sob?'a cada punto de B llega al menos una flecha.':vac.join(', ')+' no '+(vac.length>1?'reciben':'recibe')+' ninguna flecha.'}</div>`;
+    o+=iny&&sob?'<div class="ok">Biyectiva: exactamente una flecha en cada llegada.</div>':'';
+    if(n>m)o+=`<div class="warn">Con |A| = ${n} > ${m} = |B| ninguna función es inyectiva (principio del palomar).</div>`;
+    else if(n<m)o+=`<div class="warn">Con |A| = ${n} < ${m} = |B| ninguna función es sobreyectiva: la imagen tiene a lo sumo ${n} elementos.</div>`;
+    else o+=`<div>Con |A| = |B| = ${n}, inyectiva y sobreyectiva van juntas: o son las dos o ninguna.</div>`;
+    o+=sel!==null?`<div>Elegiste ${sel+1}: ahora toca su destino en B.</div>`:'';
+    q('#l71-out').innerHTML=o;
+  }
+  q('#l71-na').addEventListener('input',ajustar);q('#l71-nb').addEventListener('input',ajustar);
+  q('#l71-azar').addEventListener('click',()=>{f=f.map(()=>Math.floor(Math.random()*nb()));sel=null;dibujar();});
+  q('#l71-biy').addEventListener('click',()=>{const m=nb();const p=[...Array(m).keys()].sort(()=>Math.random()-.5);f=f.map((v,i)=>i<m?p[i]:Math.floor(Math.random()*m));sel=null;dibujar();});
+  dibujar();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="07-lab-5"]');
+  const q=s=>raiz.querySelector(s);
+  const X=[70,260,450],NOM=[['1','2','3','4'],['a','b','c','d'],['x','y','z','w']];
+  let n=[3,4,3],f=[0,1,1],g=[0,1,2,2],sel=null,rev=false,aciertos=0,intentos=0;
+  const y=(i,k)=>60+(k===1?130:i*250/(k-1));
+  const iny=(h)=>new Set(h).size===h.length, sob=(h,m)=>new Set(h).size===m;
+  function ajustar(){n=[+q('#l75-na').value,+q('#l75-nb').value,+q('#l75-nc').value];
+    f=Array.from({length:n[0]},(_,i)=>i%n[1]);g=Array.from({length:n[1]},(_,i)=>i%n[2]);sel=null;rev=false;dibujar();}
+  function flecha(x1,y1,x2,y2,cls,m){const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy);return `<line class="${cls}" x1="${x1+20*dx/L}" y1="${y1+20*dy/L}" x2="${x2-20*dx/L}" y2="${y2-20*dy/L}" marker-end="url(#${m})"/>`;}
+  function dibujar(){
+    const mk=(id,c)=>`<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(${c})"/></marker>`;
+    let h=`<defs>${mk('l75-mf','--accent')}${mk('l75-mg','--c-tra')}${mk('l75-mgf','--good')}</defs>`;
+    ['A','B','C'].forEach((t,k)=>h+=`<text x="${X[k]}" y="24" class="l75-tit">${t}</text>`);
+    h+=`<text x="165" y="24" class="l75-tit">f</text><text x="355" y="24" class="l75-tit">g</text>`;
+    if(rev)f.forEach((v,i)=>{const y1=y(i,n[0]),y2=y(g[v],n[2]);h+=`<path class="l75-gf" d="M${X[0]+20} ${y1+6} Q 260 ${Math.max(y1,y2)+60} ${X[2]-22} ${y2+8}" marker-end="url(#l75-mgf)"/>`;});
+    f.forEach((v,i)=>h+=flecha(X[0],y(i,n[0]),X[1],y(v,n[1]),'l75-f','l75-mf'));
+    g.forEach((v,i)=>h+=flecha(X[1],y(i,n[1]),X[2],y(v,n[2]),'l75-g','l75-mg'));
+    [0,1,2].forEach(k=>{for(let i=0;i<n[k];i++){const s=sel&&sel[0]===k&&sel[1]===i?' sel':'';
+      h+=`<g class="l75-n${s}" data-k="${k}" data-i="${i}" tabindex="0" role="button" aria-label="${NOM[k][i]} en ${'ABC'[k]}"><circle cx="${X[k]}" cy="${y(i,n[k])}" r="18"/><text x="${X[k]}" y="${y(i,n[k])+5}">${NOM[k][i]}</text></g>`;}});
+    const sv=q('#l75-g');sv.innerHTML=h;
+    sv.querySelectorAll('.l75-n').forEach(el=>{const t=()=>{const k=+el.dataset.k,i=+el.dataset.i;
+        if(sel&&sel[0]===k-1){(k===1?f:g)[sel[1]]=i;sel=null;rev=false;}
+        else if(k<2)sel=(sel&&sel[0]===k&&sel[1]===i)?null:[k,i];
+        dibujar();};
+      el.addEventListener('click',t);el.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();t();}});});
+    const desc=(h,m)=>`${iny(h)?'inyectiva':'no inyectiva'}, ${sob(h,m)?'sobreyectiva':'no sobreyectiva'}`;
+    let o=`<div>f es ${desc(f,n[1])}; g es ${desc(g,n[2])}.</div>`;
+    if(sel)o+=`<div>Elegiste ${NOM[sel[0]][sel[1]]}: toca su destino en ${'BC'[sel[0]]}.</div>`;
+    if(rev){const gf=f.map(v=>g[v]),ri=iny(gf),rs=sob(gf,n[2]);
+      o+=`<div><b>g ∘ f = {${gf.map((v,i)=>`(${NOM[0][i]}, ${NOM[2][v]})`).join(', ')}}: ${ri?'inyectiva':'no inyectiva'}, ${rs?'sobreyectiva':'no sobreyectiva'}.</b></div>`;
+      const motivo=[];
+      if(ri&&!iny(g))motivo.push('g∘f es inyectiva aunque g no lo sea: de los puntos de B que g junta, a lo sumo uno es imagen de f.');
+      if(!ri&&iny(f)&&!iny(g))motivo.push('f no junta nada, pero g junta dos imágenes de f.');
+      if(!ri&&!iny(f))motivo.push('f ya junta dos elementos de A, y g no los puede separar.');
+      if(rs&&!sob(f,n[1]))motivo.push('g∘f es sobreyectiva aunque f deje huecos en B.');
+      if(!rs&&!sob(g,n[2]))motivo.push('si g no alcanza todo C, g∘f tampoco.');
+      o+=motivo.map(m=>`<div>${m}</div>`).join('');
+    }else o+=`<div>Marca tu predicción y pulsa «Revelar g ∘ f».</div>`;
+    o+=`<div>Aciertos: ${aciertos} de ${intentos} predicciones completas.</div>`;
+    q('#l75-out').innerHTML=o;
+  }
+  q('#l75-rev').addEventListener('click',()=>{if(rev)return;const pi=q('#l75-pi').value,ps=q('#l75-ps').value;rev=true;
+    const gf=f.map(v=>g[v]);
+    if(pi&&ps){intentos++;if((pi==='1')===iny(gf)&&(ps==='1')===sob(gf,n[2]))aciertos++;}
+    dibujar();
+    const ok=pi&&ps?((pi==='1')===iny(gf)&&(ps==='1')===sob(gf,n[2])):null;
+    q('#l75-out').insertAdjacentHTML('afterbegin',ok===null?'<div class="warn">No completaste la predicción: esta vez no cuenta.</div>':ok?'<div class="ok">¡Acertaste las dos!</div>':'<div class="warn">No acertaste las dos: mira las flechas verdes.</div>');});
+  q('#l75-azar').addEventListener('click',()=>{f=f.map(()=>Math.floor(Math.random()*n[1]));g=g.map(()=>Math.floor(Math.random()*n[2]));sel=null;rev=false;q('#l75-pi').value='';q('#l75-ps').value='';dibujar();});
+  ['#l75-na','#l75-nb','#l75-nc'].forEach(s=>q(s).addEventListener('change',ajustar));
+  dibujar();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="07-lab-6"]');
+  const q=s=>raiz.querySelector(s);
+  const EJ={
+    iny:{A:['1','2','3'],B:['a','b','c','d'],f:[0,1,2],g:[0,1,2,0],lado:'izquierda'},
+    sob:{A:['1','2','3','4'],B:['x','y','z'],f:[0,0,1,2],g:[0,2,3],lado:'derecha'}
+  };
+  let ej;
+  const y=(i,n)=>50+(n===1?110:i*220/(n-1));
+  function cargar(k){ej=JSON.parse(JSON.stringify(EJ[k]));
+    q('#l76-sel').innerHTML=ej.B.map((b,j)=>`<label>g(${b}) =<select data-j="${j}">${ej.A.map((a,i)=>`<option value="${i}"${ej.g[j]===i?' selected':''}>${a}</option>`).join('')}</select></label>`).join('');
+    q('#l76-sel').querySelectorAll('select').forEach(s=>s.addEventListener('change',()=>{ej.g[+s.dataset.j]=+s.value;dibujar();}));
+    dibujar();}
+  function dibujar(){
+    const {A,B,f,g}=ej;
+    const gfOk=A.map((a,i)=>g[f[i]]===i), fgOk=B.map((b,j)=>f[g[j]]===j);
+    const mk=(id,c)=>`<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(${c})"/></marker>`;
+    let h=`<defs>${mk('l76-mf','--accent')}${mk('l76-mg','--good')}</defs><text x="100" y="22" class="l76-tit">A</text><text x="340" y="22" class="l76-tit">B</text>`;
+    f.forEach((v,i)=>{const y1=y(i,A.length),y2=y(v,B.length);h+=`<path class="l76-f" d="M120 ${y1} Q 220 ${(y1+y2)/2-22} 320 ${y2}" marker-end="url(#l76-mf)"/>`;});
+    g.forEach((v,j)=>{const y1=y(j,B.length),y2=y(v,A.length);h+=`<path class="l76-g" d="M320 ${y1+6} Q 220 ${(y1+y2)/2+30} 120 ${y2+6}" marker-end="url(#l76-mg)"/>`;});
+    A.forEach((a,i)=>h+=`<g class="l76-n ${gfOk[i]?'bien':'mal'}"><circle cx="100" cy="${y(i,A.length)}" r="18"/><text x="100" y="${y(i,A.length)+5}">${a}</text></g>`);
+    B.forEach((b,j)=>h+=`<g class="l76-n ${fgOk[j]?'bien':'mal'}"><circle cx="340" cy="${y(j,B.length)}" r="18"/><text x="340" y="${y(j,B.length)+5}">${b}</text></g>`);
+    q('#l76-g').innerHTML=h;
+    const izq=gfOk.every(Boolean),der=fgOk.every(Boolean);
+    let o=`<div>g ∘ f: ${A.map((a,i)=>`${a} → ${A[g[f[i]]]}`).join(', ')} ${izq?'<span class="ok">= identidad de A</span>':'<span class="warn">≠ identidad de A</span>'}</div>`;
+    o+=`<div>f ∘ g: ${B.map((b,j)=>`${b} → ${B[f[g[j]]]}`).join(', ')} ${der?'<span class="ok">= identidad de B</span>':'<span class="warn">≠ identidad de B</span>'}</div>`;
+    if(ej.lado==='izquierda'){
+      o+=`<div><b>${izq?'g es una inversa por la izquierda de f.':'g todavía no es inversa por la izquierda: cada imagen tiene que volver a su origen.'}</b></div>`;
+      o+=`<div>Por la derecha no hay arreglo posible: f(g(d)) siempre es a, b o c, nunca d, porque d no es imagen de nadie. Hay 3 inversas por la izquierda, una por cada destino de d.</div>`;
+    }else{
+      o+=`<div><b>${der?'g es una inversa por la derecha de f: eligió un representante en cada preimagen.':'g todavía no es inversa por la derecha: g(b) tiene que ser alguien que f manda a b.'}</b></div>`;
+      o+=`<div>Por la izquierda no hay arreglo posible: 1 y 2 van los dos a x, y g(x) solo puede devolver uno de ellos. Hay 2 inversas por la derecha: g(x) = 1 o g(x) = 2.</div>`;
+    }
+    q('#l76-out').innerHTML=o;
+  }
+  q('#l76-ej').addEventListener('change',e=>cargar(e.target.value));
+  cargar('iny');
+})();
+</script>
+</body>
+</html>

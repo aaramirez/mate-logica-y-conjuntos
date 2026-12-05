@@ -1,0 +1,886 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Paradojas y ZFC · Lógica y conjuntos · Lógica y conjuntos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="El lenguaje en que se escribe toda la matemática: proposiciones y cuantificadores, métodos de demostración, conjuntos, relaciones, funciones, órdenes, cardinalidad e infinito, y los axiomas de Zermelo-Fraenkel con el axioma de elección.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="paradojas-y-zfc">
+<header class="topbar"><a class="brand" href="index.html">Lógica y <b>conjuntos</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 11 DE 12</span><h1>Las paradojas y los axiomas de Zermelo-Fraenkel</h1><p class="lede">Hasta aquí un conjunto era «cualquier colección bien definida». Esa frase, tan inocente, lleva a una contradicción en tres líneas. Este capítulo cuenta cómo la encontró Russell, cómo Zermelo y Fraenkel la esquivaron con unas pocas reglas para construir conjuntos y cómo, con esas reglas y nada más, salen los números naturales y un primer vistazo a lo que hay después del infinito.</p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>La paradoja de Russell: el conjunto de los conjuntos que no se contienen</h2><div class="prose"><p>Una biblioteca grande tiene catálogos: el de novelas, el de mapas, el de revistas. Un catálogo es también un libro, así que puede aparecer en algún catálogo. El «catálogo de todos los catálogos» se menciona a sí mismo; el de novelas, no. Un bibliotecario ordenado decide armar un catálogo nuevo: el de <b>todos los catálogos que no se mencionan a sí mismos</b>. Termina la lista y se pregunta si debe anotar el catálogo nuevo en sus propias páginas. Si lo anota, se menciona a sí mismo y no debía estar; si no lo anota, es un catálogo que no se menciona a sí mismo, y debía estar.</p></div><div class="analogia"><b>Imagínalo así</b><p>El bibliotecario no se equivocó al hacer la lista: se equivocó al creer que ese catálogo podía existir. Cualquier libro que intente cumplir la regla «menciono exactamente a los catálogos que no se mencionan a sí mismos» falla en una línea: la suya. La salida no es una lista mejor, sino aceptar que hay reglas que ningún libro cumple.</p></div><div class="prose"><p>En los capítulos anteriores usamos los conjuntos con libertad: si una propiedad tiene sentido, juntamos los objetos que la cumplen. Esa costumbre tiene nombre.</p></div><div class="enunciado enunciado-definicion" id="c11-def-comprension"><p class="enunciado-t"><b>Definición 11.1</b> <span class="nombre">(comprensión sin restricción)</span></p><p>El <b>principio de comprensión sin restricción</b> (<i>unrestricted comprehension</i>) dice: para cada propiedad <span class="math">\varphi(x)</span> existe un conjunto cuyos elementos son exactamente los <span class="math">x</span> que cumplen <span class="math">\varphi(x)</span>, es decir, existe <span class="math">C</span> con <span class="math">\forall x\,\big(x \in C \leftrightarrow \varphi(x)\big)</span>. Se escribe <span class="math">C = \{x : \varphi(x)\}</span>.</p></div><div class="prose"><p>Con <span class="math">\varphi(x)</span> igual a «<span class="math">x</span> es un número par» da el conjunto de los pares, y con «<span class="math">x = x</span>» da el conjunto de todas las cosas. Gottlob Frege puso una ley equivalente en la base de sus <i>Leyes fundamentales de la aritmética</i>, cuyo primer tomo salió en 1893: quería deducir toda la aritmética de la lógica. Bertrand Russell encontró en 1901 que esa ley se contradice, y se lo escribió a Frege en una carta fechada el 16 de junio de 1902, cuando el segundo tomo estaba en imprenta. Ernst Zermelo había llegado a la misma contradicción por su cuenta, en Gotinga y por la misma época, sin publicarla.</p></div><div class="enunciado enunciado-teorema" id="c11-russell"><p class="enunciado-t"><b>Teorema 11.2</b> <span class="nombre">(paradoja de Russell)</span></p><p>No existe ningún conjunto <span class="math">R</span> tal que, para todo <span class="math">x</span>, <span class="math">x \in R \leftrightarrow x \notin x</span>.</p></div><div class="prose"><p>La idea es preguntarle a <span class="math">R</span> por sí mismo: la definición, aplicada a <span class="math">x = R</span>, dice que <span class="math">R</span> está en <span class="math">R</span> justo cuando no lo está.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c11-russell">Teorema 11.2</a></summary><p>Supongamos que existe <span class="math">R</span> con <span class="math">\forall x\,(x \in R \leftrightarrow x \notin x)</span>. Como vale para todo <span class="math">x</span>, vale para <span class="math">x = R</span>: <span class="math">R \in R \leftrightarrow R \notin R</span>. Una proposición de la forma <span class="math">p \leftrightarrow \neg p</span> es falsa con <span class="math">p</span> verdadera y con <span class="math">p</span> falsa: es una contradicción. Luego tal <span class="math">R</span> no existe. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-corolario" id="c11-comprension-falla"><p class="enunciado-t"><b>Corolario 11.3</b> <span class="nombre">(la comprensión sin restricción es contradictoria)</span></p><p>Si se acepta <a class="ref" href="#c11-def-comprension">Definición 11.1</a>, con la propiedad <span class="math">\varphi(x) := x \notin x</span> se obtiene un conjunto que <a class="ref" href="#c11-russell">Teorema 11.2</a> prohíbe. Una teoría que contiene ese principio demuestra una contradicción y, por lo tanto, demuestra cualquier cosa.</p></div><div class="prose"><p>Fíjate en que la demostración no usó nada sobre conjuntos: solo la lógica de los capítulos 1 y 2 y la regla <span class="math">\forall x\, P(x) \to P(R)</span>. Es el mismo truco que el argumento diagonal del <a href="09-cardinalidad.html">capítulo 9</a>: en la tabla infinita «¿<span class="math">x</span> pertenece a <span class="math">y</span>?», la fila de <span class="math">R</span> se construye cambiando la diagonal, así que difiere de la fila de cada conjunto <span class="math">y</span> en la casilla <span class="math">(y, y)</span>.</p></div><figure class="fig fig-esquema" id="11-diagrama-1"><div class="lienzo"><svg viewBox="0 0 900 420" style="min-width:700px" role="img" aria-label="La paradoja de Russell como demostración por casos: si R pertenece a R, la definición dice que no pertenece; si R no pertenece a R, la definición dice que pertenece; las dos ramas llevan a contradicción y se concluye que R no existe. A la derecha, una tabla de pertenencia entre cuatro conjuntos donde la fila de R es la diagonal invertida y difiere de la fila de cada conjunto y en la casilla (y, y)">
+<defs><marker id="c11d1-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<text x="20" y="28" class="t t-xs t-b k-tra">LA DEMOSTRACIÓN POR CASOS</text>
+<rect x="110" y="42" width="360" height="48" rx="10" class="c-tra"/>
+<text x="290" y="64" class="t t-b" text-anchor="middle">Supongamos que R existe:</text>
+<text x="290" y="82" class="t t-mono" text-anchor="middle">x ∈ R  ↔  x ∉ x   para todo x</text>
+<path d="M230 92 L150 132" class="ln" marker-end="url(#c11d1-m)"/>
+<path d="M350 92 L430 132" class="ln" marker-end="url(#c11d1-m)"/>
+<text x="290" y="124" class="t t-s t-m" text-anchor="middle">tomamos x = R</text>
+<rect x="30" y="136" width="240" height="40" rx="10" class="caja"/>
+<text x="150" y="161" class="t t-b" text-anchor="middle">Caso 1: R ∈ R</text>
+<rect x="310" y="136" width="240" height="40" rx="10" class="caja"/>
+<text x="430" y="161" class="t t-b" text-anchor="middle">Caso 2: R ∉ R</text>
+<path d="M150 178 L150 204" class="ln" marker-end="url(#c11d1-m)"/>
+<path d="M430 178 L430 204" class="ln" marker-end="url(#c11d1-m)"/>
+<text x="150" y="222" class="t t-s" text-anchor="middle">R cumple «estar en R»,</text>
+<text x="150" y="238" class="t t-s" text-anchor="middle">así que cumple x ∉ x: R ∉ R</text>
+<text x="430" y="222" class="t t-s" text-anchor="middle">R cumple la condición x ∉ x,</text>
+<text x="430" y="238" class="t t-s" text-anchor="middle">así que la definición pide R ∈ R</text>
+<path d="M150 246 L150 270" class="ln" marker-end="url(#c11d1-m)"/>
+<path d="M430 246 L430 270" class="ln" marker-end="url(#c11d1-m)"/>
+<rect x="50" y="274" width="200" height="36" rx="10" class="c-apl"/>
+<text x="150" y="297" class="t t-b k-apl" text-anchor="middle">R ∈ R y R ∉ R</text>
+<rect x="330" y="274" width="200" height="36" rx="10" class="c-apl"/>
+<text x="430" y="297" class="t t-b k-apl" text-anchor="middle">R ∉ R y R ∈ R</text>
+<path d="M150 312 L260 350" class="ln" marker-end="url(#c11d1-m)"/>
+<path d="M430 312 L320 350" class="ln" marker-end="url(#c11d1-m)"/>
+<rect x="130" y="354" width="320" height="44" rx="10" class="c-enl"/>
+<text x="290" y="374" class="t t-b k-enl" text-anchor="middle">Las dos ramas son contradictorias:</text>
+<text x="290" y="391" class="t t-b k-enl" text-anchor="middle">el supuesto «R existe» es falso</text>
+<rect x="590" y="20" width="290" height="380" rx="12" class="caja"/>
+<text x="606" y="46" class="t t-xs t-b k-tra">LA TABLA «¿x ∈ y?»</text>
+<text x="606" y="66" class="t t-s t-m">fila: el conjunto y · columna: x</text>
+<text x="700" y="100" class="t t-b t-mono" text-anchor="middle">a</text>
+<text x="745" y="100" class="t t-b t-mono" text-anchor="middle">b</text>
+<text x="790" y="100" class="t t-b t-mono" text-anchor="middle">c</text>
+<text x="835" y="100" class="t t-b t-mono" text-anchor="middle">d</text>
+<text x="640" y="134" class="t t-b t-mono" text-anchor="middle">a</text>
+<text x="640" y="174" class="t t-b t-mono" text-anchor="middle">b</text>
+<text x="640" y="214" class="t t-b t-mono" text-anchor="middle">c</text>
+<text x="640" y="254" class="t t-b t-mono" text-anchor="middle">d</text>
+<rect x="680" y="112" width="40" height="34" rx="6" class="c-fis"/><text x="700" y="134" class="t t-mono" text-anchor="middle">1</text>
+<text x="745" y="134" class="t t-mono t-m" text-anchor="middle">0</text>
+<text x="790" y="134" class="t t-mono t-m" text-anchor="middle">1</text>
+<text x="835" y="134" class="t t-mono t-m" text-anchor="middle">0</text>
+<text x="700" y="174" class="t t-mono t-m" text-anchor="middle">1</text>
+<rect x="725" y="152" width="40" height="34" rx="6" class="c-fis"/><text x="745" y="174" class="t t-mono" text-anchor="middle">0</text>
+<text x="790" y="174" class="t t-mono t-m" text-anchor="middle">0</text>
+<text x="835" y="174" class="t t-mono t-m" text-anchor="middle">1</text>
+<text x="700" y="214" class="t t-mono t-m" text-anchor="middle">0</text>
+<text x="745" y="214" class="t t-mono t-m" text-anchor="middle">1</text>
+<rect x="770" y="192" width="40" height="34" rx="6" class="c-fis"/><text x="790" y="214" class="t t-mono" text-anchor="middle">0</text>
+<text x="835" y="214" class="t t-mono t-m" text-anchor="middle">1</text>
+<text x="700" y="254" class="t t-mono t-m" text-anchor="middle">0</text>
+<text x="745" y="254" class="t t-mono t-m" text-anchor="middle">0</text>
+<text x="790" y="254" class="t t-mono t-m" text-anchor="middle">1</text>
+<rect x="815" y="232" width="40" height="34" rx="6" class="c-fis"/><text x="835" y="254" class="t t-mono" text-anchor="middle">1</text>
+<line x1="610" y1="280" x2="866" y2="280" class="ln ln-d"/>
+<text x="640" y="310" class="t t-b t-mono k-apl" text-anchor="middle">R</text>
+<rect x="680" y="288" width="40" height="34" rx="6" class="c-apl"/><text x="700" y="310" class="t t-b t-mono k-apl" text-anchor="middle">0</text>
+<rect x="725" y="288" width="40" height="34" rx="6" class="c-apl"/><text x="745" y="310" class="t t-b t-mono k-apl" text-anchor="middle">1</text>
+<rect x="770" y="288" width="40" height="34" rx="6" class="c-apl"/><text x="790" y="310" class="t t-b t-mono k-apl" text-anchor="middle">1</text>
+<rect x="815" y="288" width="40" height="34" rx="6" class="c-apl"/><text x="835" y="310" class="t t-b t-mono k-apl" text-anchor="middle">0</text>
+<text x="606" y="350" class="t t-s">Ámbar: la diagonal, «¿x ∈ x?».</text>
+<text x="606" y="368" class="t t-s">R invierte cada casilla de la diagonal,</text>
+<text x="606" y="386" class="t t-s">así que su fila no es la de ningún y.</text>
+</svg></div><figcaption><b>La paradoja de Russell como demostración por casos.</b> Arriba, la definición: <span class="math">R</span> contiene a los conjuntos que no se contienen. Debajo, dos ramas. En la izquierda se supone <span class="math">R \in R</span>: por la definición, <span class="math">R</span> cumple <span class="math">R \notin R</span>, contradicción. En la derecha se supone <span class="math">R \notin R</span>: entonces <span class="math">R</span> cumple la condición y la definición exige <span class="math">R \in R</span>, contradicción. Las dos ramas terminan en rosado, y la conclusión de abajo, en verde, es que el supuesto común, «<span class="math">R</span> existe», es falso. A la derecha, la tabla «¿<span class="math">x \in y</span>?» con cuatro conjuntos: la diagonal va en ámbar y la fila de <span class="math">R</span> es la diagonal con cada casilla invertida.</figcaption></figure><div class="prose"><p>La versión del barbero se repite en muchos libros: en un pueblo, el barbero afeita a todos los que no se afeitan solos, y solo a ellos. ¿Quién afeita al barbero? Tiene la misma forma que su paradoja, con una diferencia: nadie se sorprende de que ese barbero no exista. Con los conjuntos sí nos sorprende, porque la regla parecía tan razonable como «el conjunto de los pares».</p></div><div class="lab" id="11-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El barbero que no cabe: asigna a cada habitante si se afeita solo y mira cómo el barbero no entra en ninguna casilla sin contradicción</h3></div><p class="hint">La matriz dice quién afeita a quién: la fila es el que afeita y la columna, el afeitado. Toca las casillas de la diagonal para decidir qué habitantes se afeitan solos. La fila del barbero se llena sola con su regla. Después prueba las dos opciones para la casilla del barbero consigo mismo y lee qué regla se rompe. Cambia a «Conjuntos» para ver la misma tabla con <span class="math">x \in y</span>.</p><style>
+[id="11-lab-1"] .c11l1-wrap{overflow-x:auto}
+[id="11-lab-1"] table.c11l1-m{width:auto;border-collapse:separate;border-spacing:4px;margin:6px auto;font:600 .9rem var(--f-mono)}
+[id="11-lab-1"] .c11l1-m th{color:var(--muted);font-weight:700;padding:2px 4px;text-align:center;white-space:nowrap}
+[id="11-lab-1"] .c11l1-m th.c11l1-yo{color:var(--c-apl)}
+[id="11-lab-1"] .c11l1-m td{width:44px;height:38px;text-align:center;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--muted)}
+[id="11-lab-1"] .c11l1-m td button{width:100%;height:100%;border:0;background:transparent;font:700 .95rem var(--f-mono);color:inherit;cursor:pointer;padding:0;min-width:0}
+[id="11-lab-1"] .c11l1-m td.diag{background:var(--c-fis-s);border-color:var(--c-fis);color:var(--c-fis)}
+[id="11-lab-1"] .c11l1-m td.regla{background:var(--c-tra-s);border-color:var(--c-tra);color:var(--c-tra)}
+[id="11-lab-1"] .c11l1-m td.choque{background:var(--c-apl-s);border-color:var(--c-apl);color:var(--c-apl);border-width:2px}
+[id="11-lab-1"] .c11l1-m td.duda{background:var(--paper);border:2px dashed var(--c-apl);color:var(--c-apl)}
+</style>
+<div class="opciones"><label>Versión<select id="c11l1-modo"><option value="b">El barbero del pueblo</option><option value="c">Conjuntos: ¿x ∈ y?</option></select></label></div>
+<div class="btns"><button type="button" id="c11l1-si">La casilla del barbero: sí</button><button type="button" id="c11l1-no">La casilla del barbero: no</button><button type="button" id="c11l1-azar">Diagonal al azar</button></div>
+<div class="c11l1-wrap"><table class="c11l1-m" id="c11l1-t" aria-label="Matriz de quién afeita a quién"></table></div>
+<div class="legend"><span><i style="background:var(--c-fis)"></i>diagonal: decides tú</span><span><i style="background:var(--c-tra)"></i>la regla la llena</span><span><i style="background:var(--c-apl)"></i>la casilla imposible</span></div>
+<div class="readout texto" id="c11l1-out" aria-live="polite"></div></div><div class="prose"><p>Russell no fue el primero en tropezar. En 1897 Cesare Burali-Forti mostró que la colección de todos los ordinales (los números de la última sección) llevaba a una contradicción, y Georg Cantor había demostrado en 1891 que no hay un cardinal máximo (el teorema del capítulo 9), lo que choca con la idea de un conjunto de todos los conjuntos. La de Russell es la más simple: no necesita ordinales ni cardinales, solo la pertenencia.</p></div><figure class="fig fig-esquema" id="11-diagrama-2"><div class="lienzo"><svg viewBox="0 0 900 400" style="min-width:720px" role="img" aria-label="Línea de tiempo de 1880 a 1970: arriba las paradojas: Cantor demuestra en 1891 que no hay cardinal máximo, Burali-Forti 1897 y la carta de Russell a Frege en 1902; abajo las respuestas: teoría de tipos de Russell y axiomas de Zermelo en 1908, reemplazo de Fraenkel y Skolem en 1922, ordinales de von Neumann en 1923 y fundación en 1925; a la derecha Gödel 1931 y 1938 y Cohen 1963">
+<text x="20" y="26" class="t t-xs t-b k-apl">LAS PARADOJAS</text>
+<text x="20" y="384" class="t t-xs t-b k-enl">LAS RESPUESTAS</text>
+<text x="880" y="26" class="t t-xs t-b k-red" text-anchor="end">LO QUE SE SUPO DESPUÉS</text>
+<line x1="30" y1="200" x2="870" y2="200" class="ln" style="stroke-width:2"/>
+<line x1="40" y1="195" x2="40" y2="205" class="ln"/><text x="40" y="220" class="t t-s t-m t-mono" text-anchor="middle">1880</text>
+<line x1="131" y1="195" x2="131" y2="205" class="ln"/><text x="131" y="220" class="t t-s t-m t-mono" text-anchor="middle">1890</text>
+<line x1="222" y1="195" x2="222" y2="205" class="ln"/><text x="222" y="220" class="t t-s t-m t-mono" text-anchor="middle">1900</text>
+<line x1="313" y1="195" x2="313" y2="205" class="ln"/><text x="313" y="220" class="t t-s t-m t-mono" text-anchor="middle">1910</text>
+<line x1="404" y1="195" x2="404" y2="205" class="ln"/><text x="404" y="220" class="t t-s t-m t-mono" text-anchor="middle">1920</text>
+<line x1="496" y1="195" x2="496" y2="205" class="ln"/><text x="496" y="220" class="t t-s t-m t-mono" text-anchor="middle">1930</text>
+<line x1="587" y1="195" x2="587" y2="205" class="ln"/><text x="587" y="220" class="t t-s t-m t-mono" text-anchor="middle">1940</text>
+<line x1="678" y1="195" x2="678" y2="205" class="ln"/><text x="678" y="220" class="t t-s t-m t-mono" text-anchor="middle">1950</text>
+<line x1="769" y1="195" x2="769" y2="205" class="ln"/><text x="769" y="220" class="t t-s t-m t-mono" text-anchor="middle">1960</text>
+<line x1="860" y1="195" x2="860" y2="205" class="ln"/><text x="860" y="220" class="t t-s t-m t-mono" text-anchor="middle">1970</text>
+<line x1="140" y1="200" x2="110" y2="100" class="ln ln-d"/>
+<circle cx="140" cy="200" r="5" class="c-fis"/>
+<rect x="30" y="50" width="160" height="50" rx="8" class="c-fis"/>
+<text x="110" y="70" class="t t-b k-fis" text-anchor="middle">Cantor · 1891</text>
+<text x="110" y="88" class="t t-s" text-anchor="middle">sin cardinal máximo</text>
+<line x1="195" y1="200" x2="285" y2="100" class="ln ln-d"/>
+<circle cx="195" cy="200" r="5" class="c-apl"/>
+<rect x="200" y="50" width="170" height="50" rx="8" class="c-apl"/>
+<text x="285" y="70" class="t t-b k-apl" text-anchor="middle">Burali-Forti · 1897</text>
+<text x="285" y="88" class="t t-s" text-anchor="middle">paradoja de los ordinales</text>
+<line x1="240" y1="200" x2="470" y2="100" class="ln ln-d"/>
+<circle cx="240" cy="200" r="5" class="c-apl"/>
+<rect x="380" y="50" width="180" height="50" rx="8" class="c-apl"/>
+<text x="470" y="70" class="t t-b k-apl" text-anchor="middle">Russell → Frege · 1902</text>
+<text x="470" y="88" class="t t-s" text-anchor="middle">carta del 16 de junio</text>
+<line x1="505" y1="200" x2="650" y2="110" class="ln ln-d"/>
+<circle cx="505" cy="200" r="5" class="c-red"/>
+<rect x="575" y="60" width="150" height="50" rx="8" class="c-red"/>
+<text x="650" y="80" class="t t-b k-red" text-anchor="middle">Gödel · 1931</text>
+<text x="650" y="98" class="t t-s" text-anchor="middle">incompletitud</text>
+<line x1="568" y1="200" x2="795" y2="170" class="ln ln-d"/>
+<circle cx="568" cy="200" r="5" class="c-red"/>
+<rect x="710" y="120" width="170" height="50" rx="8" class="c-red"/>
+<text x="795" y="140" class="t t-b k-red" text-anchor="middle">Gödel · 1938</text>
+<text x="795" y="158" class="t t-s" text-anchor="middle">elección e HC consistentes</text>
+<line x1="295" y1="200" x2="125" y2="245" class="ln ln-d"/>
+<circle cx="295" cy="200" r="5" class="c-enl"/>
+<rect x="20" y="245" width="210" height="50" rx="8" class="c-enl"/>
+<text x="125" y="265" class="t t-b k-enl" text-anchor="middle">1908</text>
+<text x="125" y="283" class="t t-s" text-anchor="middle">tipos (Russell), axiomas (Zermelo)</text>
+<line x1="423" y1="200" x2="335" y2="245" class="ln ln-d"/>
+<circle cx="423" cy="200" r="5" class="c-enl"/>
+<rect x="240" y="245" width="190" height="50" rx="8" class="c-enl"/>
+<text x="335" y="265" class="t t-b k-enl" text-anchor="middle">Fraenkel y Skolem · 1922</text>
+<text x="335" y="283" class="t t-s" text-anchor="middle">reemplazo</text>
+<line x1="432" y1="200" x2="505" y2="305" class="ln ln-d"/>
+<circle cx="432" cy="200" r="5" class="c-enl"/>
+<rect x="420" y="305" width="170" height="50" rx="8" class="c-enl"/>
+<text x="505" y="325" class="t t-b k-enl" text-anchor="middle">von Neumann · 1923</text>
+<text x="505" y="343" class="t t-s" text-anchor="middle">ordinales</text>
+<line x1="450" y1="200" x2="655" y2="245" class="ln ln-d"/>
+<circle cx="450" cy="200" r="5" class="c-enl"/>
+<rect x="560" y="245" width="190" height="50" rx="8" class="c-enl"/>
+<text x="655" y="265" class="t t-b k-enl" text-anchor="middle">Fundación · 1925</text>
+<text x="655" y="283" class="t t-s" text-anchor="middle">von Neumann; Zermelo 1930</text>
+<line x1="796" y1="200" x2="790" y2="305" class="ln ln-d"/>
+<circle cx="796" cy="200" r="5" class="c-red"/>
+<rect x="700" y="305" width="180" height="50" rx="8" class="c-red"/>
+<text x="790" y="325" class="t t-b k-red" text-anchor="middle">Cohen · 1963</text>
+<text x="790" y="343" class="t t-s" text-anchor="middle">forcing: independencia</text>
+</svg></div><figcaption><b>De Cantor a Cohen: la crisis y su respuesta, en una línea de tiempo.</b> Arriba, las paradojas: Cantor demuestra que no hay un cardinal máximo (1891), Burali-Forti encuentra la paradoja de los ordinales (1897), Russell escribe a Frege (1902). Abajo, las respuestas: la teoría de tipos de Russell (1908), los axiomas de Zermelo (1908), el reemplazo de Fraenkel y Skolem (1922), los ordinales de von Neumann (1923) y el axioma de fundación (von Neumann, 1925; Zermelo, 1930). A la derecha, lo que se supo de esos axiomas: los teoremas de incompletitud de Gödel (1931), la consistencia de la elección y de la hipótesis del continuo (Gödel, 1938) y su independencia (Cohen, 1963).</figcaption></figure></section>
+<section><h2>Los axiomas de Zermelo-Fraenkel, uno por uno</h2><div class="prose"><p>Después de Russell había dos caminos. Russell eligió prohibir ciertas frases: en su <b>teoría de tipos</b> (<i>type theory</i>, 1908) cada objeto tiene un nivel y <span class="math">x \in y</span> solo tiene sentido si <span class="math">y</span> es de un nivel más alto que <span class="math">x</span>, así que «<span class="math">x \in x</span>» ni siquiera se puede escribir. Zermelo eligió otro camino, el que usa hoy casi toda la matemática: en 1908 publicó una lista de <b>axiomas</b> (<i>axioms</i>), reglas que dicen qué conjuntos existen a partir de otros. Nada existe porque «tiene sentido»; existe porque una regla lo construye.</p><p>En esta teoría todo es un conjunto: los elementos de un conjunto son también conjuntos, el único símbolo propio es <span class="math">\in</span> y todo lo demás (<span class="math">\subseteq</span>, <span class="math">\cup</span>, los pares, las funciones, los números) se define con él. El primer axioma dice cuándo dos conjuntos son el mismo.</p></div><div class="enunciado enunciado-definicion" id="c11-def-extension"><p class="enunciado-t"><b>Definición 11.4</b> <span class="nombre">(axioma de extensionalidad)</span></p><p>Dos conjuntos con los mismos elementos son iguales:</p><div class="math-display">\forall A\, \forall B\, \Big(\forall x\, (x \in A \leftrightarrow x \in B) \to A = B\Big).</div></div><div class="prose"><p>Un conjunto no tiene orden ni repeticiones: <span class="math">\{1, 2\} = \{2, 1\} = \{1, 1, 2\}</span>, porque los tres tienen los mismos elementos. En cambio, <span class="math">\{1, 2\}</span> y <span class="math">\{\{1, 2\}\}</span> son distintos: el primero tiene dos elementos y el segundo, uno. Es el axioma que justifica la demostración por doble inclusión del capítulo 4. Los axiomas siguientes construyen.</p></div><div class="enunciado enunciado-definicion" id="c11-def-constructores"><p class="enunciado-t"><b>Definición 11.5</b> <span class="nombre">(vacío, par, unión y partes)</span></p><ol class="steps"><li><span><b>Vacío</b> (<i>empty set</i>): existe un conjunto sin elementos, <span class="math">\exists E\, \forall x\, \neg(x \in E)</span>.</span></li><li><span><b>Par</b> (<i>pairing</i>): para todo <span class="math">a</span> y <span class="math">b</span> existe <span class="math">C</span> con <span class="math">\forall x\,\big(x \in C \leftrightarrow (x = a \vee x = b)\big)</span>. Se escribe <span class="math">C = \{a, b\}</span>.</span></li><li><span><b>Unión</b> (<i>union</i>): para todo <span class="math">\mathcal{F}</span> existe <span class="math">U</span> con <span class="math">\forall x\,\big(x \in U \leftrightarrow \exists A\,(A \in \mathcal{F} \wedge x \in A)\big)</span>. Se escribe <span class="math">U = \bigcup \mathcal{F}</span>.</span></li><li><span><b>Partes</b> (<i>power set</i>): para todo <span class="math">A</span> existe <span class="math">P</span> con <span class="math">\forall x\,(x \in P \leftrightarrow x \subseteq A)</span>. Se escribe <span class="math">P = \mathcal{P}(A)</span>.</span></li></ol></div><div class="enunciado enunciado-proposicion" id="c11-vacio-unico"><p class="enunciado-t"><b>Proposición 11.6</b> <span class="nombre">(el vacío es único)</span></p><p>Hay un solo conjunto sin elementos. Lo llamamos <span class="math">\varnothing</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c11-vacio-unico">Proposición 11.6</a></summary><p>Si <span class="math">E</span> y <span class="math">E'</span> no tienen elementos, la equivalencia <span class="math">x \in E \leftrightarrow x \in E'</span> vale para todo <span class="math">x</span>, porque los dos lados son falsos. Por <a class="ref" href="#c11-def-extension">Definición 11.4</a>, <span class="math">E = E'</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con el par se forman <span class="math">\{a\} = \{a, a\}</span> y <span class="math">\{a, b\}</span>; con la unión, <span class="math">A \cup B = \bigcup \{A, B\}</span>; y combinando los dos, conjuntos de cualquier número finito de elementos: <span class="math">\{a, b, c\} = \bigcup\{\{a, b\}, \{c\}\}</span>. El par ordenado de Kuratowski del <a href="05-producto-cartesiano-y-relaciones.html">capítulo 5</a>, <span class="math">(a, b) = \{\{a\}, \{a, b\}\}</span>, existe por tres aplicaciones del par. Un contraejemplo útil: el par no da <span class="math">A \cup B</span> (da <span class="math">\{A, B\}</span>, con dos elementos) y la unión no da <span class="math">\{a, b\}</span> si no tenemos antes un conjunto que contenga a <span class="math">a</span> y a <span class="math">b</span>. Cada axioma hace una sola cosa.</p><p>Faltan cuatro. Dos se tratan en sus propias secciones: la <b>separación</b>, que reemplaza a la comprensión, y el <b>infinito</b>, que da los naturales. Los otros dos completan la lista.</p></div><div class="enunciado enunciado-definicion" id="c11-def-reemplazo-fundacion"><p class="enunciado-t"><b>Definición 11.7</b> <span class="nombre">(reemplazo y fundación)</span></p><ol class="steps"><li><span><b>Reemplazo</b> (<i>replacement</i>): si una propiedad <span class="math">\varphi(x, y)</span> asigna a cada <span class="math">x \in A</span> un único <span class="math">y</span>, entonces las imágenes forman un conjunto: existe <span class="math">B</span> con <span class="math">\forall y\,\big(y \in B \leftrightarrow \exists x\,(x \in A \wedge \varphi(x, y))\big)</span>. Es un <b>esquema</b> (<i>axiom schema</i>): un axioma por cada fórmula <span class="math">\varphi</span>.</span></li><li><span><b>Fundación</b> o regularidad (<i>foundation</i>, <i>regularity</i>): todo conjunto no vacío <span class="math">A</span> tiene un elemento <span class="math">x</span> que no comparte elementos con <span class="math">A</span>: <span class="math">\forall A\,\big(A \ne \varnothing \to \exists x\,(x \in A \wedge x \cap A = \varnothing)\big)</span>.</span></li></ol></div><div class="prose"><p>El reemplazo dice que la imagen de un conjunto por una regla es un conjunto. Parece obvio, y casi nunca hace falta en la matemática cotidiana, pero sin él no se puede demostrar que existe <span class="math">\{\omega, \mathcal{P}(\omega), \mathcal{P}(\mathcal{P}(\omega)), \dots\}</span>. Lo propusieron Abraham Fraenkel y Thoralf Skolem en 1922, por separado, y por eso la teoría se llama de <b>Zermelo-Fraenkel</b>, <b>ZF</b>. Con el axioma de elección del <a href="12-axioma-de-eleccion.html">capítulo 12</a> se llama <b>ZFC</b>. La fundación la agregaron John von Neumann en 1925 y el propio Zermelo en 1930. Su consecuencia más conocida es que ningún conjunto se pertenece a sí mismo.</p></div><div class="enunciado enunciado-proposicion" id="c11-no-x-en-x"><p class="enunciado-t"><b>Proposición 11.8</b> <span class="nombre">(nadie se contiene)</span></p><p>En ZF, para todo conjunto <span class="math">x</span>, <span class="math">x \notin x</span>.</p></div><div class="prose"><p>La idea es aplicar la fundación al conjunto más pequeño que contiene a <span class="math">x</span>: el unitario <span class="math">\{x\}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c11-no-x-en-x">Proposición 11.8</a></summary><p>Por el par, existe <span class="math">\{x\}</span>, que no es vacío. Por fundación tiene un elemento que no comparte elementos con <span class="math">\{x\}</span>, y su único elemento es <span class="math">x</span>: luego <span class="math">x \cap \{x\} = \varnothing</span>. Si fuera <span class="math">x \in x</span>, como también <span class="math">x \in \{x\}</span>, tendríamos <span class="math">x \in x \cap \{x\}</span>, contradicción. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con la fundación, la colección de Russell «los que no se contienen» sería la de todos los conjuntos. Pero la paradoja no se resuelve con la fundación: <a class="ref" href="#c11-russell">Teorema 11.2</a> es pura lógica y vale con fundación o sin ella. Lo que la resuelve es el axioma de la sección siguiente.</p></div><figure class="fig fig-comparacion" id="11-diagrama-3"><div class="lienzo"><svg viewBox="0 0 900 442" style="min-width:760px" role="img" aria-label="Tabla de los nueve axiomas de Zermelo-Fraenkel: para cada uno, qué garantiza, un ejemplo construido desde el vacío y qué no garantiza. Siete axiomas construyen conjuntos y dos, extensionalidad y fundación, controlan">
+<text x="20" y="26" class="t t-xs t-b k-tra">LOS AXIOMAS DE ZF</text>
+<text x="28" y="50" class="t t-xs t-b t-m">AXIOMA</text>
+<text x="168" y="50" class="t t-xs t-b t-m">QUÉ GARANTIZA</text>
+<text x="428" y="50" class="t t-xs t-b t-m">EJEMPLO DESDE ∅</text>
+<text x="668" y="50" class="t t-xs t-b t-m">QUÉ NO DA</text>
+<rect x="20" y="63" width="134" height="32" rx="8" class="caja"/>
+<text x="30" y="84.0" class="t t-s t-b ">Extensionalidad</text>
+<text x="168" y="84.0" class="t t-s">iguales si tienen los mismos elementos</text>
+<text x="428" y="84.0" class="t t-s t-mono">{∅, ∅} = {∅}</text>
+<text x="668" y="84.0" class="t t-s t-m">no construye nada</text>
+<line x1="20" y1="98" x2="880" y2="98" class="ln" style="stroke-width:.6;opacity:.5"/>
+<rect x="20" y="101" width="134" height="32" rx="8" class="c-enl"/>
+<text x="30" y="122.0" class="t t-b k-enl">Vacío</text>
+<text x="168" y="122.0" class="t t-s">existe ∅</text>
+<text x="428" y="122.0" class="t t-s t-mono">∅</text>
+<text x="668" y="122.0" class="t t-s t-m"></text>
+<line x1="20" y1="136" x2="880" y2="136" class="ln" style="stroke-width:.6;opacity:.5"/>
+<rect x="20" y="139" width="134" height="32" rx="8" class="c-enl"/>
+<text x="30" y="160.0" class="t t-b k-enl">Par</text>
+<text x="168" y="160.0" class="t t-s">{a, b}</text>
+<text x="428" y="160.0" class="t t-s t-mono">{∅, {∅}}</text>
+<text x="668" y="160.0" class="t t-s t-m">no junta los elementos de a y b</text>
+<line x1="20" y1="174" x2="880" y2="174" class="ln" style="stroke-width:.6;opacity:.5"/>
+<rect x="20" y="177" width="134" height="32" rx="8" class="c-enl"/>
+<text x="30" y="198.0" class="t t-b k-enl">Unión</text>
+<text x="168" y="198.0" class="t t-s">⋃F</text>
+<text x="428" y="198.0" class="t t-s t-mono">⋃{{∅}, {{∅}}} = {∅, {∅}}</text>
+<text x="668" y="198.0" class="t t-s t-m">no forma pares</text>
+<line x1="20" y1="212" x2="880" y2="212" class="ln" style="stroke-width:.6;opacity:.5"/>
+<rect x="20" y="215" width="134" height="32" rx="8" class="c-enl"/>
+<text x="30" y="236.0" class="t t-b k-enl">Partes</text>
+<text x="168" y="236.0" class="t t-s">P(A)</text>
+<text x="428" y="236.0" class="t t-s t-mono">P({∅}) = {∅, {∅}}</text>
+<text x="668" y="236.0" class="t t-s t-m"></text>
+<line x1="20" y1="250" x2="880" y2="250" class="ln" style="stroke-width:.6;opacity:.5"/>
+<rect x="20" y="253" width="134" height="32" rx="8" class="c-enl"/>
+<text x="30" y="274.0" class="t t-b k-enl">Separación</text>
+<text x="168" y="274.0" class="t t-s">{x ∈ A : φ(x)}</text>
+<text x="428" y="274.0" class="t t-s t-mono">{x ∈ 3 : x ≠ ∅} = {1, 2}</text>
+<text x="668" y="274.0" class="t t-s t-m">nunca sin un A dado</text>
+<line x1="20" y1="288" x2="880" y2="288" class="ln" style="stroke-width:.6;opacity:.5"/>
+<rect x="20" y="291" width="134" height="32" rx="8" class="c-enl"/>
+<text x="30" y="312.0" class="t t-b k-enl">Infinito</text>
+<text x="168" y="312.0" class="t t-s">un conjunto inductivo</text>
+<text x="428" y="312.0" class="t t-s t-mono">de él se separa ω</text>
+<text x="668" y="312.0" class="t t-s t-m">no dice cuál</text>
+<line x1="20" y1="326" x2="880" y2="326" class="ln" style="stroke-width:.6;opacity:.5"/>
+<rect x="20" y="329" width="134" height="32" rx="8" class="c-enl"/>
+<text x="30" y="350.0" class="t t-b k-enl">Reemplazo</text>
+<text x="168" y="350.0" class="t t-s">la imagen de A por una regla</text>
+<text x="428" y="350.0" class="t t-s t-mono">{P(n) : n ∈ ω}</text>
+<text x="668" y="350.0" class="t t-s t-m"></text>
+<line x1="20" y1="364" x2="880" y2="364" class="ln" style="stroke-width:.6;opacity:.5"/>
+<rect x="20" y="367" width="134" height="32" rx="8" class="caja"/>
+<text x="30" y="388.0" class="t t-b ">Fundación</text>
+<text x="168" y="388.0" class="t t-s">todo A ≠ ∅ tiene un x con x ∩ A = ∅</text>
+<text x="428" y="388.0" class="t t-s t-mono">no hay x ∈ x</text>
+<text x="668" y="388.0" class="t t-s t-m">no construye nada</text>
+<line x1="20" y1="402" x2="880" y2="402" class="ln" style="stroke-width:.6;opacity:.5"/>
+<rect x="20" y="416" width="14" height="14" rx="3" class="c-enl"/><text x="40" y="428" class="t t-s">construyen conjuntos</text>
+<rect x="200" y="416" width="14" height="14" rx="3" class="caja"/><text x="220" y="428" class="t t-s">controlan: igualdad y buena fundación</text>
+</svg></div><figcaption><b>Los axiomas de ZF en una tabla.</b> Cada fila es un axioma con tres columnas: qué garantiza, un ejemplo construido a partir de <span class="math">\varnothing</span> y qué no garantiza. Extensionalidad: cuándo dos conjuntos son iguales; <span class="math">\{\varnothing, \varnothing\} = \{\varnothing\}</span>. Vacío: <span class="math">\varnothing</span>. Par: <span class="math">\{a, b\}</span>; da <span class="math">\{\varnothing, \{\varnothing\}\}</span>. Unión: <span class="math">\bigcup \mathcal{F}</span>. Partes: <span class="math">\mathcal{P}(A)</span>; <span class="math">\mathcal{P}(\{\varnothing\}) = \{\varnothing, \{\varnothing\}\}</span>. Separación: <span class="math">\{x \in A : \varphi(x)\}</span>, nunca sin un <span class="math">A</span>. Infinito: un conjunto inductivo. Reemplazo: la imagen de un conjunto por una regla. Fundación: no hay <span class="math">x \in x</span>. Los nombres de los axiomas que construyen van en verde y los de control (extensionalidad y fundación), en blanco.</figcaption></figure><div class="lab" id="11-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Axioma a axioma: elige un axioma de ZF y mira qué conjunto nuevo permite construir a partir de ∅ y de los que ya existen</h3></div><p class="hint">Empiezas solo con <span class="math">\varnothing</span>. Elige un axioma y los conjuntos de tu colección a los que se aplica, y pulsa «Aplicar»: el conjunto nuevo se agrega con su escritura en llaves, su número de elementos y el axioma que lo justifica. Intenta llegar a <span class="math">\{\varnothing, \{\varnothing\}, \{\{\varnothing\}\}\}</span> y a <span class="math">\mathcal{P}(\mathcal{P}(\varnothing))</span> con la menor cantidad de pasos.</p><style>
+[id="11-lab-2"] .c11l2-col{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+[id="11-lab-2"] .c11l2-chip{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:4px 8px;font:600 .85rem var(--f-mono);max-width:100%;overflow-wrap:anywhere}
+[id="11-lab-2"] .c11l2-chip small{display:block;font:500 .72rem var(--f-display);color:var(--muted)}
+[id="11-lab-2"] .c11l2-chip.nuevo{border-color:var(--c-enl);background:var(--c-enl-s);border-width:2px}
+[id="11-lab-2"] .c11l2-chip.meta{outline:2px dashed var(--c-fis);outline-offset:2px}
+[id="11-lab-2"] .c11l2-metas{font-size:.85rem;color:var(--muted);margin:4px 0}
+[id="11-lab-2"] .c11l2-metas b{color:var(--c-fis)}
+</style>
+<div class="opciones">
+  <label>Axioma<select id="c11l2-ax">
+    <option value="par">Par: {A, B}</option>
+    <option value="union">Unión: ⋃A</option>
+    <option value="partes">Partes: P(A)</option>
+    <option value="sep">Separación: {x ∈ A : φ(x)}</option>
+    <option value="suc">Par y unión: sucesor A ∪ {A}</option>
+    <option value="reem">Reemplazo: {F(x) : x ∈ A}</option>
+    <option value="inf">Infinito</option>
+  </select></label>
+  <label>Conjunto A<select id="c11l2-a"></select></label>
+  <label id="c11l2-lb">Conjunto B<select id="c11l2-b"></select></label>
+  <label id="c11l2-lp">Propiedad φ(x)<select id="c11l2-p">
+    <option value="nv">x ≠ ∅</option><option value="v">x = ∅</option><option value="u">x tiene un solo elemento</option><option value="e">∅ ∈ x</option><option value="r">x ∉ x</option>
+  </select></label>
+  <label id="c11l2-lf">Regla F(x)<select id="c11l2-f">
+    <option value="s">x ↦ {x}</option><option value="S">x ↦ x ∪ {x}</option><option value="P">x ↦ P(x)</option>
+  </select></label>
+</div>
+<div class="btns"><button type="button" class="primary" id="c11l2-ok">Aplicar</button><button type="button" id="c11l2-rst">Empezar de nuevo</button></div>
+<div class="c11l2-metas">Metas: <b>{∅, {∅}, {{∅}}}</b> y <b>P(P(∅)) = {∅, {∅}}</b>. Se marcan con un borde punteado cuando aparecen.</div>
+<div class="c11l2-col" id="c11l2-col" aria-label="Tu colección de conjuntos"></div>
+<div class="readout texto" id="c11l2-out" aria-live="polite"></div></div></section>
+<section><h2>Separación en lugar de comprensión: por qué no existe el conjunto de todos los conjuntos</h2><div class="prose"><p>La regla del bibliotecario fallaba porque su lista buscaba en todo el universo de catálogos, incluido el que estaba escribiendo. Si la regla hubiera sido «de los catálogos que hay en <b>este estante</b>, los que no se mencionan a sí mismos», no habría paradoja: el catálogo nuevo no estaba en el estante cuando se hizo la lista. Esa es la idea de Zermelo.</p></div><div class="enunciado enunciado-definicion" id="c11-def-separacion"><p class="enunciado-t"><b>Definición 11.9</b> <span class="nombre">(axioma de separación)</span></p><p>Para cada propiedad <span class="math">\varphi(x)</span> y cada conjunto <span class="math">A</span> existe un conjunto <span class="math">B</span> cuyos elementos son los elementos de <span class="math">A</span> que cumplen <span class="math">\varphi</span>:</p><div class="math-display">\forall A\, \exists B\, \forall x\, \big(x \in B \leftrightarrow (x \in A \wedge \varphi(x))\big).</div><p>Se escribe <span class="math">B = \{x \in A : \varphi(x)\}</span>. Como el reemplazo, es un esquema: un axioma por cada fórmula <span class="math">\varphi</span> del lenguaje de los conjuntos (en la que <span class="math">B</span> no aparece).</p></div><div class="prose"><p>Ejemplo: si ya tenemos el conjunto <span class="math">\omega</span> de los naturales, la separación da <span class="math">\{n \in \omega : n \text{ es par}\}</span>. Contraejemplo: <span class="math">\{x : x \notin x\}</span> no está permitido, porque falta el conjunto <span class="math">A</span> del que se separa. También se le dice comprensión restringida (<i>separation</i>, <i>specification</i>).</p></div><div class="enunciado enunciado-lema" id="c11-fuera"><p class="enunciado-t"><b>Lema 11.10</b> <span class="nombre">(siempre hay algo afuera)</span></p><p>Para todo conjunto <span class="math">A</span>, el conjunto <span class="math">R_A = \{x \in A : x \notin x\}</span> cumple <span class="math">R_A \notin A</span>.</p></div><div class="prose"><p>La idea es repetir el argumento de Russell dentro de <span class="math">A</span>: si <span class="math">R_A</span> estuviera en <span class="math">A</span>, la pregunta «¿<span class="math">R_A \in R_A</span>?» tendría que tener respuesta.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c11-fuera">Lema 11.10</a></summary><p><span class="math">R_A</span> existe por <a class="ref" href="#c11-def-separacion">Definición 11.9</a>. Supongamos <span class="math">R_A \in A</span>. Por la definición de <span class="math">R_A</span>, para todo <span class="math">x \in A</span> vale <span class="math">x \in R_A \leftrightarrow x \notin x</span>; como <span class="math">R_A \in A</span>, vale para <span class="math">x = R_A</span>: <span class="math">R_A \in R_A \leftrightarrow R_A \notin R_A</span>, contradicción. Luego <span class="math">R_A \notin A</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-teorema" id="c11-no-universo"><p class="enunciado-t"><b>Teorema 11.11</b> <span class="nombre">(no hay un conjunto de todos los conjuntos)</span></p><p>No existe un conjunto <span class="math">V</span> tal que <span class="math">x \in V</span> para todo conjunto <span class="math">x</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c11-no-universo">Teorema 11.11</a></summary><p>Si <span class="math">V</span> existiera, por <a class="ref" href="#c11-fuera">Lema 11.10</a> el conjunto <span class="math">R_V</span> no pertenecería a <span class="math">V</span>; pero <span class="math">R_V</span> es un conjunto, así que <span class="math">R_V \in V</span>. Contradicción. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Ahora la paradoja se lee distinto: Russell no encontró una contradicción, sino una demostración de que ningún conjunto lo contiene todo. A las colecciones demasiado grandes para ser conjuntos, como la de todos los conjuntos o la de todos los ordinales, se les llama <b>clases propias</b> (<i>proper classes</i>). En ZF no son objetos: «<span class="math">x</span> es un conjunto que no se contiene» se puede decir, pero no hay un conjunto que junte a todos los que lo cumplen.</p></div><figure class="fig fig-esquema" id="11-diagrama-4"><div class="lienzo"><svg viewBox="0 0 900 380" style="min-width:700px" role="img" aria-label="Separación frente a comprensión. A la izquierda, un conjunto A con borde firme y dentro la región B de los elementos que cumplen la propiedad; el conjunto R sub A queda fuera de A. A la derecha, una nube sin borde que intenta juntar todos los x que no se contienen, tachada porque lleva a la paradoja de Russell">
+<defs><marker id="c11d4-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<text x="20" y="28" class="t t-xs t-b k-enl">SEPARACIÓN: DENTRO DE UN CONJUNTO DADO</text>
+<rect x="40" y="50" width="330" height="250" rx="40" class="caja" style="stroke-width:2.5"/>
+<text x="60" y="80" class="t t-b">A</text>
+<ellipse cx="200" cy="185" rx="120" ry="80" class="c-enl"/>
+<text x="200" y="150" class="t t-b k-enl" text-anchor="middle">B = {x ∈ A : φ(x)}</text>
+<circle cx="150" cy="190" r="5" class="c-enl"/><circle cx="190" cy="215" r="5" class="c-enl"/><circle cx="240" cy="180" r="5" class="c-enl"/><circle cx="260" cy="225" r="5" class="c-enl"/>
+<circle cx="80" cy="260" r="5" class="caja" style="stroke:var(--muted)"/><circle cx="330" cy="100" r="5" class="caja" style="stroke:var(--muted)"/><circle cx="340" cy="270" r="5" class="caja" style="stroke:var(--muted)"/>
+<text x="360" y="292" class="t t-s t-m" text-anchor="end">no cumplen φ</text>
+<circle cx="420" cy="175" r="8" class="c-fis"/>
+<text x="420" y="205" class="t t-b t-mono k-fis" text-anchor="middle">R<tspan style="font-size:9px" dy="4">A</tspan><tspan dy="-4"></tspan></text>
+<path d="M412 168 Q 395 120 330 118" class="ln ln-d" marker-end="url(#c11d4-m)"/>
+<text x="400" y="104" class="t t-s k-fis" text-anchor="middle">R<tspan style="font-size:9px" dy="4">A</tspan><tspan dy="-4"></tspan> ∉ A</text>
+<text x="40" y="330" class="t t-s">B nunca sale de A. Con φ(x) := x ∉ x,</text>
+<text x="40" y="348" class="t t-s">sale R<tspan style="font-size:9px" dy="4">A</tspan><tspan dy="-4">, que existe</tspan> pero queda fuera de A.</text>
+<line x1="480" y1="40" x2="480" y2="350" class="ln ln-d"/>
+<text x="510" y="28" class="t t-xs t-b k-apl">COMPRENSIÓN SIN RESTRICCIÓN</text>
+<path d="M560 120 C 520 90 560 50 610 70 C 640 40 700 40 720 70 C 770 50 830 80 810 120 C 860 140 850 210 800 220 C 820 270 750 290 710 265 C 680 300 610 290 600 255 C 540 270 510 220 540 190 C 500 170 520 125 560 120 Z" class="ln ln-d" style="stroke-width:2"/>
+
+
+<line x1="560" y1="90" x2="800" y2="270" class="s-apl" style="stroke-width:3;opacity:.8"/>
+<line x1="800" y1="90" x2="560" y2="270" class="s-apl" style="stroke-width:3;opacity:.8"/>
+<rect x="610" y="118" width="140" height="30" rx="8" class="caja"/><text x="680" y="138" class="t t-b t-mono" text-anchor="middle">{x : x ∉ x}</text>
+<rect x="560" y="300" width="250" height="44" rx="10" class="c-apl"/>
+<text x="685" y="320" class="t t-b k-apl" text-anchor="middle">R ∈ R ↔ R ∉ R</text>
+<text x="685" y="337" class="t t-s" text-anchor="middle">«todos los x», sin borde que los detenga</text>
+</svg></div><figcaption><b>Separación frente a comprensión.</b> A la izquierda, la separación: un conjunto <span class="math">A</span> ya construido, con borde firme, y dentro la región <span class="math">B = \{x \in A : \varphi(x)\}</span> sombreada en verde. <span class="math">B</span> nunca sale de <span class="math">A</span>, y el punto ámbar <span class="math">R_A</span> queda fuera de <span class="math">A</span>, como dice el <a class="ref" href="#c11-fuera">Lema 11.10</a>. A la derecha, la comprensión sin restricción: una nube sin borde que intenta juntar «todos los <span class="math">x</span> con <span class="math">\varphi(x)</span>»; con <span class="math">\varphi(x) := x \notin x</span> la nube se tacha en rosado, porque lleva a <span class="math">R \in R \leftrightarrow R \notin R</span>.</figcaption></figure><div class="prose"><p>La separación deja construir casi todo lo de los capítulos anteriores. La intersección es <span class="math">A \cap B = \{x \in A : x \in B\}</span> y la diferencia, <span class="math">A \setminus B = \{x \in A : x \notin B\}</span>.</p></div><div class="enunciado enunciado-proposicion" id="c11-interseccion"><p class="enunciado-t"><b>Proposición 11.12</b> <span class="nombre">(intersección de una familia)</span></p><p>Si <span class="math">\mathcal{F}</span> es un conjunto no vacío de conjuntos, existe <span class="math">\bigcap \mathcal{F} = \{x : \forall A\,(A \in \mathcal{F} \to x \in A)\}</span>. Si <span class="math">\mathcal{F} = \varnothing</span>, esa colección no es un conjunto.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c11-interseccion">Proposición 11.12</a></summary><p>Sea <span class="math">A_0 \in \mathcal{F}</span>. Por separación existe <span class="math">I = \{x \in A_0 : \forall A\,(A \in \mathcal{F} \to x \in A)\}</span>. Si <span class="math">x</span> está en todos los miembros de <span class="math">\mathcal{F}</span>, en particular <span class="math">x \in A_0</span>, así que <span class="math">x \in I</span>; y todo <span class="math">x \in I</span> está en todos los miembros. Luego <span class="math">I</span> es la intersección. Si <span class="math">\mathcal{F} = \varnothing</span>, la condición «<span class="math">\forall A\,(A \in \varnothing \to x \in A)</span>» es verdadera para todo <span class="math">x</span> (la hipótesis es siempre falsa), y la colección sería la de todos los conjuntos, que no existe por <a class="ref" href="#c11-no-universo">Teorema 11.11</a>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Por eso en el capítulo 4 las familias indexadas de una intersección se piden no vacías. El producto cartesiano también sale por separación, dentro de <span class="math">\mathcal{P}(\mathcal{P}(A \cup B))</span>, como se vio en el <a href="05-producto-cartesiano-y-relaciones.html">capítulo 5</a> (el ejercicio 3 pide los detalles).</p></div><div class="lab" id="11-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Separación frente a comprensión: escribe una propiedad y mira cómo la separación la aplica dentro de un conjunto dado, mientras la comprensión sin límite cae en Russell</h3></div><p class="hint">Elige el conjunto <span class="math">A</span> y una propiedad. A la izquierda, la separación ilumina los elementos de <span class="math">A</span> que la cumplen y dice si el resultado está o no en <span class="math">A</span>. A la derecha, la comprensión intenta formar el conjunto de <b>todos</b> los que la cumplen; con «<span class="math">x \notin x</span>» o «<span class="math">x = x</span>» sigue los pasos hasta la contradicción.</p><style>
+[id="11-lab-3"] .c11l3-dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:640px){[id="11-lab-3"] .c11l3-dos{grid-template-columns:minmax(0,1fr)}}
+[id="11-lab-3"] .c11l3-rot{font:700 .72rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;display:block;margin:6px 0}
+[id="11-lab-3"] .c11l3-A{border:2.5px solid var(--line);border-radius:22px;padding:12px;display:flex;flex-wrap:wrap;gap:6px;min-height:90px;align-content:flex-start;position:relative}
+[id="11-lab-3"] .c11l3-A::before{content:'A';position:absolute;top:-11px;left:14px;background:var(--card);padding:0 6px;font:700 .85rem var(--f-display);color:var(--muted)}
+[id="11-lab-3"] .c11l3-el{border:1px solid var(--line);border-radius:8px;padding:3px 7px;font:600 .82rem var(--f-mono);background:var(--card);color:var(--muted);overflow-wrap:anywhere}
+[id="11-lab-3"] .c11l3-el.si{border-color:var(--c-enl);background:var(--c-enl-s);color:var(--c-enl);border-width:2px}
+[id="11-lab-3"] .c11l3-B{margin-top:10px;border:2px solid var(--c-enl);background:var(--c-enl-s);border-radius:12px;padding:8px 10px;font:600 .85rem var(--f-mono);color:var(--c-enl);overflow-wrap:anywhere}
+[id="11-lab-3"] .c11l3-nube{border:2.5px dashed var(--muted);border-radius:40px;padding:14px;min-height:90px;font:600 .85rem var(--f-mono);color:var(--ink);text-align:center}
+[id="11-lab-3"] .c11l3-nube.rota{border-color:var(--c-apl);background:var(--c-apl-s)}
+[id="11-lab-3"] ol.c11l3-pasos{margin:8px 0 0;padding-left:1.3em;font-size:.88rem}
+[id="11-lab-3"] ol.c11l3-pasos li{margin:3px 0}
+[id="11-lab-3"] ol.c11l3-pasos li.mal{color:var(--c-apl);font-weight:700}
+</style>
+<div class="opciones">
+  <label>El conjunto A<select id="c11l3-a">
+    <option value="0">A = 4 = {0, 1, 2, 3}</option>
+    <option value="1">A = P(2) = {0, 1, {1}, 2}</option>
+    <option value="2">A = {0, 1, {1}, {0, 1, {1}}}</option>
+  </select></label>
+  <label>Propiedad φ(x)<select id="c11l3-p">
+    <option value="r" selected>x ∉ x</option><option value="i">x = x</option><option value="nv">x ≠ ∅</option><option value="dos">x tiene dos elementos</option><option value="cero">0 ∈ x</option>
+  </select></label>
+</div>
+<div class="c11l3-dos">
+  <div><span class="c11l3-rot" style="color:var(--c-enl)">Separación: dentro de A</span><div class="c11l3-A" id="c11l3-A"></div><div class="c11l3-B" id="c11l3-B"></div></div>
+  <div><span class="c11l3-rot" style="color:var(--c-apl)">Comprensión: sin conjunto de partida</span><div class="c11l3-nube" id="c11l3-n"></div><ol class="c11l3-pasos" id="c11l3-pasos"></ol></div>
+</div>
+<div class="readout texto" id="c11l3-out" aria-live="polite"></div></div><div class="prose"><p>La misma idea vive en los lenguajes de programación. En Python, un <code>set</code> no puede contener otro <code>set</code> (<code>{ {1} }</code> da <code>TypeError: unhashable type</code>), y un <code>frozenset</code>, que sí puede, se construye a partir de elementos que ya existen: no hay manera de que un <code>frozenset</code> se contenga a sí mismo. Los asistentes de demostración como Lean siguen el camino de Russell: cada tipo vive en un universo, <code>Type</code> pertenece a <code>Type 1</code>, <code>Type 1</code> a <code>Type 2</code>, y así sin fin. Si <code>Type</code> perteneciera a sí mismo, el sistema sería contradictorio, por un argumento parecido al de Russell que Jean-Yves Girard publicó en 1972. Los sistemas formales y sus reglas se estudian en <a href="https://aaramirez.github.io/logica-simbolica/temario.html" target="_blank" rel="noopener">Lógica simbólica</a>.</p></div></section>
+<section><h2>El axioma del infinito y los naturales de von Neumann</h2><div class="prose"><p>Con los axiomas que vimos solo salen conjuntos finitos: el par y la unión agregan elementos de a uno, y las partes de un conjunto finito son finitas. Para tener <span class="math">\mathbb{N}</span> hay que pedirlo. Pero antes hay que decir qué son los números, si todo es un conjunto. La respuesta de von Neumann, de 1923, es que cada natural es el conjunto de los naturales anteriores.</p></div><div class="enunciado enunciado-definicion" id="c11-def-sucesor"><p class="enunciado-t"><b>Definición 11.13</b> <span class="nombre">(sucesor y conjunto inductivo)</span></p><p>El <b>sucesor</b> (<i>successor</i>) de un conjunto <span class="math">x</span> es <span class="math">S(x) = x \cup \{x\}</span>. Un conjunto <span class="math">I</span> es <b>inductivo</b> (<i>inductive</i>) si <span class="math">\varnothing \in I</span> y, para todo <span class="math">x</span>, <span class="math">x \in I \to S(x) \in I</span>.</p></div><div class="prose"><p>Ejemplo: aplicando <span class="math">S</span> desde el vacío salen <span class="math">0 = \varnothing</span>, <span class="math">1 = S(0) = \{\varnothing\}</span>, <span class="math">2 = S(1) = \{\varnothing, \{\varnothing\}\}</span> y <span class="math">3 = S(2) = \{0, 1, 2\}</span>. Todo conjunto inductivo los contiene a todos. Contraejemplo: <span class="math">\{0, 1, 2\}</span> no es inductivo, porque <span class="math">S(2) = 3</span> no está en él; ningún conjunto finito lo es.</p></div><div class="enunciado enunciado-definicion" id="c11-def-infinito"><p class="enunciado-t"><b>Definición 11.14</b> <span class="nombre">(axioma del infinito)</span></p><p>Existe un conjunto inductivo: <span class="math">\exists I\, \big(\varnothing \in I \wedge \forall x\, (x \in I \to x \cup \{x\} \in I)\big)</span>.</p></div><div class="prose"><p>Un conjunto inductivo puede tener basura además de los números. Para quedarnos con lo justo, tomamos lo que tienen en común todos los conjuntos inductivos.</p></div><div class="enunciado enunciado-teorema" id="c11-omega"><p class="enunciado-t"><b>Teorema 11.15</b> <span class="nombre">(el menor conjunto inductivo)</span></p><p>Sea <span class="math">I</span> un conjunto inductivo y sea <span class="math">\omega</span> el conjunto de los <span class="math">x \in I</span> que pertenecen a todo conjunto inductivo, que existe por separación. Entonces <span class="math">\omega</span> es inductivo, está contenido en todo conjunto inductivo y no depende de <span class="math">I</span>. Sus elementos son los <b>números naturales</b> (<i>natural numbers</i>).</p></div><div class="prose"><p>La idea es que «estar en todos los inductivos» se conserva al aplicar <span class="math">S</span>, porque cada inductivo es cerrado por <span class="math">S</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c11-omega">Teorema 11.15</a></summary><p><span class="math">\omega</span> existe por separación. <b>Es inductivo</b>: <span class="math">\varnothing</span> está en todo conjunto inductivo, en particular en <span class="math">I</span>, así que <span class="math">\varnothing \in \omega</span>. Si <span class="math">x \in \omega</span> y <span class="math">J</span> es inductivo, entonces <span class="math">x \in J</span> y, como <span class="math">J</span> es inductivo, <span class="math">S(x) \in J</span>; así <span class="math">S(x)</span> está en todo inductivo (en particular en <span class="math">I</span>), y <span class="math">S(x) \in \omega</span>. <b>Está en todo inductivo</b>: si <span class="math">x \in \omega</span>, por definición <span class="math">x</span> está en todo inductivo <span class="math">J</span>; luego <span class="math">\omega \subseteq J</span>. <b>No depende de <span class="math">I</span></b>: si <span class="math">I'</span> es otro inductivo y <span class="math">\omega'</span> se construye con él, cada uno está contenido en el otro por lo anterior, y por <a class="ref" href="#c11-def-extension">Definición 11.4</a> son iguales. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-corolario" id="c11-induccion"><p class="enunciado-t"><b>Corolario 11.16</b> <span class="nombre">(principio de inducción)</span></p><p>Si <span class="math">A \subseteq \omega</span>, <span class="math">0 \in A</span> y <span class="math">n \in A \to S(n) \in A</span> para todo <span class="math">n</span>, entonces <span class="math">A = \omega</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c11-induccion">Corolario 11.16</a></summary><p>Las hipótesis dicen que <span class="math">A</span> es inductivo. Por <a class="ref" href="#c11-omega">Teorema 11.15</a>, <span class="math">\omega \subseteq A</span>, y como <span class="math">A \subseteq \omega</span>, <span class="math">A = \omega</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La inducción, que en Matemáticas discretas y en <a href="https://aaramirez.github.io/mate-numeros/temario.html" target="_blank" rel="noopener">Sistemas numéricos</a> se toma como axioma de Peano o se deduce del buen orden, aquí es un teorema sobre conjuntos. Con la inducción se demuestran las propiedades que hacen útil esta construcción.</p></div><div class="enunciado enunciado-proposicion" id="c11-transitivo"><p class="enunciado-t"><b>Proposición 11.17</b> <span class="nombre">(los naturales son transitivos)</span></p><p>Un conjunto <span class="math">T</span> es <b>transitivo</b> (<i>transitive</i>) si todo elemento de un elemento de <span class="math">T</span> es elemento de <span class="math">T</span>: <span class="math">y \in x \in T \to y \in T</span>; equivalentemente, si <span class="math">x \in T \to x \subseteq T</span>. Todo <span class="math">n \in \omega</span> es transitivo.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c11-transitivo">Proposición 11.17</a></summary><p>Sea <span class="math">A = \{n \in \omega : n \text{ es transitivo}\}</span>. <span class="math">0 = \varnothing</span> es transitivo porque no tiene elementos. Si <span class="math">n</span> es transitivo y <span class="math">x \in S(n) = n \cup \{n\}</span>, hay dos casos. Si <span class="math">x \in n</span>, por la hipótesis <span class="math">x \subseteq n \subseteq S(n)</span>. Si <span class="math">x = n</span>, entonces <span class="math">x = n \subseteq S(n)</span>. En los dos casos <span class="math">x \subseteq S(n)</span>, así que <span class="math">S(n)</span> es transitivo. Por <a class="ref" href="#c11-induccion">Corolario 11.16</a>, <span class="math">A = \omega</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-observacion" id="c11-obs-orden"><p class="enunciado-t"><b>Observación 11.18</b> <span class="nombre">(contar con pertenencia)</span></p><p>Por inducción se demuestra también que <span class="math">n = \{0, 1, \dots, n-1\}</span>, que <span class="math">m &lt; n</span> si y solo si <span class="math">m \in n</span>, si y solo si <span class="math">m \subsetneq n</span>, y que el natural <span class="math">n</span> tiene exactamente <span class="math">n</span> elementos. El orden de los naturales es la pertenencia, y el número es su propio cardinal. Zermelo había propuesto en 1908 otra codificación, <span class="math">\varnothing, \{\varnothing\}, \{\{\varnothing\}\}, \dots</span>, en la que cada número tiene un solo elemento; funciona para contar, pero pierde esas dos propiedades.</p></div><figure class="fig fig-esquema" id="11-diagrama-5"><div class="lienzo"><svg viewBox="0 0 900 400" style="min-width:720px" role="img" aria-label="Grafo de pertenencia de los naturales de von Neumann 0, 1, 2 y 3: hay una flecha de m a n cuando m pertenece a n, seis flechas en total, de cada número a todos los mayores. A la derecha, la codificación de Zermelo con solo tres flechas en fila, porque cada número contiene solo al anterior">
+<defs><marker id="c11d5-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker><marker id="c11d5-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-fis)"/></marker></defs>
+<text x="20" y="28" class="t t-xs t-b k-tra">VON NEUMANN: CADA NÚMERO CONTIENE A TODOS LOS ANTERIORES</text>
+<path d="M70 184 C 90 105, 150 105, 170 184" class="ln s-tra" style="stroke-width:1.6" marker-end="url(#c11d5-t)"/>
+<path d="M70 184 C 90 60, 270 60, 290 184" class="ln s-tra" style="stroke-width:1.6" marker-end="url(#c11d5-t)"/>
+<path d="M70 184 C 90 15, 390 15, 410 184" class="ln s-tra" style="stroke-width:1.6" marker-end="url(#c11d5-t)"/>
+<path d="M190 184 C 210 105, 270 105, 290 184" class="ln s-tra" style="stroke-width:1.6" marker-end="url(#c11d5-t)"/>
+<path d="M190 184 C 210 60, 390 60, 410 184" class="ln s-tra" style="stroke-width:1.6" marker-end="url(#c11d5-t)"/>
+<path d="M310 184 C 330 105, 390 105, 410 184" class="ln s-tra" style="stroke-width:1.6" marker-end="url(#c11d5-t)"/>
+<circle cx="60" cy="200" r="20" class="c-tra"/><text x="60" y="206" class="t t-b k-tra" text-anchor="middle">0</text>
+<circle cx="180" cy="200" r="20" class="c-tra"/><text x="180" y="206" class="t t-b k-tra" text-anchor="middle">1</text>
+<circle cx="300" cy="200" r="20" class="c-tra"/><text x="300" y="206" class="t t-b k-tra" text-anchor="middle">2</text>
+<circle cx="420" cy="200" r="20" class="c-tra"/><text x="420" y="206" class="t t-b k-tra" text-anchor="middle">3</text>
+<text x="240" y="240" class="t t-s k-tra" text-anchor="middle">flecha de m a n: m ∈ n</text>
+<text x="30" y="262" class="t t-s t-mono">0 = ∅</text>
+<text x="30" y="286" class="t t-s t-mono">1 = {0} = {∅}</text>
+<text x="30" y="310" class="t t-s t-mono">2 = {0, 1} = {∅, {∅}}</text>
+<text x="30" y="334" class="t t-s t-mono">3 = {0, 1, 2} = {∅, {∅}, {∅, {∅}}}</text>
+<text x="30" y="372" class="t t-s t-m">Seis flechas: m ∈ n justo cuando m &lt; n, y n tiene n elementos.</text>
+<line x1="530" y1="40" x2="530" y2="380" class="ln ln-d"/>
+<text x="555" y="28" class="t t-xs t-b k-fis">ZERMELO (1908): SOLO EL ANTERIOR</text>
+<path d="M610 200 L 658 200" class="ln" style="stroke:var(--c-fis);stroke-width:1.6" marker-end="url(#c11d5-f)"/>
+<path d="M700 200 L 748 200" class="ln" style="stroke:var(--c-fis);stroke-width:1.6" marker-end="url(#c11d5-f)"/>
+<path d="M790 200 L 838 200" class="ln" style="stroke:var(--c-fis);stroke-width:1.6" marker-end="url(#c11d5-f)"/>
+<circle cx="590" cy="200" r="20" class="c-fis"/><text x="590" y="206" class="t t-b k-fis" text-anchor="middle">0</text>
+<circle cx="680" cy="200" r="20" class="c-fis"/><text x="680" y="206" class="t t-b k-fis" text-anchor="middle">1</text>
+<circle cx="770" cy="200" r="20" class="c-fis"/><text x="770" y="206" class="t t-b k-fis" text-anchor="middle">2</text>
+<circle cx="860" cy="200" r="20" class="c-fis"/><text x="860" y="206" class="t t-b k-fis" text-anchor="middle">3</text>
+<text x="560" y="262" class="t t-s t-mono">0 = ∅</text>
+<text x="560" y="286" class="t t-s t-mono">1 = {∅}</text>
+<text x="560" y="310" class="t t-s t-mono">2 = {{∅}}</text>
+<text x="560" y="334" class="t t-s t-mono">3 = {{{∅}}}</text>
+<text x="560" y="372" class="t t-s t-m">Tres flechas: cada número tiene un solo elemento.</text>
+</svg></div><figcaption><b>Los naturales de von Neumann como un grafo de pertenencia.</b> Cuatro nodos morados, <span class="math">0, 1, 2, 3</span>, de izquierda a derecha, con su escritura en llaves debajo. Hay una flecha de <span class="math">m</span> a <span class="math">n</span> cuando <span class="math">m \in n</span>: seis flechas, todas hacia la derecha, y de cada nodo salen flechas hacia todos los mayores. A la derecha, en ámbar, la codificación de Zermelo con los mismos cuatro nodos: solo tres flechas, en fila, porque cada número contiene solo al anterior.</figcaption></figure><div class="lab" id="11-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Construye los naturales de von Neumann: 0 = ∅, 1 = {∅}, 2 = {∅, {∅}}… y mira crecer el árbol de llaves</h3></div><p class="hint">Mueve el deslizador para elegir <span class="math">n</span>. El árbol muestra los elementos de <span class="math">n</span>, los elementos de sus elementos y así hasta llegar a <span class="math">\varnothing</span>; debajo está <span class="math">n</span> escrito solo con llaves. La lectura cuenta los elementos, las llaves y los nodos del árbol, y comprueba que <span class="math">m \in n</span> justo cuando <span class="math">m &lt; n</span>. Cambia a la codificación de Zermelo y compara.</p><style>
+[id="11-lab-4"] svg{width:100%;height:auto;display:block;max-height:380px}
+[id="11-lab-4"] .c11l4-ll{font:600 .85rem var(--f-mono);background:var(--paper);border-radius:8px;padding:8px 10px;overflow-wrap:anywhere;margin:6px 0}
+[id="11-lab-4"] .c11l4-m{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+[id="11-lab-4"] .c11l4-m span{border:1px solid var(--line);border-radius:8px;padding:2px 8px;font:600 .82rem var(--f-mono);color:var(--muted)}
+[id="11-lab-4"] .c11l4-m span.si{border-color:var(--c-tra);background:var(--c-tra-s);color:var(--c-tra)}
+</style>
+<div class="ctls"><label class="ctl">El número n <output id="c11l4-n-o"></output><input id="c11l4-n" type="range" min="0" max="5" step="1" value="3"></label></div>
+<div class="opciones"><label>Codificación<select id="c11l4-cod"><option value="vn">von Neumann: S(x) = x ∪ {x}</option><option value="z">Zermelo: S(x) = {x}</option></select></label></div>
+<svg id="c11l4-g" viewBox="0 0 640 300" role="img" aria-label="Árbol de pertenencia del número n: cada nodo es un conjunto y sus hijos son sus elementos, hasta llegar al vacío"></svg>
+<div class="c11l4-ll" id="c11l4-ll"></div>
+<div class="c11l4-m" id="c11l4-m" aria-label="Qué números pertenecen a n"></div>
+<div class="readout texto" id="c11l4-out" aria-live="polite"></div></div><figure class="fig fig-esquema" id="11-diagrama-6"><div class="lienzo"><svg viewBox="0 0 900 400" style="min-width:720px" role="img" aria-label="Tres conjuntos inductivos dibujados como óvalos que se solapan; cada uno tiene elementos extra además de la fila de naturales 0, 1, 2, 3 unidos por flechas de sucesor; la región común a los tres es exactamente la fila de los naturales, que es omega">
+<defs><marker id="c11d6-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-enl)"/></marker></defs>
+<text x="20" y="28" class="t t-xs t-b k-enl">ω: LO QUE TIENEN EN COMÚN TODOS LOS CONJUNTOS INDUCTIVOS</text>
+<ellipse cx="450" cy="150" rx="330" ry="95" class="c-red" style="fill-opacity:.35"/>
+<ellipse cx="420" cy="215" rx="320" ry="95" class="c-tra" style="fill-opacity:.35"/>
+<ellipse cx="480" cy="195" rx="300" ry="120" class="c-fis" style="fill-opacity:.25"/>
+<rect x="200" y="160" width="500" height="44" rx="22" class="c-enl"/>
+<path d="M254 182 L 304 182" class="ln" style="stroke:var(--c-enl);stroke-width:1.5" marker-end="url(#c11d6-m)"/>
+<path d="M334 182 L 384 182" class="ln" style="stroke:var(--c-enl);stroke-width:1.5" marker-end="url(#c11d6-m)"/>
+<path d="M414 182 L 464 182" class="ln" style="stroke:var(--c-enl);stroke-width:1.5" marker-end="url(#c11d6-m)"/>
+<path d="M494 182 L 544 182" class="ln" style="stroke:var(--c-enl);stroke-width:1.5" marker-end="url(#c11d6-m)"/>
+<text x="240" y="188" class="t t-b k-enl" text-anchor="middle">0</text>
+<text x="320" y="188" class="t t-b k-enl" text-anchor="middle">1</text>
+<text x="400" y="188" class="t t-b k-enl" text-anchor="middle">2</text>
+<text x="480" y="188" class="t t-b k-enl" text-anchor="middle">3</text>
+<text x="565" y="188" class="t t-b k-enl" text-anchor="middle">…</text>
+<text x="650" y="188" class="t t-b k-enl" text-anchor="middle">= ω</text>
+<text x="450" y="152" class="t t-s k-enl" text-anchor="middle">S: n ↦ n ∪ {n}</text>
+<text x="190" y="105" class="t t-b t-mono k-red" text-anchor="middle">a</text>
+<text x="650" y="95" class="t t-b t-mono k-red" text-anchor="middle">b</text>
+<text x="170" y="255" class="t t-b t-mono k-tra" text-anchor="middle">c</text>
+<text x="330" y="285" class="t t-b t-mono k-tra" text-anchor="middle">d</text>
+<text x="740" y="250" class="t t-b t-mono k-fis" text-anchor="middle">e</text>
+<text x="560" y="290" class="t t-b t-mono k-fis" text-anchor="middle">f</text>
+<text x="720" y="140" class="t t-b t-mono k-red" text-anchor="middle">g</text>
+<text x="130" y="80" class="t t-s k-red">I₁</text><text x="105" y="250" class="t t-s k-tra">I₂</text><text x="790" y="300" class="t t-s k-fis">I₃</text>
+<text x="450" y="350" class="t t-s" text-anchor="middle">Cada Iₖ contiene a 0 y es cerrado por S, pero trae elementos extra (las letras).</text>
+<text x="450" y="372" class="t t-s" text-anchor="middle">La parte común es ω: está dentro de todo inductivo. Por eso un A ⊆ ω inductivo es todo ω.</text>
+</svg></div><figcaption><b><span class="math">\omega</span>, el menor conjunto inductivo.</b> Tres óvalos grandes que se solapan (<span class="math">I_1</span>, <span class="math">I_2</span> e <span class="math">I_3</span>): tres conjuntos inductivos distintos, cada uno con elementos extra (marcados con letras) además de la fila <span class="math">0, 1, 2, 3, \dots</span> con sus flechas <span class="math">S</span>. La región común a los tres es exactamente la fila de los naturales: es <span class="math">\omega</span>, sombreada en verde. Debajo, la frase del teorema: <span class="math">\omega</span> está dentro de todo conjunto inductivo, y por eso un subconjunto de <span class="math">\omega</span> que contiene al 0 y es cerrado por sucesor es todo <span class="math">\omega</span>.</figcaption></figure><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Los naturales de von Neumann con <code>frozenset</code> de Python</h3></div><p>Vas a construir los primeros naturales como conjuntos de Python, comprobar las propiedades de la observación y ver por qué Python no deja que un conjunto se contenga. Entra a la carpeta <code>logica</code> del capítulo 1 y activa su entorno. Si no la tienes, créala como en el <a href="01-proposiciones-y-conectivos.html">capítulo 1</a>.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\logica</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/logica</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>von_neumann.py</code> dentro de <code>logica</code>:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Los naturales de von Neumann como frozenset: 0 = {}, S(x) = x ∪ {x}.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python von_neumann.py</span>
+<span class="ln">"""</span>
+<span class="ln">VACIO = frozenset()</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def S(x):</span>
+<span class="ln">    return x | frozenset({x})</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def llaves(x):</span>
+<span class="ln">    """Escribe un conjunto hereditariamente finito solo con llaves."""</span>
+<span class="ln">    if not x:</span>
+<span class="ln">        return "∅"</span>
+<span class="ln">    return "{" + ", ".join(sorted((llaves(y) for y in x), key=len)) + "}"</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">nat = [VACIO]</span>
+<span class="ln">for _ in range(6):</span>
+<span class="ln">    nat.append(S(nat[-1]))</span>
+<span class="ln"></span>
+<span class="ln">for n, x in enumerate(nat[:4]):</span>
+<span class="ln">    print(n, "=", llaves(x))</span>
+<span class="ln"></span>
+<span class="ln">print("¿n tiene n elementos?", all(len(x) == n for n, x in enumerate(nat)))</span>
+<span class="ln">print("¿m ∈ n justo cuando m &lt; n?",</span>
+<span class="ln">      all((nat[m] in nat[n]) == (m &lt; n) for m in range(7) for n in range(7)))</span>
+<span class="ln">print("¿m ⊊ n justo cuando m &lt; n?",</span>
+<span class="ln">      all((nat[m] &lt; nat[n]) == (m &lt; n) for m in range(7) for n in range(7)))</span>
+<span class="ln">print("¿n es transitivo?", all(y in x for x in nat for z in x for y in z))</span>
+<span class="ln">print("Caracteres de llaves(6):", len(llaves(nat[6])))</span>
+<span class="ln"></span>
+<span class="ln">try:</span>
+<span class="ln">    s = {1}</span>
+<span class="ln">    s.add(s)</span>
+<span class="ln">except TypeError as e:</span>
+<span class="ln">    print("Un set dentro de sí mismo:", e)</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 38 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python von_neumann.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 von_neumann.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">0 = ∅</span>
+<span class="ln">1 = {∅}</span>
+<span class="ln">2 = {∅, {∅}}</span>
+<span class="ln">3 = {∅, {∅}, {∅, {∅}}}</span>
+<span class="ln">¿n tiene n elementos? True</span>
+<span class="ln">¿m ∈ n justo cuando m &lt; n? True</span>
+<span class="ln">¿m ⊊ n justo cuando m &lt; n? True</span>
+<span class="ln">¿n es transitivo? True</span>
+<span class="ln">Caracteres de llaves(6): 158</span>
+<span class="ln">Un set dentro de sí mismo: unhashable type: 'set'</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> salen <code>0 = ∅</code>, <code>1 = {∅}</code>, <code>2 = {∅, {∅}}</code> y <code>3 = {∅, {∅}, {∅, {∅}}}</code>, y las cuatro comprobaciones dan <code>True</code>: el número <span class="math">n</span> tiene <span class="math">n</span> elementos, el orden es la pertenencia y también la inclusión estricta (en Python, <code>&lt;</code> entre conjuntos es <span class="math">\subsetneq</span>), y cada natural es transitivo. La escritura con llaves crece muy rápido: <code>llaves(6)</code> ya tiene 158 caracteres, porque cada número repite por dentro a todos los anteriores. Al final, <code>s.add(s)</code> falla con <code>unhashable type: 'set'</code>: un conjunto mutable no puede ser elemento de ningún <code>set</code> ni <code>frozenset</code>, y uno inmutable solo puede contener lo que existía antes de crearlo. Es la fundación hecha regla de programación.</p></div></section>
+<section><h2>Ordinales: contar más allá del infinito, en una mirada</h2><div class="prose"><p>Una fila de personas espera un trámite: primero, segundo, tercero… Los naturales sirven para dos cosas distintas: decir <b>cuántos</b> hay (cardinales, capítulos 9 y 10) y decir <b>en qué lugar</b> está cada uno (ordinales). Con conjuntos finitos coinciden. Con infinitos se separan, y Cantor lo vio en 1883: después de todos los naturales puede venir alguien más.</p><p>El conjunto <span class="math">\omega</span> es inductivo y transitivo, así que su sucesor <span class="math">\omega + 1 = S(\omega) = \omega \cup \{\omega\} = \{0, 1, 2, \dots, \omega\}</span> tiene sentido: es la fila de los naturales con una persona más al final. Siguen <span class="math">\omega + 2</span>, <span class="math">\omega + 3</span>, … y, después de todos ellos, <span class="math">\omega + \omega = \omega \cdot 2</span>.</p></div><div class="enunciado enunciado-definicion" id="c11-def-ordinal"><p class="enunciado-t"><b>Definición 11.19</b> <span class="nombre">(ordinal de von Neumann)</span></p><p>Un <b>ordinal</b> (<i>ordinal</i>) es un conjunto transitivo que está bien ordenado por la pertenencia: la relación «<span class="math">x \in y</span>» entre sus elementos es un orden total estricto y todo subconjunto no vacío tiene un elemento mínimo (el buen orden del <a href="08-ordenes.html">capítulo 8</a>).</p></div><div class="prose"><p>Ejemplos: cada natural, <span class="math">\omega</span>, <span class="math">\omega + 1</span> y <span class="math">\omega \cdot 2</span> son ordinales. Contraejemplo: <span class="math">\{\{\varnothing\}\}</span> (el 2 de Zermelo) no es transitivo, porque <span class="math">\varnothing \in \{\varnothing\} \in \{\{\varnothing\}\}</span> pero <span class="math">\varnothing \notin \{\{\varnothing\}\}</span>; por eso no es un ordinal.</p><p>La suma de ordinales es poner una fila detrás de otra: <span class="math">\alpha + \beta</span> es la fila <span class="math">\alpha</span> seguida de la fila <span class="math">\beta</span>. Dos filas representan el mismo ordinal cuando hay una biyección entre ellas que respeta el orden. Con esa suma, el orden de los sumandos importa.</p></div><div class="enunciado enunciado-proposicion" id="c11-uno-mas-omega"><p class="enunciado-t"><b>Proposición 11.20</b> <span class="nombre">(1 + ω no es ω + 1)</span></p><p><span class="math">1 + \omega = \omega</span>, pero <span class="math">\omega + 1 \ne \omega</span>.</p></div><div class="prose"><p>La idea es que el que llega <b>antes</b> de una fila infinita se pierde en ella (todos corren un lugar), y el que llega <b>después</b> queda último y se nota: una fila con último lugar no es igual a una que no lo tiene.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c11-uno-mas-omega">Proposición 11.20</a></summary><p><span class="math">1 + \omega</span> es la fila <span class="math">\star, 0, 1, 2, \dots</span> La función <span class="math">\star \mapsto 0</span>, <span class="math">n \mapsto n + 1</span> es una biyección con <span class="math">0, 1, 2, \dots</span> que respeta el orden, así que <span class="math">1 + \omega = \omega</span>. En cambio, <span class="math">\omega + 1 = \{0, 1, 2, \dots, \omega\}</span> tiene un elemento máximo, <span class="math">\omega</span>, y <span class="math">\omega</span> no tiene máximo (si <span class="math">n</span> fuera el máximo, <span class="math">n + 1</span> sería mayor). Una biyección que respeta el orden lleva el máximo a un máximo, así que no hay ninguna entre <span class="math">\omega + 1</span> y <span class="math">\omega</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Fíjate en que <span class="math">\omega + 1</span> y <span class="math">\omega</span> sí tienen el mismo <b>cardinal</b>: la biyección <span class="math">\omega \mapsto 0</span>, <span class="math">n \mapsto n + 1</span> existe, solo que no respeta el orden. Es el hotel de Hilbert del capítulo 9: como tamaños son iguales; como filas, no.</p></div><figure class="fig fig-comparacion" id="11-diagrama-7"><div class="lienzo"><svg viewBox="0 0 900 440" style="min-width:720px" role="img" aria-label="Cuatro filas de palitos que se acortan: omega; uno más omega, con un palito extra al principio que se empareja con el cero y corre a todos un lugar, así que es igual a omega; omega más uno, con el palito extra después del borde, que es un máximo y no se puede emparejar respetando el orden; y omega por dos, dos copias de omega seguidas">
+<defs><marker id="c11d7-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<text x="20" y="66" class="t t-b t-mono k-red">ω</text>
+<line x1="150.0" y1="80" x2="150.0" y2="34.0" class="ln s-red" style="stroke-width:3.00"/>
+<line x1="228.4" y1="80" x2="228.4" y2="38.6" class="ln s-red" style="stroke-width:2.79"/>
+<line x1="295.8" y1="80" x2="295.8" y2="42.7" class="ln s-red" style="stroke-width:2.59"/>
+<line x1="353.8" y1="80" x2="353.8" y2="46.5" class="ln s-red" style="stroke-width:2.41"/>
+<line x1="403.7" y1="80" x2="403.7" y2="49.8" class="ln s-red" style="stroke-width:2.24"/>
+<line x1="446.6" y1="80" x2="446.6" y2="52.8" class="ln s-red" style="stroke-width:2.09"/>
+<line x1="483.4" y1="80" x2="483.4" y2="55.6" class="ln s-red" style="stroke-width:1.94"/>
+<line x1="515.2" y1="80" x2="515.2" y2="58.0" class="ln s-red" style="stroke-width:1.81"/>
+<line x1="542.4" y1="80" x2="542.4" y2="60.2" class="ln s-red" style="stroke-width:1.68"/>
+<line x1="565.9" y1="80" x2="565.9" y2="62.2" class="ln s-red" style="stroke-width:1.56"/>
+<line x1="586.1" y1="80" x2="586.1" y2="64.0" class="ln s-red" style="stroke-width:1.45"/>
+<line x1="603.4" y1="80" x2="603.4" y2="65.6" class="ln s-red" style="stroke-width:1.35"/>
+<line x1="618.3" y1="80" x2="618.3" y2="67.0" class="ln s-red" style="stroke-width:1.26"/>
+<line x1="631.2" y1="80" x2="631.2" y2="68.3" class="ln s-red" style="stroke-width:1.17"/>
+<line x1="642.2" y1="80" x2="642.2" y2="69.5" class="ln s-red" style="stroke-width:1.09"/>
+<line x1="651.7" y1="80" x2="651.7" y2="70.5" class="ln s-red" style="stroke-width:1.01"/>
+<line x1="659.9" y1="80" x2="659.9" y2="71.5" class="ln s-red" style="stroke-width:1.00"/>
+<line x1="666.9" y1="80" x2="666.9" y2="72.3" class="ln s-red" style="stroke-width:1.00"/>
+<line x1="672.9" y1="80" x2="672.9" y2="73.1" class="ln s-red" style="stroke-width:1.00"/>
+<line x1="678.1" y1="80" x2="678.1" y2="73.8" class="ln s-red" style="stroke-width:1.00"/>
+<line x1="682.6" y1="80" x2="682.6" y2="74.4" class="ln s-red" style="stroke-width:1.00"/>
+<line x1="686.4" y1="80" x2="686.4" y2="75.0" class="ln s-red" style="stroke-width:1.00"/>
+<line x1="689.7" y1="80" x2="689.7" y2="75.5" class="ln s-red" style="stroke-width:1.00"/>
+<line x1="692.6" y1="80" x2="692.6" y2="75.9" class="ln s-red" style="stroke-width:1.00"/>
+<line x1="695.0" y1="80" x2="695.0" y2="76.3" class="ln s-red" style="stroke-width:1.00"/>
+<line x1="697.1" y1="80" x2="697.1" y2="76.7" class="ln s-red" style="stroke-width:1.00"/>
+<line x1="698.9" y1="80" x2="698.9" y2="77.0" class="ln s-red" style="stroke-width:1.00"/>
+<line x1="700.5" y1="80" x2="700.5" y2="77.3" class="ln s-red" style="stroke-width:1.00"/>
+<line x1="710.0" y1="86" x2="710.0" y2="30" class="ln ln-d"/>
+<text x="150" y="98" class="t t-s t-m t-mono" text-anchor="middle">0</text>
+<text x="228" y="98" class="t t-s t-m t-mono" text-anchor="middle">1</text>
+<text x="296" y="98" class="t t-s t-m t-mono" text-anchor="middle">2</text>
+<text x="724" y="66" class="t t-s t-m">sin último lugar</text>
+<text x="20" y="166" class="t t-b t-mono k-red">1 + ω</text>
+<line x1="110" y1="180" x2="110" y2="134" class="ln s-fis" style="stroke-width:3"/>
+<text x="110" y="198" class="t t-s t-mono k-fis" text-anchor="middle">★</text>
+<line x1="150.0" y1="180" x2="150.0" y2="134.0" class="ln s-red" style="stroke-width:3.00"/>
+<line x1="228.4" y1="180" x2="228.4" y2="138.6" class="ln s-red" style="stroke-width:2.79"/>
+<line x1="295.8" y1="180" x2="295.8" y2="142.7" class="ln s-red" style="stroke-width:2.59"/>
+<line x1="353.8" y1="180" x2="353.8" y2="146.5" class="ln s-red" style="stroke-width:2.41"/>
+<line x1="403.7" y1="180" x2="403.7" y2="149.8" class="ln s-red" style="stroke-width:2.24"/>
+<line x1="446.6" y1="180" x2="446.6" y2="152.8" class="ln s-red" style="stroke-width:2.09"/>
+<line x1="483.4" y1="180" x2="483.4" y2="155.6" class="ln s-red" style="stroke-width:1.94"/>
+<line x1="515.2" y1="180" x2="515.2" y2="158.0" class="ln s-red" style="stroke-width:1.81"/>
+<line x1="542.4" y1="180" x2="542.4" y2="160.2" class="ln s-red" style="stroke-width:1.68"/>
+<line x1="565.9" y1="180" x2="565.9" y2="162.2" class="ln s-red" style="stroke-width:1.56"/>
+<line x1="586.1" y1="180" x2="586.1" y2="164.0" class="ln s-red" style="stroke-width:1.45"/>
+<line x1="603.4" y1="180" x2="603.4" y2="165.6" class="ln s-red" style="stroke-width:1.35"/>
+<line x1="618.3" y1="180" x2="618.3" y2="167.0" class="ln s-red" style="stroke-width:1.26"/>
+<line x1="631.2" y1="180" x2="631.2" y2="168.3" class="ln s-red" style="stroke-width:1.17"/>
+<line x1="642.2" y1="180" x2="642.2" y2="169.5" class="ln s-red" style="stroke-width:1.09"/>
+<line x1="651.7" y1="180" x2="651.7" y2="170.5" class="ln s-red" style="stroke-width:1.01"/>
+<line x1="659.9" y1="180" x2="659.9" y2="171.5" class="ln s-red" style="stroke-width:1.00"/>
+<line x1="666.9" y1="180" x2="666.9" y2="172.3" class="ln s-red" style="stroke-width:1.00"/>
+<line x1="672.9" y1="180" x2="672.9" y2="173.1" class="ln s-red" style="stroke-width:1.00"/>
+<line x1="678.1" y1="180" x2="678.1" y2="173.8" class="ln s-red" style="stroke-width:1.00"/>
+<line x1="682.6" y1="180" x2="682.6" y2="174.4" class="ln s-red" style="stroke-width:1.00"/>
+<line x1="686.4" y1="180" x2="686.4" y2="175.0" class="ln s-red" style="stroke-width:1.00"/>
+<line x1="689.7" y1="180" x2="689.7" y2="175.5" class="ln s-red" style="stroke-width:1.00"/>
+<line x1="692.6" y1="180" x2="692.6" y2="175.9" class="ln s-red" style="stroke-width:1.00"/>
+<line x1="695.0" y1="180" x2="695.0" y2="176.3" class="ln s-red" style="stroke-width:1.00"/>
+<line x1="697.1" y1="180" x2="697.1" y2="176.7" class="ln s-red" style="stroke-width:1.00"/>
+<line x1="698.9" y1="180" x2="698.9" y2="177.0" class="ln s-red" style="stroke-width:1.00"/>
+<line x1="700.5" y1="180" x2="700.5" y2="177.3" class="ln s-red" style="stroke-width:1.00"/>
+<line x1="710.0" y1="186" x2="710.0" y2="130" class="ln ln-d"/>
+<path d="M114 130 Q 130.0 108 148.0 130" class="ln" marker-end="url(#c11d7-m)"/>
+<path d="M153.0 130 Q 189.2 112 226.4 134" class="ln" marker-end="url(#c11d7-m)"/>
+<path d="M231.4 134 Q 262.112 118 293.82400000000007 138" class="ln" marker-end="url(#c11d7-m)"/>
+<text x="724" y="166" class="t t-s k-enl t-b">= ω: todos corren un lugar</text>
+<text x="20" y="266" class="t t-b t-mono k-red">ω + 1</text>
+<line x1="150.0" y1="280" x2="150.0" y2="234.0" class="ln s-red" style="stroke-width:3.00"/>
+<line x1="228.4" y1="280" x2="228.4" y2="238.6" class="ln s-red" style="stroke-width:2.79"/>
+<line x1="295.8" y1="280" x2="295.8" y2="242.7" class="ln s-red" style="stroke-width:2.59"/>
+<line x1="353.8" y1="280" x2="353.8" y2="246.5" class="ln s-red" style="stroke-width:2.41"/>
+<line x1="403.7" y1="280" x2="403.7" y2="249.8" class="ln s-red" style="stroke-width:2.24"/>
+<line x1="446.6" y1="280" x2="446.6" y2="252.8" class="ln s-red" style="stroke-width:2.09"/>
+<line x1="483.4" y1="280" x2="483.4" y2="255.6" class="ln s-red" style="stroke-width:1.94"/>
+<line x1="515.2" y1="280" x2="515.2" y2="258.0" class="ln s-red" style="stroke-width:1.81"/>
+<line x1="542.4" y1="280" x2="542.4" y2="260.2" class="ln s-red" style="stroke-width:1.68"/>
+<line x1="565.9" y1="280" x2="565.9" y2="262.2" class="ln s-red" style="stroke-width:1.56"/>
+<line x1="586.1" y1="280" x2="586.1" y2="264.0" class="ln s-red" style="stroke-width:1.45"/>
+<line x1="603.4" y1="280" x2="603.4" y2="265.6" class="ln s-red" style="stroke-width:1.35"/>
+<line x1="618.3" y1="280" x2="618.3" y2="267.0" class="ln s-red" style="stroke-width:1.26"/>
+<line x1="631.2" y1="280" x2="631.2" y2="268.3" class="ln s-red" style="stroke-width:1.17"/>
+<line x1="642.2" y1="280" x2="642.2" y2="269.5" class="ln s-red" style="stroke-width:1.09"/>
+<line x1="651.7" y1="280" x2="651.7" y2="270.5" class="ln s-red" style="stroke-width:1.01"/>
+<line x1="659.9" y1="280" x2="659.9" y2="271.5" class="ln s-red" style="stroke-width:1.00"/>
+<line x1="666.9" y1="280" x2="666.9" y2="272.3" class="ln s-red" style="stroke-width:1.00"/>
+<line x1="672.9" y1="280" x2="672.9" y2="273.1" class="ln s-red" style="stroke-width:1.00"/>
+<line x1="678.1" y1="280" x2="678.1" y2="273.8" class="ln s-red" style="stroke-width:1.00"/>
+<line x1="682.6" y1="280" x2="682.6" y2="274.4" class="ln s-red" style="stroke-width:1.00"/>
+<line x1="686.4" y1="280" x2="686.4" y2="275.0" class="ln s-red" style="stroke-width:1.00"/>
+<line x1="689.7" y1="280" x2="689.7" y2="275.5" class="ln s-red" style="stroke-width:1.00"/>
+<line x1="692.6" y1="280" x2="692.6" y2="275.9" class="ln s-red" style="stroke-width:1.00"/>
+<line x1="695.0" y1="280" x2="695.0" y2="276.3" class="ln s-red" style="stroke-width:1.00"/>
+<line x1="697.1" y1="280" x2="697.1" y2="276.7" class="ln s-red" style="stroke-width:1.00"/>
+<line x1="698.9" y1="280" x2="698.9" y2="277.0" class="ln s-red" style="stroke-width:1.00"/>
+<line x1="700.5" y1="280" x2="700.5" y2="277.3" class="ln s-red" style="stroke-width:1.00"/>
+<line x1="710.0" y1="286" x2="710.0" y2="230" class="ln ln-d"/>
+<line x1="740" y1="280" x2="740" y2="234" class="ln s-fis" style="stroke-width:3"/>
+<text x="740" y="298" class="t t-s t-mono k-fis" text-anchor="middle">ω</text>
+<text x="760" y="256" class="t t-s k-apl t-b">≠ ω: tiene</text>
+<text x="760" y="272" class="t t-s k-apl t-b">un máximo</text>
+<text x="20" y="376" class="t t-b t-mono t-m">ω · 2</text>
+<line x1="150.0" y1="390" x2="150.0" y2="350.0" class="ln s-red" style="stroke-width:3.00"/>
+<line x1="187.8" y1="390" x2="187.8" y2="354.0" class="ln s-red" style="stroke-width:2.79"/>
+<line x1="220.3" y1="390" x2="220.3" y2="357.6" class="ln s-red" style="stroke-width:2.59"/>
+<line x1="248.3" y1="390" x2="248.3" y2="360.8" class="ln s-red" style="stroke-width:2.41"/>
+<line x1="272.3" y1="390" x2="272.3" y2="363.8" class="ln s-red" style="stroke-width:2.24"/>
+<line x1="293.0" y1="390" x2="293.0" y2="366.4" class="ln s-red" style="stroke-width:2.09"/>
+<line x1="310.8" y1="390" x2="310.8" y2="368.7" class="ln s-red" style="stroke-width:1.94"/>
+<line x1="326.1" y1="390" x2="326.1" y2="370.9" class="ln s-red" style="stroke-width:1.81"/>
+<line x1="339.2" y1="390" x2="339.2" y2="372.8" class="ln s-red" style="stroke-width:1.68"/>
+<line x1="350.5" y1="390" x2="350.5" y2="374.5" class="ln s-red" style="stroke-width:1.56"/>
+<line x1="360.2" y1="390" x2="360.2" y2="376.1" class="ln s-red" style="stroke-width:1.45"/>
+<line x1="368.6" y1="390" x2="368.6" y2="377.4" class="ln s-red" style="stroke-width:1.35"/>
+<line x1="375.8" y1="390" x2="375.8" y2="378.7" class="ln s-red" style="stroke-width:1.26"/>
+<line x1="382.0" y1="390" x2="382.0" y2="379.8" class="ln s-red" style="stroke-width:1.17"/>
+<line x1="387.3" y1="390" x2="387.3" y2="380.8" class="ln s-red" style="stroke-width:1.09"/>
+<line x1="391.9" y1="390" x2="391.9" y2="381.8" class="ln s-red" style="stroke-width:1.01"/>
+<line x1="395.8" y1="390" x2="395.8" y2="382.6" class="ln s-red" style="stroke-width:1.00"/>
+<line x1="399.2" y1="390" x2="399.2" y2="383.3" class="ln s-red" style="stroke-width:1.00"/>
+<line x1="402.1" y1="390" x2="402.1" y2="384.0" class="ln s-red" style="stroke-width:1.00"/>
+<line x1="404.6" y1="390" x2="404.6" y2="384.6" class="ln s-red" style="stroke-width:1.00"/>
+<line x1="406.8" y1="390" x2="406.8" y2="385.1" class="ln s-red" style="stroke-width:1.00"/>
+<line x1="408.6" y1="390" x2="408.6" y2="385.6" class="ln s-red" style="stroke-width:1.00"/>
+<line x1="420.0" y1="396" x2="420.0" y2="340" class="ln ln-d"/>
+<line x1="440.0" y1="390" x2="440.0" y2="350.0" class="ln s-tra" style="stroke-width:3.00"/>
+<line x1="477.8" y1="390" x2="477.8" y2="354.0" class="ln s-tra" style="stroke-width:2.79"/>
+<line x1="510.3" y1="390" x2="510.3" y2="357.6" class="ln s-tra" style="stroke-width:2.59"/>
+<line x1="538.3" y1="390" x2="538.3" y2="360.8" class="ln s-tra" style="stroke-width:2.41"/>
+<line x1="562.3" y1="390" x2="562.3" y2="363.8" class="ln s-tra" style="stroke-width:2.24"/>
+<line x1="583.0" y1="390" x2="583.0" y2="366.4" class="ln s-tra" style="stroke-width:2.09"/>
+<line x1="600.8" y1="390" x2="600.8" y2="368.7" class="ln s-tra" style="stroke-width:1.94"/>
+<line x1="616.1" y1="390" x2="616.1" y2="370.9" class="ln s-tra" style="stroke-width:1.81"/>
+<line x1="629.2" y1="390" x2="629.2" y2="372.8" class="ln s-tra" style="stroke-width:1.68"/>
+<line x1="640.5" y1="390" x2="640.5" y2="374.5" class="ln s-tra" style="stroke-width:1.56"/>
+<line x1="650.2" y1="390" x2="650.2" y2="376.1" class="ln s-tra" style="stroke-width:1.45"/>
+<line x1="658.6" y1="390" x2="658.6" y2="377.4" class="ln s-tra" style="stroke-width:1.35"/>
+<line x1="665.8" y1="390" x2="665.8" y2="378.7" class="ln s-tra" style="stroke-width:1.26"/>
+<line x1="672.0" y1="390" x2="672.0" y2="379.8" class="ln s-tra" style="stroke-width:1.17"/>
+<line x1="677.3" y1="390" x2="677.3" y2="380.8" class="ln s-tra" style="stroke-width:1.09"/>
+<line x1="681.9" y1="390" x2="681.9" y2="381.8" class="ln s-tra" style="stroke-width:1.01"/>
+<line x1="685.8" y1="390" x2="685.8" y2="382.6" class="ln s-tra" style="stroke-width:1.00"/>
+<line x1="689.2" y1="390" x2="689.2" y2="383.3" class="ln s-tra" style="stroke-width:1.00"/>
+<line x1="692.1" y1="390" x2="692.1" y2="384.0" class="ln s-tra" style="stroke-width:1.00"/>
+<line x1="694.6" y1="390" x2="694.6" y2="384.6" class="ln s-tra" style="stroke-width:1.00"/>
+<line x1="696.8" y1="390" x2="696.8" y2="385.1" class="ln s-tra" style="stroke-width:1.00"/>
+<line x1="698.6" y1="390" x2="698.6" y2="385.6" class="ln s-tra" style="stroke-width:1.00"/>
+<line x1="710.0" y1="396" x2="710.0" y2="340" class="ln ln-d"/>
+<text x="724" y="376" class="t t-s t-m">dos copias de ω</text>
+</svg></div><figcaption><b>Tres filas: <span class="math">\omega</span>, <span class="math">1 + \omega</span> y <span class="math">\omega + 1</span>.</b> Cada fila es una serie de palitos que se acortan hacia la derecha, uno por lugar. En <span class="math">\omega</span> los palitos se acumulan hacia un borde sin llegar a él. En <span class="math">1 + \omega</span> hay un palito ámbar al principio, y unas flechas lo emparejan con el 0 y corren a todos un lugar: la fila queda igual a <span class="math">\omega</span>. En <span class="math">\omega + 1</span> el palito ámbar está después del borde, solo: es el máximo, y ninguna flecha que respete el orden puede mandarlo a <span class="math">\omega</span>. Abajo, <span class="math">\omega \cdot 2</span>: dos copias de <span class="math">\omega</span> seguidas, una azul y otra morada.</figcaption></figure><div class="lab" id="11-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Después de los naturales: mira la cinta ω, ω + 1, ω + 2… ω·2 y compara 1 + ω con ω + 1</h3></div><p class="hint">Elige dos sumas de ordinales, una arriba y otra abajo. Cada una se dibuja como una cinta de palitos: los sumandos <span class="math">\omega</span> en azul y los finitos en ámbar. La lectura dice si son el mismo ordinal, si tienen máximo y cuántos «bordes» quedan en su forma normal. Mueve el deslizador para marcar un lugar y mira qué elemento ocupa en cada cinta.</p><style>
+[id="11-lab-5"] svg{width:100%;height:auto;display:block}
+</style>
+<div class="opciones">
+  <label>Cinta de arriba<select id="c11l5-a"></select></label>
+  <label>Cinta de abajo<select id="c11l5-b"></select></label>
+</div>
+<div class="ctls"><label class="ctl">Marca el lugar con k anteriores <output id="c11l5-k-o"></output><input id="c11l5-k" type="range" min="0" max="12" step="1" value="0"></label></div>
+<svg id="c11l5-g" viewBox="0 0 640 230" role="img" aria-label="Dos cintas de palitos, una por cada suma de ordinales, con un color por sumando y el lugar elegido marcado"></svg>
+<div class="legend"><span><i style="background:var(--c-red)"></i>sumandos ω</span><span><i style="background:var(--c-fis)"></i>sumandos finitos</span><span><i style="background:var(--c-apl)"></i>el lugar marcado</span></div>
+<div class="readout texto" id="c11l5-out" aria-live="polite"></div></div><div class="prose"><p>Los ordinales siguen: <span class="math">\omega \cdot 2</span>, <span class="math">\omega \cdot 3</span>, …, <span class="math">\omega^2</span>, <span class="math">\omega^\omega</span>… y nunca terminan. La colección de todos los ordinales no es un conjunto: si lo fuera, sería ella misma un ordinal, mayor que todos, incluido él mismo. Es la paradoja de Burali-Forti, que en ZF se lee como la de Russell: una demostración de que esa colección es una clase propia. La aritmética de ordinales, la inducción transfinita y la jerarquía de los conjuntos se estudian a fondo en <a href="https://aaramirez.github.io/mate-logica-matematica-avanzada/temario.html" target="_blank" rel="noopener">Lógica matemática avanzada</a>.</p></div></section>
+<section><h2>Consistencia, independencia y los teoremas de Gödel están en Lógica simbólica</h2><div class="prose"><p>Después de cambiar la comprensión por la separación, la pregunta obvia es si ZF tiene otra paradoja escondida. La respuesta incómoda la dio Kurt Gödel en 1931: si ZF es consistente, no puede demostrar su propia consistencia. Nadie ha encontrado una contradicción en más de un siglo de uso, y la matemática la toma como base, pero la garantía absoluta no existe. El otro hallazgo es que hay preguntas que los axiomas no deciden: la hipótesis del continuo del <a href="10-cardinales.html">capítulo 10</a> no se puede demostrar ni refutar en ZFC (Gödel, 1938; Paul Cohen, 1963), y el axioma de elección del <a href="12-axioma-de-eleccion.html">capítulo 12</a> no se puede demostrar ni refutar en ZF.</p><p>Los teoremas de completitud e incompletitud se explican en <a href="https://aaramirez.github.io/logica-simbolica/06-correccion-y-completitud.html" target="_blank" rel="noopener">Lógica simbólica</a>, y la construcción de modelos de ZF, el universo construible y el forcing de Cohen, en <a href="https://aaramirez.github.io/mate-logica-matematica-avanzada/temario.html" target="_blank" rel="noopener">Lógica matemática avanzada</a>.</p></div><figure class="fig fig-esquema" id="11-diagrama-8"><div class="lienzo"><svg viewBox="0 0 900 400" style="min-width:720px" role="img" aria-label="Qué deciden los axiomas: un óvalo ZF que contiene a ZFC; tres columnas de afirmaciones: las que ZF demuestra, como que no hay conjunto universal, que vale la inducción y que uno más omega es omega; las que refuta, como que existe el conjunto de los que no se contienen; y las que no decide, como el axioma de elección sobre ZF, la hipótesis del continuo sobre ZFC y la consistencia de ZF, con quién lo mostró">
+<defs><marker id="c11d8-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<ellipse cx="450" cy="70" rx="200" ry="50" class="c-tra" style="fill-opacity:.6"/>
+<ellipse cx="510" cy="74" rx="90" ry="30" class="c-red"/>
+<text x="320" y="78" class="t t-b k-tra" text-anchor="middle">ZF</text>
+<text x="510" y="72" class="t t-b k-red" text-anchor="middle">ZFC</text>
+<text x="510" y="90" class="t t-s" text-anchor="middle">ZF + elección</text>
+<path d="M450 122 L 150 150" class="ln" marker-end="url(#c11d8-m)"/>
+<rect x="20" y="155" width="260" height="150" rx="12" class="c-enl"/>
+<text x="34" y="180" class="t t-xs t-b k-enl">ZF DEMUESTRA</text>
+<text x="34" y="206" class="t t-s">· no hay conjunto universal</text>
+<text x="34" y="230" class="t t-s">· vale la inducción en ω</text>
+<text x="34" y="254" class="t t-s">· 1 + ω = ω y ω + 1 ≠ ω</text>
+<text x="34" y="278" class="t t-s">· ningún x cumple x ∈ x</text>
+<path d="M450 122 L 450 150" class="ln" marker-end="url(#c11d8-m)"/>
+<rect x="320" y="155" width="260" height="150" rx="12" class="c-apl"/>
+<text x="334" y="180" class="t t-xs t-b k-apl">ZF REFUTA</text>
+<text x="334" y="206" class="t t-s">· existe {x : x ∉ x}</text>
+<text x="334" y="230" class="t t-s">· existe el conjunto de</text>
+<text x="334" y="254" class="t t-s">· todos los ordinales</text>
+<path d="M450 122 L 750 150" class="ln" marker-end="url(#c11d8-m)"/>
+<rect x="620" y="155" width="260" height="150" rx="12" class="c-fis"/>
+<text x="634" y="180" class="t t-xs t-b k-fis">NO SE DECIDE</text>
+<text x="634" y="206" class="t t-s">· la elección, en ZF</text>
+<text x="634" y="230" class="t t-s">· la hipótesis del continuo,</text>
+<text x="634" y="254" class="t t-s">  en ZFC</text>
+<text x="634" y="278" class="t t-s">· «ZF es consistente», en ZF</text>
+<path d="M750 307 L 750 335" class="ln" marker-end="url(#c11d8-m)"/>
+<rect x="560" y="338" width="320" height="50" rx="10" class="caja"/>
+<text x="720" y="358" class="t t-s t-b" text-anchor="middle">Gödel: incompletitud (1931), L (1938)</text>
+<text x="720" y="376" class="t t-s t-b" text-anchor="middle">Cohen: forcing (1963)</text>
+<text x="20" y="340" class="t t-s t-m">La elección y la hipótesis del continuo se pueden agregar</text>
+<text x="20" y="358" class="t t-s t-m">como axioma o negar, sin contradicción nueva (si ZF es consistente).</text>
+</svg></div><figcaption><b>Qué deciden los axiomas.</b> Arriba, un óvalo morado, ZF, con ZFC adentro (ZF más elección). Debajo, tres casillas: las afirmaciones que ZF demuestra (en verde: «no hay conjunto universal», «vale la inducción», «<span class="math">1 + \omega = \omega</span>», «ningún <span class="math">x</span> cumple <span class="math">x \in x</span>»), las que refuta (en rosado: «existe <span class="math">\{x : x \notin x\}</span>», «existe el conjunto de todos los ordinales») y las que no decide (en ámbar: el axioma de elección sobre ZF; la hipótesis del continuo sobre ZFC; «ZF es consistente»). La flecha desde la casilla ámbar lleva a quién lo mostró: Gödel (1931 y 1938) y Cohen (1963).</figcaption></figure><div class="ml"><b>En la práctica</b><p><b>ZFC dentro de una computadora.</b> Metamath, un verificador de demostraciones con un núcleo muy pequeño, tiene una base de datos pública, <code>set.mm</code>, que parte de los axiomas de ZFC y demuestra desde cero decenas de miles de teoremas: la paradoja de Russell, la construcción de los naturales de este capítulo, los reales, el análisis. Isabelle tiene una lógica dedicada, Isabelle/ZF. Lean y Rocq no parten de ZFC sino de una teoría de tipos con universos, el camino de Russell, y aun así Mathlib define dentro de Lean un modelo de los conjuntos de ZF (<code>ZFSet</code>). En las bases de datos la lección también se repite: una consulta SQL nunca recorre «todas las filas que existen», sino las de las tablas del <code>FROM</code>, que es la separación hecha lenguaje.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c11-ejr-1"><p class="enunciado-t"><b>Ejercicio 11.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Escribe <span class="math">4</span> como conjunto de von Neumann usando solo llaves y <span class="math">\varnothing</span>. ¿Cuántos elementos tiene? ¿Cuántos pares de llaves se escriben?</p></div><details class="pista"><summary>Pista</summary><p><span class="math">4 = \{0, 1, 2, 3\}</span>. Cuenta primero las llaves de <span class="math">0, 1, 2, 3</span>: si <span class="math">\varnothing</span> cuenta como un par, cada <span class="math">n</span> usa $1 + $ la suma de los anteriores.</p></details><details class="solucion"><summary>Solución</summary><div class="math-display">4 = \{\varnothing, \{\varnothing\}, \{\varnothing, \{\varnothing\}\}, \{\varnothing, \{\varnothing\}, \{\varnothing, \{\varnothing\}\}\}\},</div><p>con 4 elementos. Si <span class="math">\ell(n)</span> es el número de pares de llaves de <span class="math">n</span> (contando <span class="math">\varnothing = \{\}</span> como uno), <span class="math">\ell(0) = 1</span> y <span class="math">\ell(n) = 1 + \ell(0) + \dots + \ell(n-1)</span>, así que <span class="math">\ell(n) = 2^n</span>: <span class="math">4</span> usa <span class="math">16</span> pares.</p></details><div class="ejercicio" id="c11-ejr-2"><p class="enunciado-t"><b>Ejercicio 11.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Usando solo los axiomas de ZF, demuestra que para todos <span class="math">a, b, c</span> existe el conjunto <span class="math">\{a, b, c\}</span>, y que es igual a <span class="math">\{c, a, b\}</span>.</p></div><details class="pista"><summary>Pista</summary><p>Par dos veces, después unión. Para la igualdad, extensionalidad.</p></details><details class="solucion"><summary>Solución</summary><p>Por el par existen <span class="math">\{a, b\}</span> y <span class="math">\{c\} = \{c, c\}</span>, y otra vez por el par existe <span class="math">\mathcal{F} = \{\{a, b\}, \{c\}\}</span>. Por la unión existe <span class="math">\bigcup \mathcal{F}</span>, cuyos elementos son los <span class="math">x</span> con <span class="math">x \in \{a, b\}</span> o <span class="math">x \in \{c\}</span>, es decir, <span class="math">x = a \vee x = b \vee x = c</span>. Ese es <span class="math">\{a, b, c\}</span>. El conjunto <span class="math">\{c, a, b\}</span>, construido de la misma forma, tiene los elementos que cumplen <span class="math">x = c \vee x = a \vee x = b</span>, condición equivalente por la conmutatividad de <span class="math">\vee</span>; por extensionalidad, son iguales.</p></details><div class="ejercicio" id="c11-ejr-3"><p class="enunciado-t"><b>Ejercicio 11.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que <span class="math">A \times B</span> es un subconjunto de <span class="math">\mathcal{P}(\mathcal{P}(A \cup B))</span>: si <span class="math">a \in A</span> y <span class="math">b \in B</span>, entonces <span class="math">\{\{a\}, \{a, b\}\} \in \mathcal{P}(\mathcal{P}(A \cup B))</span>. ¿Qué axiomas garantizan que <span class="math">A \times B</span> existe?</p></div><details class="pista"><summary>Pista</summary><p>Ser elemento de <span class="math">\mathcal{P}(X)</span> es ser subconjunto de <span class="math">X</span>. Mira cada uno de los dos elementos del par.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\{a\} \subseteq A \cup B</span> porque <span class="math">a \in A</span>, y <span class="math">\{a, b\} \subseteq A \cup B</span> porque <span class="math">a \in A</span> y <span class="math">b \in B</span>. Luego <span class="math">\{a\}</span> y <span class="math">\{a, b\}</span> son elementos de <span class="math">\mathcal{P}(A \cup B)</span>, es decir, <span class="math">\{\{a\}, \{a, b\}\} \subseteq \mathcal{P}(A \cup B)</span>, que es decir <span class="math">\{\{a\}, \{a, b\}\} \in \mathcal{P}(\mathcal{P}(A \cup B))</span>. Existencia: par y unión dan <span class="math">A \cup B</span>; partes dos veces da <span class="math">\mathcal{P}(\mathcal{P}(A \cup B))</span>; separación con la fórmula «<span class="math">\exists a\, \exists b\,(a \in A \wedge b \in B \wedge p = \{\{a\}, \{a, b\}\})</span>» da <span class="math">A \times B</span>.</p></details><div class="ejercicio" id="c11-ejr-4"><p class="enunciado-t"><b>Ejercicio 11.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra con el axioma de fundación que no existen conjuntos <span class="math">x</span> e <span class="math">y</span> con <span class="math">x \in y</span> e <span class="math">y \in x</span>.</p></div><details class="pista"><summary>Pista</summary><p>Aplica la fundación a <span class="math">\{x, y\}</span>, como en <a class="ref" href="#c11-no-x-en-x">Proposición 11.8</a>.</p></details><details class="solucion"><summary>Solución</summary><p>Supongamos <span class="math">x \in y</span> e <span class="math">y \in x</span>. El conjunto <span class="math">\{x, y\}</span> no es vacío, así que por fundación tiene un elemento disjunto de él. Si es <span class="math">x</span>: pero <span class="math">y \in x</span> e <span class="math">y \in \{x, y\}</span>, así que <span class="math">y \in x \cap \{x, y\}</span>. Si es <span class="math">y</span>: pero <span class="math">x \in y</span> y <span class="math">x \in \{x, y\}</span>, así que <span class="math">x \in y \cap \{x, y\}</span>. En los dos casos la intersección no es vacía, contradicción.</p></details><div class="ejercicio" id="c11-ejr-5"><p class="enunciado-t"><b>Ejercicio 11.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que no existe el conjunto de todos los unitarios, <span class="math">\{\{x\} : x \text{ es un conjunto}\}</span>.</p></div><details class="pista"><summary>Pista</summary><p>Si existiera, ¿qué sería su unión?</p></details><details class="solucion"><summary>Solución</summary><p>Supongamos que existe <span class="math">U</span> con <span class="math">z \in U \leftrightarrow \exists x\,(z = \{x\})</span>. Por la unión existe <span class="math">\bigcup U</span>, y para todo conjunto <span class="math">x</span> se cumple <span class="math">x \in \{x\} \in U</span>, así que <span class="math">x \in \bigcup U</span>. Entonces <span class="math">\bigcup U</span> contiene a todos los conjuntos, lo que contradice <a class="ref" href="#c11-no-universo">Teorema 11.11</a>.</p></details><div class="ejercicio" id="c11-ejr-6"><p class="enunciado-t"><b>Ejercicio 11.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra por inducción (<a class="ref" href="#c11-induccion">Corolario 11.16</a>) que para todo <span class="math">n \in \omega</span>, <span class="math">n \ne S(n)</span>, sin usar el axioma de fundación.</p></div><details class="pista"><summary>Pista</summary><p>Demuestra algo más fuerte: <span class="math">n \notin n</span>. Usa que <span class="math">n</span> es transitivo (<a class="ref" href="#c11-transitivo">Proposición 11.17</a>).</p></details><details class="solucion"><summary>Solución</summary><p>Sea <span class="math">A = \{n \in \omega : n \notin n\}</span>. <span class="math">0 \notin 0</span> porque <span class="math">0</span> no tiene elementos. Si <span class="math">n \notin n</span> y fuera <span class="math">S(n) \in S(n) = n \cup \{n\}</span>, entonces o bien <span class="math">S(n) \in n</span>, y por la transitividad de <span class="math">n</span> tendríamos <span class="math">S(n) \subseteq n</span>, así que <span class="math">n \in S(n) \subseteq n</span>, contradicción; o bien <span class="math">S(n) = n</span>, y entonces <span class="math">n \in S(n) = n</span>, contradicción. Luego <span class="math">A = \omega</span>. Finalmente, <span class="math">n \in S(n)</span> siempre, y si <span class="math">S(n) = n</span> tendríamos <span class="math">n \in n</span>, que acabamos de excluir.</p></details><div class="ejercicio" id="c11-ejr-7"><p class="enunciado-t"><b>Ejercicio 11.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que <span class="math">\omega</span> es transitivo y que no es un número natural.</p></div><details class="pista"><summary>Pista</summary><p>Para lo primero, induce sobre <span class="math">n</span>: «todo elemento de <span class="math">n</span> está en <span class="math">\omega</span>». Para lo segundo, si <span class="math">\omega \in \omega</span>, ¿qué dice el ejercicio anterior?</p></details><details class="solucion"><summary>Solución</summary><p>Sea <span class="math">A = \{n \in \omega : n \subseteq \omega\}</span>. <span class="math">0 = \varnothing \subseteq \omega</span>. Si <span class="math">n \subseteq \omega</span>, entonces <span class="math">S(n) = n \cup \{n\} \subseteq \omega</span> porque <span class="math">n \in \omega</span>. Por inducción <span class="math">A = \omega</span>: todo natural es subconjunto de <span class="math">\omega</span>, y <span class="math">\omega</span> es transitivo. Si <span class="math">\omega</span> fuera un natural, <span class="math">\omega \in \omega</span>, pero por el ejercicio anterior ningún natural <span class="math">n</span> cumple <span class="math">n \in n</span>. Luego <span class="math">\omega \notin \omega</span>.</p></details><div class="ejercicio" id="c11-ejr-8"><p class="enunciado-t"><b>Ejercicio 11.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Con sumas y productos como filas (el producto <span class="math">\alpha \cdot \beta</span> es la fila <span class="math">\beta</span> en la que cada lugar se reemplaza por una copia de <span class="math">\alpha</span>), demuestra que <span class="math">2 \cdot \omega = \omega</span> y que <span class="math">\omega \cdot 2 \ne \omega</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">2 \cdot \omega</span> son infinitas parejas seguidas; <span class="math">\omega \cdot 2</span> son dos filas infinitas seguidas. En la segunda, busca un elemento que tenga infinitos anteriores.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">2 \cdot \omega</span> es la fila <span class="math">(0, a), (1, a), (0, b), (1, b), \dots</span>, una pareja por cada natural. La función <span class="math">(i, k) \mapsto 2k + i</span> (con <span class="math">k</span> el número de la pareja) es una biyección con <span class="math">\omega</span> que respeta el orden, así que <span class="math">2 \cdot \omega = \omega</span>. En <span class="math">\omega \cdot 2</span>, el primer elemento de la segunda copia tiene infinitos elementos antes. En <span class="math">\omega</span>, cada <span class="math">n</span> tiene solo <span class="math">n</span> anteriores. Una biyección que respeta el orden lleva los anteriores de un elemento a los anteriores de su imagen, biyectivamente; no puede llevar un conjunto infinito a uno finito. Luego <span class="math">\omega \cdot 2 \ne \omega</span>.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisar mi demostración de Russell</h3></div><div class="code-copia"><pre><code>Te paso mi demostración de que no existe un conjunto de todos los conjuntos. Dime qué axioma de ZF uso en cada paso, si en algún momento uso la comprensión sin restricción sin darme cuenta y si la demostración necesita el axioma de fundación (debería no necesitarlo).</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Construir con los axiomas</h3></div><div class="code-copia"><pre><code>Dame tres conjuntos concretos, como $\{\varnothing, \{\{\varnothing\}\}\}$ o $\mathcal{P}(2) \cap 3$, y pídeme que los construya desde $\varnothing$ nombrando el axioma de ZF de cada paso. Corrige mis pasos y dime si alguno se puede hacer con menos aplicaciones.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>La comprensión sin restricción, «toda propiedad define un conjunto», lleva a la paradoja de Russell en una línea: el conjunto de los que no se contienen se contendría si y solo si no se contiene. Zermelo la cambió por reglas de construcción: extensionalidad, vacío, par, unión, partes, separación, infinito y, con Fraenkel y von Neumann, reemplazo y fundación. Con la separación, el argumento de Russell deja de ser una paradoja y pasa a ser un teorema: ningún conjunto lo contiene todo. El axioma del infinito da <span class="math">\omega</span>, el menor conjunto inductivo, y con él la inducción como teorema; cada natural es el conjunto de los anteriores, y más allá de <span class="math">\omega</span> siguen los ordinales, donde <span class="math">1 + \omega = \omega \ne \omega + 1</span>. No toda propiedad define un conjunto: solo se separan elementos de un conjunto que ya existe.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué dice la comprensión sin restricción y por qué es contradictoria?</summary><p>Que toda propiedad <span class="math">\varphi(x)</span> define el conjunto <span class="math">\{x : \varphi(x)\}</span>. Con <span class="math">\varphi(x) := x \notin x</span> da un <span class="math">R</span> con <span class="math">R \in R \leftrightarrow R \notin R</span>.</p></details><details><summary>¿Qué cambia la separación respecto de la comprensión?</summary><p>Solo deja juntar los elementos <b>de un conjunto <span class="math">A</span> ya construido</b> que cumplen la propiedad: <span class="math">\{x \in A : \varphi(x)\}</span>.</p></details><details><summary>¿Por qué no existe el conjunto de todos los conjuntos?</summary><p>Si <span class="math">V</span> existiera, <span class="math">R_V = \{x \in V : x \notin x\}</span> sería un conjunto que no está en <span class="math">V</span>, lo que contradice que <span class="math">V</span> lo contiene todo.</p></details><details><summary>¿Por qué <span class="math">\bigcap \varnothing</span> no es un conjunto?</summary><p>Porque «<span class="math">x</span> está en todos los miembros de <span class="math">\varnothing</span>» es verdadero para todo <span class="math">x</span>: sería el conjunto universal.</p></details><details><summary>¿Qué es <span class="math">3</span> en la construcción de von Neumann?</summary><p><span class="math">3 = \{0, 1, 2\} = \{\varnothing, \{\varnothing\}, \{\varnothing, \{\varnothing\}\}\}</span>.</p></details><details><summary>¿Para qué sirve el axioma del infinito?</summary><p>Para garantizar que existe un conjunto inductivo; de él se separa <span class="math">\omega</span>, el menor de todos, y sin él no hay ningún conjunto infinito.</p></details><details><summary>¿Son iguales <span class="math">\omega + 1</span> y <span class="math">\omega</span>?</summary><p>Como ordinales no: <span class="math">\omega + 1</span> tiene un máximo y <span class="math">\omega</span> no. Como cardinales sí: tienen el mismo tamaño.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la jerarquía acumulativa <span class="math">V_\alpha</span> y cómo dibuja el universo de ZF como una copa que crece por etapas?<small>Pista: busca «cumulative hierarchy von Neumann universe».</small></li><li>¿Qué es la paradoja de Berry y por qué no se resuelve con los axiomas de ZF sino separando lenguaje y metalenguaje?<small>Pista: busca «paradoja de Berry definibilidad».</small></li><li>¿Qué son los conjuntos de New Foundations de Quine y por qué en esa teoría sí existe un conjunto universal?<small>Pista: busca «Quine New Foundations stratified comprehension».</small></li><li>¿Qué es la teoría de clases de von Neumann-Bernays-Gödel (NBG) y qué ventaja tiene poder hablar de clases propias como objetos?<small>Pista: busca «NBG class theory proper classes».</small></li><li>¿Qué es la teoría de conjuntos de Kripke-Platek y qué parte de la matemática se puede hacer sin el axioma de partes?<small>Pista: busca «Kripke-Platek set theory».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://plato.stanford.edu/entries/russell-paradox/" target="_blank" rel="noopener">Russell's Paradox <small>la historia y las respuestas a la paradoja en la Stanford Encyclopedia of Philosophy, en inglés</small></a><a class="vid" href="https://plato.stanford.edu/entries/zermelo-set-theory/" target="_blank" rel="noopener">Zermelo's Axiomatization of Set Theory <small>los axiomas de 1908 y su contexto, en la Stanford Encyclopedia of Philosophy, en inglés</small></a><a class="vid" href="https://plato.stanford.edu/entries/set-theory/" target="_blank" rel="noopener">Set Theory <small>un panorama de ZFC, los ordinales y la independencia, en inglés</small></a><a class="vid" href="https://mathshistory.st-andrews.ac.uk/Biographies/Zermelo/" target="_blank" rel="noopener">Ernst Zermelo en MacTutor <small>biografía con sus trabajos sobre la paradoja y los axiomas, en inglés</small></a><a class="vid" href="https://us.metamath.org/mpeuni/mmset.html" target="_blank" rel="noopener">Metamath Proof Explorer <small>ZFC formalizado desde los axiomas, con cada demostración verificada por máquina, en inglés</small></a><a class="vid" href="https://builds.openlogicproject.org/" target="_blank" rel="noopener">Open Logic Project <small>libros abiertos de lógica y teoría de conjuntos, con los axiomas de ZF y los ordinales, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="11-lab-1"]');
+  const q=s=>raiz.querySelector(s);
+  const N=5;
+  let diag=[true,false,false,true,false],yo=null,modo='b';
+  const nombres=()=>modo==='b'?['H1','H2','H3','H4','H5','Barbero']:['a','b','c','d','e','R'];
+  const marca=v=>v?(modo==='b'?'sí':'1'):(modo==='b'?'no':'0');
+  function pintar(){
+    const nm=nombres(),t=q('#c11l1-t');
+    t.setAttribute('aria-label',modo==='b'?'Matriz de quién afeita a quién: fila el que afeita, columna el afeitado':'Matriz de pertenencia: fila el conjunto y, columna x, casilla x ∈ y');
+    let h='<tr><th>'+(modo==='b'?'afeita ↓ a →':'y ↓ x →')+'</th>'+nm.map((n,j)=>`<th class="${j===N?'c11l1-yo':''}">${n}</th>`).join('')+'</tr>';
+    for(let i=0;i<=N;i++){
+      h+=`<tr><th class="${i===N?'c11l1-yo':''}">${nm[i]}</th>`;
+      for(let j=0;j<=N;j++){
+        if(i<N&&j<N){
+          if(i===j)h+=`<td class="diag"><button type="button" data-k="${i}" aria-label="${nm[i]} ${modo==='b'?'se afeita solo':'pertenece a sí mismo'}: ${marca(diag[i])}">${marca(diag[i])}</button></td>`;
+          else h+='<td>·</td>';
+        }else if(i===N&&j<N){h+=`<td class="regla">${marca(!diag[j])}</td>`;}
+        else if(i<N&&j===N){h+='<td>·</td>';}
+        else{h+=`<td class="${yo===null?'duda':'choque'}">${yo===null?'?':marca(yo)}</td>`;}
+      }
+      h+='</tr>';
+    }
+    t.innerHTML=h;
+    t.querySelectorAll('button[data-k]').forEach(b=>b.addEventListener('click',()=>{const k=+b.dataset.k;diag[k]=!diag[k];pintar();}));
+    leer();
+  }
+  function leer(){
+    const nm=nombres(),fila=diag.map(v=>!v);
+    const quien=fila.map((v,j)=>v?nm[j]:null).filter(Boolean);
+    let s='';
+    if(modo==='b'){
+      s=`<div>Se afeitan solos: <b>${diag.map((v,j)=>v?nm[j]:null).filter(Boolean).join(', ')||'nadie'}</b>. Por su regla, el barbero afeita a <b>${quien.join(', ')||'nadie'}</b> (la fila morada es la diagonal invertida).</div>`;
+      if(yo===null)s+='<div>Falta su propia casilla. Prueba «sí» y «no».</div>';
+      else if(yo)s+='<div class="warn">Si el barbero se afeita solo, es de los que se afeitan solos, y su regla dice que a esos no los afeita: no puede afeitarse. Contradicción.</div>';
+      else s+='<div class="warn">Si el barbero no se afeita solo, es de los que no se afeitan solos, y su regla dice que a esos los afeita él: tiene que afeitarse. Contradicción.</div>';
+      s+='<div>Cambia la diagonal como quieras: la fila del barbero cambia, pero su casilla sigue sin respuesta. <b>Ese barbero no existe.</b></div>';
+    }else{
+      s=`<div>La diagonal dice qué conjuntos cumplen x ∈ x. La fila de R es <b>{${quien.join(', ')}}</b>: los que no se contienen, la diagonal invertida.</div>`;
+      s+=`<div>La fila de R difiere de la fila de cada conjunto en su casilla de la diagonal: ${nm.slice(0,N).map((n,j)=>`${n} en (${n},${n})`).join(', ')}. Por eso R no es ninguno de ellos.</div>`;
+      if(yo===null)s+='<div>¿Y la casilla R ∈ R? Prueba «sí» y «no».</div>';
+      else s+=`<div class="warn">${yo?'Si R ∈ R, R cumple «estar en R», que es x ∉ x: R ∉ R.':'Si R ∉ R, R cumple x ∉ x, así que debe estar en R: R ∈ R.'} Contradicción: ningún conjunto R tiene esa fila (Teorema de Russell).</div>`;
+    }
+    q('#c11l1-out').innerHTML=s;
+  }
+  q('#c11l1-si').addEventListener('click',()=>{yo=true;pintar();});
+  q('#c11l1-no').addEventListener('click',()=>{yo=false;pintar();});
+  q('#c11l1-azar').addEventListener('click',()=>{diag=diag.map(()=>Math.random()<.5);yo=null;pintar();});
+  q('#c11l1-modo').addEventListener('change',e=>{modo=e.target.value;yo=null;
+    q('#c11l1-si').textContent=modo==='b'?'La casilla del barbero: sí':'La casilla R ∈ R: sí';q('#c11l1-no').textContent=modo==='b'?'La casilla del barbero: no':'La casilla R ∈ R: no';pintar();});
+  pintar();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="11-lab-2"]');
+  const q=s=>raiz.querySelector(s);
+  // Un conjunto hereditariamente finito se guarda como su clave canónica: "{" + claves ordenadas + "}"
+  const clave=els=>'{'+[...new Set(els)].sort().join(',')+'}';
+  function elems(k){const r=[];let d=0,ini=1;for(let i=1;i<k.length-1;i++){const c=k[i];if(c==='{')d++;else if(c==='}')d--;else if(c===','&&d===0){r.push(k.slice(ini,i));ini=i+1;}}if(k.length>2)r.push(k.slice(ini,k.length-1));return r;}
+  const VAC='{}';
+  const bonito=k=>k==='{}'?'∅':'{'+elems(k).map(bonito).sort((x,y)=>x.length-y.length||(x<y?-1:1)).join(', ')+'}';
+  const METAS=[clave([VAC,clave([VAC]),clave([clave([VAC])])]),clave([VAC,clave([VAC])])];
+  let col,ult,pasos;
+  function reset(){col=[{k:VAC,por:'axioma del vacío'}];ult=VAC;pasos=0;listas();pintar('Empiezas con ∅, que garantiza el axioma del vacío.');}
+  function listas(){
+    ['#c11l2-a','#c11l2-b'].forEach((id,n)=>{const s=q(id),v=s.value;s.innerHTML=col.map((c,i)=>`<option value="${i}">${i+1}. ${bonito(c.k).slice(0,40)}</option>`).join('');if(v!==''&&+v<col.length)s.value=v;});
+  }
+  function pintar(msg){
+    q('#c11l2-col').innerHTML=col.map((c,i)=>`<span class="c11l2-chip${c.k===ult?' nuevo':''}${METAS.includes(c.k)?' meta':''}">${i+1}. ${bonito(c.k)}<small>${elems(c.k).length} elemento${elems(c.k).length===1?'':'s'} · ${c.por}</small></span>`).join('');
+    const hechas=METAS.filter(m=>col.some(c=>c.k===m)).length;
+    q('#c11l2-out').innerHTML=`<div>${msg}</div><div>Pasos: <b>${pasos}</b> · conjuntos en tu colección: <b>${col.length}</b> · metas alcanzadas: <b>${hechas} de 2</b>.</div>`;
+  }
+  function ver(){const ax=q('#c11l2-ax').value;q('#c11l2-lb').hidden=ax!=='par';q('#c11l2-lp').hidden=ax!=='sep';q('#c11l2-lf').hidden=ax!=='reem';}
+  function partes(k){const e=elems(k),r=[];for(let m=0;m<(1<<e.length);m++)r.push(clave(e.filter((_,i)=>m>>i&1)));return clave(r);}
+  const suc=k=>clave(elems(k).concat([k]));
+  function aplicar(){
+    const ax=q('#c11l2-ax').value,A=col[+q('#c11l2-a').value].k,B=col[+q('#c11l2-b').value].k;
+    let k,por,msg;
+    if(ax==='inf'){pintar('El axioma del infinito garantiza un conjunto inductivo: contiene a ∅ y al sucesor de cada uno de sus elementos. No cabe en esta colección, porque es infinito; de él se separa ω = {0, 1, 2, …}. Ningún otro axioma, aplicado un número finito de veces, lo produce.');return;}
+    if(ax==='par'){k=clave([A,B]);por='par';msg=A===B?`Con A = B el par da el unitario {A}.`:`El par junta a A y a B como elementos; no junta sus elementos.`;}
+    if(ax==='union'){k=clave(elems(A).flatMap(elems));por='unión';msg=`⋃A junta los elementos de los elementos de A.${elems(A).length===0?' La unión del vacío es ∅.':''}`;}
+    if(ax==='partes'){if(elems(A).length>4){pintar(`P(A) tendría 2<sup>${elems(A).length}</sup> elementos: demasiado grande para dibujarlo aquí, pero el axioma lo garantiza.`);return;}k=partes(A);por='partes';msg=`P(A) tiene 2<sup>${elems(A).length}</sup> = ${1<<elems(A).length} elementos: todos los subconjuntos de A.`;}
+    if(ax==='sep'){const p=q('#c11l2-p').value;const f={nv:x=>x!==VAC,v:x=>x===VAC,u:x=>elems(x).length===1,e:x=>elems(x).includes(VAC),r:x=>!elems(x).includes(x)}[p];
+      const sel=elems(A).filter(f);k=clave(sel);por='separación';msg=`Se quedan ${sel.length} de los ${elems(A).length} elementos de A.${p==='r'?' Con φ(x) = x ∉ x se quedan todos (ningún conjunto se contiene), y el resultado, que es A mismo, no está en A: es el lema «siempre hay algo afuera».':''}`;}
+    if(ax==='suc'){k=suc(A);por='par y unión';msg='A ∪ {A}: el par da {A}, el par da {A, {A}} y la unión los junta.';}
+    if(ax==='reem'){const f=q('#c11l2-f').value;if(f==='P'&&elems(A).some(x=>elems(x).length>4)){pintar('Algún P(x) sería demasiado grande para dibujarlo.');return;}
+      const F={s:x=>clave([x]),S:suc,P:partes}[f];k=clave(elems(A).map(F));por='reemplazo';msg='Cada elemento x de A se reemplaza por F(x).';}
+    if(k.length>160){pintar('El resultado es demasiado largo para mostrarlo, aunque el axioma lo garantiza.');return;}
+    pasos++;ult=k;
+    if(col.some(c=>c.k===k)){pintar(`${msg} Resultado: ${bonito(k)}. <b>Ya lo tenías</b>: por el axioma de extensionalidad es el mismo conjunto, no uno nuevo.`);return;}
+    col.push({k,por});listas();q('#c11l2-a').value=String(col.length-1);
+    pintar(`${msg} Nuevo: <b>${bonito(k)}</b>.${METAS.includes(k)?' <span class="ok">¡Es una de las metas!</span>':''}`);
+  }
+  q('#c11l2-ax').addEventListener('change',ver);
+  q('#c11l2-ok').addEventListener('click',aplicar);
+  q('#c11l2-rst').addEventListener('click',reset);
+  ver();reset();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="11-lab-3"]');
+  const q=s=>raiz.querySelector(s);
+  const clave=els=>'{'+[...new Set(els)].sort().join(',')+'}';
+  function elems(k){const r=[];let d=0,ini=1;for(let i=1;i<k.length-1;i++){const c=k[i];if(c==='{')d++;else if(c==='}')d--;else if(c===','&&d===0){r.push(k.slice(ini,i));ini=i+1;}}if(k.length>2)r.push(k.slice(ini,k.length-1));return r;}
+  const V='{}',S=k=>clave(elems(k).concat([k]));
+  const N=[V];for(let i=0;i<5;i++)N.push(S(N[i]));
+  const nom=k=>{const i=N.indexOf(k);if(i>=0)return String(i);if(k===V)return '∅';return '{'+elems(k).map(nom).join(', ')+'}';};
+  const U=k=>clave([k]);
+  const AS=[clave([N[0],N[1],N[2],N[3]]),clave([V,U(N[0]),U(N[1]),N[2]]),clave([N[0],U(N[0]),U(U(N[0])),clave([N[0],U(N[0]),U(U(N[0]))])])];
+  const P={r:{f:x=>!elems(x).includes(x),t:'x ∉ x'},i:{f:()=>true,t:'x = x'},nv:{f:x=>x!==V,t:'x ≠ ∅'},dos:{f:x=>elems(x).length===2,t:'x tiene dos elementos'},cero:{f:x=>elems(x).includes(V),t:'0 ∈ x'}};
+  function pintar(){
+    const A=AS[+q('#c11l3-a').value],p=q('#c11l3-p').value,f=P[p].f,es=elems(A);
+    q('#c11l3-A').innerHTML=es.slice().sort((x,y)=>x.length-y.length).map(x=>`<span class="c11l3-el${f(x)?' si':''}">${nom(x)}</span>`).join('');
+    const B=clave(es.filter(f)),enA=es.includes(B);
+    q('#c11l3-B').innerHTML=`B = {x ∈ A : ${P[p].t}} = ${nom(B)}<br>${enA?'B ∈ A':'B ∉ A'}`;
+    const nube=q('#c11l3-n'),ps=q('#c11l3-pasos');
+    nube.innerHTML=`C = {x : ${P[p].t}}<br><small>«todos los conjuntos que cumplen φ»</small>`;
+    let pasos;
+    if(p==='r')pasos=['Supón que C existe. Como vale para todo x, vale para x = C.','C ∈ C ↔ C ∉ C.','Contradicción en una línea: C no puede existir.'];
+    else if(p==='i')pasos=['Supón que C existe: contiene a todo conjunto.','Separa dentro de C: R = {x ∈ C : x ∉ x}.','R es un conjunto, así que R ∈ C, y entonces R ∈ R ↔ R ∉ R.','Contradicción: el conjunto de todos los conjuntos no existe.'];
+    else pasos=['Supón que C existe.',`Para cualquier conjunto y, ${p==='nv'?'{y} ≠ ∅':p==='dos'?'{y, {y}} tiene dos elementos (y ≠ {y} por fundación)':'{0, y} contiene a 0'}, así que está en C.`,'Entonces y ∈ ⋃C para todo y: ⋃C sería el conjunto de todos los conjuntos.','Contradicción: C tampoco es un conjunto, aunque φ parezca inocente.'];
+    ps.innerHTML=pasos.map((t,i)=>`<li${i===pasos.length-1?' class="mal"':''}>${t}</li>`).join('');
+    nube.classList.add('rota');
+    let s=`<div>Separación: de los <b>${es.length}</b> elementos de A cumplen «${P[p].t}» <b>${es.filter(f).length}</b>. El resultado existe siempre, sea cual sea φ: solo tomamos de lo que ya había.</div>`;
+    if(p==='r')s+=`<div class="ok">Con φ = «x ∉ x», B = R<sub>A</sub> y B ∉ A: el argumento de Russell, dentro de A, solo prueba que algo queda afuera.</div>`;
+    else s+=`<div>${enA?'Esta vez B resultó ser un elemento de A; eso depende de A y de φ.':'B no es elemento de A: la separación no promete que lo sea.'}</div>`;
+    s+='<div class="warn">Comprensión: la colección de todos los x con esa propiedad no es un conjunto. Pruébalo con las cinco propiedades: ninguna se salva.</div>';
+    q('#c11l3-out').innerHTML=s;
+  }
+  q('#c11l3-a').addEventListener('change',pintar);q('#c11l3-p').addEventListener('change',pintar);
+  pintar();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="11-lab-4"]');
+  const q=s=>raiz.querySelector(s);
+  const NS='http://www.w3.org/2000/svg';
+  // un número se representa por la lista de los números que son sus elementos
+  const hijos=(k,cod)=>cod==='vn'?[...Array(k).keys()]:(k>0?[k-1]:[]);
+  const llaves=(k,cod)=>k===0?'∅':'{'+hijos(k,cod).map(j=>llaves(j,cod)).join(', ')+'}';
+  function arbol(k,cod){const h=hijos(k,cod).map(j=>arbol(j,cod));return {k,h,hojas:h.length?h.reduce((s,c)=>s+c.hojas,0):1,prof:h.length?1+Math.max(...h.map(c=>c.prof)):0};}
+  const nodos=t=>1+t.h.reduce((s,c)=>s+nodos(c),0);
+  function dibujar(){
+    const n=+q('#c11l4-n').value,cod=q('#c11l4-cod').value;
+    q('#c11l4-n-o').textContent=n;
+    const t=arbol(n,cod),W=640,H=Math.max(140,60+t.prof*62),g=q('#c11l4-g');
+    g.setAttribute('viewBox',`0 0 ${W} ${H}`);g.innerHTML='';
+    const paso=(W-40)/t.hojas;let x0=20;
+    function pos(nd,d){if(!nd.h.length){nd.x=x0+paso/2;x0+=paso;}else{nd.h.forEach(c=>pos(c,d+1));nd.x=(nd.h[0].x+nd.h[nd.h.length-1].x)/2;}nd.y=30+d*62;}
+    pos(t,0);
+    const r=t.hojas>10?11:14;
+    function lineas(nd){nd.h.forEach(c=>{const l=document.createElementNS(NS,'line');l.setAttribute('x1',nd.x);l.setAttribute('y1',nd.y+r);l.setAttribute('x2',c.x);l.setAttribute('y2',c.y-r);l.setAttribute('style','stroke:var(--muted);stroke-width:1.4');g.appendChild(l);lineas(c);});}
+    function circ(nd){const e=document.createElementNS(NS,'g');const col=cod==='vn'?'--c-tra':'--c-fis';
+      e.innerHTML=`<circle cx="${nd.x}" cy="${nd.y}" r="${r}" style="fill:var(${col}-s);stroke:var(${col});stroke-width:2"/><text x="${nd.x}" y="${nd.y+4.5}" text-anchor="middle" style="fill:var(${col});font:700 ${r>12?13:11}px var(--f-mono)">${nd.k===0?'∅':nd.k}</text>`;g.appendChild(e);nd.h.forEach(circ);}
+    lineas(t);circ(t);
+    const ll=llaves(n,cod);
+    q('#c11l4-ll').textContent=n+' = '+ll;
+    q('#c11l4-m').innerHTML=[0,1,2,3,4,5,6].map(m=>{const si=hijos(n,cod).includes(m);return `<span class="${si?'si':''}">${m} ${si?'∈':'∉'} ${n}</span>`;}).join('');
+    const nel=hijos(n,cod).length,pares=(ll.match(/\{/g)||[]).length+(ll.match(/∅/g)||[]).length;
+    let s=`<div>${n} tiene <b>${nel}</b> elemento${nel===1?'':'s'}; se escribe con <b>${pares}</b> par${pares===1?'':'es'} de llaves (contando ∅ como {}); el árbol tiene <b>${nodos(t)}</b> nodo${nodos(t)===1?'':'s'} y <b>${t.prof}</b> nivel${t.prof===1?'':'es'}.</div>`;
+    if(cod==='vn')s+=`<div class="ok">Los números que pertenecen a ${n} son justo los menores que ${n}, y ${n} tiene ${n} elemento${n===1?'':'s'}. Los pares de llaves son 2<sup>${n}</sup> = ${2**n}: el tamaño se duplica con cada número.</div>`;
+    else if(n<2)s+=`<div class="ok">Con ${n} las dos codificaciones dan el mismo conjunto (0 = ∅ y 1 = {∅}); la diferencia aparece desde el 2.</div>`;
+    else s+=`<div class="warn">Con la codificación de Zermelo, ${n} solo contiene a ${n>0?n-1:'nadie'}: m ∈ n ya no equivale a m &lt; n, y ${n} tiene ${nel} elemento${nel===1?'':'s'}, no ${n}. Sirve para contar, pero el número deja de ser su propio tamaño.</div>`;
+    q('#c11l4-out').innerHTML=s;
+  }
+  q('#c11l4-n').addEventListener('input',dibujar);q('#c11l4-cod').addEventListener('change',dibujar);
+  dibujar();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="11-lab-5"]');
+  const q=s=>raiz.querySelector(s);
+  const NS='http://www.w3.org/2000/svg';
+  // una suma es una lista de sumandos: un número k (finito) o 'w' (omega)
+  const EXP=[['ω',['w']],['1 + ω',[1,'w']],['ω + 1',['w',1]],['2 + ω',[2,'w']],['ω + 2',['w',2]],['ω + ω = ω·2',['w','w']],['1 + ω + 1',[1,'w',1]],['3 + ω + ω',[3,'w','w']],['ω + 1 + ω',['w',1,'w']],['ω + ω + 1',['w','w',1]]];
+  const sel=(id,v)=>{const s=q(id);s.innerHTML=EXP.map((e,i)=>`<option value="${i}">${e[0]}</option>`).join('');s.value=v;};
+  sel('#c11l5-a','1');sel('#c11l5-b','2');
+  // forma normal ω·a + b
+  function normal(L){let a=0,b=0;L.forEach(s=>{if(s==='w'){a++;b=0;}else b+=s;});return [a,b];}
+  const txt=([a,b])=>a===0?String(b):(a===1?'ω':'ω·'+a)+(b?' + '+b:'');
+  function lugar(L,k){// devuelve [índice del sumando, posición dentro] del elemento con k anteriores
+    let r=k;for(let i=0;i<L.length;i++){if(L[i]==='w')return [i,r];if(r<L[i])return [i,r];r-=L[i];}return null;}
+  function cinta(g,L,y,k){
+    const FW=26,WW=190;let tot=L.reduce((s,x)=>s+(x==='w'?WW:x*FW+10),0);const esc=Math.min(1,600/tot);let x=20;
+    const marca=lugar(L,k);
+    L.forEach((s,i)=>{
+      if(s==='w'){const w=WW*esc;for(let j=0;j<26;j++){const xx=x+w*(1-Math.pow(.86,j))*0.97,h=46*Math.pow(.9,j);
+          const m=marca&&marca[0]===i&&marca[1]===j;
+          const l=document.createElementNS(NS,'line');l.setAttribute('x1',xx);l.setAttribute('x2',xx);l.setAttribute('y1',y);l.setAttribute('y2',y-(m?56:h));
+          l.setAttribute('style',`stroke:var(${m?'--c-apl':'--c-red'});stroke-width:${m?4:Math.max(1,3*Math.pow(.93,j))}`);g.appendChild(l);}
+        const b=document.createElementNS(NS,'line');b.setAttribute('x1',x+w);b.setAttribute('x2',x+w);b.setAttribute('y1',y+6);b.setAttribute('y2',y-52);b.setAttribute('style','stroke:var(--muted);stroke-dasharray:3 3');g.appendChild(b);x+=w+6;}
+      else{for(let j=0;j<s;j++){const m=marca&&marca[0]===i&&marca[1]===j;const l=document.createElementNS(NS,'line');const xx=x+FW*esc*(j+.5);
+          l.setAttribute('x1',xx);l.setAttribute('x2',xx);l.setAttribute('y1',y);l.setAttribute('y2',y-(m?56:46));l.setAttribute('style',`stroke:var(${m?'--c-apl':'--c-fis'});stroke-width:${m?4:3}`);g.appendChild(l);}
+        x+=s*FW*esc+10;}
+    });
+  }
+  function dibujar(){
+    const A=EXP[+q('#c11l5-a').value],B=EXP[+q('#c11l5-b').value],k=+q('#c11l5-k').value;
+    q('#c11l5-k-o').textContent=k;
+    const g=q('#c11l5-g');g.innerHTML='';
+    [[A,90],[B,195]].forEach(([E,y])=>{const t=document.createElementNS(NS,'text');t.setAttribute('x',20);t.setAttribute('y',y-66);t.setAttribute('style','fill:var(--ink);font:700 13px var(--f-mono)');t.textContent=E[0];g.appendChild(t);cinta(g,E[1],y,k);});
+    const na=normal(A[1]),nb=normal(B[1]);
+    const info=(E,n)=>{const L=E[1],max=typeof L[L.length-1]==='number';const m=lugar(L,k);
+      return `<b>${E[0]}</b> = ${txt(n)}: ${max?'tiene último elemento':'no tiene último elemento'}; en su forma normal hay ${n[0]} borde${n[0]===1?'':'s'} (uno por cada ω que no se traga a otro). El lugar con ${k} anteriores está en el sumando ${m[0]+1} (${L[m[0]]==='w'?'ω':L[m[0]]}).`;};
+    let s=`<div>${info(A,na)}</div><div>${info(B,nb)}</div>`;
+    if(na[0]===nb[0]&&na[1]===nb[1])s+=`<div class="ok">Son el mismo ordinal, ${txt(na)}: hay una biyección entre las cintas que respeta el orden.${A[0]!==B[0]?' Fíjate en que los sumandos finitos que van antes de un ω desaparecen en él.':''}</div>`;
+    else s+=`<div class="warn">Son ordinales distintos: ${txt(na)} frente a ${txt(nb)}. ${na[0]!==nb[0]?'Tienen distinta cantidad de bordes, y una biyección que respeta el orden los conservaría.':'Después del último límite quedan '+na[1]+' y '+nb[1]+' palitos, y eso no se puede emparejar respetando el orden.'} Como conjuntos, igual tienen el mismo cardinal, ℵ₀.</div>`;
+    q('#c11l5-out').innerHTML=s;
+  }
+  ['#c11l5-a','#c11l5-b'].forEach(id=>q(id).addEventListener('change',dibujar));
+  q('#c11l5-k').addEventListener('input',dibujar);
+  dibujar();
+})();
+</script>
+</body>
+</html>
